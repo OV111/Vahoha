@@ -49,7 +49,7 @@ export const NAV_GROUPS_AUTH = [
     public: true,
     showTracks: true,
     items: [
-      { label: "My learning", to: "/learn", icon: BookOpen, description: "Your next lesson, one click away", public: true },
+      { label: "My learning", to: "/learn", icon: BookOpen, description: "Your next lesson, one click away", hideForGuests: true },
       { label: "Roadmaps", to: "/roadmaps", icon: Map, description: "Step-by-step paths to job-ready", public: true },
       { label: "Labs", to: "/labs", icon: FlaskConical, description: "Hands-on practice for every lesson", public: true },
       { label: "Code Library", to: "/libs", icon: Library, description: "Books, docs, guides and sheets" },
@@ -84,14 +84,17 @@ export const NAV_GROUPS_AUTH = [
 
 // Guests see the SAME menus as members, so nothing moves after signup and the
 // whole product is visible up front. Protected items stay listed but locked:
-// they go to signup instead of bouncing off the login wall. A group whose own
-// page is protected loses its label link and only opens its menu.
+// they go to signup instead of bouncing off the login wall. Items marked
+// `hideForGuests` are left out (personal pages with no guest version). A group
+// whose own page is protected loses its label link and only opens its menu.
 export const NAV_GROUPS_GUEST = NAV_GROUPS_AUTH.map((group) => ({
   ...group,
   to: group.public ? group.to : undefined,
-  items: group.items.map((item) =>
-    item.public ? item : { ...item, to: DEVELOPER_SIGNUP_PATH, locked: true },
-  ),
+  items: group.items
+    .filter((item) => !item.hideForGuests)
+    .map((item) =>
+      item.public ? item : { ...item, to: DEVELOPER_SIGNUP_PATH, locked: true },
+    ),
 }));
 
 // Flat links after the menus, guests only.

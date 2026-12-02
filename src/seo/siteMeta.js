@@ -12,7 +12,7 @@ export const ogImage = (card) => `${SITE_URL}/og/${card}.png`;
 export const DEFAULT_OG_IMAGE = ogImage("home");
 
 export const DEFAULT_META = {
-  title: "Vahoha: Go from Junior to Mid-Level Developer",
+  title: "Vahoha",
   description:
     "Developer roadmaps you unlock by passing graded exams, with an AI mentor that tracks your weak spots. Every path is free.",
 };
