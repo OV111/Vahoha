@@ -2312,6 +2312,100 @@
       "id": "javascript-1",
       "title": "JavaScript Syntax and Fundamentals",
       "order": 1,
+      "outcome": "write clear JavaScript that stores, converts, compares and controls values, then run it in the browser and in Node.js.",
+      "steps": [
+        {
+          "title": "Storing values",
+          "about": "Name values, choose the right declaration, and know where each one lives",
+          "lessons": [
+            {
+              "slug": "variables-scope-and-hoisting",
+              "short": "Variables and hoisting",
+              "title": "Variables, scope and hoisting",
+              "description": "const, let and var, block and function scope, the temporal dead zone, and why hoisting surprises beginners."
+            }
+          ]
+        },
+        {
+          "title": "Values and types",
+          "about": "Know the eight value types and what typeof really reports",
+          "lessons": [
+            {
+              "slug": "primitive-types-and-typeof",
+              "short": "Primitive types and typeof",
+              "title": "Primitive types and typeof",
+              "description": "The primitive types, the difference between primitives and objects, and the quirks of typeof.",
+              "also": [
+                "bigint-and-symbol",
+                "typeof-and-its-quirks"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Conversion and comparison",
+          "about": "Predict what happens when types meet operators or each other",
+          "lessons": [
+            {
+              "slug": "type-coercion-and-equality",
+              "short": "Coercion and equality",
+              "title": "Type coercion and equality",
+              "description": "Implicit conversion, truthiness, == versus ===, and the equality algorithms behind Object.is and SameValueZero.",
+              "also": [
+                "vs-and-coercion-rules",
+                "truthy-and-falsy-values",
+                "equality-algorithms-object-is-and-samevaluezero"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Control and safety",
+          "about": "Branch and loop on purpose, and let strict mode catch mistakes",
+          "lessons": [
+            {
+              "slug": "control-flow-loops-and-strict-mode",
+              "short": "Control flow and strict mode",
+              "title": "Control flow, loops and strict mode",
+              "description": "if, switch and the loop forms, break and continue, and the mistakes strict mode turns into errors."
+            }
+          ]
+        },
+        {
+          "title": "Under the hood",
+          "about": "See how the engine parses and runs the code you write",
+          "lessons": [
+            {
+              "slug": "how-the-js-engine-runs-code",
+              "short": "The JS engine",
+              "title": "How the JS engine runs your code",
+              "description": "Parsing to an AST, bytecode, and JIT compilation, and why the same code can be fast or slow.",
+              "also": [
+                "v8-jit-compilation",
+                "parsing-and-ast"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Where it runs",
+          "about": "Run the same language in the browser and in Node.js, with the right tools",
+          "lessons": [
+            {
+              "slug": "browser-node-and-tooling",
+              "short": "Browser, Node and tooling",
+              "title": "Browser, Node.js and tooling",
+              "description": "The browser and Node runtimes, the DevTools console, nvm, ESLint, Prettier and watch mode.",
+              "also": [
+                "node-js-nvm-setup",
+                "eslint-prettier",
+                "chrome-devtools-console",
+                "dev-servers-and-watch-mode"
+              ]
+            }
+          ]
+        }
+      ],
       "techs": [
         "JavaScript",
         "Node.js"
@@ -2553,6 +2647,73 @@
       "id": "javascript-2",
       "title": "Functions, Closures, and Scope",
       "order": 2,
+      "outcome": "write functions and closures that keep the right this, control their scope, and debug them through the call stack.",
+      "steps": [
+        {
+          "title": "Function forms",
+          "about": "Write functions and choose between a declaration, an expression and an IIFE",
+          "lessons": [
+            {
+              "slug": "function-declarations-expressions-and-iife",
+              "short": "Declarations, expressions, IIFEs",
+              "title": "Function declarations, expressions and IIFEs",
+              "description": "Hoisting for declarations, values and bindings for expressions, first-class functions, and the IIFE pattern.",
+              "also": [
+                "iife-pattern"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "this and binding",
+          "about": "Control what this means and bind a function to the object it needs",
+          "lessons": [
+            {
+              "slug": "this-arrows-and-call-apply-bind",
+              "short": "this and binding",
+              "title": "this, arrow functions and binding",
+              "description": "How the call site picks this, why arrows capture their outer this, and call, apply and bind.",
+              "also": [
+                "partial-application"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Closures",
+          "about": "Understand what a closure captures and why it keeps memory alive",
+          "lessons": [
+            {
+              "slug": "closures-and-the-scope-chain",
+              "short": "Closures and scope",
+              "title": "Closures and the scope chain",
+              "description": "Lexical environments, capturing references rather than values, and the memory cost of long-lived closures.",
+              "also": [
+                "lexical-environment",
+                "variable-capture",
+                "memory-and-closures"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Execution",
+          "about": "Follow the call stack and inspect scope while debugging",
+          "lessons": [
+            {
+              "slug": "execution-context-and-call-stack",
+              "short": "Execution and the stack",
+              "title": "Execution context and the call stack",
+              "description": "Execution contexts, the call stack, and using the DevTools Scope panel and console.trace to see them.",
+              "also": [
+                "call-stack-and-hoisting",
+                "devtools-scope-panel",
+                "console-trace-and-groups"
+              ]
+            }
+          ]
+        }
+      ],
       "techs": [
         "JavaScript",
         "Node.js"
@@ -2740,6 +2901,111 @@
       "id": "javascript-3",
       "title": "Objects, Prototypes, and Classes",
       "order": 3,
+      "outcome": "model real data with objects and classes, share behaviour through prototypes, and keep internal state behind private fields.",
+      "steps": [
+        {
+          "title": "Properties and descriptors",
+          "about": "Shape objects precisely and control how their properties behave",
+          "lessons": [
+            {
+              "slug": "object-properties-and-descriptors",
+              "short": "Properties and descriptors",
+              "title": "Object literals and property descriptors",
+              "description": "Own properties, the three descriptor flags, accessors, and how freeze and seal lock an object.",
+              "also": [
+                "enumerable-writable-configurable",
+                "getters-and-setters"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Prototypes",
+          "about": "Follow the chain and share behaviour by delegation",
+          "lessons": [
+            {
+              "slug": "prototypes-and-delegation",
+              "short": "Prototypes and delegation",
+              "title": "The prototype chain and delegation",
+              "description": "The [[Prototype]] link, property lookup, shared methods, and the legacy __proto__ accessor.",
+              "also": [
+                "prototype-linkage"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Creating objects",
+          "about": "Build objects with Object.create, new and factories",
+          "lessons": [
+            {
+              "slug": "constructors-factories-and-classes",
+              "short": "Constructors and factories",
+              "title": "Object.create and constructor functions",
+              "description": "Delegation with Object.create, the steps of new, shared prototype methods, factories and private state.",
+              "also": [
+                "object-create-and-delegation",
+                "factory-functions-vs-classes"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Classes",
+          "about": "Write class-based designs with inheritance and fields",
+          "lessons": [
+            {
+              "slug": "es6-classes",
+              "short": "ES6 classes",
+              "title": "ES6 class syntax",
+              "description": "Classes as functions, prototype methods, extends and super, instance fields and the detached-method trap."
+            }
+          ]
+        },
+        {
+          "title": "Private state",
+          "about": "Hide internal fields and add static members",
+          "lessons": [
+            {
+              "slug": "private-fields-and-statics",
+              "short": "Private fields and statics",
+              "title": "Private fields and static members",
+              "description": "# fields and methods, brand checks, static members, and what privacy does and does not protect."
+            }
+          ]
+        },
+        {
+          "title": "Composition",
+          "about": "Compose behaviour with mixins and has-a parts",
+          "lessons": [
+            {
+              "slug": "mixins-and-composition",
+              "short": "Mixins and composition",
+              "title": "Mixins and composition",
+              "description": "Object and class mixins with Object.assign, collisions and shared state, and choosing composition for has-a.",
+              "also": [
+                "mixin-pattern"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "this binding",
+          "about": "Revisit the rules that decide what this means",
+          "lessons": [
+            {
+              "slug": "this-binding-rules",
+              "short": "this binding",
+              "title": "this, arrow functions and binding",
+              "description": "A review of the call-site rules for this, lexical arrows, and call, apply and bind.",
+              "also": [
+                "four-binding-rules",
+                "arrow-functions-and-this"
+              ]
+            }
+          ]
+        }
+      ],
       "techs": [
         "JavaScript",
         "ES2022+"
