@@ -1,17 +1,13 @@
 import { useEffect } from "react";
-import { ServerOff, WifiOff, Wrench } from "lucide-react";
+import ServerDownArt from "./ServerDownArt";
 import useServerStatusStore from "@/stores/useServerStatusStore";
 import useAuthStore from "@/stores/useAuthStore";
 import { SERVER_CHECKING, SERVER_RETRY, SERVER_STATUS_COPY } from "@/constants/serverStatus";
-
-const ICONS = { down: ServerOff, offline: WifiOff, maintenance: Wrench };
-
 
 export default function ServerDown() {
   const { status, checking, check, setPageBlocked } = useServerStatusStore();
   const retrySession = useAuthStore((s) => s.retryNow);
   const kind = status === "up" ? "down" : status;
-  const Icon = ICONS[kind];
   const copy = SERVER_STATUS_COPY[kind];
 
   useEffect(() => {
@@ -25,10 +21,13 @@ export default function ServerDown() {
   };
 
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-6 text-center" role="alert">
-      <Icon size={36} strokeWidth={1.5} className="text-purple-400" aria-hidden="true" />
-      <h1 className="mt-5 text-xl font-semibold text-white">{copy.title}</h1>
-      <p className="mt-2 text-sm leading-relaxed text-neutral-400">{copy.body}</p>
+    <section
+      className="mx-auto flex min-h-[70vh] max-w-lg flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,0.07),transparent_60%)] px-6 text-center"
+      role="alert"
+    >
+      <ServerDownArt kind={kind} />
+      <h1 className="mt-8 text-2xl font-bold tracking-tight text-white">{copy.title}</h1>
+      <p className="mt-3 text-base leading-relaxed text-neutral-400">{copy.body}</p>
       <button
         type="button"
         onClick={retry}
