@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import useAuthStore from "@/stores/useAuthStore";
 import RiseText from "@/components/home/RiseText";
 import PixelBackground from "@/components/home/PixelBackground";
+import TerrainBackground from "@/components/home/TerrainBackground";
 import vahohaMark from "@/assets/brand/vahoha-mark-96.webp";
 
 const HowItWorks = lazy(() => import("@/components/home/HowItWorks"));
@@ -22,6 +23,7 @@ const Home = () => {
       {/* Phones get a full first screen (svh: the height with the browser bars showing),
           so "How it works" only appears once the user scrolls. */}
       <section className="relative isolate flex min-h-[calc(100svh-var(--navbar-h,56px))] md:min-h-[85dvh] flex-col items-center justify-center px-4 text-center sm:px-6">
+        <TerrainBackground />
         <PixelBackground topOffset={150} sideDensity={2} centerDensity={1} interactive />
         <div
           className="rt-fade mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
@@ -38,7 +40,7 @@ const Home = () => {
         </div>
 
         <RiseText
-          lines={["The Next Generation of", "Developer Learning."]}
+          lines={["The Next Generation of", "Developer Learning"]}
           highlight="Learning"
           className="max-w-xl text-[clamp(26px,8.5vw,34px)] leading-[1.1] font-[450] tracking-[-0.48px] text-balance [--rt-underline-offset:-0.2em] min-[420px]:text-4xl sm:text-5xl md:text-[50px] md:leading-[0.96] md:[--rt-underline-offset:-0.08em] [&_.rt-line]:inline max-sm:[&_.rt-line]:whitespace-nowrap md:[&_.rt-line]:block text-white"
           style={{ fontFamily: '"Geist Variable", system-ui, sans-serif' }}
@@ -54,19 +56,19 @@ const Home = () => {
         </p>
 
         <div
-          className="rt-fade mt-6 mx-auto flex w-full max-w-[13rem] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center md:mt-8"
+          className="rt-fade mt-6 mx-auto flex flex-row flex-wrap justify-center gap-2 sm:gap-3 md:mt-8"
           style={{ "--delay": "800ms" }}
         >
           <Link
             to="/roadmaps"
-            className="flex min-h-9 items-center justify-center rounded-full sm:min-h-11 bg-white px-4 py-1.5 text-[13px] sm:px-5 sm:py-2.5 sm:text-[14px] leading-[20px] font-medium text-black transition hover:bg-neutral-200"
+            className="flex min-h-9 items-center justify-center rounded-full sm:min-h-11 bg-white px-3 py-1.5 text-[13px] whitespace-nowrap sm:px-5 sm:py-2.5 sm:text-[14px] leading-[20px] font-medium text-black transition hover:bg-neutral-200"
           >
             {/* The label fits who is looking: a signed-in user is already on a path. */}
             {auth ? "Continue learning →" : "Start your path →"}
           </Link>
           <Link
             to={auth ? "/progress" : "/#how-it-works"}
-            className="flex min-h-9 items-center justify-center rounded-full sm:min-h-11 border border-white/15 bg-neutral-800 px-4 py-1.5 text-[13px] sm:px-5 sm:py-2.5 sm:text-[14px] leading-[20px] font-medium text-white hover:border-white/25 transition hover:bg-neutral-700"
+            className="flex min-h-9 items-center justify-center rounded-full sm:min-h-11 border border-white/15 bg-neutral-800 px-3 py-1.5 text-[13px] whitespace-nowrap sm:px-5 sm:py-2.5 sm:text-[14px] leading-[20px] font-medium text-white hover:border-white/25 transition hover:bg-neutral-700"
           >
             {auth ? "View your progress" : "See how it works"}
           </Link>
