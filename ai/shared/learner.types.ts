@@ -13,6 +13,8 @@ export interface ProgressRecord {
   learnerId: string;
   pathId: string | null;
   currentLayerId: string | null;
+  /** 1-based position on the active path, when the backend stored an ordinal. */
+  currentLayerOrder: number | null;
   completedLayerIds: string[];
   skillLevel: SkillLevel;
   setup: Record<string, unknown> | null;

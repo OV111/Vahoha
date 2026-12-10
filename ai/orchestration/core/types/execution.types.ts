@@ -65,4 +65,6 @@ export interface OrchestrationContext {
   stepResults: StepResult[];
   policy?: PolicyDecision;
   budget: Budget;
+  /** Summed over every model round of the run. */
+  usage: Usage;
 }

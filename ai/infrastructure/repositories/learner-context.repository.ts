@@ -29,10 +29,14 @@ function text(value: unknown): string | null {
   return trimmed ? trimmed : null;
 }
 
+// Must match toTopicSlug in backend/utils/topicKey.js: slugs are the join key
+// between exams, weak spots and mastery.
 function toSlug(value: string): string {
   return value
-    .toLowerCase()
     .trim()
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
@@ -54,10 +58,13 @@ function normalizeProgress(learnerId: string, doc: LearnerProgressDocument): Pro
     }
   }
 
+  // The backend stores the position as an ordinal (`currentLayer: 3`); only
+  // roadmap_layers can turn (activePath, order) into a layerId.
   let currentLayerId: string | null = null;
+  let currentLayerOrder: number | null = null;
   if (typeof doc.currentLayer === "string") currentLayerId = text(doc.currentLayer);
-  if (typeof doc.currentLayer === "number" && Number.isFinite(doc.currentLayer)) {
-    currentLayerId = String(doc.currentLayer);
+  if (typeof doc.currentLayer === "number" && Number.isInteger(doc.currentLayer) && doc.currentLayer > 0) {
+    currentLayerOrder = doc.currentLayer;
   }
 
   let skillLevel: SkillLevel = "beginner";
@@ -85,6 +92,7 @@ function normalizeProgress(learnerId: string, doc: LearnerProgressDocument): Pro
     learnerId,
     pathId: text(doc.activePath),
     currentLayerId,
+    currentLayerOrder,
     completedLayerIds,
     skillLevel,
     setup: doc.setup && typeof doc.setup === "object" ? doc.setup : null,
@@ -145,33 +153,21 @@ function normalizeMastery(doc: LearnerMasteryDocument): MasteryEntryRecord {
   };
 }
 
-function normalizeMissedTopics(titles: unknown, slugs: unknown): MissedTopicRecord[] {
-  const titleValues: string[] = [];
-  if (Array.isArray(titles)) {
-    for (const title of titles) {
-      if (typeof title !== "string") continue;
-      const trimmed = title.trim();
-      if (trimmed) titleValues.push(trimmed);
-    }
-  }
+// Slugs are derived from each title rather than paired with missedTopicSlugs by
+// position: the backend dedupes that array, so its positions drift from the titles.
+function normalizeMissedTopics(titles: unknown): MissedTopicRecord[] {
+  if (!Array.isArray(titles)) return [];
 
-  const slugValues: string[] = [];
-  if (Array.isArray(slugs)) {
-    for (const slug of slugs) {
-      if (typeof slug !== "string") continue;
-      const trimmed = slug.trim();
-      if (trimmed) slugValues.push(trimmed);
-    }
-  }
-
+  const seen = new Set<string>();
   const result: MissedTopicRecord[] = [];
-  for (let index = 0; index < titleValues.length; index += 1) {
-    const title = titleValues[index];
-    const slug = slugValues[index] ?? toSlug(title);
-    if (!slug) continue;
+  for (const value of titles) {
+    const title = text(value);
+    if (!title) continue;
+    const slug = toSlug(title);
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
     result.push({ slug, title });
   }
-
   return result;
 }
 
@@ -202,7 +198,7 @@ function normalizeExam(learnerId: string, doc: ExamResultDocument): ExamRecord {
     passed: Boolean(doc.passed),
     totalQuestions,
     correctAnswers,
-    missedTopics: normalizeMissedTopics(doc.missedTopics, doc.missedTopicSlugs),
+    missedTopics: normalizeMissedTopics(doc.missedTopics),
     timeTakenSecs,
     takenAt: doc.takenAt ? doc.takenAt.toISOString() : new Date(0).toISOString(),
   };
@@ -395,6 +391,15 @@ export function createLearnerContextRepository(db: Db): LearnerContextPort {
       if (!normalizedLayerId) return null;
 
       const doc = await collections.roadmapLayers.findOne({ layerId: normalizedLayerId });
+      if (!doc) return null;
+      return normalizeRoadmapLayer(doc);
+    },
+
+    async getLayerByOrder(pathId: string, order: number): Promise<RoadmapLayerRecord | null> {
+      const trackId = text(pathId);
+      if (!trackId || !Number.isInteger(order) || order < 1) return null;
+
+      const doc = await collections.roadmapLayers.findOne({ trackId, order });
       if (!doc) return null;
       return normalizeRoadmapLayer(doc);
     },

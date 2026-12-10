@@ -19,5 +19,12 @@ export function createExecutionContext(input: CreateExecutionContextInput): Orch
     request: input.request,
     stepResults: [],
     budget: input.budget,
+    usage: {
+      inputTokens: 0,
+      outputTokens: 0,
+      costUsd: 0,
+      iterations: 0,
+      durationMs: 0,
+    },
   };
 }

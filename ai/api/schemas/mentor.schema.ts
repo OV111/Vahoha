@@ -1,25 +1,18 @@
 import { z } from "zod";
+import {
+  HISTORY_MAX_TURNS,
+  MESSAGE_MAX_CHARS,
+  mentorTurnSchema,
+} from "@/capabilities/mentor/schema.js";
 
-export const mentorRoleSchema = z.enum(["user", "assistant"]);
-
-export const mentorTurnSchema = z
-  .object({
-    role: mentorRoleSchema,
-    content: z.string().trim().min(1).max(8000),
-  })
-  .strict();
-
+// No learnerId here on purpose: the learner comes from the signed headers (service-auth).
 export const mentorRequestSchema = z
   .object({
-    learnerId: z.string().trim().min(1),
     sessionId: z.string().trim().min(1).optional(),
     layerId: z.string().trim().min(1).optional(),
-    message: z.string().trim().min(1).max(8000),
-    history: z.array(mentorTurnSchema).max(50).optional(),
-    model: z.string().trim().min(1).optional(),
+    message: z.string().trim().min(1).max(MESSAGE_MAX_CHARS),
+    history: z.array(mentorTurnSchema).max(HISTORY_MAX_TURNS).optional(),
   })
   .strict();
 
-export type MentorRole = z.infer<typeof mentorRoleSchema>;
-export type MentorTurn = z.infer<typeof mentorTurnSchema>;
 export type MentorRequest = z.infer<typeof mentorRequestSchema>;

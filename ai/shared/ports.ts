@@ -37,6 +37,8 @@ export interface WeakSpotPort {
 
 export interface RoadmapPort {
   getLayer(layerId: string): Promise<RoadmapLayerRecord | null>;
+  /** `order` is the 1-based position on the track. */
+  getLayerByOrder(pathId: string, order: number): Promise<RoadmapLayerRecord | null>;
 }
 
 export interface LearnerContextPort

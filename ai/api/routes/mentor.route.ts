@@ -1,13 +1,12 @@
 import { Router } from "express";
-import { mentorController } from "@/api/controllers/mentor.controller.js";
-import { errorHandler } from "@/api/middleware/error-handler.js";
+import { createMentorController } from "@/api/controllers/mentor.controller.js";
 import { validateBody } from "@/api/middleware/validate.js";
 import { mentorRequestSchema } from "@/api/schemas/mentor.schema.js";
+import type { Orchestrator } from "@/orchestration/core/orchestrator.service.js";
 
-export const mentorRouter = Router();
-
-// Future chain: POST /api/ai/mentor → validateBody → mentorController → orchestration → context/Groq.
-mentorRouter.post("/mentor", validateBody(mentorRequestSchema), mentorController);
-
-// Future: this will normalize validation, orchestration, and provider errors.
-mentorRouter.use(errorHandler);
+// POST /api/ai/mentor → validateBody → controller → orchestrator → mentor capability.
+export const createMentorRouter = (orchestrator: Orchestrator): Router => {
+  const router = Router();
+  router.post("/mentor", validateBody(mentorRequestSchema), createMentorController(orchestrator));
+  return router;
+};

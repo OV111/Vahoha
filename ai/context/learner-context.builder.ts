@@ -72,9 +72,14 @@ export async function buildLearnerContext(
 
   // The layer needs progress first when no layer was requested.
   const layerId = requestedLayerId ?? progress?.currentLayerId ?? null;
-  const currentLayer = layerId
-    ? await safe("current layer", () => ports.getLayer(layerId), warnings)
-    : null;
+  const pathId = progress?.pathId ?? null;
+  const order = progress?.currentLayerOrder ?? null;
+  let currentLayer = null;
+  if (layerId) {
+    currentLayer = await safe("current layer", () => ports.getLayer(layerId), warnings);
+  } else if (pathId && order) {
+    currentLayer = await safe("current layer", () => ports.getLayerByOrder(pathId, order), warnings);
+  }
 
   return {
     learnerId,

@@ -58,7 +58,7 @@ function buildPayload(
     learnerId: snapshot.learnerId,
     profile: {
       pathId: snapshot.progress?.pathId ?? null,
-      currentLayerId: snapshot.progress?.currentLayerId ?? null,
+      currentLayerId: snapshot.currentLayer?.layerId ?? snapshot.progress?.currentLayerId ?? null,
       completedLayerIds: take(snapshot.progress?.completedLayerIds ?? [], COMPLETED_LAYER_LIMIT),
       skillLevel: snapshot.progress?.skillLevel ?? "beginner",
       setup: cleanSetup(snapshot.progress?.setup ?? null),
