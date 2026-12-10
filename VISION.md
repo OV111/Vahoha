@@ -1,7 +1,7 @@
-# Vahoha (formerly DevsWebs) — Vision
+# Vahoha — Vision
 
-> Living document. Business/product framing only — build status, phase plans, and architecture detail live in `docs/PILOT_STATUS.md`, `docs/engineering/ARCHITECTURE.md` and `docs/founder/business-model.md`.
-> Last updated: 2026-11-21. AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
+> Living document. Business/product framing only — architecture detail and the business model live in `docs/engineering/ARCHITECTURE.md` and `docs/founder/business-model.md`.
+> Last updated: 2026-12-09. Short "Future" list added. Earlier (2026-11-21): AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
 > Earlier (2026-11-02): Added the roadmap UX fixes from a side-by-side review against roadmap.sh.
 > Earlier (2026-10-21): Synced with the code and `docs/PILOT_STATUS.md`: lessons and labs, the pilot-track question, product docs and founder docs added; the deleted build plan is no longer cited. Earlier (2026-10-11): Positioning sharpened by the competitor matrix (`docs/founder/competitor-matrix.md`): the difference is defended, reviewed evidence, not gating or an AI tutor. Traction, XP and Build Teams updated to match the code.
 > Earlier (2026-10-02): corrected against the code; exam-integrity and "no competitor" claims were overstated.
@@ -169,7 +169,6 @@ Note: freeCodeCamp/The Odin Project are lower threat because they are passive co
 
 **If the tests pass:** widen to 50 users on one path, then decide between B2C and instructor-led cohorts (bootcamps and universities) from the data. **If they fail:** treat the project as a portfolio piece; that outcome should be agreed before the experiment starts.
 
-Build status lives in `docs/PILOT_STATUS.md`.
 
 ---
 
@@ -193,11 +192,28 @@ That verified population is what unlocks the second half of the business: an emp
 
 ---
 
+## Future (short list)
+
+Details are in the sections below. Nothing here starts before the pilot says so.
+
+- **Voice:** weekly 2–3 min voice review from weak spots, then a graded voice exam per layer (exam built, more rubrics next), then "defend your own code". Audio is deleted after transcription.
+- **Judgment simulator:** spoken "why" graded like the voice exam, your-project mode, judgment score on the recruiter scorecard, more paths and levels.
+- **Roadmap UX:** clearer progress counts, "Take Test" on the layer card, lesson steps, per-track URLs, sticky progress bar, minimap.
+- **Build Teams:** run one hand-made team for 6 weeks before building more.
+- **Recruiters:** list ranked by verified results, evidence profile, then employer assessments.
+- **Business:** bootcamp and university licensing, screening-as-a-service.
+- **XP:** streaks only if people don't return for Layer 2.
+- **Onboarding:** small, first win only, after watching real signups.
+
+---
+
 ## XP and voice (ideas, not built)
 
-XP detail is in `docs/product/XP_SYSTEM.md`. Both stay frozen until pilot data says otherwise.
+Both stay frozen until pilot data says otherwise.
 
-**XP.** Since 2026-10-10 every source goes through one ledger (`awardXp`, once per user and source): 50 XP for a first layer-exam pass (+25 at 90%+), each challenge's own XP on its first solve, 300 for a capstone, 300 for the first passed defense on a team. Hints still spend XP. Everything beyond that stays frozen. One rule governs every idea: **XP measures effort, never proof.** It can't unlock layers, skip exams, buy attempts or be bought with money, and mastery and verified results stay a separate number. Levels, XP decay, XP in mentor answers and an XP headline on public profiles are rejected. Streaks are the remaining candidate, and only if the pilot shows people don't return for Layer 2. Boot.dev already sells XP in this niche, so it is not a differentiator.
+**XP.** Since 2026-10-10 every source goes through one ledger (`awardXp`, once per user and source): 50 XP for a first layer-exam pass (+25 at 90%+), each challenge's own XP on its first solve, 300 for a capstone, 300 for the first passed defense on a team. Hints still spend XP. Everything beyond that stays frozen. One rule governs every idea: **XP measures effort, never proof.** It can't unlock layers, skip exams, buy attempts or be bought with money, and mastery and verified results stay a separate number. Levels, XP decay, XP in mentor answers and an XP headline on public profiles are rejected. A leaderboard, if any, is weekly, opt-in and grouped by level. XP for community posts only after an admin approves the post. A recruiter ranking sorts by verified results, never by XP. Awards mark verified events, not XP totals. Streaks are the remaining candidate, and only if the pilot shows people don't return for Layer 2. Boot.dev already sells XP in this niche, so it is not a differentiator.
+
+Per-feature rules live with each feature: `EXAM_SYSTEM.md` (layer test, teach-back), `CODING_CHALLENGES.md` (solves, hints), `CAPSTONE.md`, `BUILD_TEAMS_SPEC.md` (team defense), and `docs/engineering/BILLING.md` for anything that touches money.
 
 **Voice review and voice exam (voice exam built 2026-11-17: Whisper transcription, rubric grading with evidence points, Verified badges; rubrics seeded for the 15 fullstack paths. The plan below is the original design).** Voice is the interface; the idea is that the learner explains what they learned and an AI asks follow-ups on what they missed. MCQ tests recognition, explaining tests recall and reasoning, which is what interviews ask for.
 

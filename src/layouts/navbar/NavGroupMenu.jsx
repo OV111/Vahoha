@@ -13,7 +13,7 @@ const ICON_MOTION = {
 
 const itemClass = ({ isActive }) =>
   `flex rounded-md px-3 py-2 text-sm transition-colors ${
-    isActive ? "text-purple-400" : "text-gray-200 hover:bg-white/5 hover:text-white"
+    isActive ? "text-purple-500" : "text-gray-200 hover:bg-white/5 hover:text-white"
   }`;
 
 // Icon + label + one-line description: explains the product, not just links to it.

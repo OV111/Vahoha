@@ -1,14 +1,19 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Clock3, FlaskConical, Target, Wrench } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import { roomById, roomOfTrack, tracksInRoom, tracksInSection, trackTitle } from "./rooms";
 import { LAB_MANIFEST } from "./content/manifest";
 import LabCard from "./components/LabCard";
 import useNextLab from "./hooks/useNextLab";
+import DotSwarm from "./components/dots/DotSwarm";
+import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
+import { trackHasProgress } from "@/features/learn/lib/lessonStatus";
 
 // /labs/:roomId[?section=web&track=javascript] — one room of the Labs building.
 // Open to everyone. A big room is split into sections (tabs); the Languages
 // section adds track chips. Both live in the URL so a link opens the same view.
+// A track the learner has started (and that has labs) opens its lab cards; every
+// other track is a plain name they can open themselves, whether or not it has labs yet.
 export default function RoomPage() {
   const { roomId } = useParams();
   const [params, setParams] = useSearchParams();
@@ -16,6 +21,15 @@ export default function RoomPage() {
   const roomTracks = useMemo(() => (room ? tracksInRoom(room.id) : []), [room]);
   const roomTrackIds = useMemo(() => new Set(roomTracks.map((t) => t.id)), [roomTracks]);
   const next = useNextLab(roomTrackIds);
+  const [opened, setOpened] = useState(() => new Set());
+  const reducedMotion = usePrefersReducedMotion();
+  // The room's icon is drawn by the dot swarm (components/dots); the real icon only
+  // sits invisibly in the slot, so the swarm can read its outline.
+  const [iconSlot, setIconSlot] = useState(null);
+  const swarmIcons = useMemo(() => {
+    const svg = iconSlot?.querySelector("svg");
+    return svg && room ? [{ id: room.id, svg }] : [];
+  }, [iconSlot, room]);
 
   if (!room) {
     return (
@@ -35,7 +49,23 @@ export default function RoomPage() {
 
   const roomLabs = LAB_MANIFEST.filter((lab) => roomOfTrack(lab.trackId) === room.id);
   const labsOf = (trackId) => roomLabs.filter((l) => l.trackId === trackId);
-  const groups = visibleTracks.map((track) => ({ track, labs: labsOf(track.id) })).filter((g) => g.labs.length);
+  const entries = visibleTracks.map((track) => ({ track, labs: labsOf(track.id) }));
+  const inProgress = entries.filter((e) => e.labs.length && trackHasProgress(e.track.id));
+  const others = entries.filter((e) => !inProgress.includes(e));
+  const toggle = (id) =>
+    setOpened((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  // "Continue" when the learner has progress; otherwise "Start here" with the
+  // first ready lab in this room. One card, one clear action.
+  const start = next ?? (roomLabs[0] ? { lab: roomLabs[0], reason: "Start here" } : null);
+  const flowLine =
+    room.id === "build-software"
+      ? "Debug → Build → Review AI code · pass tests, catch the AI’s bug"
+      : room.surface;
 
   // Tabs and chips only change the view, not the page: replace the history entry
   // (Back leaves the room) and keep the scroll position. Without
@@ -46,54 +76,46 @@ export default function RoomPage() {
   const pickTrack = (id) => setParams({ section: section.id, ...(id ? { track: id } : {}) }, viewOnly);
 
   return (
-    <section className="relative">
-      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-72 bg-linear-to-b ${room.accent.glow} to-transparent`} />
+    <section>
+      <DotSwarm
+        target={{ id: room.id, anchor: iconSlot, icons: swarmIcons, variant: "hero", color: room.dots.color }}
+        ready={swarmIcons.length === 1}
+        reducedMotion={reducedMotion}
+      />
+      <div className="px-4 pb-24 pt-5 lg:px-6">
+        <header className="grid content-start gap-4">
+          <Link
+            to="/labs"
+            className="inline-flex min-h-11 w-fit items-center gap-2 text-[13px] text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
+          >
+            <ArrowLeft size={16} aria-hidden="true" /> All labs
+          </Link>
 
-      <div className="relative mx-auto max-w-5xl px-6 pt-10 pb-24">
-        <Link
-          to="/labs"
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
-        >
-          <ArrowLeft size={14} aria-hidden="true" /> All labs
-        </Link>
-
-        <div className="mt-4 flex items-start gap-4">
-          <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl border ${room.accent.border} ${room.accent.bg} ${room.accent.text}`}>
-            <room.Icon size={26} aria-hidden="true" />
-          </span>
-          <div>
-            <p className={`text-[11px] font-semibold uppercase tracking-widest ${room.accent.text}`}>Lab room · {roomTracks.length} tracks</p>
-            <h1 className="mt-1 text-3xl font-bold leading-tight text-white">{room.title}</h1>
-            <p className="mt-2 text-neutral-300">{room.tagline}</p>
+          <div className="flex items-start gap-4">
+            <span ref={setIconSlot} className="mt-1 flex size-12 shrink-0 items-center justify-center">
+              <room.Icon size={48} className="opacity-0" aria-hidden="true" />
+            </span>
+            <div>
+              <p className={`text-[13px] ${room.accent.text}`}>Lab room · {roomTracks.length} tracks</p>
+              <h1 className="mt-1 text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-balance text-white">{room.title}</h1>
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-neutral-300">{room.tagline}</p>
+              <p className="mt-2 text-[13px] text-neutral-400">{flowLine}</p>
+            </div>
           </div>
-        </div>
+        </header>
 
-        {/* What practice looks like in this room */}
-        <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-            <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
-              <Wrench size={13} aria-hidden="true" /> Your workbench
-            </dt>
-            <dd className="mt-1.5 text-sm text-neutral-200">{room.surface}</dd>
-          </div>
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950/80 p-4">
-            <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
-              <Target size={13} aria-hidden="true" /> How you prove it
-            </dt>
-            <dd className="mt-1.5 text-sm text-neutral-200">{room.proof}</dd>
-          </div>
-        </dl>
-
-        {next && (
-          <div className="mt-10">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-neutral-400">Your next lab here</h2>
-            <LabCard lab={next.lab} highlight={next.reason} />
+        {start && (
+          <div className="mt-8">
+            <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-wider text-neutral-400">
+              {next ? "Continue" : "Start here"}
+            </h2>
+            <LabCard lab={start.lab} highlight={start.reason} />
           </div>
         )}
 
         {/* Sections: at most 5, each one roadmap category */}
         {room.sections && (
-          <div role="tablist" aria-label={`${room.title} sections`} className="mt-12 flex gap-2 overflow-x-auto border-b border-neutral-800 pb-px">
+          <div role="tablist" aria-label={`${room.title} sections`} className="mt-10 flex gap-2 overflow-x-auto border-b border-neutral-800 pb-px">
             {room.sections.map((s) => {
               const active = s.id === section.id;
               const count = tracksInSection(room, s.id).length;
@@ -110,7 +132,7 @@ export default function RoomPage() {
                 >
                   <s.Icon size={15} className={active ? room.accent.text : ""} aria-hidden="true" />
                   {s.title}
-                  <span className="rounded-full bg-neutral-800 px-1.5 text-[11px] tabular-nums text-neutral-400">{count}</span>
+                  <span className="rounded-full border border-neutral-700 px-1.5 text-[11px] tabular-nums text-neutral-400">{count}</span>
                   {active && <span aria-hidden="true" className={`absolute inset-x-2 -bottom-px h-0.5 rounded-full ${room.accent.line}`} />}
                 </button>
               );
@@ -130,7 +152,7 @@ export default function RoomPage() {
                   aria-pressed={active}
                   onClick={() => pickTrack(t.id)}
                   className={`min-h-9 rounded-full border px-3 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
-                    active ? `${room.accent.border} ${room.accent.bg} text-white` : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                    active ? `${room.accent.border} text-white` : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
                   }`}
                 >
                   {t.id ? trackTitle(t.id) : t.title}
@@ -141,9 +163,9 @@ export default function RoomPage() {
           </div>
         )}
 
-        {groups.length > 0 ? (
+        {inProgress.length > 0 && (
           <div className="mt-8 space-y-10">
-            {groups.map(({ track, labs }) => (
+            {inProgress.map(({ track, labs }) => (
               <div key={track.id}>
                 <h2 className="text-lg font-semibold text-white">{track.title}</h2>
                 <ul className="mt-3 space-y-3">
@@ -156,45 +178,53 @@ export default function RoomPage() {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="mt-8 rounded-2xl border border-dashed border-neutral-700 p-8 text-center">
-            <span className={`mx-auto flex size-12 items-center justify-center rounded-xl ${room.accent.bg} ${room.accent.text}`}>
-              <Clock3 size={22} aria-hidden="true" />
-            </span>
-            <h2 className="mt-4 text-lg font-semibold text-white">
-              {section ? `${pickedTrack ? trackTitle(pickedTrack.id) : section.title} labs are opening soon` : "This room is opening soon"}
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-neutral-300">
-              Labs here are being designed around how people really work: {room.vocabulary.join(", ")}. Until then,
-              learn the topics on the roadmap.
-            </p>
-            <Link
-              to="/roadmaps"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-neutral-700 px-4 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white"
-            >
-              <FlaskConical size={14} aria-hidden="true" /> Go to the roadmaps
-            </Link>
-          </div>
         )}
 
-        {/* Which roadmap tracks practice here (in this section) */}
-        {!section?.pickTrack && (
+        {others.length > 0 && (
           <>
-            <h2 className="mt-14 text-sm font-semibold uppercase tracking-wider text-neutral-400">
-              Tracks practiced {section ? `in ${section.title}` : "here"} · {sectionTracks.length}
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {sectionTracks.map((t) => (
-                <li
-                  key={t.id}
-                  className={`rounded-full border px-3 py-1 text-xs ${
-                    labsOf(t.id).length ? `${room.accent.border} ${room.accent.text}` : "border-neutral-800 text-neutral-400"
-                  }`}
-                >
-                  {trackTitle(t.id)}
-                </li>
-              ))}
+            <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {others.map(({ track }) => {
+                const isOpen = opened.has(track.id);
+                return (
+                  <li key={track.id}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggle(track.id)}
+                      className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-4 text-left text-sm text-neutral-200 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
+                        isOpen ? room.accent.border : "border-neutral-800 hover:border-neutral-600"
+                      }`}
+                    >
+                      <span className="truncate">{track.title}</span>
+                      <ChevronDown size={14} aria-hidden="true" className={`shrink-0 text-neutral-400 transition-transform duration-150 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
+
+            {/* Tracks the learner opened themselves, in the order they opened them */}
+            <div className="mt-8 space-y-10">
+              {[...opened]
+                .map((id) => others.find((e) => e.track.id === id))
+                .filter(Boolean)
+                .map(({ track, labs }) => (
+                  <div key={track.id}>
+                    <h2 className="text-lg font-semibold text-white">{track.title}</h2>
+                    {labs.length > 0 ? (
+                      <ul className="mt-3 space-y-3">
+                        {labs.map((lab) => (
+                          <li key={lab.slug}>
+                            <LabCard lab={lab} />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-2 text-sm text-neutral-400">No labs for this track yet. Its lessons are on the roadmap.</p>
+                    )}
+                  </div>
+                ))}
+            </div>
           </>
         )}
       </div>

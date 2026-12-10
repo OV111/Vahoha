@@ -5,8 +5,9 @@ import { ObjectId } from "mongodb";
  * first solve of a coding challenge, the first pass of a capstone, and the
  * first passed defense on a Build Team.
  *
- * Rule from docs/product/XP_SYSTEM.md: XP measures effort, never proof. Awards here are
+ * Rule: XP measures effort, never proof. Awards here are
  * a reward for a result the SERVER already decided; XP never unlocks anything.
+ * Per-feature rules: docs/product/EXAM_SYSTEM.md, CODING_CHALLENGES.md, CAPSTONE.md.
  *
  * Why a separate `xpAwards` collection instead of only `$inc: { xpTotal }`:
  * - Audit trail: every XP point can be explained (what, when, for which source).

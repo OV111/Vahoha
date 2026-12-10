@@ -1,8 +1,8 @@
 # ADR 003: Feature-based modular monolith
 
 - **Status:** accepted
-- **Date:** 2026-10-11 (module restructure, per `docs/PILOT_STATUS.md`)
-- **Basis:** **inferred** from the code layout and `PILOT_STATUS.md`.
+- **Date:** 2026-10-11 (module restructure)
+- **Basis:** **inferred** from the code layout.
 
 ## Context
 
@@ -23,8 +23,8 @@ Keep a single Express process. Organise the backend as `backend/modules/<name>/`
 
 - Good: simple deploy, one database, easy refactors, clear ownership per folder.
 - Bad: some deep imports across modules remain (teams to capstone, account to billing, chat to profile). There is no repository layer yet, so services call `db.collection()` directly. State (WebSocket rooms, rate limits) is in memory, so it must stay on one instance.
-- Revisit when: more than one instance is needed (move shared state to Redis), or after deploy for the planned repository layer (A1 to A7 in `PILOT_STATUS.md`).
+- Revisit when: more than one instance is needed (move shared state to Redis), or after deploy for the planned repository layer.
 
 ## Evidence
 
-`backend/app.js`, `backend/modules/*/index.js`, `docs/PILOT_STATUS.md` (architecture refactor plan), [Architecture](../ARCHITECTURE.md).
+`backend/app.js`, `backend/modules/*/index.js`, [Architecture](../ARCHITECTURE.md).

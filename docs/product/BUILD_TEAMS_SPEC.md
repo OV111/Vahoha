@@ -1,7 +1,7 @@
 # Build Teams v2: levels, roles, task board, AI lead
 
-> Written 2026-11-02. Builds on the Teams MVP (`backend/modules/teams`, `src/features/teams`, status in `docs/PILOT_STATUS.md`).
-> **Decision (2026-11-02):** the founder chose to build this now, ahead of pilot data, the same call as the MVP on 2026-10-04. `PILOT_STATUS.md` lists further Teams work as frozen; this spec is the exception.
+> Written 2026-11-02. Builds on the Teams MVP (`backend/modules/teams`, `src/features/teams`).
+> **Decision (2026-11-02):** the founder chose to build this now, ahead of pilot data, the same call as the MVP on 2026-10-04. Further Teams work was listed as frozen; this spec is the exception.
 
 ## Goal
 
@@ -166,6 +166,10 @@ Permissions as built (stage 2): any active member creates and edits tasks and co
 | 6 | AI lead v2: weekly update, warnings | Each warning type has a test with fixture data |
 | 7 | Admin overview with health | One table for all teams |
 | Later | Matching (forming mixed-level teams automatically), webhook sync, demo day | |
+
+## XP
+
+A passed team defense pays **300 XP once per member per team** (`team_defense`, sourceId = team id), however many sessions it took, through `awardXp`. A failed session pays nothing. A team dashboard or manager view shows mastery first, with XP as a secondary number, never as the way people are judged.
 
 ## Decisions (2026-11-02)
 

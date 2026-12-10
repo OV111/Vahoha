@@ -3,13 +3,13 @@ import {
   Settings as SettingsIcon,
   Bell,
   CreditCard,
-  Map,
-  Library,
+  Route,
+  SquareLibrary,
   Newspaper,
   Code2,
   GraduationCap,
   Bot,
-  BookOpen,
+  BookMarked,
   Rocket,
   Users,
   TrendingUp,
@@ -49,11 +49,11 @@ export const NAV_GROUPS_AUTH = [
     public: true,
     showTracks: true,
     items: [
-      { label: "My learning", to: "/learn", icon: BookOpen, description: "Your next lesson, one click away", public: true },
-      { label: "Roadmaps", to: "/roadmaps", icon: Map, description: "Step-by-step paths to job-ready", public: true },
+      { label: "My learning", to: "/learn", icon: BookMarked, description: "Your next lesson, one click away", hideForGuests: true },
+      { label: "Roadmaps", to: "/roadmaps", icon: Route, description: "Step-by-step paths to job-ready", public: true },
       { label: "Labs", to: "/labs", icon: FlaskConical, description: "Hands-on practice for every lesson", public: true },
-      { label: "Code Library", to: "/libs", icon: Library, description: "Books, docs, guides and sheets" },
-      { label: "Blog", to: "/blogs", icon: Newspaper, description: "Posts from the community" },
+      { label: "Code Library", to: "/libs", icon: SquareLibrary, description: "Books, docs, guides and sheets" },
+      // { label: "Blog", to: "/blogs", icon: Newspaper, description: "Posts from the community" },
     ],
   },
   {
@@ -73,7 +73,6 @@ export const NAV_GROUPS_AUTH = [
       { label: "Capstone", to: "/capstone", icon: Rocket, description: "Ship a real project for your track" },
       { label: "Team", to: "/team", icon: Users, description: "Merge PRs with a team, earn public evidence" },
       { label: "Project Map", to: "/project-map", icon: Workflow, description: "Draw how your project works, then share it" },
-      { label: "Progress", to: "/progress", icon: TrendingUp, description: "Your XP, streaks and mastery" },
       // For recruiters: the rated, filterable list of developers who opted in. Closed until FEATURES.candidates is on.
       ...(FEATURES.candidates
         ? [{ label: "Candidates", to: "/candidates", icon: UserSearch, description: "Rated developers who chose to be found" }]
@@ -84,14 +83,17 @@ export const NAV_GROUPS_AUTH = [
 
 // Guests see the SAME menus as members, so nothing moves after signup and the
 // whole product is visible up front. Protected items stay listed but locked:
-// they go to signup instead of bouncing off the login wall. A group whose own
-// page is protected loses its label link and only opens its menu.
+// they go to signup instead of bouncing off the login wall. Items marked
+// `hideForGuests` are left out (personal pages with no guest version). A group
+// whose own page is protected loses its label link and only opens its menu.
 export const NAV_GROUPS_GUEST = NAV_GROUPS_AUTH.map((group) => ({
   ...group,
   to: group.public ? group.to : undefined,
-  items: group.items.map((item) =>
-    item.public ? item : { ...item, to: DEVELOPER_SIGNUP_PATH, locked: true },
-  ),
+  items: group.items
+    .filter((item) => !item.hideForGuests)
+    .map((item) =>
+      item.public ? item : { ...item, to: DEVELOPER_SIGNUP_PATH, locked: true },
+    ),
 }));
 
 // Flat links after the menus, guests only.
@@ -101,6 +103,7 @@ export const NAV_LINKS_GUEST = [{ label: "Pricing", to: "/pricing" }];
 // is listed twice.
 export const AVATAR_MENU_ITEMS = [
   { label: "My Profile", to: "/my-profile", icon: User },
+  { label: "Progress", to: "/progress", icon: TrendingUp },
   { label: "Notifications", to: "/my-profile/notifications", icon: Bell },
   { label: "Billing", to: "/billing", icon: CreditCard },
   { label: "Settings", to: "/my-profile/settings", icon: SettingsIcon },
@@ -123,10 +126,10 @@ export const NAV_GROUPS_RECRUITER = [
     label: "Learning",
     to: "/roadmaps",
     items: [
-      { label: "Roadmaps", to: "/roadmaps", icon: Map, description: "See what each layer and test covers" },
+      { label: "Roadmaps", to: "/roadmaps", icon: Route, description: "See what each layer and test covers" },
       { label: "Challenges", to: "/coding-challenges", icon: Code2, description: "The problems developers solve" },
       { label: "Labs", to: "/labs", icon: FlaskConical, description: "The hands-on practice behind each lesson" },
-      { label: "Code Library", to: "/libs", icon: Library, description: "Books, docs and guides" },
+      { label: "Code Library", to: "/libs", icon: SquareLibrary, description: "Books, docs and guides" },
       { label: "Blog", to: "/blogs", icon: Newspaper, description: "Posts from the community" },
     ],
   },

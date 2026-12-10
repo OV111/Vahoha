@@ -1,12 +1,15 @@
 # 🎓 Learning system
 
-> **Status · 2026-11-09**
-> - ✅ Step-by-step lesson player; 2 draft lessons in `mern-2`
+> **Status · 2026-12-09**
+> - ✅ Step-by-step lesson player and Go deeper
+> - ✅ **All 27 lessons of MERN layers 1–3 are written** (25 distinct topic pages, shared across tracks)
 > - ✅ Roadmap tree tracks lesson progress automatically (localStorage until stage 3)
-> - ✅ First real lab (mern-2, closures), see [`LAB_SYSTEM.md`](LAB_SYSTEM.md)
-> - 🎯 **Pilot track: MERN, layers 1–3.** The gap is content: 2 of 24 lessons written
+> - ✅ Mentor opens with lesson context (`lesson` surface)
+> - ✅ Voice exam built, separate from the layer test
+> - ⏳ One lab (mern-2, closures), see [`LAB_SYSTEM.md`](LAB_SYSTEM.md)
+> - 🎯 **Pilot track: MERN, layers 1–3.** The gap is no longer writing: it is checking the lessons (verify script, review), labs, and putting them in front of users
 >
-> **Code:** `src/features/learn/` · `src/features/labs/` · `src/features/roadmap/lib/nodeProgress.js`
+> **Code:** `src/features/learn/` (topics in `content/topics/`, lesson-to-topic map in `content/topics/index.js`) · `src/features/labs/` · `src/features/roadmap/lib/nodeProgress.js`
 
 ## 💡 Why
 
@@ -42,6 +45,93 @@ flowchart TB
     TRACK --> LAYER --> LESSON --> LAB
     LESSON -. weak topics .-> DAILY
     LAB -. weak topics .-> DAILY
+```
+
+## 🧱 Architecture
+
+**Today:** lesson content and lesson progress live in the browser. The server owns only what must be trusted: exams, unlocking and mastery.
+
+```mermaid
+flowchart LR
+    subgraph FE["Frontend · src/features"]
+        ROAD["roadmap<br/>tree + nodeProgress"]
+        LEARN["learn<br/>LayerLearnPage · TopicPage"]
+        TOPICS["content/topics/*.js<br/>25 topic pages, lazy chunks"]
+        MAP["topics/index.js<br/>lesson slug → topicId"]
+        LAB["labs<br/>sandbox worker, hint ladder"]
+        LS[("localStorage<br/>lessonStatus · lessonProgress<br/>topicWork · labProgress")]
+        MENT["mentor<br/>surface: lesson"]
+    end
+
+    subgraph BE["Backend · Express modules"]
+        RM["roadmap<br/>/api/roadmaps"]
+        EX["exams + voice-exam<br/>server-graded"]
+        MS["mastery<br/>/api/mastery"]
+        MN["mentor<br/>Groq, Socratic"]
+        SV["services/<br/>layerUnlock · userProgressService<br/>learnerMasteryService · xpService"]
+    end
+
+    DB[("MongoDB<br/>roadmap_layers · userProgress<br/>learnerMastery")]
+
+    ROAD --> LEARN
+    LEARN --> MAP --> TOPICS
+    LEARN --> LAB
+    LEARN <--> LS
+    LAB <--> LS
+    ROAD <--> LS
+    LEARN -. "page context" .-> MENT --> MN
+    ROAD --> RM
+    ROAD --> EX
+    EX --> SV
+    MN --> SV
+    SV --> DB
+    RM --> DB
+    MS --> DB
+    ROAD --> MS
+```
+
+**Who decides what**
+
+| Fact | Owner | Why |
+| --- | --- | --- |
+| Lesson text, steps, Go deeper | Frontend files (`content/topics/`) | Public, pre-rendered, no secrets in them |
+| Which lesson opens which topic | `content/topics/index.js` (`LESSON_TOPICS`) | Tracks share a topic; written once |
+| Lesson status, explain-back text, lab progress | `localStorage` for now | Stage 3 moves it to the server |
+| Layer unlocked | Server only (`layerUnlock.js`, passed exam in `userProgress`) | Never trust the client |
+| What the learner knows | `learnerMastery` via `recomputeMastery` | One learner model |
+
+**Where a lesson event goes today and after stage 3**
+
+```mermaid
+flowchart TB
+    A["Learner finishes a lesson or lab task"] --> B["lessonStatus / labProgress"]
+    B --> C{"Stage 3 done?"}
+    C -- "No (today)" --> D[("localStorage<br/>this browser only")]
+    C -- "Yes (planned)" --> E["POST lesson progress<br/>(lesson_progress collection)"]
+    E --> F[("MongoDB")]
+    D -. "not seen by the server,<br/>the mentor or the funnel" .-> G["Mentor and mastery see only exams,<br/>challenges and capstones"]
+    F --> H["Mentor, /progress and funnel can read it"]
+    H --> I["Stage 4 and 7: explain feedback and<br/>daily warm-up feed mastery"]
+```
+
+**Layer pass flow (server-authoritative, built)**
+
+```mermaid
+sequenceDiagram
+    participant L as Learner
+    participant UI as Frontend
+    participant API as /api/exams
+    participant U as layerUnlock
+    participant DB as MongoDB
+    L->>UI: Start layer test
+    UI->>API: request attempt
+    API-->>UI: shuffled questions, no answer key
+    L->>UI: answers
+    UI->>API: submit answers
+    API->>API: grade on server (shared/exam.js thresholds)
+    API->>DB: save attempt, userProgress, recomputeMastery, awardXp
+    API->>U: pass? unlock layer N+1
+    API-->>UI: result (no client score accepted)
 ```
 
 ## 📖 One lesson
@@ -81,7 +171,7 @@ Mastery records the deepest level reached. Deep pages are public and pre-rendere
 | | Checks | Status |
 | --- | --- | --- |
 | **MCQ** | Knowledge | Built (`examEngineService`). See [`EXAM_INTEGRITY.md`](EXAM_INTEGRITY.md) |
-| **Voice defense** | Understanding: explain one random topic, answer 2 follow-ups, graded against a concept rubric | Frozen until pilot data. Optional for the pilot (D1) |
+| **Voice defense** | Understanding: explain one random topic, answer 2 follow-ups, graded against a concept rubric | Built, a separate exam at `/voice-exam/:layerId`. Optional for the pilot (D1). See [`VOICE_EXAM.md`](VOICE_EXAM.md) |
 
 ## 🎯 Pilot: MERN
 
@@ -89,14 +179,14 @@ Everything is proven on one track before any other gets content.
 
 | MERN layers 1–3 | Status |
 | --- | --- |
-| 📖 Lessons | ⏳ **2 of 24 written** (`mern-2`), both `draft` ← the gap |
+| 📖 Lessons | ✅ **27 of 27 written** (mern-1: 9, mern-2: 8, mern-3: 10). ⏳ Not yet run through a verify script or hand-reviewed |
 | 🧪 Labs | ⏳ 1 (mern-2 closures) |
 | ❓ Test questions | ✅ 60 per layer written (`docs/exam-prompts/fullstack/mern-output.md`) · import and hand-check pending |
 | 💻 Coding challenges | ✅ 5 per layer |
 | 🚀 Capstone | ✅ exists |
-| 🐛 Known content bug | ⚠️ `mern-3` topic *"Synthetic events and event pooling"* (`src/data/roadmaps/fullstack.json`) teaches pooling, which React 17 removed: replace it |
+| 🐛 Content bug | ✅ Fixed: the `react-events` page says pooling was removed in React 17. The roadmap title *"Synthetic events and event pooling in React"* still names it (ids are permanent, the title may change) |
 
-> **Watch two numbers:** lesson completion (started → finished) and 7-day return. If they're low on 24 good lessons, more content won't fix it.
+> **Watch two numbers:** lesson completion (started → finished) and 7-day return. If they're low on 27 good lessons, more content won't fix it. No user has gone through them yet.
 
 ## 🧩 Open problem: layer depth
 
@@ -160,16 +250,16 @@ A topic is core only if a milestone or the test can't be done without it, so the
 
 ## 🏗️ Build stages
 
-Each stage ships on its own. A lesson without a content file keeps the old page, so there is no big-bang migration. **Order:** 6 → 3 → labs → 4. Content is the bottleneck, so it goes first.
+Each stage ships on its own. A lesson without a content file keeps the old page, so there is no big-bang migration. **Order now:** finish 6 (verify and review) → 3 → labs → 4 → 7. Content was the bottleneck and is written, so checking it and user testing come next.
 
 | Stage | What ships | Done when |
 | --- | --- | --- |
 | ✅ **1** | Step player: one step per screen (`?step=N`), questions between steps, live code panel, predict steps lock Run until answered, explain-back, Go deeper on the finish screen | Done 2026-10-18 |
 | ✅ **Auto progress** | Roadmap tree shows lesson progress (`lessonStatus.js`, `nodeProgress.js`) | Done 2026-10-20 |
-| 🎯 **6 · next** | Content pipeline: hand-written rubric, AI drafts lessons + Go deeper from official docs, a script validates and runs the code, founder reviews. Write MERN layers 1–3 (24 lessons) | A lesson verify script (not written yet) passes for mern-1..3 |
+| 🟡 **6 · writing done, checking open** | Content pipeline: MERN layers 1–3 are written (27 lessons). Still open: a script that validates the lesson schema and runs the code, and the founder's review | A lesson verify script (not written yet) passes for mern-1..3 |
 | **3** | Progress on the server: `lesson_progress` collection and API behind `lessonStatus.js` | Progress survives devices; the funnel can read it |
-| **Labs** | More `code` labs ([`LAB_SYSTEM.md`](LAB_SYSTEM.md)) | A learner passes a lab in under 15 minutes |
+| **Labs** | More `code` labs (1 exists) ([`LAB_SYSTEM.md`](LAB_SYSTEM.md)) | A learner passes a lab in under 15 minutes |
 | **4** | Explain gets AI feedback against `mustMention`; result feeds mastery | Weak explanations mark the topic `shaky` |
-| **5** | Mentor opens with lesson context | Mentor's first reply names the lesson |
+| ✅ **5** | Mentor opens with lesson context (`surface: "lesson"`) | Mentor's first reply names the lesson |
 | **7** | Daily warm-up (spaced review, 1/3/7/14 days) | Due items appear on `/progress` |
-| **8** | Voice defense in the layer test (D1) | Defense result shows as "Verified" |
+| ✅ **8** | Voice exam (D1), separate from the layer test | A pass shows as "Verified" |

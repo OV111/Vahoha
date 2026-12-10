@@ -8,7 +8,7 @@ A learning platform for developers that won't let you fake it. A learner picks a
 
 It is pre-pilot: no real users yet. It is built solo. The product was formerly called DevsWebs, which is why the MongoDB database is still named `DevsBlog`.
 
-When docs and code disagree, **the code wins**, then `docs/PILOT_STATUS.md`. Start there for the current status.
+When docs and code disagree, **the code wins**.
 
 ## Stack
 
@@ -67,7 +67,7 @@ backend/
 config/                one vitest.<kind>.config.js per suite
 scripts/               build-time scripts (splitRoadmaps, buildLessonReact, seoPostBuild)
 tests/                 tests/unit (frontend), tests/e2e (Playwright)
-docs/                  PILOT_STATUS.md, engineering/, product/, founder/
+docs/                  engineering/, product/, founder/
 ```
 
 Use import aliases, never long `../../` paths:
@@ -108,7 +108,7 @@ In the frontend, a file in the same folder uses `./name`, and everything else us
 
 - Authored in `src/data/roadmaps/<category>.json`. `scripts/splitRoadmaps.js` writes `public/roadmaps/` for the page, and `npm run seed:roadmap` writes `roadmap_tracks`/`roadmap_layers` for the backend. **Run the seeder after any layer change**, or the frontend and backend disagree.
 - Layer ids are **positional and permanent** (`cpp-10`). Never rename or reuse an id. Renaming orphans progress, attempts, mastery and blog tags. Add new layers at the end with the next free id, and use `order` for their position.
-- Category and track titles live in `shared/roadmapPaths.js`. Authoring rules are in `docs/product/ROADMAP_LAYER_AUTHORING.md`.
+- Category and track titles live in `shared/roadmapPaths.js`.
 
 ## Frontend rules
 
@@ -154,7 +154,6 @@ In the frontend, a file in the same folder uses `./name`, and everything else us
 
 | Doc | Use it for |
 |---|---|
-| `docs/PILOT_STATUS.md` | Current status of every feature and what's left |
 | `docs/engineering/ARCHITECTURE.md` | Layout, data model, known limits |
 | `docs/engineering/SECURITY.md` | How auth, sessions and validation work, plus open risks |
 | `docs/engineering/AI.md` | Mentor, grading, guardrails |
