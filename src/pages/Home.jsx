@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import useAuthStore from "@/stores/useAuthStore";
 import RiseText from "@/components/home/RiseText";
 import PixelBackground from "@/components/home/PixelBackground";
-import TerrainBackground from "@/components/home/TerrainBackground";
 import vahohaMark from "@/assets/brand/vahoha-mark-96.webp";
 
 const HowItWorks = lazy(() => import("@/components/home/HowItWorks"));
@@ -23,7 +22,6 @@ const Home = () => {
       {/* Phones get a full first screen (svh: the height with the browser bars showing),
           so "How it works" only appears once the user scrolls. */}
       <section className="relative isolate flex min-h-[calc(100svh-var(--navbar-h,56px))] md:min-h-[85dvh] flex-col items-center justify-center px-4 text-center sm:px-6">
-        <TerrainBackground />
         <PixelBackground topOffset={150} sideDensity={2} centerDensity={1} interactive />
         <div
           className="rt-fade mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1"

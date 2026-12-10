@@ -5,9 +5,11 @@ import vahohaMark from "@/assets/brand/vahoha-mark-96.webp";
 // typeface as the hero headline (Geist), same weight, same tracking. Only the
 // size changes per placement, and only through these presets.
 const SIZES = {
-  sm: "text-lg",
-  md: "text-xl",
+  sm: "text-xl",
+  md: "text-2xl",
 };
+
+const NAME = "vahoha";
 
 // Colour and hover. A placement that wants its own passes `look`, which
 // replaces this whole set: plain concatenation can't resolve two colours or two
@@ -22,16 +24,16 @@ const Wordmark = ({ size = "md", look = DEFAULT_LOOK, className = "", markOnMobi
   <Link
     to="/"
     aria-label="Vahoha home"
-    className={`font-semibold tracking-[-0.02em] ${SIZES[size]} ${look} ${className}`}
+    className={`font-bold tracking-[-0.04em] ${SIZES[size]} ${look} ${className}`}
     style={{ fontFamily: '"Geist Variable", system-ui, sans-serif' }}
   >
     {markOnMobile ? (
       <>
         <img src={vahohaMark} alt="" width={32} height={32} className="block h-8 w-8 rounded-full md:hidden" />
-        <span className="hidden md:inline">Vahoha</span>
+        <span className="hidden md:inline">{NAME}</span>
       </>
     ) : (
-      "Vahoha"
+      NAME
     )}
   </Link>
 );
