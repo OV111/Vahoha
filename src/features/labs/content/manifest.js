@@ -17,6 +17,32 @@ export const LAB_MANIFEST = [
       { type: "review", title: "The AI's memoize leaks memory" },
     ],
   },
+  {
+    trackId: "mern",
+    layerId: "mern-2",
+    layerTitle: "JavaScript Deep Dive",
+    slug: "destructuring-spread-and-rest-in-function-signatures",
+    lessonTitle: "Destructuring, spread and rest in function signatures",
+    minutes: 15,
+    tasks: [
+      { type: "fix", title: "Moving the copy moved the original" },
+      { type: "write", title: "Merge settings without side effects" },
+      { type: "review", title: "The AI's profile update trusts the body" },
+    ],
+  },
+  {
+    trackId: "t3",
+    layerId: "t3-1",
+    layerTitle: "TypeScript and Modern JavaScript Foundations",
+    slug: "discriminated-unions-and-exhaustive-type-narrowing",
+    lessonTitle: "Discriminated unions and exhaustive type narrowing",
+    minutes: 15,
+    tasks: [
+      { type: "fix", title: "Every shape becomes a circle" },
+      { type: "write", title: "Build a safe result handler" },
+      { type: "review", title: "The AI's reducer hides new states" },
+    ],
+  },
 ];
 
 export const labKey = (lab) => `${lab.trackId}/${lab.layerId}/${lab.slug}`;

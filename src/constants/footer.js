@@ -14,6 +14,7 @@ export const PRODUCT_LINKS = [
   { title: "Challenges", to: "/coding-challenges" },
   { title: "Labs", to: "/labs" },
   { title: "Dev Library", to: "/libs" },
+  { title: "Community", to: "/community" },
   { title: "Build Team", to: "/team" },
   { title: "Capstone", to: "/capstone" },
   { title: "Project Map", to: "/project-map" },
@@ -29,7 +30,6 @@ export const AI_LINKS = [
 export const COMPANY_LINKS = [
   { title: "About", to: "/about" },
   ...(FEATURES.hiring ? [{ title: "For companies", to: "/hiring" }] : []),
-  { title: "Blog", to: "/blogs" },
   { title: "Contact", to: "/contact" },
   { title: "Privacy Policy", to: "/privacy" },
   { title: "Terms of Service", to: "/terms" },

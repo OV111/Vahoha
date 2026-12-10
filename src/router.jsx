@@ -45,6 +45,7 @@ const Chats = lazy(() => import("./features/chat/pages/Chats"));
 
 const Blogs = lazy(() => import("./features/blogs/Blogs"));
 const ReadMore = lazy(() => import("./features/blogs/ReadMore"));
+const CommunityPage = lazy(() => import("./features/community/CommunityPage"));
 
 const RoadmapPage = lazy(() => import("./features/roadmap/RoadmapPage"));
 const ExamPage = lazy(() => import("./features/roadmap/ExamPage"));
@@ -109,6 +110,7 @@ const publicRoutes = [
   { path: "pricing", element: <PricingPage /> },
   { path: "roadmaps", element: <RoadmapPage /> },
   { path: "posts/:id", element: <ReadMore /> },
+  { path: "community", element: <CommunityPage /> },
   ...(FEATURES.hiring
     ? [
         { path: "hiring", element: <HiringLandingPage /> },
@@ -153,6 +155,7 @@ const labRoutes = [
 ];
 
 const protectedRoutes = [
+  ...learnRoutes,
   { path: "blogs", element: <Blogs /> },
   { path: "roadmaps/exam/:layerId", element: <ExamPage /> },
   { path: "voice-exam/:layerId", element: <VoiceExamPage /> },
@@ -226,7 +229,6 @@ export const routes = [
       ...publicRoutes,
       ...authRoutes,
       ...shareRoutes,
-      ...learnRoutes,
       ...labRoutes,
       { element: <RequireAuth />, children: protectedRoutes },
     ],

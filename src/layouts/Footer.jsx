@@ -95,7 +95,7 @@ const Footer = () => (
           mobileLimit={6}
           className="col-span-2 sm:col-span-1"
         />
-        <LinkColumn title="In the AI era" links={AI_LINKS} className="max-sm:order-1" />
+        <LinkColumn title="AI Era" links={AI_LINKS} className="max-sm:order-1" />
         <LinkColumn
           title="Product"
           links={PRODUCT_LINKS}

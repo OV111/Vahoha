@@ -31,15 +31,17 @@ const STEP_MS = 70;
 const MIN_BAND = 48;
 const MOBILE_MAX = 768;
 const CLUSTER_PAD = 32;
-const SAFE_PAD = 64;
+const SAFE_PAD = 80;
 const SPAWN_TRIES = 20;
 const RETRY_MS = 800;
 const ZONES_TTL_MS = 1000;
 // Strength is how far a pixel's colour sits from the page background. Capped well below
 // full so the decoration never outshines the headline or the white call to action.
-const EDGE_STRENGTH = 0.7;
-const INNER_STRENGTH = 0.35;
-const CENTER_STRENGTH = [0.3, 0.42];
+const EDGE_STRENGTH = 0.62;
+const INNER_STRENGTH = 0.28;
+const CENTER_STRENGTH = [0.22, 0.34];
+// Opacity is the final safety net: the effect should support the content, not compete with it.
+const BASE_OPACITY = 0.72;
 
 // Cursor swarm: pixels near the mouse leave their cluster and gather round it, and spark
 // pixels pop in beside it so the swarm still shows over empty stretches of the page.
@@ -51,19 +53,19 @@ const ORBIT_MAX = 5;
 const PULL_MS = 110;
 const RETURN_MS = 260;
 const IDLE_MS = 900;
-const SPARK_MAX = 14;
-const SPARK_EVERY_MS = 40;
+const SPARK_MAX = 10;
+const SPARK_EVERY_MS = 70;
 const SPARK_LAG_MS = [60, 240];
 const REORBIT_MS = [350, 900];
-const SWARM_STRENGTH = 0.8;
-const SWARM_DIM_STRENGTH = 0.22;
+const SWARM_STRENGTH = 0.72;
+const SWARM_DIM_STRENGTH = 0.18;
 // The swarm head is lightest and the tail sinks deeper and dimmer, so the comet reads at a glance.
-const SWARM_HEAD_SHADE = 0.8;
+const SWARM_HEAD_SHADE = 0.65;
 const SWARM_TAIL_SHADE = -0.7;
-const TAIL_FADE = 0.45;
+const TAIL_FADE = 0.5;
 // Pixels flash white for a beat when they join the swarm, in two hard steps like the rest.
-const ARRIVE_GLINT_MS = 180;
-const ARRIVE_GLINT = 0.75;
+const ARRIVE_GLINT_MS = 160;
+const ARRIVE_GLINT = 0.55;
 const DIM_MS = 150;
 const POINTER_PAD = 8;
 // A long frame (tab switch, GC pause) would otherwise teleport the swarm.
@@ -458,6 +460,7 @@ export default function PixelBackground({
       lastKey = key;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = BASE_OPACITY;
       for (const { cluster: c } of slots) {
         if (!c) continue;
         c.blocks.forEach((b, i) => {

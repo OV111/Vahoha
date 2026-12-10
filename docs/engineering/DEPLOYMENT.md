@@ -1,7 +1,7 @@
 # Deployment
 
 > **Updated:** 2026-10-21. Read from `render.yaml`, `vercel.json`, `Dockerfile`, `.github/workflows/ci.yml`, `package.json` and `backend/server.js`. Nothing here has been verified against a live production deploy. Open items are marked `TODO: confirm`.
-> See also: [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Billing](BILLING.md) · [Pilot status](../PILOT_STATUS.md)
+> See also: [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Billing](BILLING.md) · [Runbook](RUNBOOK.md)
 
 **Contents:** [Overview](#overview) · [Environments](#environments) · [Environment variables](#environment-variables) · [Build and deploy](#build-and-deploy) · [CI](#ci) · [Seeding](#seeding-a-new-database) · [Before each deploy](#before-each-deploy) · [Operating](#operating) · [Not set up yet](#not-set-up-yet)
 

@@ -13,7 +13,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { PHASES, TO } from "@/constants/howItWorks";
+import { TO } from "@/constants/howItWorks";
 import { SoonTag } from "./SoonTag";
 
 // The animated diagram (and the motion library it pulls in) is desktop-only.
@@ -37,7 +37,7 @@ const useIsDesktop = () =>
 
 const MOBILE_GROUPS = [
   {
-    phase: PHASES.learn,
+    id: "learn",
     steps: [
       { to: TO.root, title: "Pick a path", body: "Choose your track.", icon: MapIcon },
       { to: TO.study, title: "Study the layer", body: "One layer at a time, in order.", icon: BookOpen },
@@ -47,7 +47,7 @@ const MOBILE_GROUPS = [
     ],
   },
   {
-    phase: PHASES.prove,
+    id: "prove",
     steps: [
       { to: TO.test, title: "Pass the test", body: "Score 80% to unlock the next layer.", icon: Lock },
       { to: TO.exam, title: "Voice exam", body: "Explain a layer out loud and get a verified result.", icon: ClipboardCheck },
@@ -55,7 +55,7 @@ const MOBILE_GROUPS = [
     ],
   },
   {
-    phase: PHASES.seen,
+    id: "seen",
     steps: [
       { to: TO.teams, title: "Join a Build Team", body: "Ship real PRs with other learners.", icon: Users },
       { to: TO.capstone, title: "Capstone", body: "Build and defend a real project.", icon: Trophy },
@@ -86,24 +86,38 @@ const HowItWorks = () => {
         )}
       </div>
 
-      <div className="mx-auto mt-8 max-w-md space-y-6 lg:hidden">
-        {MOBILE_GROUPS.map(({ phase, steps }) => (
-          <section key={phase}>
-            <h3 className="mb-1 text-lg font-[450] tracking-tight text-white">{phase}</h3>
+      <div className="mx-auto mt-10 max-w-md space-y-4 px-1 lg:hidden">
+        {MOBILE_GROUPS.map(({ id, steps }) => (
+          <section
+            key={id}
+            className="rounded-2xl border border-white/10 bg-white/[0.02] p-3 shadow-[0_20px_60px_-40px_rgba(0,0,0,0.9)]"
+          >
             <ol>
               {steps.map(({ to, title, body, icon: Icon, soon }) => (
-                <li key={title} className="relative after:absolute after:top-[38px] after:-bottom-2.5 after:left-[13px] after:w-px after:bg-white/10 last:after:hidden">
-                  <Link to={to} className="group relative flex min-h-11 items-start gap-3 py-2.5">
-                    <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black text-neutral-400 transition-colors group-hover:border-purple-400 group-hover:text-purple-200">
-                      <Icon size={14} aria-hidden="true" />
+                <li
+                  key={title}
+                  className="relative after:absolute after:top-11 after:-bottom-3 after:left-[15px] after:w-px after:bg-gradient-to-b after:from-purple-400/40 after:to-white/10 last:after:hidden"
+                >
+                  <Link
+                    to={to}
+                    className="group relative flex min-h-14 items-start gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.035] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500/60"
+                  >
+                    <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-neutral-950 text-neutral-400 transition-colors group-hover:border-purple-400/60 group-hover:bg-purple-500/10 group-hover:text-purple-200 group-focus-visible:border-purple-400/60 group-focus-visible:text-purple-200">
+                      <Icon size={15} aria-hidden="true" />
                     </span>
-                    <div className="min-w-0">
-                      <h4 className="text-base leading-7 font-medium text-neutral-100">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-6 font-medium text-neutral-100">
                         {title}
-                        {soon && <SoonTag className="ml-2 align-middle" />}
+                        {soon && <SoonTag />}
                       </h4>
-                      <p className="text-sm leading-5 text-neutral-400">{body}</p>
+                      <p className="mt-0.5 text-sm leading-[1.45] text-neutral-400">{body}</p>
                     </div>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 text-sm text-neutral-600 transition-colors group-hover:text-purple-300 group-focus-visible:text-purple-300"
+                    >
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}

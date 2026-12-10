@@ -106,6 +106,13 @@ The capstone review, the defense questions, the mentor and teach-back all call G
 - **Code:** `backend/modules/capstone/lib/tokenBudget.js` (pure, unit-tested), applied in `reviewModel.js` and `repoFiles.js`. The SDK already retries 429s itself.
 - **Before real users:** move the Groq key to a paid tier and set the real limit (or leave it unset). Price one review from the `usage` stored on each review document, then check that the $15 Pro price covers a learner's reviews and defense attempts. Pricing is still the open decision in `docs/founder/business-model.md`.
 
+## XP and money (not built)
+
+- **Never sell XP.** Pay-to-win, and it destroys trust in every other signal.
+- **Never turn XP into money.** A Pro discount or cash value makes XP a liability in the accounts and invites farming bots.
+- **Later, small:** spend XP on extra mentor messages above the daily cap. It turns free XP into real AI cost, so keep amounts small, and it is only safe because XP comes from real solving.
+- **Referrals pay in Pro credit, not XP.** A free month is worth something to a newcomer; XP is not.
+
 ## What is NOT built
 
 - Teams plan checkout (Teams is "Contact sales"). Seat-based pricing needs its own product and flow.
