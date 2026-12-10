@@ -18,6 +18,19 @@ export const LAB_MANIFEST = [
     ],
   },
   {
+    trackId: "mern",
+    layerId: "mern-2",
+    layerTitle: "JavaScript Deep Dive",
+    slug: "destructuring-spread-and-rest-in-function-signatures",
+    lessonTitle: "Destructuring, spread and rest in function signatures",
+    minutes: 15,
+    tasks: [
+      { type: "fix", title: "Moving the copy moved the original" },
+      { type: "write", title: "Merge settings without side effects" },
+      { type: "review", title: "The AI's profile update trusts the body" },
+    ],
+  },
+  {
     trackId: "t3",
     layerId: "t3-1",
     layerTitle: "TypeScript and Modern JavaScript Foundations",
