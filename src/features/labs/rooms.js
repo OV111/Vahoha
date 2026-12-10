@@ -1,5 +1,10 @@
 import SplitCodeIcon from "./components/SplitCodeIcon";
-import { Layers, Database, BrainCircuit, ServerCog, ShieldCheck, Bug, Blocks, Atom, Gamepad2, Globe, Plug, Smartphone, Brain, Languages } from "lucide-react";
+import { GamesIcon } from "./components/RoomIcons";
+import {
+  Layers, Database, BrainCircuit, ServerCog, ShieldCheck, Bug, Blocks, Atom, Globe, Plug,
+  Smartphone, Brain, Languages, Table2, Braces, Network, BarChart3, Cloud,
+  Swords, Radar, Microscope, Workflow, TestTube2, ClipboardCheck, Binary, Cpu, Orbit, Sparkles, Waypoints,
+} from "lucide-react";
 import { TRACKS } from "@shared/roadmapPaths";
 import { TOPICS } from "@/features/foundations/topics/topics.js";
 
@@ -23,7 +28,9 @@ export const ROOMS = [
     surface: "A system that grows: build it, break it, diagnose it",
     proof: "You predicted the failure, fixed it, and can defend the tradeoff",
     vocabulary: ["systems", "failure cases", "tradeoffs"],
-    accent: { text: "text-amber-300", border: "border-amber-500/40", bg: "bg-amber-500/10", line: "bg-amber-500/60", glow: "from-amber-500/15", ring: "hover:border-amber-400" },
+    accent: { text: "text-neutral-200", border: "border-neutral-400/40", bg: "bg-neutral-400/10", line: "bg-neutral-400/60", glow: "from-neutral-400/15", ring: "hover:border-neutral-300" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [229,229,229], glow: [163,163,163] },
   },
   {
     id: "build-software",
@@ -45,6 +52,8 @@ export const ROOMS = [
     proof: "Tests pass, and your own test catches the AI's bug",
     vocabulary: ["bugs", "tests", "pull requests"],
     accent: { text: "text-blue-300", border: "border-blue-500/40", bg: "bg-blue-500/10", line: "bg-blue-500/60", glow: "from-blue-500/15", ring: "hover:border-blue-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [147,197,253], glow: [59,130,246] },
   },
   {
     id: "data-storage",
@@ -52,10 +61,18 @@ export const ROOMS = [
     Icon: Database,
     tagline: "Model, query and keep databases alive.",
     categories: ["database"],
+    // Split by how the data is stored/queried, not by product name.
+    sections: [
+      { id: "sql", title: "SQL & Modeling", Icon: Table2, trackIds: ["db-engineer", "postgres-dba", "mysql-dba", "data-modeler"] },
+      { id: "nosql", title: "NoSQL", Icon: Braces, trackIds: ["mongodb-admin", "nosql-engineer", "redis-engineer", "cassandra-engineer"] },
+      { id: "specialized", title: "Specialized", Icon: Network, trackIds: ["db-reliability", "vector-db-engineer", "graph-db-engineer"] },
+    ],
     surface: "Query editor, schema designer, simulated cluster",
     proof: "Right rows, a good query plan, data that survives a failover",
     vocabulary: ["queries", "indexes", "failovers"],
     accent: { text: "text-green-300", border: "border-green-500/40", bg: "bg-green-500/10", line: "bg-green-500/60", glow: "from-green-500/15", ring: "hover:border-green-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [134,239,172], glow: [34,197,94] },
   },
   {
     id: "data-ai",
@@ -63,10 +80,16 @@ export const ROOMS = [
     Icon: BrainCircuit,
     tagline: "Clean data, train models, check the conclusions.",
     categories: ["aiml", "datascience"],
+    sections: [
+      { id: "ai-ml", title: "AI / ML", Icon: BrainCircuit, categories: ["aiml"] },
+      { id: "data-science", title: "Data Science", Icon: BarChart3, categories: ["datascience"] },
+    ],
     surface: "A Python notebook in the browser",
     proof: "A metric beats the target, and a wrong conclusion gets caught",
     vocabulary: ["datasets", "metrics", "experiments"],
     accent: { text: "text-fuchsia-300", border: "border-fuchsia-500/40", bg: "bg-fuchsia-500/10", line: "bg-fuchsia-500/60", glow: "from-fuchsia-500/15", ring: "hover:border-fuchsia-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [240,171,252], glow: [217,70,239] },
   },
   {
     id: "infra-cloud",
@@ -74,10 +97,16 @@ export const ROOMS = [
     Icon: ServerCog,
     tagline: "Deploy, observe and fix outages.",
     categories: ["devops", "cloud"],
+    sections: [
+      { id: "devops", title: "DevOps", Icon: ServerCog, categories: ["devops"] },
+      { id: "cloud", title: "Cloud", Icon: Cloud, categories: ["cloud"] },
+    ],
     surface: "Simulated terminal and config files",
     proof: "The system reaches the right state, and the outage is fixed",
     vocabulary: ["incidents", "pipelines", "deploys"],
     accent: { text: "text-cyan-300", border: "border-cyan-500/40", bg: "bg-cyan-500/10", line: "bg-cyan-500/60", glow: "from-cyan-500/15", ring: "hover:border-cyan-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [103,232,249], glow: [6,182,212] },
   },
   {
     id: "security",
@@ -85,10 +114,17 @@ export const ROOMS = [
     Icon: ShieldCheck,
     tagline: "Find, exploit and defend.",
     categories: ["cybersecurity"],
+    sections: [
+      { id: "offensive", title: "Offensive", Icon: Swords, trackIds: ["pentester", "red-team", "appsec-engineer", "bug-bounty-hunter"] },
+      { id: "defensive", title: "Defensive", Icon: Radar, trackIds: ["soc-analyst", "blue-team", "cloud-security", "threat-hunter"] },
+      { id: "investigation", title: "Investigation & GRC", Icon: Microscope, trackIds: ["malware-analyst", "forensics-analyst", "grc-analyst", "security-architect"] },
+    ],
     surface: "A simulated vulnerable app, logs and traffic",
     proof: "The flag is captured, and the attack is blocked",
     vocabulary: ["flags", "exploits", "defenses"],
     accent: { text: "text-red-300", border: "border-red-500/40", bg: "bg-red-500/10", line: "bg-red-500/60", glow: "from-red-500/15", ring: "hover:border-red-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [252,165,165], glow: [239,68,68] },
   },
   {
     id: "quality",
@@ -96,10 +132,17 @@ export const ROOMS = [
     Icon: Bug,
     tagline: "Hunt bugs and prove software works.",
     categories: ["qa"],
+    sections: [
+      { id: "automation", title: "Automation & SDET", Icon: Workflow, trackIds: ["automation", "sdet", "api-qa"] },
+      { id: "specialized", title: "Specialized Testing", Icon: TestTube2, trackIds: ["performance", "security-qa", "mobile-qa", "accessibility-qa", "chaos-engineer"] },
+      { id: "manual", title: "Manual & Strategy", Icon: ClipboardCheck, trackIds: ["manual", "qa-lead"] },
+    ],
     surface: "A seeded buggy app and a test editor",
     proof: "Every seeded bug is found and caught by a test",
     vocabulary: ["bug hunts", "test plans", "coverage"],
-    accent: { text: "text-lime-300", border: "border-lime-500/40", bg: "bg-lime-500/10", line: "bg-lime-500/60", glow: "from-lime-500/15", ring: "hover:border-lime-400" },
+    accent: { text: "text-yellow-300", border: "border-yellow-500/40", bg: "bg-yellow-500/10", line: "bg-yellow-500/60", glow: "from-yellow-500/15", ring: "hover:border-yellow-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [253,224,71], glow: [234,179,8] },
   },
   {
     id: "blockchain-web3",
@@ -107,10 +150,16 @@ export const ROOMS = [
     Icon: Blocks,
     tagline: "Write contracts that survive attacks.",
     categories: ["blockchain", "web3"],
+    sections: [
+      { id: "blockchain", title: "Blockchain", Icon: Blocks, categories: ["blockchain"] },
+      { id: "web3", title: "Web3", Icon: Globe, categories: ["web3"] },
+    ],
     surface: "A local chain and a test wallet in the browser",
     proof: "The contract survives the attack test, and balances are right",
     vocabulary: ["contracts", "attacks", "audits"],
-    accent: { text: "text-orange-300", border: "border-orange-500/40", bg: "bg-orange-500/10", line: "bg-orange-500/60", glow: "from-orange-500/15", ring: "hover:border-orange-400" },
+    accent: { text: "text-violet-300", border: "border-violet-500/40", bg: "bg-violet-500/10", line: "bg-violet-500/60", glow: "from-violet-500/15", ring: "hover:border-violet-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [196,181,253], glow: [139,92,246] },
   },
   {
     id: "quantum",
@@ -118,21 +167,34 @@ export const ROOMS = [
     Icon: Atom,
     tagline: "Build circuits and predict the states.",
     categories: ["quantum"],
+    sections: [
+      { id: "software", title: "Software & Algorithms", Icon: Binary, trackIds: ["quantum-developer", "quantum-algorithms", "quantum-ml", "quantum-optimization", "quantum-simulation"] },
+      { id: "hardware", title: "Hardware & Research", Icon: Cpu, trackIds: ["quantum-hardware", "quantum-crypto", "quantum-researcher"] },
+    ],
     surface: "A circuit simulator",
     proof: "The final state matches, and your prediction was right",
     vocabulary: ["circuits", "qubits", "measurements"],
-    accent: { text: "text-teal-300", border: "border-teal-500/40", bg: "bg-teal-500/10", line: "bg-teal-500/60", glow: "from-teal-500/15", ring: "hover:border-teal-400" },
+    accent: { text: "text-orange-400", border: "border-orange-600/50", bg: "bg-orange-600/10", line: "bg-orange-600/70", glow: "from-orange-600/20", ring: "hover:border-orange-500" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [251,146,60], glow: [234,88,12] },
   },
   {
     id: "games-graphics",
     title: "Games & Graphics",
-    Icon: Gamepad2,
+    Icon: GamesIcon,
     tagline: "Game loops, mechanics and shaders.",
     categories: ["gamedev"],
+    sections: [
+      { id: "engines", title: "Engines", Icon: Orbit, trackIds: ["unity", "unreal", "godot", "web-game"] },
+      { id: "gameplay", title: "Gameplay & Design", Icon: Sparkles, trackIds: ["game-designer", "gameplay-engineer", "game-ai", "tools-dev"] },
+      { id: "graphics", title: "Graphics & XR", Icon: Waypoints, trackIds: ["shader-dev", "xr-dev", "game-backend"] },
+    ],
     surface: "A canvas or WebGL preview",
     proof: "The game behaves as specified, and the shader renders right",
     vocabulary: ["game loops", "shaders", "playtests"],
     accent: { text: "text-pink-300", border: "border-pink-500/40", bg: "bg-pink-500/10", line: "bg-pink-500/60", glow: "from-pink-500/15", ring: "hover:border-pink-400" },
+    // Dot swarm colours while it rests in this room: [dots, glow].
+    dots: { color: [249,168,212], glow: [236,72,153] },
   },
 ];
 
@@ -161,9 +223,11 @@ export const tracksInRoom = (roomId) =>
 
 export const trackTitle = (trackId) => TRACK_INFO[trackId]?.title ?? trackId;
 
-/** Section of a room a track belongs to (by its category), or null if the room has no sections. */
+/** Section of a room a track belongs to (by category or explicit track id), or null if the room has no sections. */
 export const sectionOfTrack = (room, trackId) =>
-  room?.sections?.find((s) => s.categories.includes(TRACK_INFO[trackId]?.category)) ?? null;
+  room?.sections?.find(
+    (s) => s.trackIds?.includes(trackId) || s.categories?.includes(TRACK_INFO[trackId]?.category),
+  ) ?? null;
 
 /** Tracks of a room in one section, in catalog order. */
 export const tracksInSection = (room, sectionId) =>

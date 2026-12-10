@@ -185,7 +185,6 @@ flowchart LR
 | 🔲 | Public progress profiles, full admin panel |
 | 🔲 | Real users: the pilot has not started |
 
-Day-to-day status and the pre-pilot checklist: `docs/PILOT_STATUS.md`.
 
 ---
 
@@ -196,10 +195,9 @@ Full index: [`docs/README.md`](docs/README.md).
 | Doc | What it is |
 |---|---|
 | `VISION.md` | Business and product framing |
-| `docs/PILOT_STATUS.md` | What's done, what's left before the first user |
 | `docs/founder/OUTREACH_KIT.md` | How to find and interview the first users |
-| `docs/product/EXAM_INTEGRITY.md` | Anti-cheating plan and its honest limits |
-| `docs/product/XP_SYSTEM.md` | XP ideas, each with a critique |
+| `docs/product/EXAM_INTEGRITY.md` | The layer test's anti-cheating plan and its honest limits |
+| `docs/product/CAPSTONE.md`, `docs/product/CODING_CHALLENGES.md` | The two other tested features: flow, grading, limits, integrity |
 | `docs/engineering/BILLING.md` | Billing setup and operations |
 | `docs/engineering/ARCHITECTURE.md`, `docs/engineering/SECURITY.md` | Technical status |
 | `docs/rubric-prompts/` | Prompts and outputs for voice-exam rubrics |

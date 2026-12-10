@@ -1,6 +1,6 @@
 # Docs
 
-Start with [`PILOT_STATUS.md`](PILOT_STATUS.md): what is done, what is left before the first user, and what is frozen. Older docs can lag behind the code; when they disagree, the code and `PILOT_STATUS.md` win.
+Docs can lag behind the code; when they disagree, the code wins.
 
 ## What Vahoha is
 
@@ -39,6 +39,7 @@ docs/              this folder
 | [`API.md`](engineering/API.md) | Every endpoint: method, path, auth, notes |
 | [`SECURITY.md`](engineering/SECURITY.md) | How security works, known risks, fix order, the original audit |
 | [`DEPLOYMENT.md`](engineering/DEPLOYMENT.md) | Hosting, env vars, build and deploy, CI, seeding, pre-deploy checklist |
+| [`RUNBOOK.md`](engineering/RUNBOOK.md) | What to do when something breaks: first five minutes, by symptom, rollback |
 | [`AI.md`](engineering/AI.md) | Models, prompts, cost controls, guardrails, evals |
 | [`BILLING.md`](engineering/BILLING.md) | Polar billing setup, plan gates and usage limits |
 | [`FRONTEND_ENV.md`](engineering/FRONTEND_ENV.md) | Frontend build variables and the build-time check |
@@ -49,13 +50,18 @@ docs/              this folder
 
 | Doc | What it is |
 |---|---|
-| [`EXAM_INTEGRITY.md`](product/EXAM_INTEGRITY.md) | Anti-cheating plan and its honest limits |
+| [`EXAM_SYSTEM.md`](product/EXAM_SYSTEM.md) | The separate tests, what each proves, shared rules, what is needed |
+| [`VOICE_EXAM.md`](product/VOICE_EXAM.md) | Voice exam: flow, grading, limits, data, what is needed |
+| [`CAPSTONE.md`](product/CAPSTONE.md) | Capstone: repo checks, AI rubric review, defense, certificate, limits |
+| [`CODING_CHALLENGES.md`](product/CODING_CHALLENGES.md) | Arena challenges: flow, run vs submit, grading, limits, integrity |
+| [`JUDGMENT_SIMULATOR.md`](product/JUDGMENT_SIMULATOR.md) | Judgment scenarios: decisions, scoring, calibration, limits |
+| [`EXAM_INTEGRITY.md`](product/EXAM_INTEGRITY.md) | The layer test's anti-cheating plan and its honest limits |
+| [`VOICE_EXAM_INTEGRITY.md`](product/VOICE_EXAM_INTEGRITY.md) | Voice exam cheating: gaps, build order, ideas, open decisions |
 | [`LEARNING_SYSTEM.md`](product/LEARNING_SYSTEM.md) | Read-then-practice lessons, Go deeper ladder, auto-tracked progress |
 | [`LAB_SYSTEM.md`](product/LAB_SYSTEM.md) | Labs: shared lesson core plus per-track lab kinds |
 | [`FOUNDATIONS_LESSON_GUIDE.md`](product/FOUNDATIONS_LESSON_GUIDE.md) | How to write Foundations lessons |
-| [`ROADMAP_LAYER_AUTHORING.md`](product/ROADMAP_LAYER_AUTHORING.md) | How to author roadmap layers |
-| [`XP_SYSTEM.md`](product/XP_SYSTEM.md) | XP rules, current ledger, ideas with critiques |
 | [`BUILD_TEAMS_SPEC.md`](product/BUILD_TEAMS_SPEC.md) | Build Teams: matching, PR sync, defense, evidence |
+| [`COMMUNITY.md`](product/COMMUNITY.md) | The community hub, blog, comments, follows, moderation gaps |
 
 ## founder/ — why, for whom, and how to find users
 
@@ -83,3 +89,31 @@ Founder-skill outputs (skills write here, keep the path) plus the outreach kit.
 | [`capstone-prompts/`](capstone-prompts/) | Prompts and outputs for generating capstone briefs (`backend/scripts/capstonePrompt.js` writes here) |
 | [`rubric-prompts/`](rubric-prompts/) | Prompts and outputs for voice-exam rubrics (`npm run prompts:rubrics`, `npm run import:rubrics`) |
 | [`brand/`](brand/) | Brand assets, such as the Google sign-in logo |
+
+## marketing/ — how learners find Vahoha
+
+| Doc | What it is |
+|---|---|
+| [`README.md`](marketing/README.md) | Index, including the marketing docs that still live in `founder/` |
+| [`POSITIONING.md`](marketing/POSITIONING.md) | Who it is for, what we may and may not claim |
+| [`SEO.md`](marketing/SEO.md) | Prerendered lesson pages, Search Console checklist |
+| [`CHANNEL_LOG.md`](marketing/CHANNEL_LOG.md) | Channels tried and results |
+
+## finance/ — costs, unit economics, pricing tests
+
+| Doc | What it is |
+|---|---|
+| [`README.md`](finance/README.md) | Index and what is not covered yet |
+| [`COSTS.md`](finance/COSTS.md) | Monthly spend per service, planned and actual |
+| [`UNIT_ECONOMICS.md`](finance/UNIT_ECONOMICS.md) | AI cost per learner against the Pro price |
+| [`PRICING_TESTS.md`](finance/PRICING_TESTS.md) | Offers tried and outcomes |
+
+## research/ — what we learn about learners
+
+| Doc | What it is |
+|---|---|
+| [`README.md`](research/README.md) | Index and the rule for findings |
+| [`DATA_COLLECTION.md`](research/DATA_COLLECTION.md) | What is collected, what is proposed, consent and retention rules |
+| [`LEARNING_ANALYTICS.md`](research/LEARNING_ANALYTICS.md) | Events to track and the spreadsheet tabs |
+| [`DECISIONS.md`](research/DECISIONS.md) | Product and business decisions log |
+| [`PILOT_FINDINGS.md`](research/PILOT_FINDINGS.md) | Dated findings from real learners |

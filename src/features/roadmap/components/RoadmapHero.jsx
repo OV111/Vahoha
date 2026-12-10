@@ -1,4 +1,5 @@
 import { motion as Motion, useReducedMotion } from "framer-motion";
+import { Route } from "lucide-react";
 import { ROADMAP_DOMAINS } from "@shared/categories";
 import { TRACKS } from "@shared/roadmapPaths";
 
@@ -23,7 +24,8 @@ export default function RoadmapHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
       >
-        <p className="rm-mono text-[11px] font-medium uppercase tracking-[0.8px] text-neutral-600 dark:text-neutral-400">
+        <p className="rm-mono inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.8px] text-neutral-600 dark:text-neutral-400">
+          <Route size={13} aria-hidden="true" />
           Roadmaps
         </p>
 

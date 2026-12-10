@@ -162,8 +162,6 @@ Category, then track, then ordered layers. Inside a track it is a chain by defau
 
 ### Layer fields
 
-Authoring rules are in `docs/product/ROADMAP_LAYER_AUTHORING.md`.
-
 | Field | Required | Default | Used by |
 |---|---|---|---|
 | `id` | yes | none | Globally unique, e.g. `cpp-10`. Positional today (see limits) |
@@ -214,7 +212,7 @@ Authoring rules are in `docs/product/ROADMAP_LAYER_AUTHORING.md`.
 | 2 | Shared error handler and response shape (`NotFoundError`, `ValidationError`, one middleware) | There is only `notFound`. Routes return `{ message }` or `{ error }` |
 | 3 | Rate-limit counters to Redis | Needed before more than one instance |
 | 4 | Mentor daily cap and other tunables into config | `EXAM_RULES` is already in `shared/exam.js`. The mentor caps are not |
-| 5 | Repository layer and enforced layer rules | Post-deploy plan A1 to A7 in `docs/PILOT_STATUS.md` |
+| 5 | Repository layer and enforced layer rules | Planned after deploy |
 
 Closed since the last version of this doc:
 

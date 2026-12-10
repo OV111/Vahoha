@@ -1,0 +1,22 @@
+{
+  "name": "vahoha-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "groq-sdk": "^1.2.1",
+    "mongodb": "^6.19.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.20.5",
+    "tsc-alias": "^1.8.16",
+    "typescript": "^5.9.2"
+  }
+}
