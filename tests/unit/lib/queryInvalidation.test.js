@@ -15,14 +15,15 @@ describe("keysForWrite", () => {
     ["/api/mentor/stream", ["journey"]],
     ["/my-profile/notifications/abc/read", ["notifications"]],
     ["/my-profile/settings", ["profile"]],
-    ["/users/ada/follow", ["profile"]],
+    ["/users/ada/follow", ["profile", "community"]],
+    ["/api/community/me/listing", ["community"]],
+    ["/blogs", ["community"]],
   ])("%s refreshes %j", (path, keys) => {
     expect(keysForWrite(`${API}${path}`)).toEqual(keys);
   });
 
   it("leaves writes that change no cached read alone", () => {
     expect(keysForWrite(`${API}/my-profile`)).toEqual([]); // the last-active ping
-    expect(keysForWrite(`${API}/blogs`)).toEqual([]);
     expect(keysForWrite("not a url at all")).toEqual([]);
   });
 

@@ -1,10 +1,10 @@
 # Community
 
-> Written 2026-12-09. Verified in code the same day: `src/features/community`, `src/features/blogs`, `backend/modules/blogs`, `backend/modules/users`. There is no `backend/modules/community`.
+> Updated 2026-12-12. Verified in code: `src/features/community`, `src/features/blogs`, `backend/modules/community`, `backend/modules/blogs`, `backend/modules/users`.
 
 ## What it is
 
-`/community` is a hub page, not one feature. It links to the parts that already exist: the blog, follows, teammates, notifications and the learner's profile. The actual writing happens in the blog.
+`/community` is a set of pages under one layout: Overview, Feed, Spaces, People, Leaderboard, Events, Your activity and Guidelines. The writing still happens in the blog; the community pages read it.
 
 It is **learning in public, not a social network.** Nothing here earns XP or counts as proof, and a post can claim any layer it likes without passing it.
 
@@ -12,7 +12,14 @@ It is **learning in public, not a social network.** Nothing here earns XP or cou
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Community hub | `/community` | Sections for feed, spaces, people, leaderboard, teams, events, activity, guidelines; each is a link list |
+| Overview | `/community` | Your stats (signed in), the weekly challenge, latest posts, links to every page |
+| Feed | `/community/feed` | All published posts, filtered by space, sorted like the blog |
+| Spaces | `/community/spaces`, `/community/spaces/:id` | One space per roadmap domain (`shared/communitySpaces.js`). A post is in a space when one of its `layerIds` is a layer of that domain's tracks |
+| People | `/community/people` | Signed-in only. Listed members, searchable by name and space, with Follow |
+| Leaderboard | `/community/leaderboard` | Signed-in only. Listed members by total XP or current streak, plus the Build Teams board |
+| Events | `/community/events` | Static: the weekly challenge and always-open practice. No scheduled events yet |
+| Your activity | `/community/activity` | Your posts (drafts included), saved posts, recent notifications |
+| Guidelines | `/community/guidelines` | The rules, and where to report a problem (the contact page) |
 | Blog | `/blogs`, `/blogs/:slug` | Browse, search and read posts. Filters: category, difficulty, read time; sort Newest / Popular / Oldest / Most viewed |
 | Write | `/my-profile/add-blog` | Any signed-in learner. Title, content and category required; `draft` or `published` |
 | Comments | On a post | Signed-in only; the post's author is notified |
@@ -21,6 +28,9 @@ It is **learning in public, not a social network.** Nothing here earns XP or cou
 | Profile | `/my-profile` | The member's posts and public evidence |
 
 ## Rules
+
+- **People and the leaderboard are opt-in.** A member appears only after turning on `usersStats.communityListed` ("List me"), and only public fields are sent: name, username, picture, bio, track and layer.
+- **Rankings come from server numbers only:** `userProgress.xpTotal` and the computed current streak.
 
 - **A draft is private.** Only its author can open it; every public read excludes drafts.
 - **Only the author can edit or delete a post,** and only a comment's author can delete it. There is no admin moderation route.
@@ -55,8 +65,13 @@ It is **learning in public, not a social network.** Nothing here earns XP or cou
 ## Code layout
 
 ```text
-src/features/community/CommunityPage.jsx   the hub and its link sections
-src/constants/community.js                 the sections, copy and guideline rules
+src/features/community/CommunityLayout.jsx  header and section nav for every /community page
+src/features/community/pages/               one file per page
+src/features/community/components/          shared pieces (PostGrid, MemberCard, ListingToggle, ...)
+src/features/community/lib/                 API calls and shared class strings
+src/constants/community.js                  sections, copy, events and guidelines
+shared/communitySpaces.js                   spaces derived from roadmap domains and tracks
+backend/modules/community/                  /api/community: spaces, people, leaderboard, me, listing
 src/features/blogs/                        list, post, editor, comments, likes, saves
 src/features/connections/                  followers / following pages
 backend/modules/blogs/                     posts, comments, likes, favourites
@@ -66,9 +81,7 @@ backend/modules/users/                     follow / unfollow, profile
 ## What is needed
 
 1. **A report button and a small admin queue.** Today an abusive post can only be ignored, not acted on.
-2. **Real spaces, or a rename.** "Spaces" is a list of links to roadmaps and teams; nothing groups posts by track yet.
 3. **Events that exist.** The weekly challenge and study sessions are static links, not scheduled features.
-4. **A code of conduct page.** The guidelines link to `/terms`; a short community page of its own would be clearer.
 5. **Follow and comment notifications are the only ones.** No like notifications, no reply threads.
 6. **Decide on XP for posts.** `VISION.md` allows it only after an admin approves a post; nothing is built.
 

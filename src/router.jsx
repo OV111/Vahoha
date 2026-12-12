@@ -45,7 +45,16 @@ const Chats = lazy(() => import("./features/chat/pages/Chats"));
 
 const Blogs = lazy(() => import("./features/blogs/Blogs"));
 const ReadMore = lazy(() => import("./features/blogs/ReadMore"));
-const CommunityPage = lazy(() => import("./features/community/CommunityPage"));
+const CommunityLayout = lazy(() => import("./features/community/CommunityLayout"));
+const CommunityOverviewPage = lazy(() => import("./features/community/pages/OverviewPage"));
+const CommunityFeedPage = lazy(() => import("./features/community/pages/FeedPage"));
+const CommunitySpacesPage = lazy(() => import("./features/community/pages/SpacesPage"));
+const CommunitySpacePage = lazy(() => import("./features/community/pages/SpacePage"));
+const CommunityPeoplePage = lazy(() => import("./features/community/pages/PeoplePage"));
+const CommunityLeaderboardPage = lazy(() => import("./features/community/pages/LeaderboardPage"));
+const CommunityEventsPage = lazy(() => import("./features/community/pages/EventsPage"));
+const CommunityActivityPage = lazy(() => import("./features/community/pages/ActivityPage"));
+const CommunityGuidelinesPage = lazy(() => import("./features/community/pages/GuidelinesPage"));
 
 const RoadmapPage = lazy(() => import("./features/roadmap/RoadmapPage"));
 const ExamPage = lazy(() => import("./features/roadmap/ExamPage"));
@@ -110,7 +119,22 @@ const publicRoutes = [
   { path: "pricing", element: <PricingPage /> },
   { path: "roadmaps", element: <RoadmapPage /> },
   { path: "posts/:id", element: <ReadMore /> },
-  { path: "community", element: <CommunityPage /> },
+  {
+    path: "community",
+    element: <CommunityLayout />,
+    children: [
+      { index: true, element: <CommunityOverviewPage /> },
+      { path: "feed", element: <CommunityFeedPage /> },
+      { path: "spaces", element: <CommunitySpacesPage /> },
+      { path: "spaces/:spaceId", element: <CommunitySpacePage /> },
+      { path: "people", element: <CommunityPeoplePage /> },
+      { path: "leaderboard", element: <CommunityLeaderboardPage /> },
+      { path: "events", element: <CommunityEventsPage /> },
+      { path: "activity", element: <CommunityActivityPage /> },
+      { path: "guidelines", element: <CommunityGuidelinesPage /> },
+      { path: "*", element: redirect("/community") },
+    ],
+  },
   ...(FEATURES.hiring
     ? [
         { path: "hiring", element: <HiringLandingPage /> },

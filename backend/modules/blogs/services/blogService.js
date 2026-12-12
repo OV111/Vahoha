@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb";
 import { createTtlCache } from "../../../utils/ttlCache.js";
 import { ForbiddenError, NotFoundError, ValidationError } from "../../../utils/httpErrors.js";
+import { findSpace } from "#shared/communitySpaces.js";
 
 const MAX_LAYER_IDS = 10;
 const LAYER_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,59}$/;
@@ -199,7 +200,13 @@ export const clearBlogListCache = () => blogListCache.clear("list:");
 // The list can be cached only when every input has the plain shape the key assumes.
 const isPlain = (v) => v === undefined || typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string"));
 
-const blogListKey = ({ category, tag, layer, page, limit, difficulty, readTime, sort, filter }) => {
+const spaceLayerFilter = (space) => {
+  const found = typeof space === "string" ? findSpace(space) : null;
+  if (!found) return null;
+  return { $regex: `^(${found.tracks.map((t) => t.id).join("|")})-\\d+$` };
+};
+
+const blogListKey = ({ category, tag, layer, space, page, limit, difficulty, readTime, sort, filter }) => {
   const by = sort || filter;
   const { pageNumber, limitNumber } = readPaging({ page, limit });
   return [
@@ -208,6 +215,7 @@ const blogListKey = ({ category, tag, layer, page, limit, difficulty, readTime, 
     JSON.stringify(tag ? [].concat(tag).sort() : []),
     JSON.stringify(difficulty || ""),
     typeof layer === "string" && LAYER_ID_PATTERN.test(layer) ? layer : "",
+    typeof space === "string" && findSpace(space) ? space : "",
     READ_TIMES.has(readTime) ? readTime : "",
     typeof by === "string" && Object.hasOwn(SORT_KEYS, by) ? SORT_KEYS[by] : "latest",
     pageNumber,
@@ -216,7 +224,7 @@ const blogListKey = ({ category, tag, layer, page, limit, difficulty, readTime, 
 };
 
 const loadBlogs = async (db, query) => {
-  const { category, tag, layer, difficulty, readTime, sort, filter, q } = query;
+  const { category, tag, layer, space, difficulty, readTime, sort, filter, q } = query;
   const { pageNumber, limitNumber } = readPaging(query);
 
   const matchFilter = { status: "published" };
@@ -232,7 +240,9 @@ const loadBlogs = async (db, query) => {
   }
   // typeof check: a repeated ?layer=a&layer=b arrives as an array, and a
   // string is the only shape that matches one element of `layerIds`.
+  const bySpace = spaceLayerFilter(space);
   if (typeof layer === "string" && LAYER_ID_PATTERN.test(layer)) matchFilter.layerIds = layer;
+  else if (bySpace) matchFilter.layerIds = bySpace;
   if (readTime === "< 5 min") matchFilter.readTime = { $lt: 5 };
   else if (readTime === "5–10 min") matchFilter.readTime = { $gte: 5, $lte: 10 };
   else if (readTime === "10+ min") matchFilter.readTime = { $gt: 10 };

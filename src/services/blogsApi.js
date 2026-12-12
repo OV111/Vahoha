@@ -6,7 +6,7 @@ export const fetchBlogs = async (page = 1, limit = 10, params = {}, { signal } =
   const url = new URL(`${API_BASE_URL}/blogs`);
   url.searchParams.set("page", String(page));
   url.searchParams.set("limit", String(limit));
-  const { filter, sort, difficulty, readTime, category, layer, q } = params;
+  const { filter, sort, difficulty, readTime, category, layer, space, q } = params;
   if (filter && filter !== "All" && filter !== "Latest")
     url.searchParams.set("filter", filter);
   if (sort && sort !== "Newest") url.searchParams.set("sort", sort);
@@ -14,6 +14,7 @@ export const fetchBlogs = async (page = 1, limit = 10, params = {}, { signal } =
   if (readTime) url.searchParams.set("readTime", readTime);
   if (category) url.searchParams.set("category", category);
   if (layer) url.searchParams.set("layer", layer);
+  if (space) url.searchParams.set("space", space);
   if (q) url.searchParams.set("q", q);
   const res = await apiFetch(url.toString(), { signal });
   if (!res.ok) throw new Error("Failed to fetch blogs");
