@@ -1,7 +1,7 @@
 # Vahoha — Vision
 
 > Living document. Business/product framing only — architecture detail and the business model live in `docs/engineering/ARCHITECTURE.md` and `docs/founder/business-model.md`.
-> Last updated: 2026-12-09. Short "Future" list added. Earlier (2026-11-21): AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
+> Last updated: 2026-12-12. "Unknown unknowns" problem added (devs ask ChatGPT but don't know what they're missing). Earlier (2026-12-09): short "Future" list added. Earlier (2026-11-21): AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
 > Earlier (2026-11-02): Added the roadmap UX fixes from a side-by-side review against roadmap.sh.
 > Earlier (2026-10-21): Synced with the code and `docs/PILOT_STATUS.md`: lessons and labs, the pilot-track question, product docs and founder docs added; the deleted build plan is no longer cited. Earlier (2026-10-11): Positioning sharpened by the competitor matrix (`docs/founder/competitor-matrix.md`): the difference is defended, reviewed evidence, not gating or an AI tutor. Traction, XP and Build Teams updated to match the code.
 > Earlier (2026-10-02): corrected against the code; exam-integrity and "no competitor" claims were overstated.
@@ -28,6 +28,8 @@ Two groups feel this acutely:
 
 - **Self-taught / early-career developers** trying to prove they're job-ready, with no objective signal to point to besides "I built some projects."
 - **Career switchers and bootcamp grads** who followed a curriculum but have no verified record of what they actually retained.
+
+**The ChatGPT gap (2026-12-12).** Most developers now learn by asking ChatGPT. It answers the question you ask, but you can only ask about what you already know is missing. Nobody tells you which gaps you have, which ones matter for the job, or what to learn next. You don't know what you don't know, and a chatbot won't find it for you. Vahoha does: the exams and the mentor map what you actually know and don't, show you the gaps you didn't know you had, and tell you what to learn next.
 
 Today they solve it by grinding LeetCode (tests algorithms, not the job), collecting free certificates from freeCodeCamp (no verification of understanding), or paying for a bootcamp (expensive, fixed pace, no personalized follow-up).
 
