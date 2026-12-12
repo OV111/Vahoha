@@ -10046,7 +10046,8 @@
                   "url": "https://python.useinstructor.com/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "llm-structured-outputs"
             }
           ]
         }
@@ -19878,7 +19879,8 @@
                   "url": "https://zod.dev/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "llm-structured-outputs"
             }
           ]
         },

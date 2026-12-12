@@ -151,7 +151,7 @@ export default {
           lang: "js",
           runnable: true,
           source: "const double = (n) => n * 2;\nconst apply = (fn, value) => fn(value);\nconsole.log(apply(double, 5));\nconsole.log([1, 2, 3].map(double));",
-          output: ["10", "[ 2, 4, 6 ]"],
+          output: ["10", "[2,4,6]"],
         },
         {
           id: "q-values",

@@ -35,7 +35,7 @@ export const useLayerTree = (layer, layerState) => {
             status: statusOf(statuses, slug),
             hasLab: Boolean(trackId && slug && hasLab(trackId, layer.id, slug)),
             // Shown only when known: authored on the lesson, or from a written topic.
-            minutes: child.minutes ?? (slug ? topicMeta(trackId, layer.id, slug)?.minutes : null) ?? null,
+            minutes: child.minutes ?? (slug ? topicMeta(layer, slug)?.minutes : null) ?? null,
           };
         });
         const list = lessons.map((l) => l.status);

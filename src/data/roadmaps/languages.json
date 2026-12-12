@@ -2322,7 +2322,8 @@
               "slug": "variables-scope-and-hoisting",
               "short": "Variables and hoisting",
               "title": "Variables, scope and hoisting",
-              "description": "const, let and var, block and function scope, the temporal dead zone, and why hoisting surprises beginners."
+              "description": "const, let and var, block and function scope, the temporal dead zone, and why hoisting surprises beginners.",
+              "topic": "js-variables-scope"
             }
           ]
         },
@@ -2338,7 +2339,8 @@
               "also": [
                 "bigint-and-symbol",
                 "typeof-and-its-quirks"
-              ]
+              ],
+              "topic": "js-data-types"
             }
           ]
         },
@@ -2355,7 +2357,8 @@
                 "vs-and-coercion-rules",
                 "truthy-and-falsy-values",
                 "equality-algorithms-object-is-and-samevaluezero"
-              ]
+              ],
+              "topic": "js-coercion-equality"
             }
           ]
         },
@@ -2367,7 +2370,8 @@
               "slug": "control-flow-loops-and-strict-mode",
               "short": "Control flow and strict mode",
               "title": "Control flow, loops and strict mode",
-              "description": "if, switch and the loop forms, break and continue, and the mistakes strict mode turns into errors."
+              "description": "if, switch and the loop forms, break and continue, and the mistakes strict mode turns into errors.",
+              "topic": "js-control-flow"
             }
           ]
         },
@@ -2383,7 +2387,8 @@
               "also": [
                 "v8-jit-compilation",
                 "parsing-and-ast"
-              ]
+              ],
+              "topic": "js-engine"
             }
           ]
         },
@@ -2401,7 +2406,8 @@
                 "eslint-prettier",
                 "chrome-devtools-console",
                 "dev-servers-and-watch-mode"
-              ]
+              ],
+              "topic": "js-runtimes"
             }
           ]
         }
@@ -2660,7 +2666,8 @@
               "description": "Hoisting for declarations, values and bindings for expressions, first-class functions, and the IIFE pattern.",
               "also": [
                 "iife-pattern"
-              ]
+              ],
+              "topic": "js-functions"
             }
           ]
         },
@@ -2675,7 +2682,8 @@
               "description": "How the call site picks this, why arrows capture their outer this, and call, apply and bind.",
               "also": [
                 "partial-application"
-              ]
+              ],
+              "topic": "js-this-binding"
             }
           ]
         },
@@ -2692,7 +2700,8 @@
                 "lexical-environment",
                 "variable-capture",
                 "memory-and-closures"
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -2709,7 +2718,8 @@
                 "call-stack-and-hoisting",
                 "devtools-scope-panel",
                 "console-trace-and-groups"
-              ]
+              ],
+              "topic": "js-engine"
             }
           ]
         }
@@ -2915,7 +2925,8 @@
               "also": [
                 "enumerable-writable-configurable",
                 "getters-and-setters"
-              ]
+              ],
+              "topic": "js-object-properties"
             }
           ]
         },
@@ -2930,7 +2941,8 @@
               "description": "The [[Prototype]] link, property lookup, shared methods, and the legacy __proto__ accessor.",
               "also": [
                 "prototype-linkage"
-              ]
+              ],
+              "topic": "js-prototypes"
             }
           ]
         },
@@ -2946,7 +2958,8 @@
               "also": [
                 "object-create-and-delegation",
                 "factory-functions-vs-classes"
-              ]
+              ],
+              "topic": "js-constructors"
             }
           ]
         },
@@ -2958,7 +2971,8 @@
               "slug": "es6-classes",
               "short": "ES6 classes",
               "title": "ES6 class syntax",
-              "description": "Classes as functions, prototype methods, extends and super, instance fields and the detached-method trap."
+              "description": "Classes as functions, prototype methods, extends and super, instance fields and the detached-method trap.",
+              "topic": "js-classes"
             }
           ]
         },
@@ -2970,7 +2984,8 @@
               "slug": "private-fields-and-statics",
               "short": "Private fields and statics",
               "title": "Private fields and static members",
-              "description": "# fields and methods, brand checks, static members, and what privacy does and does not protect."
+              "description": "# fields and methods, brand checks, static members, and what privacy does and does not protect.",
+              "topic": "js-private-statics"
             }
           ]
         },
@@ -2985,7 +3000,8 @@
               "description": "Object and class mixins with Object.assign, collisions and shared state, and choosing composition for has-a.",
               "also": [
                 "mixin-pattern"
-              ]
+              ],
+              "topic": "js-mixins"
             }
           ]
         },
@@ -3001,7 +3017,8 @@
               "also": [
                 "four-binding-rules",
                 "arrow-functions-and-this"
-              ]
+              ],
+              "topic": "js-this-binding"
             }
           ]
         }
@@ -3242,7 +3259,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Microtask queue",
@@ -3295,7 +3313,8 @@
                   "url": "https://www.digitalocean.com/community/tutorials/understanding-javascript-promises",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Promise chaining vs nesting",
@@ -3366,7 +3385,8 @@
                   "url": "https://javascript.info/promise-api",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promise-combinators"
             }
           ]
         },
@@ -3483,7 +3503,8 @@
                   "url": "https://github.com/wilsonpage/fastdom",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             }
           ]
         },
@@ -3520,7 +3541,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling#event_delegation",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-events"
             }
           ]
         }
@@ -3543,7 +3565,8 @@
                   "url": "https://www.digitalocean.com/community/tutorials/how-to-modify-the-dom",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "IntersectionObserver",
@@ -4010,7 +4033,8 @@
                   "url": "https://nodejs.org/api/modules.html#cycles",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         },
@@ -4482,7 +4506,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-array-methods"
             }
           ]
         },

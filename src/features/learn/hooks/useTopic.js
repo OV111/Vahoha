@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { topicLoader } from "@/features/learn/content/topics";
 
 /** `status` is "none" (no topic page for this lesson) | "loading" | "ready" | "error". */
-export default function useTopic(trackId, layerId, slug) {
-  const key = `${trackId}/${layerId}/${slug}`;
-  const load = topicLoader(trackId, layerId, slug);
+export default function useTopic(trackId, layer, slug) {
+  const key = `${trackId}/${layer?.id}/${slug}`;
+  const load = topicLoader(layer, slug);
   const [state, setState] = useState({ key: null, status: "loading", topic: null });
 
   useEffect(() => {

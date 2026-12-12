@@ -54,7 +54,7 @@ function CapstoneRow({ passedCount, layerCount }) {
 
 function NextUp({ track, layer, layerCount, passedCount }) {
   const statuses = useLayerStatuses(track.id, layer.id);
-  const written = (slug) => hasTopic(track.id, layer.id, slug);
+  const written = (slug) => hasTopic(layer, slug);
   const lesson = nextLesson(buildLessons(layer), statuses, written);
   const base = `/learn/${track.id}/${layer.id}`;
 
@@ -69,7 +69,7 @@ function NextUp({ track, layer, layerCount, passedCount }) {
         </Link>
       </div>
       {lesson ? (
-        <LessonCard base={base} lesson={lesson} track={track} layer={layer} started={Object.keys(statuses).length > 0} />
+        <LessonCard base={base} lesson={lesson} layer={layer} started={Object.keys(statuses).length > 0} />
       ) : (
         <ActionCard title={COPY.layerReadTitle} detail={COPY.layerReadBody} to={base} label={COPY.seeLayer} />
       )}
@@ -78,8 +78,8 @@ function NextUp({ track, layer, layerCount, passedCount }) {
   );
 }
 
-function LessonCard({ base, lesson, track, layer, started }) {
-  const meta = topicMeta(track.id, layer.id, lesson.slug);
+function LessonCard({ base, lesson, layer, started }) {
+  const meta = topicMeta(layer, lesson.slug);
   const answered = meta ? Object.keys(loadTopicWork(meta.topicId).answers).length : 0;
   const progress = answered > 0 ? `${answered} answered` : meta && `about ${meta.minutes} min`;
   // Without a written topic there is no mystery: the title leads and nothing repeats below it.

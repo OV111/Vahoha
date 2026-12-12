@@ -25,7 +25,7 @@ import connectDB from "../config/db.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROADMAP_DIR = join(__dirname, "../../src/data/roadmaps");
-const TRACKS_FILE = join(__dirname, "#shared/roadmapPaths.js");
+const TRACKS_FILE = join(__dirname, "../../shared/roadmapPaths.js");
 
 // ── Track metadata ────────────────────────────────────────────
 // roadmapPaths.js is an ES module of plain data, so we can import it directly

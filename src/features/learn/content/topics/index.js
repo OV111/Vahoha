@@ -1,3 +1,5 @@
+import { buildLessons } from "@/features/learn/lib/curriculum";
+
 // Every docs-style topic page. Each loads as its own chunk; the minutes and
 // mystery are repeated here so lists don't have to download it.
 const TOPICS = {
@@ -42,127 +44,84 @@ const TOPICS = {
   "react-rendering": { load: () => import("./react-rendering"), minutes: 30, mystery: "Only one number changed, but 50 components ran. Is that bad?" },
   "react-effects": { load: () => import("./react-effects"), minutes: 35, mystery: "The timer runs twice as fast after a while. Who started the second one?" },
   "react-fetching": { load: () => import("./react-fetching"), minutes: 30, mystery: "You switch quickly between two users and see the wrong one. Why?" },
+  "react-context": { load: () => import("./react-context"), minutes: 30, mystery: "The provider re-rendered, and every component that reads the context did too, though the data it read was the same. Why?" },
+  "react-reducer": { load: () => import("./react-reducer"), minutes: 30, mystery: "A checkout showed \"paid\" and \"loading\" at the same time. Three setters were supposed to keep four fields in step. How did they disagree?" },
+  "react-custom-hooks": { load: () => import("./react-custom-hooks"), minutes: 30, mystery: "Two components use the same custom hook, and one of them cleared the other's timer. They were supposed to be independent. Why one timer?" },
+  "react-code-splitting": { load: () => import("./react-code-splitting"), minutes: 30, mystery: "The bundle was split into six chunks. The first page still takes four seconds, and the network tab shows it downloading almost everything. Why?" },
+  "react-router": { load: () => import("./react-router"), minutes: 30, mystery: "Clicking a link works. Opening that same link in a new tab gives a 404 from the server. The route exists. Why does the server not know it?" },
+  "react-memoization": { load: () => import("./react-memoization"), minutes: 30, mystery: "The row was wrapped in memo, and its label prop never changed. Every keystroke still re-rendered all 200 rows. The prop did not change. What did?" },
+  "http-basics": { load: () => import("./http-basics"), minutes: 30, mystery: "The client sent a body. The server says it got nothing. Where did it go?" },
+  "http-methods": { load: () => import("./http-methods"), minutes: 30, mystery: "A user double-clicked \"Pay\" and was charged twice. What in the request let that happen?" },
+  "http-status-codes": { load: () => import("./http-status-codes"), minutes: 30, mystery: "Every error comes back as 200 with an error message inside. Why does monitoring say everything is fine?" },
+  "rest-design": { load: () => import("./rest-design"), minutes: 35, mystery: "/getUsers, /createUser, /deleteUserById... The API has 40 endpoints for 5 things. What went wrong?" },
+  "api-validation": { load: () => import("./api-validation"), minutes: 35, mystery: "A user made themselves an admin by adding one field to the signup request. How?" },
+  "api-errors": { load: () => import("./api-errors"), minutes: 35, mystery: "The API sent the database's error message to the user. What did that tell an attacker?" },
+  "db-schema-design": { load: () => import("./db-schema-design"), minutes: 35, mystery: "A customer changed their email, but half the app still shows the old one. How can one email be in two states?" },
+  "sql-joins": { load: () => import("./sql-joins"), minutes: 35, mystery: "The report said revenue was $90,000. The bank said $30,000. The query had one JOIN. What happened?" },
+  "db-indexes": { load: () => import("./db-indexes"), minutes: 35, mystery: "The same query took 2 ms in development and 9 seconds in production. Nothing in the code changed." },
+  "db-transactions": { load: () => import("./db-transactions"), minutes: 35, mystery: "Money left one account but never arrived in the other. The server crashed between two lines." },
+  "db-data-types": { load: () => import("./db-data-types"), minutes: 30, mystery: "A date stored as text sorted fine all January, then February's rows came back in the wrong order. The column had accepted every value." },
+  "db-query-execution": { load: () => import("./db-query-execution"), minutes: 35, mystery: "A query with a WHERE clause read the whole table, while a nearly identical one used an index. Nobody changed the SQL. The planner made the choice." },
+  "db-connections": { load: () => import("./db-connections"), minutes: 30, mystery: "During a traffic spike every request waited 30 seconds and then failed, while the database was healthy and almost idle." },
+  "db-sql-vs-nosql": { load: () => import("./db-sql-vs-nosql"), minutes: 35, mystery: "The team moved to a document database for flexibility. Six months later, every important page needed a join the database was not designed to do well." },
+  "sql-aggregates": { load: () => import("./sql-aggregates"), minutes: 35, mystery: "The leaderboard left out the best customer. The filter that should have removed unpaid rows removed their sales instead." },
+  "sql-nulls": { load: () => import("./sql-nulls"), minutes: 30, mystery: "An open-tickets report said zero. The filter was status <> 'closed', and half the tickets had no status at all. The rows were not closed. They were invisible." },
+  "sql-subqueries-ctes": { load: () => import("./sql-subqueries-ctes"), minutes: 35, mystery: "A report joined the same subquery three times. Each copy read the table again, and one page took a minute instead of a second. The SQL looked like it defined the subquery once." },
+  "sql-window-functions": { load: () => import("./sql-window-functions"), minutes: 35, mystery: "Every row of the running total showed the month's full total. The window was missing its ORDER BY, so each row saw the whole partition instead of the rows before it." },
+  "sql-set-operations": { load: () => import("./sql-set-operations"), minutes: 35, mystery: "Two queries returned the same order, and the combined report showed it twice. Both queries were right. UNION ALL kept both copies." },
+  "db-normalization": { load: () => import("./db-normalization"), minutes: 40, mystery: "One customer moved city, and the shipping report still sent half their orders to the old address. The same city was stored on every order." },
+  "db-keys-constraints": { load: () => import("./db-keys-constraints"), minutes: 35, mystery: "A customer was deleted, and four thousand orders were still pointing at them. The application joined the two tables and returned nothing for every order." },
+  "pg-jsonb": { load: () => import("./pg-jsonb"), minutes: 35, mystery: "A settings column stored JSON as text. Every page parsed the whole blob, and a query for one key read every row in the table." },
+  "pg-views": { load: () => import("./pg-views"), minutes: 35, mystery: "A dashboard got slower every month. The view it read was a saved query, so every page load recomputed a year of totals." },
+  "pg-functions-triggers": { load: () => import("./pg-functions-triggers"), minutes: 35, mystery: "A bulk update of two hundred thousand rows took forty minutes. The row trigger on the table ran two hundred thousand times, and the application never mentioned it." },
+  "pg-extensions": { load: () => import("./pg-extensions"), minutes: 35, mystery: "A product search used LIKE '%term%' and took three seconds. The team added an index and nothing changed, because the index was not the kind that answers a leading wildcard." },
+  "pg-fulltext-search": { load: () => import("./pg-fulltext-search"), minutes: 35, mystery: "A search for 'running shoes' returned nothing, though the catalogue had hundreds of them. The column said 'run', and a substring match did not know the two words were the same." },
+  "pg-vacuum": { load: () => import("./pg-vacuum"), minutes: 35, mystery: "A table held twenty thousand orders and used forty gigabytes. Every row had been updated a dozen times, and none of the old versions had ever been removed." },
+  "mysql-innodb": { load: () => import("./mysql-innodb"), minutes: 35, mystery: "A server with sixty-four gigabytes of RAM served every read from disk. The buffer pool was still at its default size, and nobody had changed it." },
+  "mysql-vs-postgres": { load: () => import("./mysql-vs-postgres"), minutes: 35, mystery: "A migration test passed on one engine and failed on the other. An ORDER BY returned tied rows in a different order, and a column that accepted an empty string was rejected." },
+  "mysql-transactions": { load: () => import("./mysql-transactions"), minutes: 35, mystery: "A transaction counted the same rows twice and got two different numbers. It ran at READ COMMITTED, so each statement looked at a fresh snapshot." },
+  "mysql-config": { load: () => import("./mysql-config"), minutes: 35, mystery: "A restart wiped every tuning change. The settings had been applied with SET GLOBAL, which changes the running server and nothing on disk." },
+  "mysql-performance": { load: () => import("./mysql-performance"), minutes: 35, mystery: "The slow query log showed nothing over one second, yet the page took nine seconds to load. The worst query ran two million times at forty milliseconds each." },
+  "db-n-plus-one": { load: () => import("./db-n-plus-one"), minutes: 30, mystery: "The page shows 50 posts and makes 51 database queries. Each query is fast. Why is the page slow?" },
+  "sql-injection": { load: () => import("./sql-injection"), minutes: 30, mystery: "Someone logged in as the admin by typing a quote and two dashes into the email field. How?" },
+  "document-modeling": { load: () => import("./document-modeling"), minutes: 35, mystery: "Every blog post stored its comments inside it. One popular post suddenly stopped saving new comments. Why?" },
+  "db-migrations": { load: () => import("./db-migrations"), minutes: 30, mystery: "A deploy renamed one column. For four minutes, every request failed, though the migration took one second. Why?" },
+  "password-hashing": { load: () => import("./password-hashing"), minutes: 30, mystery: "A site's database leaked. Its passwords were hashed, yet half of them were readable by the next morning. How?" },
+  "jwt": { load: () => import("./jwt"), minutes: 30, mystery: "A user opened their token in a JWT viewer, changed \"role\": \"user\" to \"admin\", and the API let them in. What did the server do wrong?" },
+  "auth-sessions": { load: () => import("./auth-sessions"), minutes: 35, mystery: "One injected script on a product page, and 2,000 users' accounts were taken over in an hour. The passwords were never leaked. How?" },
+  "cookies-csrf": { load: () => import("./cookies-csrf"), minutes: 30, mystery: "A user opened a funny cat page. A minute later, their bank account had sent $500 to a stranger. They never clicked anything on the bank's site. How?" },
+  "cors": { load: () => import("./cors"), minutes: 30, mystery: "The API works in Postman and with curl. From the React app on localhost:5173, the same request fails with a red CORS error. Is the API broken?" },
+  "authorization": { load: () => import("./authorization"), minutes: 30, mystery: "A user changed /api/invoices/1041 to /api/invoices/1040 in the browser and downloaded a stranger's invoice. They were logged in. What was missing?" },
+  "rate-limiting": { load: () => import("./rate-limiting"), minutes: 30, mystery: "The login route allowed 5 tries per minute per IP. An attacker still tried 200,000 passwords on one account in a day. How?" },
+  "xss": { load: () => import("./xss"), minutes: 30, mystery: "A user wrote a profile bio. Everyone who opened their profile afterwards started following them and sharing their posts. Nobody clicked anything. How?" },
+  "llm-structured-outputs": { load: () => import("./llm-structured-outputs"), minutes: 20, mystery: "The ticket router worked for a month. One morning it crashed on every ticket. Nobody had changed the code, the prompt or the model." },
 };
 
-// Which topic each lesson of a layer opens: "<trackId>/<layerId>" -> slug -> topicId.
-// Tracks share topics, so a topic is written once.
-const LESSON_TOPICS = {
-  "mern/mern-1": {
-    "semantic-html-and-the-accessibility-tree": "web-semantic-html",
-    "the-box-model-content-padding-border-and-margin": "web-box-model",
-    "when-to-use-flexbox-versus-css-grid": "web-flex-grid",
-    "mobile-first-breakpoints-with-min-width-media-queries": "web-responsive",
-    "javascript-variables-types-and-functions": "js-basics",
-    "selecting-elements-and-modifying-the-dom-at-runtime": "web-dom",
-    "event-bubbling-delegation-and-removeeventlistener": "web-events",
-    "browser-devtools-inspecting-layout-styles-and-the-network-ta": "web-devtools",
-    "the-critical-rendering-path-and-render-blocking-resources": "web-rendering",
-  },
-  "mern/mern-2": {
-    "destructuring-spread-and-rest-in-function-signatures": "js-destructuring",
-    "array-methods-map-filter-reduce-and-their-composition": "js-array-methods",
-    "call-stack-task-queue-and-microtask-queue-ordering": "js-event-loop",
-    "how-closures-capture-free-variables-in-the-scope-chain": "js-closures",
-    "promise-chaining-versus-async-await-for-sequential-calls": "js-promises",
-    "promise-all-promise-allsettled-and-race-conditions": "js-promise-combinators",
-    "fetch-response-ok-and-typed-error-handling": "js-fetch",
-    "es-modules-import-export-and-the-difference-from-commonjs": "js-modules",
-  },
-  "mern/mern-3": {
-    "jsx-compiles-to-react-createelement-calls": "react-jsx",
-    "unidirectional-data-flow-props-down-events-up": "react-props",
-    "why-state-updates-are-asynchronous-and-batched": "react-state",
-    "lifting-state-to-the-closest-common-parent": "react-lifting-state",
-    "rendering-lists-with-key-props-and-conditional-rendering": "react-lists",
-    "synthetic-events-and-event-pooling-in-react": "react-events",
-    "controlled-inputs-value-prop-onchange-handler": "react-forms",
-    "how-react-diffs-the-virtual-dom-and-batches-dom-updates": "react-rendering",
-    "useeffect-dependency-array-and-cleanup-functions": "react-effects",
-    "fetching-data-in-components": "react-fetching",
-  },
-  "pern/pern-1": {
-    "semantic-html-elements-and-the-accessibility-tree": "web-semantic-html",
-    "box-sizing-border-box-and-why-it-simplifies-layout-math": "web-box-model",
-    "css-grid-for-two-dimensional-page-layouts": "web-flex-grid",
-    "responsive-design-with-media-queries-and-relative-units": "web-responsive",
-    "javascript-variables-types-and-functions": "js-basics",
-    "queryselector-textcontent-and-classlist-for-dom-updates": "web-dom",
-    "events-bubbling-and-delegation": "web-events",
-    "inspecting-and-live-editing-styles-in-the-styles-panel": "web-devtools",
-    "the-critical-rendering-path-and-render-blocking-resources": "web-rendering",
-  },
-  "fullstack-engineer/fullstack-engineer-1": {
-    "semantic-html-and-the-accessibility-tree": "web-semantic-html",
-    "the-box-model-and-box-sizing-border-box": "web-box-model",
-    "flexbox-for-one-dimensional-layouts-grid-for-two-dimensional": "web-flex-grid",
-    "mobile-first-media-queries-with-min-width-breakpoints": "web-responsive",
-    "javascript-variables-types-and-functions": "js-basics",
-    "dom-manipulation-queryselector-classlist-and-events": "web-dom",
-    "events-bubbling-and-delegation": "web-events",
-    "network-tab-inspecting-requests-responses-and-status-codes": "web-devtools",
-    "dom-cssom-and-the-critical-rendering-path": "web-rendering",
-    "promises-and-async-await": "js-promises",
-    "fetch-with-async-await-and-proper-error-handling": "js-fetch",
-  },
-  "astro-dev/astro-dev-1": {
-    "semantic-html-elements": "web-semantic-html",
-    "css-box-model": "web-box-model",
-    "flexbox-and-grid": "web-flex-grid",
-    "mobile-first-media-queries": "web-responsive",
-    "javascript-variables-types-and-functions": "js-basics",
-    "es-modules-import-and-export": "js-modules",
-    "browser-devtools": "web-devtools",
-    "how-the-browser-draws-a-page": "web-rendering",
-  },
-  "javascript/javascript-1": {
-    "variables-scope-and-hoisting": "js-variables-scope",
-    "primitive-types-and-typeof": "js-data-types",
-    "type-coercion-and-equality": "js-coercion-equality",
-    "control-flow-loops-and-strict-mode": "js-control-flow",
-    "how-the-js-engine-runs-code": "js-engine",
-    "browser-node-and-tooling": "js-runtimes",
-  },
-  "javascript/javascript-2": {
-    "function-declarations-expressions-and-iife": "js-functions",
-    "this-arrows-and-call-apply-bind": "js-this-binding",
-    "closures-and-the-scope-chain": "js-closures",
-    "execution-context-and-call-stack": "js-engine",
-  },
-  "javascript/javascript-3": {
-    "object-properties-and-descriptors": "js-object-properties",
-    "prototypes-and-delegation": "js-prototypes",
-    "constructors-factories-and-classes": "js-constructors",
-    "es6-classes": "js-classes",
-    "private-fields-and-statics": "js-private-statics",
-    "mixins-and-composition": "js-mixins",
-    "this-binding-rules": "js-this-binding",
-  },
-  "pern/pern-3": {
-    "jsx-compiles-to-react-createelement-implications-for-jsx-rul": "react-jsx",
-    "unidirectional-data-flow-and-why-it-simplifies-debugging": "react-props",
-    "why-state-updates-are-asynchronous-and-stale-closures-occur": "react-state",
-    "lifting-state-up-to-the-nearest-common-ancestor": "react-lifting-state",
-    "rendering-lists-with-key-props-derived-from-stable-ids": "react-lists",
-    "events-in-react": "react-events",
-    "controlled-forms": "react-forms",
-    "how-react-diffs-the-virtual-dom-to-minimize-real-dom-changes": "react-rendering",
-    "useeffect-dependencies-and-the-cleanup-pattern": "react-effects",
-    "data-fetching-in-useeffect-loading-data-and-error-states": "react-fetching",
-  },
+// Which topic a lesson opens is authored on the lesson in the roadmap JSON
+// (`topic` on a map child or on a steps entry), so tracks share a topic by naming
+// the same id. scripts/checkTopics.js fails the build on an unknown id.
+const topicIds = new WeakMap();
+
+const topicIdOf = (layer, slug) => {
+  if (!layer) return undefined;
+  let ids = topicIds.get(layer);
+  if (!ids) {
+    ids = new Map(buildLessons(layer).filter((l) => l.topic).map((l) => [l.slug, l.topic]));
+    topicIds.set(layer, ids);
+  }
+  return ids.get(slug);
 };
 
-const topicIdOf = (trackId, layerId, slug) => LESSON_TOPICS[`${trackId}/${layerId}`]?.[slug];
-
-const topicOf = (trackId, layerId, slug) => TOPICS[topicIdOf(trackId, layerId, slug)];
+const topicOf = (layer, slug) => TOPICS[topicIdOf(layer, slug)];
 
 /** Whether the lesson has a written topic page. */
-export const hasTopic = (trackId, layerId, slug) => Boolean(topicOf(trackId, layerId, slug));
+export const hasTopic = (layer, slug) => Boolean(topicOf(layer, slug));
 
-export const topicLoader = (trackId, layerId, slug) => topicOf(trackId, layerId, slug)?.load ?? null;
+export const topicLoader = (layer, slug) => topicOf(layer, slug)?.load ?? null;
 
 /** `{ topicId, minutes, mystery }` without downloading the topic, or null when it isn't written. */
-export const topicMeta = (trackId, layerId, slug) => {
-  const topic = topicOf(trackId, layerId, slug);
+export const topicMeta = (layer, slug) => {
+  const topic = topicOf(layer, slug);
   if (!topic) return null;
-  return { topicId: topicIdOf(trackId, layerId, slug), minutes: topic.minutes, mystery: topic.mystery };
+  return { topicId: topicIdOf(layer, slug), minutes: topic.minutes, mystery: topic.mystery };
 };

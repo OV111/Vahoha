@@ -10,7 +10,7 @@
     "node": ">=22.12.0 <25"
   },
   "scripts": {
-    "assets": "node scripts/splitRoadmaps.js && node scripts/buildLessonReact.js",
+    "assets": "node scripts/checkTopics.js && node scripts/splitRoadmaps.js && node scripts/buildLessonReact.js",
     "predev": "npm run assets",
     "dev": "vite",
     "start": "node --no-node-snapshot --import ./backend/instrument.js backend/server.js",

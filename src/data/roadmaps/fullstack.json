@@ -55,7 +55,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-basics"
             },
             {
               "title": "DevTools Network panel",
@@ -71,7 +72,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-devtools"
             }
           ]
         },
@@ -131,7 +133,8 @@
                   "url": "https://web.dev/learn/html/semantic-html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             },
             {
               "title": "Headings and document outline",
@@ -281,7 +284,8 @@
                   "url": "https://web.dev/learn/css/box-model",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-box-model"
             },
             {
               "title": "Margin collapse",
@@ -623,7 +627,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-closures"
             },
             {
               "title": "Immutable updates",
@@ -660,7 +665,8 @@
                   "url": "https://javascript.info/array-methods",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-array-methods"
             },
             {
               "title": "JSON and structured data",
@@ -699,7 +705,8 @@
                   "url": "https://javascript.info/event-loop",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Promises and async/await",
@@ -715,7 +722,8 @@
                   "url": "https://javascript.info/promise-basics",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             }
           ]
         },
@@ -736,7 +744,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             },
             {
               "title": "ES modules",
@@ -752,7 +761,8 @@
                   "url": "https://javascript.info/modules-intro",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         }
@@ -813,7 +823,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "Reflow and repaint cost",
@@ -829,7 +840,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             }
           ]
         },
@@ -850,7 +862,8 @@
                   "url": "https://javascript.info/event-delegation",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-events"
             },
             {
               "title": "Passive listeners and custom events",
@@ -1191,7 +1204,8 @@
                   "url": "https://react.dev/learn/passing-props-to-a-component",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-jsx"
             },
             {
               "title": "Composition and children",
@@ -1207,7 +1221,8 @@
                   "url": "https://react.dev/learn/passing-props-to-a-component",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             }
           ]
         },
@@ -1228,7 +1243,8 @@
                   "url": "https://react.dev/learn/conditional-rendering",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lists"
             },
             {
               "title": "Render is a pure calculation",
@@ -1244,7 +1260,8 @@
                   "url": "https://react.dev/learn",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             }
           ]
         }
@@ -1267,7 +1284,8 @@
                   "url": "https://react.dev/learn/state-as-a-snapshot",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-state"
             },
             {
               "title": "Updating objects and arrays",
@@ -1304,7 +1322,8 @@
                   "url": "https://react.dev/learn/choosing-the-state-structure",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lifting-state"
             },
             {
               "title": "Thinking in React",
@@ -1381,7 +1400,8 @@
                   "url": "https://react.dev/reference/react/useEffect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             },
             {
               "title": "You might not need an effect",
@@ -1510,7 +1530,8 @@
                   "url": "https://react.dev/learn/choosing-the-state-structure",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-fetching"
             }
           ]
         }
@@ -2727,7 +2748,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             }
           ]
         },
@@ -2748,7 +2770,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "xss"
             },
             {
               "title": "CORS",
@@ -2764,7 +2787,8 @@
                   "url": "https://web.dev/articles/cross-origin-resource-sharing",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         }
@@ -2890,7 +2914,8 @@
               "slug": "javascript-variables-types-and-functions",
               "short": "Variables, types, functions",
               "title": "JavaScript variables, types, and functions",
-              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back."
+              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back.",
+              "topic": "js-basics"
             },
             {
               "slug": "selecting-elements-and-modifying-the-dom-at-runtime",
@@ -2973,7 +2998,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Critical_rendering_path",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             },
             {
               "title": "Semantic HTML and the accessibility tree",
@@ -2984,7 +3010,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             }
           ]
         },
@@ -3000,7 +3027,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-box-model"
             },
             {
               "title": "When to use flexbox versus CSS grid",
@@ -3011,7 +3039,8 @@
                   "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             }
           ]
         }
@@ -3029,7 +3058,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-responsive"
             },
             {
               "title": "Browser DevTools: inspecting layout, styles, and the network tab",
@@ -3040,7 +3070,8 @@
                   "url": "https://developer.chrome.com/docs/devtools/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-devtools"
             }
           ]
         },
@@ -3056,7 +3087,8 @@
                   "url": "https://javascript.info/document",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "Event bubbling, delegation, and removeEventListener",
@@ -3067,7 +3099,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-events"
             }
           ]
         }
@@ -3187,7 +3220,8 @@
                   "url": "https://javascript.info/event-loop",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "How closures capture free variables in the scope chain",
@@ -3198,7 +3232,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -3214,7 +3249,8 @@
                   "url": "https://javascript.info/async-await",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Promise.all, Promise.allSettled, and race conditions",
@@ -3225,7 +3261,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promise-combinators"
             }
           ]
         }
@@ -3243,7 +3280,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-destructuring"
             },
             {
               "title": "Array methods: map, filter, reduce, and their composition",
@@ -3254,7 +3292,8 @@
                   "url": "https://javascript.info/array-methods",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-array-methods"
             }
           ]
         },
@@ -3270,7 +3309,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             },
             {
               "title": "ES modules: import/export and the difference from CommonJS",
@@ -3281,7 +3321,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         }
@@ -3319,7 +3360,8 @@
               "slug": "lifting-state-to-the-closest-common-parent",
               "short": "Lifting state",
               "title": "Lifting state to the closest common parent",
-              "description": "Data that two components need belongs in their closest common parent, so there is one truth."
+              "description": "Data that two components need belongs in their closest common parent, so there is one truth.",
+              "topic": "react-lifting-state"
             }
           ]
         },
@@ -3357,7 +3399,8 @@
               "slug": "fetching-data-in-components",
               "short": "Fetching data",
               "title": "Fetching data in components",
-              "description": "Load data in an effect with a cleanup, and show loading, error, empty and success."
+              "description": "Load data in an effect with a cleanup, and show loading, error, empty and success.",
+              "topic": "react-fetching"
             }
           ]
         }
@@ -3414,7 +3457,8 @@
                   "url": "https://react.dev/learn/render-and-commit",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             },
             {
               "title": "Unidirectional data flow: props down, events up",
@@ -3425,7 +3469,8 @@
                   "url": "https://react.dev/learn/thinking-in-react",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             }
           ]
         },
@@ -3441,7 +3486,8 @@
                   "url": "https://react.dev/reference/react/useState",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-state"
             },
             {
               "title": "useEffect dependency array and cleanup functions",
@@ -3452,7 +3498,8 @@
                   "url": "https://react.dev/reference/react/useEffect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             }
           ]
         }
@@ -3470,7 +3517,8 @@
                   "url": "https://react.dev/learn/writing-markup-with-jsx",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-jsx"
             },
             {
               "title": "Rendering lists with key props and conditional rendering",
@@ -3481,7 +3529,8 @@
                   "url": "https://react.dev/learn/rendering-lists",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lists"
             }
           ]
         },
@@ -3497,7 +3546,8 @@
                   "url": "https://react.dev/learn/reacting-to-input-with-state",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-forms"
             },
             {
               "title": "Synthetic events and event pooling in React",
@@ -3508,7 +3558,8 @@
                   "url": "https://react.dev/learn/responding-to-events",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-events"
             }
           ]
         }
@@ -3564,7 +3615,8 @@
                   "url": "https://react.dev/reference/react/useContext",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-context"
             },
             {
               "title": "useReducer for state with multiple related sub-values",
@@ -3575,7 +3627,8 @@
                   "url": "https://react.dev/reference/react/useReducer",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-reducer"
             }
           ]
         },
@@ -3591,7 +3644,8 @@
                   "url": "https://reactrouter.com/en/main/start/tutorial",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-router"
             },
             {
               "title": "useMemo and useCallback: when memoization helps and when it hurts",
@@ -3602,7 +3656,8 @@
                   "url": "https://react.dev/reference/react/useMemo",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-memoization"
             }
           ]
         }
@@ -3620,7 +3675,8 @@
                   "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-custom-hooks"
             },
             {
               "title": "Code splitting with React.lazy and Suspense",
@@ -3631,7 +3687,8 @@
                   "url": "https://react.dev/reference/react/lazy",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-code-splitting"
             }
           ]
         },
@@ -3647,7 +3704,8 @@
                   "url": "https://reactrouter.com/en/main/hooks/use-navigate",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-router"
             },
             {
               "title": "Protected routes using wrapper components and redirect",
@@ -3658,7 +3716,8 @@
                   "url": "https://reactrouter.com/en/main/start/examples",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-router"
             }
           ]
         }
@@ -3758,7 +3817,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             }
           ]
         }
@@ -3803,7 +3863,8 @@
                   "url": "https://express-validator.github.io/docs/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             },
             {
               "title": "Centralized error middleware with four-argument signature",
@@ -3814,7 +3875,8 @@
                   "url": "https://expressjs.com/en/guide/error-handling.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         }
@@ -3870,7 +3932,8 @@
                   "url": "https://www.mongodb.com/docs/manual/data-modeling/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "document-modeling"
             },
             {
               "title": "MongoDB BSON types and the ObjectId structure",
@@ -3964,7 +4027,8 @@
                   "url": "https://www.mongodb.com/docs/manual/indexes/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         }
@@ -4021,7 +4085,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "JWT structure: header, payload, and signature verification",
@@ -4032,7 +4097,8 @@
                   "url": "https://jwt.io/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             }
           ]
         },
@@ -4048,7 +4114,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "CSRF attacks and SameSite cookie attribute as defense",
@@ -4059,7 +4126,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             }
           ]
         }
@@ -4104,7 +4172,8 @@
                   "url": "https://www.npmjs.com/package/cors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "OWASP Top 10 essentials: injection, broken auth, and IDOR",
@@ -4254,7 +4323,8 @@
                   "url": "https://auth0.com/docs/secure/security-guidance/data-security/token-storage",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         }
@@ -4588,7 +4658,8 @@
               "slug": "javascript-variables-types-and-functions",
               "short": "Variables, types, functions",
               "title": "JavaScript variables, types, and functions",
-              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back."
+              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back.",
+              "topic": "js-basics"
             },
             {
               "slug": "queryselector-textcontent-and-classlist-for-dom-updates",
@@ -4598,7 +4669,8 @@
               "slug": "events-bubbling-and-delegation",
               "short": "Events",
               "title": "Events, bubbling, and delegation",
-              "description": "Events tell your code what happened and travel up from the element through its parents."
+              "description": "Events tell your code what happened and travel up from the element through its parents.",
+              "topic": "web-events"
             }
           ]
         },
@@ -4666,7 +4738,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Critical_rendering_path",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             },
             {
               "title": "Semantic HTML elements and the accessibility tree",
@@ -4677,7 +4750,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics#semantics_in_html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             }
           ]
         },
@@ -4693,7 +4767,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-box-model"
             },
             {
               "title": "CSS Grid for two-dimensional page layouts",
@@ -4704,7 +4779,8 @@
                   "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             }
           ]
         }
@@ -4722,7 +4798,8 @@
                   "url": "https://javascript.info/document",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "Responsive design with media queries and relative units",
@@ -4733,7 +4810,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-responsive"
             }
           ]
         },
@@ -4749,7 +4827,8 @@
                   "url": "https://developer.chrome.com/docs/devtools/css/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-devtools"
             },
             {
               "title": "Network tab: reading request/response headers and timing",
@@ -4843,7 +4922,8 @@
                   "url": "https://javascript.info/async-await",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             }
           ]
         }
@@ -4951,13 +5031,15 @@
               "slug": "events-in-react",
               "short": "Events in React",
               "title": "Events in React",
-              "description": "React passes your handlers a synthetic event and listens at the root of the app."
+              "description": "React passes your handlers a synthetic event and listens at the root of the app.",
+              "topic": "react-events"
             },
             {
               "slug": "controlled-forms",
               "short": "Controlled forms",
               "title": "Controlled forms",
-              "description": "value comes from state and onChange updates it, so the state is the truth."
+              "description": "value comes from state and onChange updates it, so the state is the truth.",
+              "topic": "react-forms"
             }
           ]
         },
@@ -5026,7 +5108,8 @@
                   "url": "https://react.dev/learn/render-and-commit",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             },
             {
               "title": "Unidirectional data flow and why it simplifies debugging",
@@ -5037,7 +5120,8 @@
                   "url": "https://react.dev/learn/thinking-in-react",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             }
           ]
         },
@@ -5053,7 +5137,8 @@
                   "url": "https://react.dev/reference/react/useState",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-state"
             },
             {
               "title": "useEffect dependencies and the cleanup pattern",
@@ -5064,7 +5149,8 @@
                   "url": "https://react.dev/learn/synchronizing-with-effects",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             }
           ]
         }
@@ -5082,7 +5168,8 @@
                   "url": "https://react.dev/learn/writing-markup-with-jsx",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-jsx"
             },
             {
               "title": "Lifting state up to the nearest common ancestor",
@@ -5093,7 +5180,8 @@
                   "url": "https://react.dev/learn/sharing-state-between-components",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lifting-state"
             }
           ]
         },
@@ -5109,7 +5197,8 @@
                   "url": "https://react.dev/learn/you-might-not-need-an-effect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-fetching"
             },
             {
               "title": "Rendering lists with key props derived from stable IDs",
@@ -5120,7 +5209,8 @@
                   "url": "https://react.dev/learn/rendering-lists",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lists"
             }
           ]
         }
@@ -5353,7 +5443,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "HTTP status codes: 2xx success, 4xx client error, 5xx server error",
@@ -5364,7 +5455,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-status-codes"
             }
           ]
         }
@@ -5409,7 +5501,8 @@
                   "url": "https://express-validator.github.io/docs/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             },
             {
               "title": "Four-argument error middleware registered last in app.use()",
@@ -5420,7 +5513,8 @@
                   "url": "https://expressjs.com/en/guide/error-handling.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         }
@@ -5476,7 +5570,8 @@
                   "url": "https://www.postgresqltutorial.com/postgresql-tutorial/database-normalization/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-schema-design"
             },
             {
               "title": "Primary keys, foreign keys, and referential integrity",
@@ -5503,7 +5598,8 @@
                   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "sql-joins"
             },
             {
               "title": "GROUP BY with aggregate functions: COUNT, SUM, AVG",
@@ -5626,7 +5722,8 @@
                   "url": "https://www.postgresql.org/docs/current/indexes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "EXPLAIN ANALYZE: reading cost estimates and actual timings",
@@ -5653,7 +5750,8 @@
                   "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             },
             {
               "title": "JSONB columns for flexible semi-structured data",
@@ -5803,7 +5901,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "sql-injection"
             }
           ]
         }
@@ -5915,7 +6014,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "JWT structure: header.payload.signature and what to put in each",
@@ -5926,7 +6026,8 @@
                   "url": "https://jwt.io/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             }
           ]
         },
@@ -5942,7 +6043,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Zod schema validation: parsing untrusted input at the boundary",
@@ -5953,7 +6055,8 @@
                   "url": "https://zod.dev/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             }
           ]
         }
@@ -5998,7 +6101,8 @@
                   "url": "https://helmetjs.github.io/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "xss"
             },
             {
               "title": "express-rate-limit to prevent brute-force on auth endpoints",
@@ -6009,7 +6113,8 @@
                   "url": "https://www.npmjs.com/package/express-rate-limit",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -6159,7 +6264,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-migrate/workflows/deploying-database-changes-with-prisma-migrate",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         }
@@ -6367,7 +6473,8 @@
                   "url": "https://react.dev/learn/render-and-commit",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             },
             {
               "title": "Hooks rules: why they can't be called conditionally",
@@ -6434,7 +6541,8 @@
                   "url": "https://react.dev/learn/reacting-to-input-with-state",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-forms"
             }
           ]
         },
@@ -6450,7 +6558,8 @@
                   "url": "https://react.dev/learn/rendering-lists",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lists"
             },
             {
               "title": "Component composition with children and render props",
@@ -6461,7 +6570,8 @@
                   "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             }
           ]
         }
@@ -6994,7 +7104,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             },
             {
               "title": "N+1 query problem and how to fix it with Prisma's include",
@@ -7005,7 +7116,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-client/queries/select-fields",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             }
           ]
         }
@@ -7034,7 +7146,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-client/queries/transactions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         },
@@ -7128,7 +7241,8 @@
                   "url": "https://next-auth.js.org/configuration/options#session",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -7155,7 +7269,8 @@
                   "url": "https://next-auth.js.org/getting-started/typescript",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         }
@@ -7678,7 +7793,8 @@
               "slug": "javascript-variables-types-and-functions",
               "short": "Variables, types, functions",
               "title": "JavaScript variables, types, and functions",
-              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back."
+              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back.",
+              "topic": "js-basics"
             },
             {
               "slug": "dom-manipulation-queryselector-classlist-and-events",
@@ -7688,7 +7804,8 @@
               "slug": "events-bubbling-and-delegation",
               "short": "Events",
               "title": "Events, bubbling, and delegation",
-              "description": "Events tell your code what happened and travel up from the element through its parents."
+              "description": "Events tell your code what happened and travel up from the element through its parents.",
+              "topic": "web-events"
             }
           ]
         },
@@ -7714,7 +7831,8 @@
               "slug": "promises-and-async-await",
               "short": "Promises and async/await",
               "title": "Promises and async/await",
-              "description": "A promise stands for a value that isn't there yet; async/await lets you write it as ordinary code."
+              "description": "A promise stands for a value that isn't there yet; async/await lets you write it as ordinary code.",
+              "topic": "js-promises"
             },
             {
               "slug": "fetch-with-async-await-and-proper-error-handling",
@@ -7769,7 +7887,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Critical_rendering_path",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             },
             {
               "title": "Semantic HTML and the accessibility tree",
@@ -7780,7 +7899,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             }
           ]
         },
@@ -7796,7 +7916,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-box-model"
             },
             {
               "title": "Flexbox for one-dimensional layouts, Grid for two-dimensional",
@@ -7807,7 +7928,8 @@
                   "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             }
           ]
         }
@@ -7825,7 +7947,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-responsive"
             },
             {
               "title": "DOM manipulation: querySelector, classList, and events",
@@ -7836,7 +7959,8 @@
                   "url": "https://javascript.info/document",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             }
           ]
         },
@@ -7852,7 +7976,8 @@
                   "url": "https://developer.chrome.com/docs/devtools/network/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-devtools"
             },
             {
               "title": "fetch() with async/await and proper error handling",
@@ -7863,7 +7988,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             }
           ]
         }
@@ -7919,7 +8045,8 @@
                   "url": "https://react.dev/learn/render-and-commit",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             },
             {
               "title": "Unidirectional data flow: props down, callbacks up",
@@ -7930,7 +8057,8 @@
                   "url": "https://react.dev/learn/thinking-in-react",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             }
           ]
         },
@@ -7946,7 +8074,8 @@
                   "url": "https://react.dev/reference/react/useState",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-state"
             },
             {
               "title": "useEffect cleanup prevents memory leaks from subscriptions and timers",
@@ -7957,7 +8086,8 @@
                   "url": "https://react.dev/reference/react/useEffect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             }
           ]
         }
@@ -8002,7 +8132,8 @@
                   "url": "https://react.dev/learn/you-might-not-need-an-effect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-fetching"
             },
             {
               "title": "Lifting state to the nearest common ancestor",
@@ -8013,7 +8144,8 @@
                   "url": "https://react.dev/learn/sharing-state-between-components",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-lifting-state"
             }
           ]
         }
@@ -8096,7 +8228,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-methods"
             },
             {
               "title": "HTTP status codes: choosing the right code for each response",
@@ -8107,7 +8240,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-status-codes"
             }
           ]
         }
@@ -8136,7 +8270,8 @@
                   "url": "https://expressjs.com/en/guide/error-handling.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         },
@@ -8219,7 +8354,8 @@
                   "url": "https://www.postgresqltutorial.com/postgresql-tutorial/database-normalization/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-schema-design"
             },
             {
               "title": "Primary keys, foreign keys, and referential integrity constraints",
@@ -8246,7 +8382,8 @@
                   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "sql-joins"
             },
             {
               "title": "GROUP BY with aggregate functions and the HAVING clause",
@@ -8302,7 +8439,8 @@
                   "url": "https://www.postgresql.org/docs/current/indexes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "UNIQUE and CHECK constraints for data integrity at the database level",
@@ -8407,7 +8545,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             }
           ]
         }
@@ -8436,7 +8575,8 @@
                   "url": "https://www.npmjs.com/package/cors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         },
@@ -8452,7 +8592,8 @@
                   "url": "https://react.dev/learn/choosing-the-state-structure",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             },
             {
               "title": "Error boundaries for catching render errors in React subtrees",
@@ -8519,7 +8660,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "JWT-based auth: stateless tokens with HMAC signatures",
@@ -8530,7 +8672,8 @@
                   "url": "https://jwt.io/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             }
           ]
         },
@@ -8546,7 +8689,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "HTTP-only cookies prevent XSS from stealing auth tokens",
@@ -8602,7 +8746,8 @@
                   "url": "https://expressjs.com/en/guide/using-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "ProtectedRoute wrapper in React Router v6",
@@ -8680,7 +8825,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             }
           ]
         },
@@ -8707,7 +8853,8 @@
                   "url": "https://www.postgresql.org/docs/current/sql-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         }
@@ -8736,7 +8883,8 @@
                   "url": "https://helmetjs.github.io/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         },
@@ -9260,7 +9408,8 @@
                   "url": "https://javascript.info/event-loop",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Closures and lexical scoping in JavaScript",
@@ -9271,7 +9420,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -9287,7 +9437,8 @@
                   "url": "https://javascript.info/promise-basics",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "async/await: syntactic sugar over Promises with try/catch",
@@ -9316,7 +9467,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-destructuring"
             },
             {
               "title": "ES modules: import/export and their differences from CommonJS",
@@ -9327,7 +9479,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         },
@@ -9343,7 +9496,8 @@
                   "url": "https://javascript.info/dom-nodes",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "Flexbox and responsive layout with media queries",
@@ -9354,7 +9508,8 @@
                   "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             }
           ]
         }
@@ -9887,7 +10042,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "CORS configuration for Angular consuming an Express API",
@@ -9898,7 +10054,8 @@
                   "url": "https://www.npmjs.com/package/cors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         }
@@ -9943,7 +10100,8 @@
                   "url": "https://express-validator.github.io/docs/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             },
             {
               "title": "Centralized error middleware and async error wrappers",
@@ -9954,7 +10112,8 @@
                   "url": "https://expressjs.com/en/guide/error-handling.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         }
@@ -10010,7 +10169,8 @@
                   "url": "https://www.mongodb.com/docs/manual/data-modeling/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "document-modeling"
             },
             {
               "title": "BSON types: ObjectId, Date, and Int64 beyond JSON",
@@ -10310,7 +10470,8 @@
                   "url": "https://jwt.io/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Token storage: why memory > localStorage > HTTP-only cookie trade-offs",
@@ -10321,7 +10482,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -10767,7 +10929,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             },
             {
               "title": "Static versus dynamic site rendering models",
@@ -10859,7 +11022,8 @@
                   "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             },
             {
               "title": "Responsive design with media queries and fluid units",
@@ -10875,7 +11039,8 @@
                   "url": "https://web.dev/responsive-web-design-basics/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-responsive"
             }
           ]
         },
@@ -10912,7 +11077,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Tools",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-devtools"
             }
           ]
         }
@@ -10973,7 +11139,8 @@
                   "url": "https://react.dev/learn/passing-props-to-a-component",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             },
             {
               "title": "State management with useState and useReducer hooks",
@@ -11026,7 +11193,8 @@
                   "url": "https://react.dev/learn/synchronizing-with-effects",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             },
             {
               "title": "Custom hooks for encapsulating reusable stateful logic",
@@ -11076,7 +11244,8 @@
                   "url": "https://react.dev/learn/conditional-rendering",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-jsx"
             }
           ]
         },
@@ -11097,7 +11266,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-fetching"
             },
             {
               "title": "React project structure and file organisation conventions",
@@ -11820,7 +11990,8 @@
                   "url": "https://docs.netlify.com/functions/limits/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             },
             {
               "title": "CORS configuration for serverless function endpoints",
@@ -11836,7 +12007,8 @@
                   "url": "https://docs.netlify.com/functions/cors/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         }
@@ -11984,7 +12156,8 @@
                   "url": "https://auth0.com/learn/json-web-tokens",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Session cookies versus token-based authentication comparison",
@@ -12000,7 +12173,8 @@
                   "url": "https://web.dev/samesite-cookies-explained/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -12021,7 +12195,8 @@
                   "url": "https://nextjs.org/docs/app/building-your-application/routing/middleware",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "Protecting serverless API routes from unauthenticated requests",
@@ -13165,7 +13340,8 @@
                   "url": "https://docs.djangoproject.com/en/stable/topics/migrations/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         }
@@ -13341,7 +13517,8 @@
                   "url": "https://www.django-rest-framework.org/api-guide/throttling/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -13458,7 +13635,8 @@
                   "url": "https://react.dev/learn/describing-the-ui",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             },
             {
               "title": "State Management with useState and useEffect",
@@ -13501,7 +13679,8 @@
                   "url": "https://react.dev/learn/reacting-to-input-with-state",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-forms"
             },
             {
               "title": "Fetching API Data with useEffect",
@@ -13512,7 +13691,8 @@
                   "url": "https://react.dev/learn/you-might-not-need-an-effect",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-fetching"
             }
           ]
         }
@@ -13624,7 +13804,8 @@
                   "url": "https://github.com/adamchainz/django-cors-headers#readme",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "CSRF Tokens and API Safety",
@@ -13635,7 +13816,8 @@
                   "url": "https://docs.djangoproject.com/en/stable/ref/csrf/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             }
           ]
         },
@@ -13862,7 +14044,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Auth Context and useContext Hook",
@@ -15255,7 +15438,8 @@
                   "url": "https://guides.rubyonrails.org/action_controller_overview.html#cookies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Password hashing with bcrypt security",
@@ -15271,7 +15455,8 @@
                   "url": "https://github.com/bcrypt-ruby/bcrypt-ruby",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "Authorization roles and permissions design",
@@ -15287,7 +15472,8 @@
                   "url": "https://guides.rubyonrails.org/security.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         },
@@ -16019,7 +16205,8 @@
                   "url": "https://github.com/flyerhzm/bullet",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "Fragment and Russian doll caching strategies",
@@ -16051,7 +16238,8 @@
                   "url": "https://www.postgresql.org/docs/current/sql-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         },
@@ -16446,7 +16634,8 @@
                   "url": "https://react.dev/learn/describing-the-ui",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-props"
             },
             {
               "title": "State management with hooks and context",
@@ -16473,7 +16662,8 @@
                   "url": "https://react.dev/learn/synchronizing-with-effects",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-effects"
             }
           ]
         }
@@ -16523,7 +16713,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-destructuring"
             },
             {
               "title": "Async/await and Promise handling patterns",
@@ -16534,7 +16725,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "ES modules, imports, and barrel files",
@@ -16545,7 +16737,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         }
@@ -16987,7 +17180,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         },
@@ -17019,7 +17213,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-client/queries/transactions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         }
@@ -17325,7 +17520,8 @@
                   "url": "https://authjs.dev/concepts/session-strategies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Protecting routes with middleware-based guards",
@@ -17419,7 +17615,8 @@
                   "url": "https://authjs.dev/guides/extending-the-session",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "Configuring sign-in and sign-out UI flows",
@@ -17835,7 +18032,8 @@
                   "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "Securing API keys and secrets on the server",
@@ -18201,7 +18399,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-destructuring"
             },
             {
               "title": "ES modules import and export system",
@@ -18212,7 +18411,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             },
             {
               "title": "Promises and async/await control flow",
@@ -18228,7 +18428,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             }
           ]
         },
@@ -18316,7 +18517,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             }
           ]
         }
@@ -19203,7 +19405,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Protecting routes by checking locals in load",
@@ -19270,7 +19473,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             }
           ]
         }
@@ -19815,7 +20019,8 @@
                   "url": "https://javascript.info/event-loop",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Closures and Scope Chain",
@@ -19831,7 +20036,8 @@
                   "url": "https://javascript.info/closure",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -19928,7 +20134,8 @@
                   "url": "https://javascript.info/promise-basics",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Error Propagation in Async Code",
@@ -20818,7 +21025,8 @@
                   "url": "https://orm.drizzle.team/docs/transactions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         }
@@ -20878,7 +21086,8 @@
                   "url": "https://orm.drizzle.team/docs/joins",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "Index Strategy for Common Query Patterns",
@@ -20894,7 +21103,8 @@
                   "url": "https://orm.drizzle.team/docs/indexes-constraints",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         }
@@ -21068,7 +21278,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             },
             {
               "title": "Password Hashing with bcrypt/argon2",
@@ -21084,7 +21295,8 @@
                   "url": "https://www.npmjs.com/package/argon2",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             }
           ]
         }
@@ -21710,13 +21922,15 @@
               "slug": "javascript-variables-types-and-functions",
               "short": "Variables, types, functions",
               "title": "JavaScript variables, types, and functions",
-              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back."
+              "description": "Variables name values, types decide what you can do with them, and functions take values in and give one back.",
+              "topic": "js-basics"
             },
             {
               "slug": "es-modules-import-and-export",
               "short": "ES modules",
               "title": "ES modules: import and export",
-              "description": "A module has its own scope and shows only what it exports."
+              "description": "A module has its own scope and shows only what it exports.",
+              "topic": "js-modules"
             }
           ]
         },
@@ -21728,13 +21942,15 @@
               "slug": "browser-devtools",
               "short": "Browser DevTools",
               "title": "Browser DevTools",
-              "description": "Elements, Console, Network and breakpoints: look instead of guessing."
+              "description": "Elements, Console, Network and breakpoints: look instead of guessing.",
+              "topic": "web-devtools"
             },
             {
               "slug": "how-the-browser-draws-a-page",
               "short": "How a page is drawn",
               "title": "How the browser draws a page",
-              "description": "From HTML and CSS to the picture on the screen, and what can block it."
+              "description": "From HTML and CSS to the picture on the screen, and what can block it.",
+              "topic": "web-rendering"
             }
           ]
         },
@@ -21802,7 +22018,8 @@
                   "url": "https://web.dev/learn/html/semantic-html/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-semantic-html"
             },
             {
               "title": "ARIA and Accessibility Tree",
@@ -21839,7 +22056,8 @@
                   "url": "https://css-tricks.com/box-sizing/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-box-model"
             },
             {
               "title": "Flexbox and Grid",
@@ -21855,7 +22073,8 @@
                   "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-flex-grid"
             }
           ]
         }
@@ -21915,7 +22134,8 @@
                   "url": "https://web.dev/learn/design/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-responsive"
             },
             {
               "title": "CSS Custom Properties",
@@ -24176,7 +24396,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "sql-injection"
             }
           ]
         },
@@ -24327,7 +24548,8 @@
                   "url": "https://laravel.com/docs/authorization#creating-policies",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         }
@@ -24350,7 +24572,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             },
             {
               "title": "Excluding Routes from CSRF Verification",
@@ -24387,7 +24610,8 @@
                   "url": "https://laravel.com/docs/blade#displaying-data",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "xss"
             },
             {
               "title": "Blade Components and Slots",
@@ -24691,7 +24915,8 @@
                   "url": "https://laravel.com/docs/errors#the-exception-handler",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             },
             {
               "title": "HTTP Status Codes and Semantic Responses",
@@ -24707,7 +24932,8 @@
                   "url": "https://laravel.com/docs/responses",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-status-codes"
             }
           ]
         }
@@ -24767,7 +24993,8 @@
                   "url": "https://laravel.com/docs/routing#defining-rate-limiters",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             },
             {
               "title": "Custom Rate Limit Keys",
@@ -24957,7 +25184,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "Preflight Requests and OPTIONS Method Handling",
@@ -25643,7 +25871,8 @@
                   "url": "https://react.dev/learn/preserving-and-resetting-state",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-rendering"
             },
             {
               "title": "Hooks: useState, useEffect, useRef",
@@ -25698,7 +25927,8 @@
                   "url": "https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             }
           ]
         },
@@ -26419,7 +26649,8 @@
                   "url": "https://www.prisma.io/docs/orm/reference/prisma-client-reference#transaction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         }
@@ -26593,7 +26824,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "Timing-Safe Comparisons",
@@ -26632,7 +26864,8 @@
                   "url": "https://remix.run/docs/en/main/utils/cookies#cookie-options",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             },
             {
               "title": "Flash Messages via Session",
@@ -26989,7 +27222,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             }
           ]
         }
