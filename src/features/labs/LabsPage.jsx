@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FlaskConical } from "lucide-react";
+import { ArrowRight, FlaskConical } from "lucide-react";
 import { ROOMS, roomOfTrack, tracksInRoom } from "./rooms";
 import { FONT_MONO } from "@/features/coding-challenges/lib/arenaTheme";
 import { LAB_MANIFEST } from "./content/manifest";
@@ -77,9 +77,16 @@ const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate }) 
           )}
         </div>
         <p className="relative mt-3 text-sm text-neutral-300">{room.tagline}</p>
-        <p className="relative mt-4 text-xs text-neutral-400">
-          {room.vocabulary.join(" · ")} · {room.size ?? `${tracks} tracks`}
-        </p>
+        <div className="relative mt-4 flex items-end justify-between gap-3">
+          <p className="text-xs text-neutral-400">
+            {room.vocabulary.join(" · ")} · {room.size ?? `${tracks} tracks`}
+          </p>
+          <ArrowRight
+            size={16}
+            aria-hidden="true"
+            className="shrink-0 text-neutral-500 transition duration-150 group-hover:translate-x-0.5 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+          />
+        </div>
       </Link>
     </li>
   );

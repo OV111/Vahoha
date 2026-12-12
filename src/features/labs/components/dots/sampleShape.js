@@ -1,7 +1,8 @@
 // Turns the outline of an SVG icon into exactly `count` points, normalised to
 // [-0.5, 0.5] around the icon centre (24x24 viewBox). The outline is read from
 // the room's own lucide <svg> in the page, so the dots always form the icon the
-// room really has. Results are cached per room.
+// room really has. Results are cached by the icon's geometry, not the room id:
+// swapping a room's icon must never draw the old shape from the cache.
 const VIEWBOX = 24;
 const SVG_NS = "http://www.w3.org/2000/svg";
 // Only geometry is copied: a class or transform on the source (hover motion) must not change the shape.
@@ -20,8 +21,11 @@ const scratchSvg = () => {
 };
 
 /** @param {SVGElement} source an icon <svg>; @param {number} count @returns {Float32Array} */
-export function sampleShape(id, source, count) {
-  const key = `${id}:${count}`;
+export function sampleShape(source, count) {
+  const geometry = [...source.children]
+    .map((child) => GEOMETRY_ATTRS.map((name) => child.getAttribute(name) ?? "").join(","))
+    .join("|");
+  const key = `${count}:${geometry}`;
   const hit = cache.get(key);
   if (hit) return hit;
 
