@@ -139,6 +139,7 @@ const USER_KEYED_COLLECTIONS = [
   "subscriptions",
   "system_maps",
   "system_map_checks",
+  "system_map_cases",
   // Comments the user left on team maps. Keyed by the author, so they go even
   // though the team's map itself stays for the other members.
   "system_map_comments",

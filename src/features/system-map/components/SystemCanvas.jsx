@@ -26,6 +26,7 @@ import { FlowLegend } from "./StageChrome";
 const TONE_CLASS = {
   ok: "bg-emerald-500/15 text-emerald-300",
   bad: "bg-red-500/15 text-red-300",
+  warn: "bg-amber-500/15 text-amber-300",
   idle: "bg-neutral-800 text-neutral-400",
 };
 
@@ -39,7 +40,7 @@ const Dot = () => (
 
 const mix = (color, pct, base = "#0a0a0a") => `color-mix(in oklab, ${color} ${pct}%, ${base})`;
 
-const STATUS_BORDER = { bad: "border-red-500/70", ok: "border-emerald-500/60" };
+const STATUS_BORDER = { bad: "border-red-500/70", warn: "border-amber-400/70", ok: "border-emerald-500/60" };
 
 // Set by pages that let the learner edit: the selected part then shows a delete button.
 const DeleteNodeContext = createContext(null);

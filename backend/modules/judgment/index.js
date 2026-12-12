@@ -4,3 +4,4 @@
  */
 export { default } from "./routes/judgment.routes.js";
 export { judgmentSummary } from "./services/runService.js";
+export { PRINCIPLES } from "./content/principles.js";

@@ -5,7 +5,7 @@ import IsoView from "./IsoView";
 import MapHeader, { CANVAS, PAGE } from "./MapHeader";
 import NodePalette from "./NodePalette";
 import LensPicker from "./LensPicker";
-import UnderstandingCheck from "./UnderstandingCheck";
+import PracticeTabs from "./PracticeTabs";
 import DriftBanner from "./DriftBanner";
 import ProjectMapTour from "./ProjectMapTour";
 import MapToolbar from "./MapToolbar";
@@ -21,6 +21,7 @@ import { canRedo, canUndo, record, redo, startHistory, undo } from "@/features/s
 import { applyOpsLenient, diffGraph } from "@/features/system-map/lib/graphOps";
 import { mapMetrics } from "@/features/system-map/lib/flow";
 import { SITE } from "@/constants/site";
+import { CASE_STATUS } from "@/constants/projectMapCases";
 
 // The editor and everything only it uses live here, so the page can lazy-load
 // them: guests never get past the sign-in screen and shouldn't download this.
@@ -187,7 +188,12 @@ export default function ProjectMapEditor({ initial }) {
   const full = nodes.length >= MAX_NODES;
   // The scan is compared with the learner's own parts, so a starter part never hides one the repo has.
   const ownNodes = useMemo(() => withoutExample(nodes, edges).nodes, [nodes, edges]);
-  const metrics = useMemo(() => mapMetrics(nodes, edges), [nodes, edges]);
+  const [caseHighlight, setCaseHighlight] = useState(null);
+  const shownNodes = useMemo(
+    () => (caseHighlight ? nodes.map((n) => (caseHighlight[n.id] ? { ...n, data: { ...n.data, status: CASE_STATUS[caseHighlight[n.id]] } } : n)) : nodes),
+    [nodes, caseHighlight],
+  );
+  const metrics = useMemo(() => mapMetrics(shownNodes, edges), [shownNodes, edges]);
   const [flatPaused, setFlatPaused] = useState(false);
 
   const flatPlayback = useRef({ clock: 0, paused: false });
@@ -451,8 +457,8 @@ export default function ProjectMapEditor({ initial }) {
       {drift && <DriftBanner mapId={initial.remote.id} drift={drift} onDismissed={() => setDrift(null)} />}
 
       {/* The explicit minmax(0, 1fr) column matters on phones: without it the palette's scroll row sets the column's minimum width and the canvas runs off the right edge. */}
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <div data-tour="map-palette">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_13rem]">
+        <div data-tour="map-palette" className="lg:order-2">
           <NodePalette lens={lens} onAdd={addToMiddle} disabled={full} />
           {full && <p className="mt-3 text-sm text-amber-300">This map is full ({MAX_NODES} parts). Delete one to add another.</p>}
         </div>
@@ -464,12 +470,12 @@ export default function ProjectMapEditor({ initial }) {
             className={CANVAS}
           >
             {view3d ? (
-              <IsoView ref={isoRef} nodes={nodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} />
+              <IsoView ref={isoRef} nodes={shownNodes} edges={edges} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect} />
             ) : (
               <Suspense fallback={<LoadingSuspense fill />}>
                 <FlatCanvas
                   ref={flatRef}
-                  nodes={nodes}
+                  nodes={shownNodes}
                   edges={edges}
                   setNodes={setNodes}
                   setEdges={setEdges}
@@ -520,7 +526,7 @@ export default function ProjectMapEditor({ initial }) {
       {/* The questions come from the saved copy, so they need an account. Not for team maps: no single member owns the answers. */}
       {initial.remote && !isTeam && (
         <div className="mt-6" data-tour="map-check">
-          <UnderstandingCheck mapId={initial.remote.id} onFocus={focusParts} />
+          <PracticeTabs mapId={initial.remote.id} onFocus={focusParts} onHighlight={setCaseHighlight} />
         </div>
       )}
       <ProjectMapTour />

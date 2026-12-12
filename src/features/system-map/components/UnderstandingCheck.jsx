@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, ChevronDown, Crosshair, RotateCcw } from "lucide-react";
 import { startCheck, submitAnswers } from "@/features/system-map/understandingApi";
+import { BUTTON_PRIMARY as primary, BUTTON_SECONDARY as secondary } from "@/constants/projectMapCases";
 
 const MAX_ANSWER = 1500;
 
@@ -9,11 +10,6 @@ const SCORE = {
   1: { label: "Partial", tone: "text-amber-300", dot: "bg-amber-400" },
   0: { label: "Missing", tone: "text-red-300", dot: "bg-red-400" },
 };
-
-const primary =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-purple-600 px-4 text-sm font-medium text-white transition-colors hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-purple-400 disabled:cursor-not-allowed disabled:bg-neutral-800 disabled:text-neutral-500";
-const secondary =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 px-3 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400";
 
 function ScoreDots({ score }) {
   const s = SCORE[score] ?? SCORE[0];
