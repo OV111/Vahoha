@@ -115,7 +115,7 @@ export const ROOMS = [
     tagline: "Find, exploit and defend.",
     categories: ["cybersecurity"],
     sections: [
-      { id: "offensive", title: "Offensive", Icon: Swords, trackIds: ["pentester", "red-team", "appsec-engineer", "bug-bounty-hunter"] },
+      { id: "offensive", title: "Offensive", Icon: Swords, trackIds: ["pentester", "red-team", "appsec-engineer", "security-dev", "bug-bounty-hunter"] },
       { id: "defensive", title: "Defensive", Icon: Radar, trackIds: ["soc-analyst", "blue-team", "cloud-security", "threat-hunter"] },
       { id: "investigation", title: "Investigation & GRC", Icon: Microscope, trackIds: ["malware-analyst", "forensics-analyst", "grc-analyst", "security-architect"] },
     ],

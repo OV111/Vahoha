@@ -11,8 +11,9 @@ import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
 
 // /labs — the Labs building, drawn as a corridor: one line down the middle,
 // rooms on alternating sides like doors along a hallway. Any room is open to
-// anyone, whatever their roadmap progress. On phones the corridor runs down
-// the left edge and every room sits to its right.
+// anyone, whatever their roadmap progress. Below lg the corridor runs down
+// the left edge and every room sits to its right: two columns leave tablet
+// cards too narrow for the title and the badge.
 //
 // The room icons are alive: one swarm of dots (components/dots) rests as a big
 // icon above the title, cycling through every room's icon, and streams into a
@@ -28,18 +29,18 @@ const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate }) 
   return (
     // The rows overlap on desktop (-mt-24), so the row itself ignores the pointer and only the
     // card takes it; otherwise the next row's empty area covers this card's bottom edge.
-    <li className="pointer-events-none relative py-5 pl-16 md:-mt-24 md:grid md:grid-cols-2 md:gap-28 md:pl-0 md:first:mt-6">
+    <li className="pointer-events-none relative py-4 pl-12 sm:py-5 sm:pl-16 lg:-mt-24 lg:grid lg:grid-cols-2 lg:gap-28 lg:pl-0 lg:first:mt-6">
       {/* Door marker on the corridor */}
       <span
         aria-hidden="true"
-        className={`absolute left-6 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-black text-xs font-bold transition-colors duration-150 md:left-1/2 ${room.accent.border} ${room.accent.text}`}
+        className={`absolute left-6 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-black text-xs font-bold transition-colors duration-150 lg:left-1/2 ${room.accent.border} ${room.accent.text}`}
       >
         {index + 1}
       </span>
       {/* Connector from the corridor to the room */}
       <span
         aria-hidden="true"
-        className={`absolute top-1/2 left-6 h-px w-10 ${room.accent.line} md:w-14 ${onLeft ? "md:left-[calc(50%-3.5rem)]" : "md:left-1/2"}`}
+        className={`absolute top-1/2 left-6 h-px w-6 sm:w-10 ${room.accent.line} lg:w-14 ${onLeft ? "lg:left-[calc(50%-3.5rem)]" : "lg:left-1/2"}`}
       />
 
       <Link
@@ -49,12 +50,13 @@ const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate }) 
         onFocus={onActivate}
         onBlur={onDeactivate}
         className={`group pointer-events-auto relative flex flex-col overflow-hidden rounded-2xl border bg-neutral-950 p-5 transition-colors duration-150 border-neutral-800 ${room.accent.ring} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
-          onLeft ? "md:col-start-1" : "md:col-start-2"
+          onLeft ? "lg:col-start-1" : "lg:col-start-2"
         }`}
       >
         <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b ${room.accent.glow} to-transparent`} />
-        <div className="relative flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
+        {/* Wraps so the badge drops under the title on narrow cards instead of being clipped. */}
+        <div className="relative flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+          <div className="flex min-w-0 items-center gap-3">
             <span className={`relative flex size-11 shrink-0 items-center justify-center rounded-xl border ${room.accent.border} ${room.accent.bg} ${room.accent.text}`}>
               {/* The icon hands over to the dots while they sit in this box. */}
               <room.Icon size={20} className={`transition-opacity duration-200 ${active ? "opacity-0" : ""}`} aria-hidden="true" />
@@ -121,7 +123,7 @@ export default function LabsPage() {
     : { id: "hero", anchor: heroEl, icons, variant: "hero" };
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-16 pb-24">
+    <section className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16">
       <DotSwarm target={target} ready={Boolean(heroEl) && icons.length === ROOMS.length} reducedMotion={reducedMotion} />
       <div className="text-center">
         {/* Where the dots rest while no room is hovered */}
@@ -134,12 +136,12 @@ export default function LabsPage() {
           <FlaskConical size={13} aria-hidden="true" />
           Labs
         </p>
-        <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl">
+        <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-bold leading-tight text-balance text-white sm:text-4xl">
           {/* Ten */}
           10  rooms. Walk into any of them.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-neutral-300">
-          Every field is practiced differently, Each lab is a short mission <br/>
+          Every field is practiced differently, Each lab is a short mission <br className="hidden sm:block" />
           Debug it, Build it, then Judge code an AI wrote.
         </p>
       </div>
@@ -148,9 +150,9 @@ export default function LabsPage() {
       <div className="relative mt-12">
         <span
           aria-hidden="true"
-          className="absolute top-4 bottom-0 left-6 w-0.5 rounded-full bg-linear-to-b from-purple-500/80 via-purple-500/40 to-purple-500/10 md:left-1/2 md:-translate-x-1/2"
+          className="absolute top-4 bottom-0 left-6 w-0.5 rounded-full bg-linear-to-b from-purple-500/80 via-purple-500/40 to-purple-500/10 lg:left-1/2 lg:-translate-x-1/2"
         />
-        <p className="relative z-10 mx-auto w-fit rounded-full border border-purple-500/40 bg-black px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 max-md:ml-0">
+        <p className="relative z-10 mx-auto w-fit rounded-full border border-purple-500/40 bg-black px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 max-lg:ml-0">
           Entrance
         </p>
         <h2 className="sr-only">Lab rooms</h2>
