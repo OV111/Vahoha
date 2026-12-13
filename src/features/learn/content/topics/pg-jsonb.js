@@ -11,7 +11,7 @@ export default {
   requires: ["db-data-types"],
 
   shortAnswer:
-    "JSONB stores parsed binary JSON, removes duplicate keys and can be indexed; json stores the original text and re-parses it on every access. Use the operators ->, ->> and #> to read keys, and @> for containment queries that a GIN index can answer. Index the expression you actually filter on: a GIN index on the jsonb column helps @>, while a filter on -> > needs a matching expression index. JSONB is for a document you read whole or query by containment, not a replacement for columns that need joins, constraints or frequent updates.",
+    "JSONB stores parsed binary JSON, removes duplicate keys and can be indexed; json stores the original text and re-parses it on every access. Use the operators ->, ->> and #> to read keys, and @> for containment queries that a GIN index can answer. A GIN index on the column answers @>; a filter on ->> needs a matching expression index. JSONB is for a document you read whole or query by containment, not a replacement for columns that need joins, constraints or frequent updates.",
 
   ideas: [
     { id: "binary", text: "jsonb stores parsed binary JSON; json stores text and re-parses it on each access" },

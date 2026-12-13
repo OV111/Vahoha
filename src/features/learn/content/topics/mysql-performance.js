@@ -12,7 +12,7 @@ export default {
   requires: ["mysql-config"],
 
   shortAnswer:
-    "The slow query log records statements that exceed long_query_time, so a fast query called millions of times never appears. performance_schema groups normalized statements by digest and sums their count, latency and rows examined, which exposes total cost rather than a single slow call. Sort by total latency, then use EXPLAIN to read the plan and EXPLAIN ANALYZE to compare estimated and actual rows. A function wrapped around a column, or a missing index, shows up as a full scan. The sys schema formats these counters into ready views.",
+    "The slow query log records statements that exceed long_query_time, so a fast query called millions of times never appears. performance_schema groups normalized statements by digest and sums their count, latency and rows examined, which exposes total cost rather than a single slow call. Sort by total latency, then use EXPLAIN to read the plan and EXPLAIN ANALYZE to compare estimated and actual rows. A function wrapped around a column, or a missing index, shows up as a full scan.",
 
   ideas: [
     { id: "threshold", text: "The slow log records one execution over a time threshold, not a query that is slow in total" },
@@ -147,13 +147,12 @@ console.log("slowest single query:", report.ms > lookup.ms ? "report" : "lookup"
           prompt: "Two queries: 40 ms called 2,000,000 times, and 900 ms called 100 times. Which costs more database time?",
           options: [
             { id: "many", text: "The 40 ms query, because the calls multiply" },
-            { id: "slow", text: "The 900 ms query, because it is slowest" },
+            { id: "slow", text: "The 900 ms query, because it is slowest", misconceptionId: "slowest" },
             { id: "equal", text: "They cost about the same" },
           ],
           answerId: "many",
           why: "80,000 seconds beats 90 seconds. Rank by total time, not peak time.",
           difficulty: 2,
-          misconceptionId: "slowest",
         },
       ],
     },
@@ -382,13 +381,12 @@ WHERE created_at >= '2026-01-01'
           prompt: "How do you see the actual rows a query read, rather than the estimate?",
           options: [
             { id: "analyze", text: "EXPLAIN ANALYZE, which runs the query" },
-            { id: "plain", text: "Plain EXPLAIN already shows actual rows" },
+            { id: "plain", text: "Plain EXPLAIN already shows actual rows", misconceptionId: "estimate" },
             { id: "status", text: "SHOW STATUS LIKE 'rows'" },
           ],
           answerId: "analyze",
           why: "EXPLAIN estimates from statistics. EXPLAIN ANALYZE measures by executing.",
           difficulty: 2,
-          misconceptionId: "estimate",
         },
         {
           id: "q-ai-date",
@@ -541,7 +539,6 @@ for (const s of statements) {
           answerId: "cost",
           why: "Diagnostics are not free. Capture detail with a sensible threshold or on a replica, then turn it down.",
           difficulty: 2,
-          misconceptionId: "always-on",
         },
       ],
     },
@@ -632,13 +629,12 @@ for (const s of statements) {
       prompt: "Which ranking finds the query that consumes the most server time?",
       options: [
         { id: "sum", text: "Sort by total latency, then inspect rows examined" },
-        { id: "max", text: "Sort by maximum single latency" },
+        { id: "max", text: "Sort by maximum single latency", misconceptionId: "slowest" },
         { id: "first", text: "Take the first entry in the slow log" },
       ],
       answerId: "sum",
       why: "Total latency accounts for frequency. Peak latency finds only the most dramatic single call.",
       difficulty: 1,
-      misconceptionId: "slowest",
     },
   ],
 

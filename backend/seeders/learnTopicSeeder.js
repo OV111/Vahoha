@@ -15,6 +15,7 @@
 import process from "process";
 import dns from "node:dns";
 import dotenv from "dotenv";
+import { register } from "node:module";
 import { readdir } from "fs/promises";
 import { basename, dirname, join } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
@@ -28,6 +29,9 @@ dotenv.config({ path: "./backend/.env" });
 
 const TOPICS_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../src/features/learn/content/topics");
 const DUPLICATE_KEY = 11000;
+
+// Topic files import their helpers through the frontend's `@/` alias.
+register("./srcAliasHooks.js", import.meta.url);
 
 const loadTopics = async () => {
   const files = (await readdir(TOPICS_DIR)).filter((f) => f.endsWith(".js") && f !== "index.js");

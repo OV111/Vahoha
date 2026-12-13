@@ -12,7 +12,7 @@ export default {
   requires: ["db-keys-constraints"],
 
   shortAnswer:
-    "A function returns a value and is used inside a query; a procedure is called with CALL and can manage transactions. Triggers are functions the database runs for you on INSERT, UPDATE or DELETE, either BEFORE or AFTER, once per row or once per statement. BEFORE triggers can change NEW; AFTER triggers cannot. Volatility tells the planner whether a function is safe to cache. Use triggers for cross-cutting invariants such as updated_at and audit trails, not for business logic nobody can find. Guard against recursion and remember a row trigger costs one call per row.",
+    "A function returns a value and is used inside a query; a procedure is called with CALL and can manage transactions. Triggers are functions the database runs for you on INSERT, UPDATE or DELETE, either BEFORE or AFTER, once per row or once per statement. BEFORE triggers can change NEW; AFTER triggers cannot. Volatility tells the planner whether a function is safe to cache. Use triggers for cross-cutting invariants such as updated_at and audit trails, not for business logic nobody can find.",
 
   ideas: [
     { id: "function-procedure", text: "A function returns a value and runs inside a statement; a procedure uses CALL and can commit or roll back" },

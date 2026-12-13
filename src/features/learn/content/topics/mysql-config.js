@@ -12,7 +12,7 @@ export default {
   requires: ["mysql-innodb"],
 
   shortAnswer:
-    "MySQL reads options from config files and the command line, and ignores any key placed in the wrong section. innodb_buffer_pool_size is the biggest memory lever, but per-connection buffers multiply by max_connections and can exceed it during a spike. innodb_flush_log_at_trx_commit and sync_binlog decide how much committed work a crash can lose. SET GLOBAL is runtime only; SET PERSIST writes mysqld-auto.cnf, and the config file is the durable source for a fleet. Change one setting at a time and measure warm.",
+    "MySQL reads options from config files and the command line, and ignores any key placed in the wrong section. innodb_buffer_pool_size is the biggest memory lever, but per-connection buffers multiply by max_connections and can exceed it during a spike. innodb_flush_log_at_trx_commit and sync_binlog decide how much committed work a crash can lose. SET GLOBAL is runtime only; SET PERSIST writes mysqld-auto.cnf, and the config file is the durable source for a fleet.",
 
   ideas: [
     { id: "precedence", text: "Options come from the command line and config files, and the last value read wins" },

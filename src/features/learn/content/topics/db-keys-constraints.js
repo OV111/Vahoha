@@ -11,7 +11,7 @@ export default {
   requires: ["db-normalization"],
 
   shortAnswer:
-    "A primary key identifies a row; a natural key comes from the domain and a surrogate key is generated and stays stable. NOT NULL, UNIQUE and CHECK enforce rules on every write, including scripts. A foreign key guarantees the referenced row exists, but it does not index the referencing column for you. Cascading actions choose what happens to children when a parent is deleted or updated: CASCADE removes them, RESTRICT refuses, SET NULL keeps them without a parent. Pick the action per relationship, not by habit.",
+    "A primary key identifies a row; a natural key comes from the domain and a surrogate key is generated and stays stable. NOT NULL, UNIQUE and CHECK enforce rules on every write, including scripts. A foreign key guarantees the referenced row exists, but it does not index the referencing column for you. Cascading actions choose what happens to children when a parent is deleted or updated: CASCADE removes them, RESTRICT refuses, SET NULL keeps them without a parent.",
 
   ideas: [
     { id: "surrogate", text: "A surrogate key has no meaning outside the database, so it can stay stable when real values change" },

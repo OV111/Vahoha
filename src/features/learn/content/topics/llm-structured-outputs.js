@@ -117,6 +117,7 @@ schedule(ticket, sla);`,
           right: `const parsed = TicketSchema.safeParse(JSON.parse(reply));
 if (!parsed.success) return sendToHuman(reply, parsed.error);
 const sla = SLA_HOURS[parsed.data.priority]; // always a known key`,
+          why: "JSON.parse only proves the reply is JSON, not that it has the right fields or values. The schema check rejects an unknown priority before it reaches the SLA lookup, and a human sees the reply instead of a ticket with no deadline.",
         },
         {
           id: "validate-case",

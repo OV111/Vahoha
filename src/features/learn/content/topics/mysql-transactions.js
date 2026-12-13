@@ -12,7 +12,7 @@ export default {
   requires: ["db-transactions"],
 
   shortAnswer:
-    "InnoDB defaults to REPEATABLE READ, where consistent reads use one snapshot for the whole transaction. READ COMMITTED takes a new snapshot per statement. Locking reads such as SELECT ... FOR UPDATE see the latest committed row and take locks. At REPEATABLE READ, InnoDB uses next-key locks, which lock gaps as well as matching rows. A deadlock is a cycle of waits; InnoDB detects it and rolls back one transaction. Retry the whole transaction, because the rollback is not limited to the failed statement.",
+    "InnoDB defaults to REPEATABLE READ, where plain reads use one snapshot per transaction. READ COMMITTED takes a new snapshot per statement. Locking reads such as SELECT ... FOR UPDATE see the latest committed row and take locks. At REPEATABLE READ, InnoDB uses next-key locks, which lock gaps as well as matching rows. A deadlock is a cycle of waits; InnoDB detects it and rolls back one transaction. Retry the whole transaction, because the rollback is not limited to the failed statement.",
 
   ideas: [
     { id: "levels", text: "REPEATABLE READ keeps one snapshot; READ COMMITTED takes a new one per statement" },

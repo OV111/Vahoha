@@ -12,7 +12,7 @@ export default {
   requires: ["db-indexes"],
 
   shortAnswer:
-    "An UPDATE in PostgreSQL writes a new row version and leaves the old one dead. VACUUM marks that space reusable; it does not return it to the operating system. VACUUM FULL rewrites the table and returns disk, but it takes an exclusive lock, so it is not routine maintenance. ANALYZE samples rows to update planner statistics, and stale statistics cause bad plans. Autovacuum runs both automatically, but long transactions, replication slots and per-table thresholds can hold it back. Monitor dead tuples, last autovacuum and transaction age.",
+    "An UPDATE in PostgreSQL writes a new row version and leaves the old one dead. VACUUM marks that space reusable; it does not return it to the operating system. VACUUM FULL rewrites the table and returns disk, but it takes an exclusive lock, so it is not routine maintenance. ANALYZE samples rows to update planner statistics, and stale statistics cause bad plans. Autovacuum runs both automatically, but long transactions, replication slots and per-table thresholds can hold it back.",
 
   ideas: [
     { id: "versions", text: "An UPDATE writes a new row version; the old version is dead until vacuum removes it" },

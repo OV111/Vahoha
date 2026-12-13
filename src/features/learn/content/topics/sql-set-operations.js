@@ -11,7 +11,7 @@ export default {
   requires: ["sql-joins"],
 
   shortAnswer:
-    "UNION combines rows and removes duplicates; UNION ALL keeps every row and is cheaper, so use it when duplicates are meaningful or already excluded. INTERSECT and EXCEPT compare whole rows and also remove duplicates. A self join reads one table twice under two aliases, which is how you compare rows in the same table. A cross join pairs every row with every row, useful for date grids and dangerous by accident. String and date functions change values, so wrapping an indexed column in one has the same cost as a cast.",
+    "UNION combines rows and removes duplicates; UNION ALL keeps every row and is cheaper, so use it when duplicates are meaningful or already excluded. INTERSECT and EXCEPT compare whole rows and also remove duplicates. A self join reads one table twice under two aliases, which is how you compare rows in the same table. A cross join pairs every row with every row, useful for date grids and dangerous by accident.",
 
   ideas: [
     { id: "union", text: "UNION removes duplicate rows and sorts; UNION ALL keeps every row and does less work" },

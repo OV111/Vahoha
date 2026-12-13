@@ -138,7 +138,7 @@ console.log("new function:", shallowEqual({ onPick: () => {} }, { onPick: () => 
           "AI wrote this. Why does memo never skip the row?",
           {
             inline: "The item object is created inline, so it is a new reference on every render",
-            deep: [["memo only compares strings", "deep-compare"]],
+            deep: ["memo only compares strings", "deep-compare"],
             key: "The component has no key",
           },
           "inline",

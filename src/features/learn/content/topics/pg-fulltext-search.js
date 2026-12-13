@@ -12,7 +12,7 @@ export default {
   requires: ["pg-extensions"],
 
   shortAnswer:
-    "A tsvector is the searchable form of a document: stemmed lexemes with positions. A tsquery is the parsed search, and @@ tests whether a document matches. Build the tsvector once into a generated column or a trigger, index it with GIN, and query it with websearch_to_tsquery so user input cannot break the parser. ts_rank scores results, and setweight lets a title count more than the body. The text search configuration controls stemming and stopwords, so the index and the query must use the same one.",
+    "A tsvector is the searchable form of a document: stemmed lexemes with positions. A tsquery is the parsed search, and @@ tests whether a document matches. Build the tsvector once into a generated column or a trigger, index it with GIN, and query it with websearch_to_tsquery so user input cannot break the parser. The text search configuration controls stemming and stopwords, so the index and the query must use the same one.",
 
   ideas: [
     { id: "lexemes", text: "to_tsvector reduces text to stemmed lexemes and drops stopwords, so 'running' matches 'run'" },
