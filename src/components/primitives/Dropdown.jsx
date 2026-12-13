@@ -98,7 +98,7 @@ export default function Dropdown({ label, value, options, onChange, className = 
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.98 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className={`absolute top-full z-40 mt-1.5 max-h-64 min-w-full overflow-y-auto rounded-xl border border-white/10 bg-neutral-950 p-1 shadow-2xl shadow-black/60 ${
+              className={`absolute top-full z-40 mt-1.5 max-h-64 min-w-full overflow-y-auto rounded-xl border border-white/10 bg-[#121212] p-1 shadow-2xl shadow-black/60 ${
                 align === "right" ? "right-0" : "left-0"
               }`}
             >

@@ -284,7 +284,7 @@ export default function UserProfile() {
                   </button>
 
                   {isMenuOpen && (
-                    <ul role="menu" className="absolute right-0 z-10 mt-2 grid w-52 gap-1 overflow-hidden rounded-2xl border border-white/10 bg-black/95 p-2 shadow-xl shadow-black/40 backdrop-blur-sm">
+                    <ul role="menu" className="absolute right-0 z-10 mt-2 grid w-52 gap-1 overflow-hidden rounded-2xl border border-white/10 bg-[#121212] p-2 shadow-xl shadow-black/40">
                       {[
                         {
                           label: "Copy profile link",
@@ -405,7 +405,7 @@ export default function UserProfile() {
             </section>
 
             <section>
-              <SectionHeader title="Capstones" right="AI-reviewed" />
+              <SectionHeader title="Capstones" />
               {certificates.length > 0 ? (
                 <div className="space-y-3">
                   {certificates.map((c) => (
@@ -423,7 +423,7 @@ export default function UserProfile() {
             {/* Only once there is one: an empty "verified" box would read as a gap on every profile. */}
             {verifiedLayers.length > 0 && (
               <section>
-                <SectionHeader title="Verified layers" right="Voice exam" />
+                <SectionHeader title="Verified layers" />
                 <ul className="space-y-2">
                   {verifiedLayers.map((v) => (
                     <VerifiedRow key={v.layer} item={v} />

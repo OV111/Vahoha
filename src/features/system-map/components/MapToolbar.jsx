@@ -4,12 +4,15 @@ import ExportMenu from "./ExportMenu";
 import ShareControl from "./ShareControl";
 import { isPhone } from "@/features/system-map/lib/viewport";
 
-const button =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 px-3 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400";
+// Same size as the roadmap page buttons: 39px tall, also when a button shows only an icon.
+const base =
+  "inline-flex h-[39px] cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 text-[14px] font-medium text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400";
+const button = `${base} px-4`;
 
-// Phones get a 44px square with just the icon; the text comes back from sm up.
-const iconOnPhone = "max-sm:w-11 max-sm:justify-center max-sm:px-0";
-const iconOnly = `${button} w-11 justify-center px-0 disabled:cursor-default disabled:opacity-40`;
+// Phones get a square with just the icon; the text comes back from sm up.
+const iconOnPhone = "max-sm:w-[39px] max-sm:justify-center max-sm:px-0";
+// No side padding at all: px-0 next to px-4 loses in the stylesheet and squeezes the icon.
+const iconOnly = `${base} w-[39px] justify-center disabled:cursor-default disabled:opacity-40`;
 
 const Divider = () => <span aria-hidden="true" className="mx-1 h-6 w-px bg-neutral-800 max-sm:hidden" />;
 
@@ -48,10 +51,10 @@ export default function MapToolbar({ remote, isTeam, scanOpen, onToggleScan, vie
       <Divider />
 
       <button type="button" className={iconOnly} onClick={() => onTravel("undo")} disabled={!history.undo} aria-label="Undo" title="Undo (Ctrl+Z)">
-        <Undo2 size={14} aria-hidden="true" />
+        <Undo2 size={16} aria-hidden="true" />
       </button>
       <button type="button" className={iconOnly} onClick={() => onTravel("redo")} disabled={!history.redo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
-        <Redo2 size={14} aria-hidden="true" />
+        <Redo2 size={16} aria-hidden="true" />
       </button>
 
       <div className="flex flex-wrap items-center gap-2 max-sm:contents sm:ml-auto">

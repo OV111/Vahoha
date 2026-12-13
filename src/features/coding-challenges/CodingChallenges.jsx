@@ -56,7 +56,6 @@ export default function CodingChallenges() {
         daily={daily}
         stats={stats}
         loading={loading}
-        challengeCount={tracks.reduce((sum, t) => sum + t.count, 0)}
         heroRef={heroRef}
       />
 

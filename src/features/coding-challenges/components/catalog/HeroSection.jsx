@@ -1,5 +1,6 @@
 import { motion as Motion } from "framer-motion";
-import EyebrowBadge from "./EyebrowBadge";
+import { Code2 } from "lucide-react";
+import { FONT_MONO } from "@/features/coding-challenges/lib/arenaTheme";
 import StatCell from "./StatCell";
 import StatCellSkeleton from "./StatCellSkeleton";
 import DailyChallengeCard from "./DailyChallengeCard";
@@ -39,18 +40,21 @@ const buildStats = (stats) => [
   },
 ];
 
-export default function HeroSection({ daily, stats, loading, challengeCount, heroRef }) {
+export default function HeroSection({ daily, stats, loading, heroRef }) {
   const statCells = buildStats(stats);
   return (
     <div ref={heroRef} className="px-6 sm:px-10 lg:px-14 pt-10 pb-8">
       <div className="flex flex-col lg:mr-10 lg:flex-row lg:items-start gap-8 lg:gap-0">
         <div className="flex-1 min-w-0">
           <Motion.div {...fadeUp(0)} className="mb-6">
-            {/* A live count instead of a made-up version number: it tells the
-                visitor something true. The pulse dot reads as "live". */}
-            <EyebrowBadge
-              items={[challengeCount > 0 && `${challengeCount} challenges`, "Tied to your roadmap", "Mentor-guided"]}
-            />
+            {/* Same label as the Roadmaps and Labs heroes: icon and page name. */}
+            <p
+              style={{ fontFamily: FONT_MONO }}
+              className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.8px] text-neutral-400"
+            >
+              <Code2 size={13} aria-hidden="true" />
+              Challenges
+            </p>
           </Motion.div>
 
           <Motion.div {...fadeUp(0.08)} className="mb-4">

@@ -24,7 +24,6 @@ export const AI_LINKS = [
   { title: "Judgment Simulator", to: "/judgment" },
   // Exams start from a roadmap layer; there is no standalone exam page yet.
   { title: "Voice exams", to: "/roadmaps" },
-  { title: "Foundations", to: "/labs/foundations" },
   { title: "Mentor", to: "/mentor" },
 ];
 export const COMPANY_LINKS = [

@@ -158,10 +158,12 @@ export default function SessionItem({ session, active, streaming = false, onSele
   }
 
   return (
+    // The open row is lifted: the trigger's translate makes its own stacking context,
+    // so the menu's z-50 alone loses to the rows painted after it.
     <div
       className={`group relative flex items-center rounded-lg transition-colors ${
         active ? "bg-white/10" : "hover:bg-white/5"
-      } ${busy ? "opacity-50" : ""}`}
+      } ${busy ? "opacity-50" : ""} ${menuOpen ? "z-20" : ""}`}
     >
       <button
         onClick={() => onSelect(session._id)}
