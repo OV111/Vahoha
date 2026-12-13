@@ -6,19 +6,19 @@ import MentorPanel from "@/features/mentor/components/MentorPanel";
 import { mentorOrigin } from "@/features/mentor/lib/mentorOrigin";
 import useTopicSession from "@/features/learn/hooks/useTopicSession";
 import useActiveSection from "@/features/learn/hooks/useActiveSection";
-import { finishedLessons } from "@/features/learn/lib/lessonProgress";
-import { LayerNav, PageNav } from "./TopicNav";
+import { PageNav } from "./TopicNav";
 import TopicSection from "./TopicSection";
 import TopicResult from "./TopicResult";
 import { ExplainSection, SummarySection, WhenToUse } from "./TopicEnding";
 import "@/features/learn/learn.css";
 
 // Sticks under the navbar; taller than the screen scrolls on its own.
-const sideColumn = "sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto px-2.5 -mx-2.5 pb-6";
+const sideColumn = "no-scrollbar scroll-fade sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto px-2.5 -mx-2.5 pb-6";
 
-function Intro({ topic, onMentor }) {
+function Intro({ topic, eyebrow, onMentor }) {
   return (
     <header>
+      {eyebrow && <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.8px] text-neutral-400">{eyebrow}</p>}
       <h1 className="text-2xl font-semibold leading-none tracking-tight text-white sm:text-3xl">{topic.title}</h1>
       <p className="mt-3 text-base leading-snug text-neutral-300">{topic.mystery}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-neutral-400">
@@ -58,13 +58,18 @@ function SmallMenu({ children }) {
   );
 }
 
-/** One topic as a page to read, like good docs, with questions and real cases in the text. */
-export default function TopicArticle({ topic, track, layer, lesson, lessons, next, labHref }) {
+/**
+ * One topic as a page to read, like good docs, with questions and real cases in the text.
+ * The frame around it comes from the caller, so a roadmap layer and Foundations share it:
+ * `progress` names where finishing is recorded, `renderNav(done)` draws the list on the left
+ * (`done`: this topic is finished now), and `end` is where the last button goes when there is no next topic.
+ */
+export default function TopicArticle({ topic, progress, back, renderNav, eyebrow, mentorPath, next, prev, end, labHref }) {
   const { auth } = useAuthStore();
   const navigate = useNavigate();
   const [mentorOpen, setMentorOpen] = useState(false);
   const closeMentor = useCallback(() => setMentorOpen(false), []);
-  const session = useTopicSession({ topic, trackId: track.id, layerId: layer.id, slug: lesson.slug });
+  const session = useTopicSession({ topic, ...progress });
 
   const pageItems = [
     ...topic.sections.map((s) => ({ id: s.id, title: s.title, done: session.isSectionDone(s) })),
@@ -75,37 +80,35 @@ export default function TopicArticle({ topic, track, layer, lesson, lessons, nex
   const active = useActiveSection(pageItems.map((i) => i.id));
 
   // A guest has no mentor: the page itself sends them to sign in.
-  const origin = mentorOrigin("lesson", { topic: topic.title, path: track.id, layer: layer.id });
+  const origin = mentorOrigin("lesson", { topic: topic.title, path: mentorPath, layer: progress.layerId });
   const askMentor = () => (auth ? setMentorOpen(true) : navigate("/mentor", { state: origin }));
 
-  const base = `/learn/${track.id}/${layer.id}`;
-  const doneSlugs = new Set([...finishedLessons(track.id, layer.id), ...(session.done ? [lesson.slug] : [])]);
-  const layerNav = <LayerNav lessons={lessons} currentSlug={lesson.slug} doneSlugs={doneSlugs} base={base} />;
+  const sideNav = renderNav(session.done);
   const pageNav = <PageNav items={pageItems} active={active} />;
 
   return (
     <div className="lesson-shell">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 px-4 pb-24 pt-6 lg:px-6 xl:grid-cols-[260px_minmax(0,1fr)_220px]">
         <aside className={`${sideColumn} xl:block`}>
-          <BackLink to={base} title={layer.title} />
-          {layerNav}
+          <BackLink to={back.to} title={back.title} />
+          {sideNav}
         </aside>
 
         <article className="mx-auto w-full max-w-[780px]">
           <div className="xl:hidden">
-            <BackLink to={base} title={layer.title} />
+            <BackLink to={back.to} title={back.title} />
           </div>
           <SmallMenu>
             {pageNav}
-            {layerNav}
+            {sideNav}
           </SmallMenu>
-          <Intro topic={topic} onMentor={askMentor} />
+          <Intro topic={topic} eyebrow={eyebrow} onMentor={askMentor} />
           {topic.sections.map((section) => (
             <TopicSection key={section.id} section={section} session={session} misconceptions={topic.misconceptions} />
           ))}
           <WhenToUse whenToUse={topic.whenToUse} />
           <ExplainSection topic={topic} session={session} />
-          <SummarySection topic={topic} done={session.done} next={next} layerHref={base} labHref={labHref} />
+          <SummarySection topic={topic} done={session.done} next={next} prev={prev} end={end} labHref={labHref} />
         </article>
 
         <aside className={`${sideColumn} xl:block`}>

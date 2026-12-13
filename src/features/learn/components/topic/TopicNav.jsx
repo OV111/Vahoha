@@ -12,7 +12,7 @@ const Dot = ({ done, current }) => (
   </span>
 );
 
-/** The layer's topics, grouped by step: where this page sits in the path. */
+/** The layer's topics, grouped by step: where this page sits in the path. A `locked` lesson is shown without a link. */
 export function LayerNav({ lessons, currentSlug, doneSlugs, base }) {
   const steps = groupByStep(lessons);
   return (
@@ -23,6 +23,15 @@ export function LayerNav({ lessons, currentSlug, doneSlugs, base }) {
           <ul>
             {items.map((l) => {
               const current = l.slug === currentSlug;
+              // Listed so the whole path is visible, but there is no page to open yet.
+              if (l.locked) {
+                return (
+                  <li key={l.slug} className="flex min-h-9 items-center gap-3 py-1.5 text-[13px] leading-snug text-neutral-600">
+                    <Dot done={false} current={false} />
+                    {l.short ?? l.title}
+                  </li>
+                );
+              }
               return (
                 <li key={l.slug}>
                   <Link

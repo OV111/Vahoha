@@ -6,7 +6,7 @@ import {
   AnimatePresence,
   MotionConfig,
 } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { Reveal } from "./components/Reveal.jsx";
 import "./foundations-theme.css";
 import { FOUNDATIONS_FAQ } from "./faq.js";
@@ -19,7 +19,7 @@ const EASE = [0.22, 1, 0.36, 1];
 // The number is the topic's place in the whole syllabus, so it stays the same
 // when filters hide other rows ("07" is always Package Management).
 const NUMBERED = TOPICS.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, "0") }));
-const LESSON_COUNT = TOPICS.filter((t) => t.lesson).length;
+const GROUP_COUNTS = TOPIC_GROUPS.map((g) => `${TOPICS.filter((t) => t.group === g.id).length} ${g.label}`).join(" · ");
 const FIRST_LESSON = TOPICS.find((t) => t.lesson);
 
 function SyllabusRow({ topic }) {
@@ -28,11 +28,15 @@ function SyllabusRow({ topic }) {
       <span className="f-row-num">{topic.num}</span>
       <span className="f-row-main">
         <span className="f-row-title">{topic.title}</span>
-        <span className="f-row-summary">{topic.summary}</span>
+        {/* Only open lessons get a summary, so they stand out and the long columns stay short. */}
+        {topic.lesson && <span className="f-row-summary">{topic.summary}</span>}
       </span>
-      <span className={`f-row-level f-level-${topic.difficulty}`}>{topic.difficulty}</span>
+      <span className="f-row-level">
+        <span className={`f-level-${topic.difficulty}`}>{topic.difficulty}</span>
+        {topic.optional && <span className="f-row-optional"> · optional, for building models</span>}
+      </span>
       <span className="f-row-end" aria-hidden="true">
-        {topic.lesson ? <ArrowRight size={16} /> : "Soon"}
+        {topic.lesson && <ArrowRight size={16} />}
       </span>
     </>
   );
@@ -121,14 +125,11 @@ export default function FoundationsPage() {
   const [level, setLevel] = useState(null);
 
   const visible = useMemo(
-    () =>
-      NUMBERED.filter(
-        (t) =>
-          (group === "all" || t.group === group) &&
-          (!level || t.difficulty === level),
-      ),
-    [group, level],
+    () => NUMBERED.filter((t) => !level || t.difficulty === level),
+    [level],
   );
+
+  const shownGroups = TOPIC_GROUPS.filter((g) => group === "all" || g.id === group);
 
   return (
     // reducedMotion="user" also covers the layout moves; the Reveal helpers
@@ -138,6 +139,10 @@ export default function FoundationsPage() {
       <div className="foundations-theme">
         <div className="f-wrap">
           <Reveal as="header" className="f-hero" stagger={0.1} onLoad>
+            <Reveal.Item as="p" className="f-kicker">
+              <Layers size={13} aria-hidden="true" />
+              Foundations
+            </Reveal.Item>
             <Reveal.Item as="h1" className="f-display">
               The foundations every developer still needs.
             </Reveal.Item>
@@ -152,18 +157,12 @@ export default function FoundationsPage() {
               >
                 Start with {FIRST_LESSON.title}
               </Link>
-              <Link
-                to="/labs/foundations/lab/url-shortener-1"
-                className="f-btn f-btn-ghost"
-              >
-                Try the system lab
-              </Link>
-              <a href="#syllabus" className="f-btn f-btn-ghost">
-                See the syllabus
+              <a href="#ai" className="f-btn f-btn-ghost">
+                Skills for the AI era
               </a>
             </Reveal.Item>
             <Reveal.Item as="p" className="f-meta">
-              {TOPICS.length} topics · {LESSON_COUNT} lessons ready · Free
+              {GROUP_COUNTS} · Free, no account
             </Reveal.Item>
           </Reveal>
 
@@ -196,32 +195,34 @@ export default function FoundationsPage() {
             ))}
           </div>
 
-          {visible.length === 0 && (
-            <p className="f-empty">Nothing matches those filters.</p>
-          )}
+          {/* The groups side by side from lg up, stacked below it. One picked group takes the full width. */}
+          <div className="f-columns" style={{ "--f-cols": shownGroups.length }}>
+            {shownGroups.map((g) => {
+              const items = visible.filter((t) => t.group === g.id);
+              return (
+                <section key={g.id} id={g.id} className="f-column">
+                  <Reveal>
+                    <p className="f-section-eyebrow">{g.label}</p>
+                    <h2 className="f-column-title">{g.title}</h2>
+                    <p className="f-column-sub">{g.sub}</p>
+                  </Reveal>
+                  {items.length === 0 ? (
+                    <p className="f-column-empty">No {level} topics here.</p>
+                  ) : (
+                    <ol className="f-syllabus">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        {items.map((t) => (
+                          <SyllabusRow key={t.slug} topic={t} />
+                        ))}
+                      </AnimatePresence>
+                    </ol>
+                  )}
+                </section>
+              );
+            })}
+          </div>
 
-          {TOPIC_GROUPS.map((g) => {
-            const items = visible.filter((t) => t.group === g.id);
-            if (items.length === 0) return null;
-            return (
-              <section key={g.id} id={g.id} className="f-section">
-                <Reveal>
-                  <p className="f-section-eyebrow">{g.label}</p>
-                  <h2 className="f-section-title">{g.title}</h2>
-                  <p className="f-section-sub">{g.sub}</p>
-                </Reveal>
-                <ol className="f-syllabus">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {items.map((t) => (
-                      <SyllabusRow key={t.slug} topic={t} />
-                    ))}
-                  </AnimatePresence>
-                </ol>
-              </section>
-            );
-          })}
-
-          <section className="f-section">
+          <section className="f-section f-faq">
             <Reveal>
               <p className="f-section-eyebrow">FAQ</p>
               <h2 className="f-section-title">Questions</h2>
@@ -233,15 +234,6 @@ export default function FoundationsPage() {
             </Reveal>
           </section>
 
-          <Reveal className="f-cta">
-            <h2 className="f-section-title">Ready to go deeper?</h2>
-            <p className="f-section-sub">
-              Pick a roadmap and earn each layer with a graded test.
-            </p>
-            <Link to="/roadmaps" className="f-btn f-btn-primary">
-              Pick a roadmap
-            </Link>
-          </Reveal>
         </div>
       </div>
     </MotionConfig>

@@ -5,7 +5,7 @@ export const FOUNDATIONS_FAQ = [
   },
   {
     q: "Where should I start?",
-    a: "At 01 and in order: How Computers Work, Command Line, Version Control, Networking. Pick up the AI-era skills once you can read code comfortably.",
+    a: "At 01, How Computers Work, and go down the Core column in order. Start the AI-era column once you can read code comfortably; Beyond the code fits best after you have built something.",
   },
   {
     q: "Is this a replacement for a roadmap?",
