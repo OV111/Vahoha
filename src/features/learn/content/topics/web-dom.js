@@ -3,7 +3,7 @@ export default {
   topicId: "web-dom",
   title: "Changing the page with the DOM",
   mystery: "A comment on the page stole the users' accounts. How can text do that?",
-  minutes: 30,
+  minutes: 35,
   lang: "html",
   requires: ["js-basics", "web-semantic-html"],
 
@@ -13,6 +13,7 @@ export default {
   ideas: [
     { id: "live-tree", text: "The DOM is a tree of objects made from the HTML, and changing it changes the page" },
     { id: "select", text: "querySelector gives the first match or null, querySelectorAll gives a list" },
+    { id: "traverse", text: "The tree holds more than elements: childNodes and the sibling properties also include text and comments" },
     { id: "safe-text", text: "textContent inserts text; innerHTML reads it as HTML, which is dangerous with foreign text" },
     { id: "classes", text: "Change looks through classes, and keep state in one place" },
   ],
@@ -32,6 +33,11 @@ export default {
       id: "innerhtml-text",
       belief: "innerHTML is simply another way to set text",
       correction: "It reads the text as HTML. Foreign text can bring elements that run code.",
+    },
+    {
+      id: "same-lists",
+      belief: "childNodes and children are two names for the same list",
+      correction: "childNodes includes every node, including whitespace text and comments. children includes only elements.",
     },
   ],
 
@@ -157,6 +163,79 @@ The result of querySelectorAll isn't a real array, but it has \`forEach\`, and \
           ],
           answerId: "early",
           why: "The browser hasn't read the body yet. With defer, the script runs after the document has been read.",
+          difficulty: 2,
+        },
+      ],
+    },
+    {
+      id: "traverse",
+      title: "Nodes and traversal",
+      simpler:
+        "The page is a family tree. Some family members are people, some are just labels and spaces. Know which list you are walking before you count.",
+      blocks: [
+        {
+          id: "traverse-1",
+          type: "text",
+          body: `The DOM tree is made of **nodes**, and not every node is an element. Between two tags there are text nodes: the words, and the newlines and spaces in your HTML. Comments are nodes too.
+
+Every node has \`nodeType\`: **1** for an element, **3** for text, **8** for a comment, **9** for the document. \`nodeName\` is \`DIV\`, \`#text\` or \`#comment\`.
+
+That explains the two families of properties:
+
+| Every node | Elements only |
+| --- | --- |
+| \`childNodes\` | \`children\` |
+| \`firstChild\` / \`lastChild\` | \`firstElementChild\` / \`lastElementChild\` |
+| \`nextSibling\` / \`previousSibling\` | \`nextElementSibling\` / \`previousElementSibling\` |
+| \`parentNode\` | \`parentElement\` |
+
+A \`<ul>\` written with a newline between items has **more** \`childNodes\` than \`children\`, because each newline is a text node. Use \`children\` when you mean elements. When you must handle every node, check \`nodeType\` or \`node instanceof Element\`.
+
+\`textContent\` reads the text of a node and all its descendants. It is not \`innerText\`: that one depends on CSS and layout, and changes when an element is hidden.`,
+        },
+        {
+          id: "traverse-code",
+          type: "code",
+          lang: "html",
+          runnable: true,
+          caption: "The same list, counted two ways",
+          source: `<ul id="list">
+  <li>Bread</li>
+  <li>Milk</li>
+</ul>
+<pre id="out"></pre>
+
+<script>
+  const list = document.querySelector("#list");
+  const second = list.children[1];
+  const lines = [
+    "childNodes: " + list.childNodes.length,
+    "children: " + list.children.length,
+    "second item: " + second.textContent,
+    "parent is the ul: " + (second.parentElement === list),
+    "previous item: " + second.previousElementSibling.textContent,
+  ];
+  document.querySelector("#out").textContent = lines.join("\\n");
+</script>`,
+        },
+        {
+          id: "q-traverse",
+          type: "question",
+          ideaId: "traverse",
+          kind: "predict",
+          prompt: "How many nodes do `childNodes` and `children` report for this list?",
+          code: `<ul>
+  <li>a</li>
+  <li>b</li>
+  <li>c</li>
+</ul>`,
+          options: [
+            { id: "three-three", text: "childNodes: 3, children: 3", misconceptionId: "same-lists" },
+            { id: "seven-three", text: "childNodes: 7, children: 3" },
+            { id: "seven-seven", text: "childNodes: 7, children: 7", misconceptionId: "same-lists" },
+          ],
+          answerId: "seven-three",
+          why: "The three li elements are children, and the four newlines around and between them are text nodes.",
           difficulty: 2,
         },
       ],
