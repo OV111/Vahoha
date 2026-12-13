@@ -17846,6 +17846,7 @@
           "children": [
             {
               "title": "Path Operations & Dependency Injection",
+              "topic": "py-fastapi-routing-di",
               "description": "FastAPI's dependency injection system (Depends) is not just a convenience — it is the correct pattern for sharing database sessions, auth context, and configuration across route handlers without global state. Bypassing it with module-level globals leads to test-unfriendly code where you cannot substitute fakes, and to thread-safety bugs when the global is mutated per-request.",
               "resources": [
                 {
@@ -17862,7 +17863,7 @@
             },
             {
               "title": "Request & Response Models",
-                "topic": "py-typed-containers",
+                "topic": "py-fastapi-models",
               "description": "FastAPI serializes and validates all input/output through Pydantic models. Skipping response_model and returning raw dicts leaks internal fields (like passwords or internal IDs), breaks API contract documentation, and disables output validation. Defining separate request, response, and database schemas — rather than reusing one model everywhere — prevents accidental data exposure and makes schema evolution safer.",
               "resources": [
                 {
@@ -17901,6 +17902,7 @@
             },
             {
               "title": "Pydantic Settings & Configuration",
+              "topic": "py-pydantic-settings",
               "description": "pydantic-settings reads environment variables and .env files into typed, validated Python objects. Accessing os.environ directly scatters configuration reads throughout the codebase, makes typos in variable names silently return None, and couples business logic to the environment. A single Settings model with validation catches missing or malformed config at startup rather than at the moment a request first exercises that code path.",
               "resources": [
                 {
@@ -17941,7 +17943,7 @@
             },
             {
               "title": "OpenAPI & Auto-Generated Documentation",
-                "topic": "py-docs-frameworks",
+                "topic": "py-openapi",
               "description": "FastAPI automatically generates OpenAPI 3.x schemas from your route definitions and Pydantic models, serving interactive Swagger UI and ReDoc at /docs and /redoc. Undocumented APIs force consumers to reverse-engineer behavior from source code or trial and error. Investing in accurate response models and docstrings means your API documentation is always in sync with implementation — a guarantee manual documentation cannot provide.",
               "resources": [
                 {
@@ -17963,6 +17965,7 @@
           "children": [
             {
               "title": "ASGI — The Async Server Gateway Interface",
+              "topic": "py-asgi-uvicorn",
               "description": "ASGI is the async successor to WSGI, enabling a single server process to handle thousands of concurrent connections without threads. FastAPI is an ASGI application — running it behind a WSGI server like gunicorn (without uvicorn workers) fails on the first request with a TypeError, because a WSGI worker cannot call an ASGI app. Understanding the ASGI lifespan protocol is also required to properly initialize database connection pools on startup.",
               "resources": [
                 {
@@ -17979,6 +17982,7 @@
             },
             {
               "title": "Middleware & Request Lifecycle",
+              "topic": "py-fastapi-middleware",
               "description": "FastAPI middleware wraps every request-response cycle, making it the right place for cross-cutting concerns like CORS, request logging, tracing headers, and rate limiting. Adding logic directly in route handlers for these concerns duplicates it across every endpoint. Understanding the order in which middleware stacks execute — and that exceptions in middleware can bypass your exception handlers — prevents subtle security and logging gaps.",
               "resources": [
                 {
@@ -18053,7 +18057,8 @@
                   "url": "https://docs.sqlalchemy.org/en/20/orm/session.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-session"
             },
             {
               "title": "Declarative Models & Relationships",
@@ -18069,7 +18074,8 @@
                   "url": "https://docs.sqlalchemy.org/en/20/orm/mapper_config.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-models"
             }
           ]
         },
@@ -18090,7 +18096,8 @@
                   "url": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-alembic"
             },
             {
               "title": "Safe Schema Migrations in Production",
@@ -18169,7 +18176,8 @@
                   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-pool"
             },
             {
               "title": "Async SQLAlchemy with asyncpg",
@@ -18185,7 +18193,8 @@
                   "url": "https://magicstack.github.io/asyncpg/current/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-async"
             }
           ]
         }
