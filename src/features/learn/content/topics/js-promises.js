@@ -3,7 +3,7 @@ export default {
   topicId: "js-promises",
   title: "Promises and async/await",
   mystery: "The error was caught. Why did the app go on as if all was fine?",
-  minutes: 35,
+  minutes: 40,
   lang: "js",
   requires: ["js-event-loop"],
 
@@ -13,6 +13,7 @@ export default {
   ideas: [
     { id: "three-states", text: "A promise is pending, then settles once, as fulfilled or rejected" },
     { id: "then-returns", text: "then returns a new promise, settled by what its callback returns or throws" },
+    { id: "flat-chain", text: "Return the next promise to keep one chain, one error path, instead of nesting then callbacks" },
     { id: "async-promise", text: "An async function always returns a promise" },
     { id: "errors-travel", text: "An error skips to the next catch, and a catch that returns normally ends the error" },
     { id: "await-order", text: "Awaiting one after another makes independent work slow" },
@@ -177,6 +178,78 @@ wait(60, 2)
           ],
           answerId: "b-fixed",
           why: "The rejection skips the first then. catch handles it and returns \"fixed\", so the chain goes on as fulfilled.",
+          difficulty: 2,
+        },
+      ],
+    },
+    {
+      id: "nesting",
+      title: "Chaining vs nesting",
+      simpler:
+        "A chain is one row of dominoes: each one knocks the next. Nesting builds a second row behind one domino, and the first row cannot see when that row falls.",
+      blocks: [
+        {
+          id: "nesting-1",
+          type: "text",
+          body: `There are two ways to wait for a second promise inside a \`then\` callback.
+
+**Nesting** puts the second chain inside the first:
+
+\`\`\`js
+getUser(id).then((user) => {
+  getOrders(user.id).then((orders) => {
+    render(user, orders);
+  });
+});
+\`\`\`
+
+**Chaining** returns the second promise, so it becomes part of the same chain:
+
+\`\`\`js
+getUser(id)
+  .then((user) => getOrders(user.id).then((orders) => ({ user, orders })))
+  .then(({ user, orders }) => render(user, orders))
+  .catch(showError);
+\`\`\`
+
+Nesting still produces the right answer when everything succeeds. The problem is failure. A \`catch\` at the end of the outer chain does **not** see an error from the inner chain, because the outer callback returned \`undefined\` instead of the inner promise. The inner chain needs its own catch, and now errors have two homes.
+
+Returning the inner promise keeps one chain: it waits for the inner work, passes its value on, and one catch covers every step. This is the same rule as "return the next promise". If you need a value from an earlier step, wrap both values in an object, or use \`Promise.all\`.
+
+\`async/await\` removes the question. Each \`await\` is a step in one function, and one \`try/catch\` covers them all.`,
+        },
+        {
+          id: "nesting-compare",
+          type: "compare",
+          wrong: `getUser(id).then((user) => {
+  getOrders(user.id).then((orders) => {
+    render(user, orders);
+  });
+});`,
+          right: `getUser(id)
+  .then((user) => getOrders(user.id).then((orders) => ({ user, orders })))
+  .then(({ user, orders }) => render(user, orders))
+  .catch(showError);`,
+          why: "The left starts a second chain and ignores it. A failure in getOrders never reaches a catch on the outer chain. The right returns the inner promise, so one chain and one catch cover both steps.",
+        },
+        {
+          id: "q-nesting",
+          type: "question",
+          ideaId: "flat-chain",
+          kind: "find-bug",
+          prompt: "AI wrote this. When `getOrders` rejects, who handles the error?",
+          code: `getUser(id)
+  .then((user) => {
+    getOrders(user.id).then((orders) => render(user, orders));
+  })
+  .catch(showError);`,
+          options: [
+            { id: "outer", text: "The catch at the end of the outer chain" },
+            { id: "nobody", text: "Nobody, unless the inner chain has its own catch" },
+            { id: "retry", text: "The inner call is retried automatically" },
+          ],
+          answerId: "nobody",
+          why: "The outer callback returns undefined, not the inner promise. The inner chain is separate, so its rejection is unhandled there.",
           difficulty: 2,
         },
       ],

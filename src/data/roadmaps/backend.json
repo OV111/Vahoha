@@ -17463,6 +17463,7 @@
             },
             {
               "title": "Virtual Environments & pip",
+                "topic": "py-environments",
               "description": "Every Python project should live in an isolated virtual environment. Without venv or a similar tool, pip installs packages globally, causing version conflicts across projects that manifest as ImportError at runtime or, worse, subtly wrong behavior when a newer library breaks an older API. Understanding how sys.path is modified by venv is essential to debugging import issues.",
               "resources": [
                 {
@@ -17484,6 +17485,7 @@
           "children": [
             {
               "title": "Data Structures & Comprehensions",
+                "topic": "py-comprehensions",
               "description": "Python's built-in list, dict, set, and tuple each carry different time complexities for lookup, insertion, and membership tests. Choosing a list where a set is appropriate turns an O(1) membership check into O(n), a subtle bug that only surfaces at scale. Comprehensions are not just syntactic sugar — they produce bytecode that avoids repeated attribute lookups, making them measurably faster than equivalent for-loops.",
               "resources": [
                 {
@@ -17500,6 +17502,7 @@
             },
             {
               "title": "Functions, Scope & Closures",
+                "topic": "py-closures",
               "description": "Python resolves names using the LEGB rule (Local, Enclosing, Global, Built-in). Misunderstanding scope causes the classic mutable default argument bug — a default list or dict is created once at function definition time and shared across all calls. Closures capture variables by reference, not by value, which causes the well-known loop-variable trap in callback-heavy code.",
               "resources": [
                 {
@@ -17560,6 +17563,7 @@
           "children": [
             {
               "title": "Exceptions & the Exception Hierarchy",
+                "topic": "py-exceptions",
               "description": "Python exceptions form an inheritance tree rooted at BaseException. Catching BaseException or using a bare except swallows KeyboardInterrupt and SystemExit, preventing clean shutdowns. Raising a string instead of an exception instance fails with a TypeError in Python 3. Mastering try/except/else/finally and the distinction between re-raising and chaining (raise ... from) is non-negotiable for production code.",
               "resources": [
                 {
@@ -17638,6 +17642,7 @@
           "children": [
             {
               "title": "Classes, Dunder Methods & the Data Model",
+                "topic": "py-class-internals",
               "description": "Python's data model is the contract between your objects and the interpreter. Dunder methods like __repr__, __eq__, __hash__, and __len__ control how your objects behave with built-in functions and operators. Defining __eq__ without __hash__ silently makes instances unhashable, breaking their use as dict keys or set members — a bug that only appears when the wrong collection type is chosen.",
               "resources": [
                 {
@@ -17654,6 +17659,7 @@
             },
             {
               "title": "Inheritance, MRO & Composition",
+                "topic": "py-class-internals",
               "description": "Python resolves method lookup using the C3 linearization algorithm (MRO), which becomes critical when using multiple inheritance. Calling super() without understanding MRO can skip base class initializers entirely. In most cases, composition — holding a reference to another object rather than inheriting from it — produces more testable, maintainable code and avoids the fragile base class problem.",
               "resources": [
                 {
@@ -17675,6 +17681,7 @@
           "children": [
             {
               "title": "Type Annotations & mypy",
+                "topic": "py-mypy",
               "description": "Python's type hints (PEP 484) are evaluated lazily at runtime but checked statically by mypy and pyright. Without type annotations, refactoring a function signature silently breaks all callers until runtime — a problem that compounds in large codebases. Running mypy in CI catches entire classes of bugs before code ever executes, particularly around Optional values where None is not handled.",
               "resources": [
                 {
@@ -17691,6 +17698,7 @@
             },
             {
               "title": "Dataclasses & NamedTuples",
+                "topic": "py-dataclasses",
               "description": "Dataclasses (PEP 557) auto-generate __init__, __repr__, and __eq__ from field annotations, eliminating boilerplate. Using plain dicts for structured data instead of dataclasses hides schema intent, makes refactoring risky, and prevents IDE auto-complete. NamedTuples add immutability and tuple-compatible unpacking, making them preferable when field order has semantic meaning.",
               "resources": [
                 {
@@ -17714,6 +17722,7 @@
           "children": [
             {
               "title": "Decorators & Descriptors",
+                "topic": "py-decorators",
               "description": "Decorators are higher-order functions that wrap other callables, used ubiquitously in web frameworks for routing, authentication, and caching. Misunderstanding that decorators execute at import time (not call time) leads to initialization bugs and circular imports. Descriptors — the protocol behind @property and @classmethod — let you intercept attribute access, which is how ORM field definitions work under the hood.",
               "resources": [
                 {
@@ -17730,6 +17739,7 @@
             },
             {
               "title": "Generators & Iterators",
+                "topic": "py-iterators-generators",
               "description": "Generators produce values lazily, allowing you to process datasets larger than RAM without loading everything into memory. Replacing a list comprehension that builds a million-item list with a generator expression reduces peak memory from hundreds of MB to nearly zero. Understanding StopIteration, the iterator protocol, and how for loops desugar to __iter__/__next__ calls is essential for writing memory-efficient data pipelines.",
               "resources": [
                 {
@@ -17751,6 +17761,7 @@
           "children": [
             {
               "title": "The Global Interpreter Lock (GIL)",
+                "topic": "py-concurrency-models",
               "description": "The CPython GIL ensures only one thread executes Python bytecode at a time, making CPU-bound multithreading effectively single-threaded. Developers who add threads expecting parallelism on CPU-bound workloads see no speedup — or worse, slowdown from context-switching overhead. For CPU-bound work, the solution is multiprocessing or external C extensions that release the GIL; for I/O-bound work, threading or asyncio works fine.",
               "resources": [
                 {
@@ -17767,6 +17778,7 @@
             },
             {
               "title": "Threading vs Multiprocessing",
+                "topic": "py-concurrency-models",
               "description": "Python's threading module shares memory space between threads, making data races possible when multiple threads mutate shared state without locks. The multiprocessing module spawns separate interpreter processes each with their own GIL, enabling true CPU parallelism but requiring explicit serialization (pickle) to pass data between processes. Choosing the wrong model causes either race conditions (threading) or unexpected serialization failures (multiprocessing).",
               "resources": [
                 {
@@ -17850,6 +17862,7 @@
             },
             {
               "title": "Request & Response Models",
+                "topic": "py-typed-containers",
               "description": "FastAPI serializes and validates all input/output through Pydantic models. Skipping response_model and returning raw dicts leaks internal fields (like passwords or internal IDs), breaks API contract documentation, and disables output validation. Defining separate request, response, and database schemas — rather than reusing one model everywhere — prevents accidental data exposure and makes schema evolution safer.",
               "resources": [
                 {
@@ -17871,6 +17884,7 @@
           "children": [
             {
               "title": "Pydantic Models & Validators",
+                "topic": "py-typed-containers",
               "description": "Pydantic v2 validates data at model construction time and raises ValidationError with detailed field-level messages when input is malformed. Relying on manual if/isinstance checks instead of Pydantic validators duplicates logic, misses edge cases, and pushes validation errors into business logic rather than the API boundary where they belong. Field validators and model validators let you express invariants once and enforce them everywhere.",
               "resources": [
                 {
@@ -17927,6 +17941,7 @@
             },
             {
               "title": "OpenAPI & Auto-Generated Documentation",
+                "topic": "py-docs-frameworks",
               "description": "FastAPI automatically generates OpenAPI 3.x schemas from your route definitions and Pydantic models, serving interactive Swagger UI and ReDoc at /docs and /redoc. Undocumented APIs force consumers to reverse-engineer behavior from source code or trial and error. Investing in accurate response models and docstrings means your API documentation is always in sync with implementation — a guarantee manual documentation cannot provide.",
               "resources": [
                 {
@@ -18416,6 +18431,7 @@
           "children": [
             {
               "title": "asyncio — The Event Loop Model",
+                "topic": "py-asyncio-basics",
               "description": "asyncio runs coroutines on a single-threaded event loop, using cooperative multitasking: a coroutine must explicitly yield control with await for other coroutines to run. A single blocking call — a synchronous database driver, time.sleep(), or a CPU-intensive loop — freezes the entire event loop and starves every other concurrent request. Understanding this cooperative model explains why you must use async-compatible libraries (asyncpg, httpx, aiofiles) throughout the async stack.",
               "resources": [
                 {
@@ -18432,6 +18448,7 @@
             },
             {
               "title": "Coroutines, Tasks & Concurrency Primitives",
+                "topic": "py-asyncio-basics",
               "description": "asyncio.gather() runs multiple coroutines concurrently on the same event loop, allowing you to fan out I/O-bound operations (parallel HTTP calls, parallel DB queries) without threads. asyncio.create_task() schedules a coroutine as a background task but requires holding a reference to prevent premature garbage collection — a common bug where background work silently stops. Locks, semaphores, and queues from asyncio prevent race conditions between concurrent coroutines.",
               "resources": [
                 {
@@ -18607,6 +18624,7 @@
           "children": [
             {
               "title": "Test Discovery, Fixtures & Parametrize",
+                "topic": "py-pytest-fixtures",
               "description": "pytest discovers tests by file and function naming conventions and injects dependencies via fixtures — functions that set up and tear down test state. Fixtures with the right scope (function, module, session) control how often expensive setup (like creating a database) runs. @pytest.mark.parametrize eliminates copy-pasted tests by running the same test body against multiple input/output pairs, making edge cases easy to add without new test functions.",
               "resources": [
                 {
@@ -18623,6 +18641,7 @@
             },
             {
               "title": "Assertions & pytest Output",
+                "topic": "py-pytest-basics",
               "description": "pytest rewrites assert statements using AST transformation, producing detailed failure messages that show the actual and expected values, including diffs for complex objects. Using unittest's self.assertEqual inside pytest works but loses this introspection. Structuring tests with Arrange-Act-Assert (AAA) — one conceptual action per test, one assertion per logical outcome — makes failures immediately point to the cause rather than requiring debugging.",
               "resources": [
                 {
@@ -18683,6 +18702,7 @@
           "children": [
             {
               "title": "unittest.mock & MagicMock",
+                "topic": "py-mocking-coverage",
               "description": "unittest.mock replaces real dependencies (HTTP clients, email services, payment gateways) with controllable fakes that record how they were called. Patching at the wrong import path — patching the original module rather than the name as imported by the module under test — causes the mock to be installed but never used, letting the real code run and making tests fragile. Understanding where to patch is the single most common mocking mistake.",
               "resources": [
                 {
@@ -18699,6 +18719,7 @@
             },
             {
               "title": "respx & httpx for HTTP Mocking",
+                "topic": "py-mocking-coverage",
               "description": "When your service calls external HTTP APIs, tests should not make real network requests — they are slow, non-deterministic, and consume API quota. respx intercepts httpx requests and returns pre-configured responses, allowing you to test error handling (timeouts, 500s, malformed responses) that would be impossible to trigger reliably against a real API. Testing only the happy path leaves retry logic, circuit breakers, and error propagation untested.",
               "resources": [
                 {
@@ -18720,6 +18741,7 @@
           "children": [
             {
               "title": "pytest-cov & Coverage Analysis",
+                "topic": "py-mocking-coverage",
               "description": "pytest-cov instruments your code with coverage.py during the test run and reports which lines, branches, and conditions were exercised. 90% line coverage sounds reassuring but can miss all error paths if branch coverage is not measured. Coverage reports are most valuable when reviewed to find untested branches — not as a target metric to game by writing low-value tests that execute code without asserting behavior.",
               "resources": [
                 {
@@ -18911,6 +18933,7 @@
           "children": [
             {
               "title": "GitHub Actions for FastAPI",
+                "topic": "py-ci-tooling",
               "description": "A CI pipeline runs linting, type checking, and the test suite on every push, catching regressions before merge. Without CI, broken tests are only discovered when a developer runs them locally — if they remember to. A typical FastAPI pipeline: install dependencies, run mypy, run pytest with coverage, build the Docker image, and push to a registry on merge to main. Failing to test the Docker build in CI means the first broken image is discovered in production.",
               "resources": [
                 {

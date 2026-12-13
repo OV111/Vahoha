@@ -3,7 +3,7 @@ export default {
   topicId: "web-events",
   title: "Events",
   mystery: "New rows have no working delete button. Why do the old ones work?",
-  minutes: 30,
+  minutes: 35,
   lang: "html",
   requires: ["web-dom"],
 
@@ -13,6 +13,7 @@ export default {
   ideas: [
     { id: "listener", text: "addEventListener takes a function and calls it when the event happens" },
     { id: "bubbling", text: "Most events bubble from the target up through its parents" },
+    { id: "capture", text: "Before bubbling, the event travels down from the document in the capture phase" },
     { id: "delegation", text: "Delegation: one listener on a parent, and event.target or closest to find out which child" },
     { id: "default", text: "preventDefault stops what the browser would do; stopPropagation stops the journey" },
     { id: "cleanup", text: "removeEventListener needs the same function, and forgotten listeners cost memory" },
@@ -155,6 +156,71 @@ Most events bubble. Some don't, such as \`focus\` and \`blur\`. Use \`focusin\` 
           answerId: "up",
           why: "The event starts at the target and bubbles outwards.",
           difficulty: 1,
+        },
+      ],
+    },
+    {
+      id: "capture",
+      title: "Capturing",
+      simpler:
+        "The event first walks down from the front door to the room, then walks back up. You can wait for it on the way down if you need to see it before the room does.",
+      blocks: [
+        {
+          id: "capture-1",
+          type: "text",
+          body: `An event does not only go up. It travels in three steps:
+
+1. **Capture** from \`window\` down through the ancestors to the target.
+2. **Target**: the listeners on the element where it happened.
+3. **Bubble** back up from the target to the document.
+
+By default \`addEventListener\` listens during the **bubble** phase. The third argument \`{ capture: true }\` makes it listen on the way **down** instead:
+
+\`\`\`js
+document.addEventListener("click", closeMenus, { capture: true });
+\`\`\`
+
+So a capture listener on \`document\` runs **before** a bubble listener on the button. This matters when you need to see an event before the child handles it, or before the child stops it with \`stopPropagation\`.
+
+Capturing is unusual, but it has real uses: closing a menu on any outside click, measuring what the user clicked before a component reacts, or catching events that a third-party widget stops on the way up. \`event.target\` is still the innermost element in both phases.
+
+At the target itself, don't depend on the order between a capture and a bubble listener. For everything else, the rule is simple: down first, then up.`,
+        },
+        {
+          id: "capture-code",
+          type: "code",
+          lang: "html",
+          runnable: true,
+          caption: "Click the button: capture, target, then bubble",
+          source: `<div id="outer">
+  <button id="inner">Button</button>
+</div>
+<pre id="out"></pre>
+
+<script>
+  const log = (text) => document.querySelector("#out").append(text + "\\n");
+  const outer = document.querySelector("#outer");
+  const inner = document.querySelector("#inner");
+
+  outer.addEventListener("click", () => log("outer capture"), { capture: true });
+  inner.addEventListener("click", () => log("target"));
+  outer.addEventListener("click", () => log("outer bubble"));
+</script>`,
+        },
+        {
+          id: "q-capture",
+          type: "question",
+          ideaId: "capture",
+          kind: "choice",
+          prompt: "A click on a button runs a capturing listener on `document`, a listener on the button, and a bubbling listener on `document`. In which order do they run?",
+          options: [
+            { id: "up", text: "Button, then both document listeners" },
+            { id: "down-up", text: "Capturing document listener, button, bubbling document listener" },
+            { id: "reverse", text: "Bubbling document listener, button, capturing document listener" },
+          ],
+          answerId: "down-up",
+          why: "The event travels down to the target first and then bubbles back up, so the capturing listener on the way down runs first.",
+          difficulty: 2,
         },
       ],
     },
