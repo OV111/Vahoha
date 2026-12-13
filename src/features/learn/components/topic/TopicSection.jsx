@@ -6,6 +6,7 @@ import QuestionCard from "./QuestionCard";
 import RealCase from "./RealCase";
 import RunnableCode from "./RunnableCode";
 import LivePreview from "./LivePreview";
+import TerminalTask from "./TerminalTask";
 
 const prose = "text-base leading-[1.7] text-neutral-200 [&_p+p]:mt-5! [&_li+li]:mt-2.5!";
 const codeBox = "overflow-x-auto bg-(--lesson-code) p-4 font-mono text-[13px] leading-relaxed text-neutral-100";
@@ -70,6 +71,8 @@ function Block({ block, session, misconceptions }) {
       return <RealCase block={block} />;
     case "compare":
       return <Compare block={block} />;
+    case "terminal":
+      return <TerminalTask block={block} />;
     case "question":
       return (
         <QuestionCard
