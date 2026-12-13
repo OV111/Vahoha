@@ -159,6 +159,9 @@ export const publishIssues = (topic) => {
   return issues;
 };
 
+/** GET /api/learn/topics/:topicId */
+export const topicParamsSchema = strict({ topicId: id });
+
 export const topicSchema = topicShape.superRefine((topic, ctx) => {
   const issues = linkIssues(topic);
   if (topic.status === TOPIC_STATUS.PUBLISHED) {

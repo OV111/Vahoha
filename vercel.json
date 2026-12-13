@@ -8,6 +8,7 @@
     { "source": "/foundations/:slug", "destination": "/labs/foundations/:slug", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/learn/:path*", "destination": "https://api.vahoha.com/api/learn/:path*" },
     { "source": "/((?!assets/|api/)(?!.*\\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|json|xml|txt|woff2?)$).*)", "destination": "/spa" }
   ],
   "headers": [
@@ -24,6 +25,10 @@
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/api/learn/(.*)",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
     },
     {
       "source": "/roadmaps/(.*)\\.json",
