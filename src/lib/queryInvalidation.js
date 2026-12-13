@@ -5,18 +5,18 @@
 // after they finished a test.
 //
 // Keys match what the reads register in the cache:
-//   mastery, journey, readiness, profile, roadmap-progress, notifications, capstone:<track>, billing, system-map-cases:<mapId>, voice-verified, community:<view>
+//   mastery, fog, journey, readiness, profile, roadmap-progress, notifications, capstone:<track>, billing, system-map-cases:<mapId>, voice-verified, community:<view>
 //
 // When in doubt, list the key: invalidating too much costs one extra request,
 // invalidating too little shows someone stale progress.
 
 const RULES = [
-  [/^\/api\/exams\//, ["mastery", "journey", "readiness", "roadmap-progress", "profile"]], // a test or a teach-back moves all of them
-  [/^\/api\/challenges\//, ["mastery", "journey", "readiness", "profile"]],
+  [/^\/api\/exams\//, ["mastery", "fog", "journey", "readiness", "roadmap-progress", "profile"]], // a test or a teach-back moves all of them
+  [/^\/api\/challenges\//, ["mastery", "fog", "journey", "readiness", "profile"]],
   [/^\/api\/capstone\//, ["capstone", "readiness", "profile"]],
   [/^\/api\/teams\//, ["readiness", "profile"]],
   [/^\/api\/voice-exam\//, ["voice-verified", "profile"]], // a passed voice exam adds a Verified badge
-  [/^\/api\/roadmaps\//, ["roadmap-progress", "journey", "readiness"]],
+  [/^\/api\/roadmaps\//, ["roadmap-progress", "fog", "journey", "readiness"]],
   [/^\/api\/mentor\/stream/, ["journey"]], // a mentor message counts toward the streak
   [/^\/my-profile\/notifications/, ["notifications"]],
   [/^\/my-profile\/(settings|cv)/, ["profile"]],

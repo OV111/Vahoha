@@ -29,6 +29,7 @@ import capstoneRoutes from "./modules/capstone/index.js";
 import teamsRoutes from "./modules/teams/index.js";
 import recruiterRoutes from "./modules/recruiter/index.js";
 import readinessRoutes from "./modules/readiness/index.js";
+import fogRoutes from "./modules/fog/index.js";
 import onboardingRoutes from "./modules/onboarding/index.js";
 import voiceExamRoutes from "./modules/voice-exam/index.js";
 import judgmentRoutes from "./modules/judgment/index.js";
@@ -153,6 +154,7 @@ export function createApp(db) {
   app.use("/api/system-maps", caseRoutes);
   app.use("/api/recruiter", recruiterRoutes);
   app.use("/api/readiness", noAccess, readinessRoutes);
+  app.use("/api/fog", noAccess, fogRoutes);
   app.use("/api/onboarding", onboardingRoutes);
   app.use("/api/voice-exam", noAccess, voiceExamRoutes);
   app.use("/api/judgment", noAccess, judgmentRoutes);
