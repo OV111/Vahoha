@@ -20,3 +20,38 @@ html:has(.lesson-shell) {
   scrollbar-width: thin;
   scrollbar-color: #3a3640 transparent;
 }
+
+/* Must come after the rule above, which otherwise brings the bar back. */
+.lesson-shell .no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* With no bar, the edges fade where there is more to scroll. A list that fits has no
+   scroll timeline, so the animation stays inactive and nothing fades. */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade {
+  0% { --fade-top: 0px; --fade-bottom: 56px; }
+  8% { --fade-top: 56px; }
+  92% { --fade-bottom: 56px; }
+  100% { --fade-top: 56px; --fade-bottom: 0px; }
+}
+.scroll-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent
+  );
+  animation: scroll-fade linear both;
+  animation-timeline: scroll(self);
+}

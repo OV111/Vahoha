@@ -73,7 +73,7 @@ function CategoryDropdown({ value, onChange, options }) {
       </button>
 
       {open && (
-        <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900">
+        <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-white/10 dark:bg-[#121212]">
           <div className="max-h-56 overflow-auto thin-scrollbar">
             {options.map((opt) => (
               <button
@@ -83,7 +83,7 @@ function CategoryDropdown({ value, onChange, options }) {
                   onChange(opt);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm text-gray-700 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 cursor-pointer"
+                className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm text-gray-700 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 cursor-pointer"
               >
                 {opt}
                 {value === opt && (
@@ -231,7 +231,7 @@ export default function AddBlog() {
             <button
               onClick={() => handleSubmit("draft")}
               disabled={isSubmitting}
-              className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-white/5 cursor-pointer"
             >
               <Save size={16} aria-hidden="true" />
               Save draft

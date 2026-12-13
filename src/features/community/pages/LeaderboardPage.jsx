@@ -33,19 +33,19 @@ const RankTable = ({ rows, unit }) => (
     <table className="w-full text-sm">
       <thead>
         <tr className="border-b border-white/10 text-left text-xs text-neutral-500">
-          <th scope="col" className="w-16 px-5 py-3 font-medium">Rank</th>
-          <th scope="col" className="px-5 py-3 font-medium">Name</th>
-          <th scope="col" className="px-5 py-3 text-right font-medium">{unit}</th>
+          <th scope="col" className="w-12 px-3 py-3 sm:w-16 sm:px-5 font-medium">Rank</th>
+          <th scope="col" className="px-3 py-3 font-medium sm:px-5">Name</th>
+          <th scope="col" className="px-3 py-3 text-right font-medium sm:px-5">{unit}</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
           <tr key={row.id} className={`border-b border-white/5 last:border-0 ${row.isMe ? "bg-purple-500/10" : ""}`}>
-            <td className="px-5 py-3.5 font-semibold text-[#D4D4DC]">{row.rank}</td>
-            <td className="px-5 py-3.5">
+            <td className="px-3 py-3.5 font-semibold sm:px-5 text-[#D4D4DC]">{row.rank}</td>
+            <td className="px-3 py-3.5 sm:px-5">
               <RankName row={row} />
             </td>
-            <td className="px-5 py-3.5 text-right font-semibold text-[#F7F7F8]">{row.value.toLocaleString()}</td>
+            <td className="px-3 py-3.5 text-right font-semibold sm:px-5 text-[#F7F7F8]">{row.value.toLocaleString()}</td>
           </tr>
         ))}
       </tbody>

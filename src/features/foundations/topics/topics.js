@@ -1,11 +1,14 @@
 // Single source of truth for the Foundations syllabus. Array order is the
 // learning order on the page (numbers are derived from it, never stored).
 //
-// Shape: { slug, group, title, summary, difficulty, aiNote, lesson? }
+// Shape: { slug, group, title, summary, difficulty, aiNote, optional?, lab?, lesson? }
 //   - group: "core" | "eng" | "ai"
 //   - difficulty: "beginner" | "medium" | "hard"
 //   - aiNote: one line on why the topic matters now that AI writes code
-//   - lesson: lazy loader for the full lesson (./lessons/<slug>.js). Topics
+//   - optional: true for depth only some learners need (the math behind models)
+//   - lab: a system-lab stage id (system-lab/stages.js) that practises this topic
+//   - lesson: lazy loader for the full lesson: a Learn topic (it has a topicId) or
+//     the older Foundations format (./lessons/<slug>.js). Topics
 //     without one are listed but not linked yet. The lesson shape and how to
 //     write one: docs/product/FOUNDATIONS_LESSON_GUIDE.md
 //
@@ -19,10 +22,12 @@ export const TOPICS = [
     slug: "how-computers-work",
     group: "core",
     title: "How Computers Work",
-    summary: "CPU, memory, processes and the call stack: what happens when your code runs.",
+    summary: "CPU, memory, processes, the call stack and the operating system: what happens when your code runs.",
     difficulty: "beginner",
     aiNote: "Tells you why a model call is slow, costly, and memory-hungry.",
-    lesson: () => import("./lessons/how-computers-work.js"),
+    // A shared Learn topic: the page renders it with the Learn reader.
+    lesson: () => import("../../learn/content/topics/how-computers-work.js"),
+    lab: "url-shortener-1",
   },
   {
     slug: "binary-number-systems",
@@ -36,7 +41,7 @@ export const TOPICS = [
     slug: "command-line",
     group: "core",
     title: "Command Line",
-    summary: "Navigate, run and automate your environment from the terminal.",
+    summary: "Navigate, run and automate from the terminal: files, permissions, processes and scripts.",
     difficulty: "beginner",
     aiNote: "Agents run shell commands. You must know what they are doing.",
     lesson: () => import("./lessons/command-line.js"),
@@ -53,18 +58,10 @@ export const TOPICS = [
   {
     slug: "networking-basics",
     group: "core",
-    title: "Networking Basics",
-    summary: "HTTP, DNS and TCP/IP: the request/response cycle your apps live in.",
+    title: "Networking & APIs",
+    summary: "HTTP, DNS, TCP/IP, REST and WebSockets: how a request travels and how systems talk.",
     difficulty: "beginner",
     aiNote: "Every LLM call is an HTTP request: timeouts, retries, streaming.",
-  },
-  {
-    slug: "apis-protocols",
-    group: "core",
-    title: "APIs & Protocols",
-    summary: "REST, WebSockets, GraphQL and gRPC: how systems talk to each other.",
-    difficulty: "beginner",
-    aiNote: "Tool use and agents are APIs talking to APIs.",
   },
   {
     slug: "package-management",
@@ -131,22 +128,6 @@ export const TOPICS = [
     aiNote: "AI code ships leaked secrets and injection holes with full confidence.",
   },
   {
-    slug: "design-patterns",
-    group: "core",
-    title: "Design Patterns",
-    summary: "Named, proven solutions to problems that keep coming back.",
-    difficulty: "medium",
-    aiNote: "A shared vocabulary to direct AI and review what it builds.",
-  },
-  {
-    slug: "operating-systems",
-    group: "core",
-    title: "Operating Systems",
-    summary: "Processes, scheduling, file systems and permissions.",
-    difficulty: "hard",
-    aiNote: "Debugging a hung process still needs you, not the chat window.",
-  },
-  {
     slug: "concurrency-async",
     group: "core",
     title: "Concurrency & Async",
@@ -165,25 +146,125 @@ export const TOPICS = [
   {
     slug: "statistics-probability",
     group: "core",
-    title: "Statistics & Probability",
-    summary: "Distributions, variance, Bayes and hypothesis testing.",
+    title: "Statistics for Engineers",
+    summary: "Percentiles, averages that mislead, A/B tests and telling a real change from luck.",
+    difficulty: "medium",
+    aiNote: "The base for evals and p95 latency: is it really better, or just lucky?",
+  },
+
+  // ── AI era ────────────────────────────────────────────────────────────
+  {
+    slug: "how-llms-work",
+    group: "ai",
+    title: "How LLMs Work",
+    summary: "Tokens, context windows, temperature and next-token prediction: what a model really does.",
+    difficulty: "beginner",
+    aiNote: "Every odd model behaviour (made-up facts, lost instructions) makes sense once you know this.",
+  },
+  {
+    slug: "prompting-context",
+    group: "ai",
+    title: "Prompting & Context",
+    summary: "Goals, constraints, examples and the right context in the window.",
+    difficulty: "beginner",
+    aiNote: "The model only knows what you put in front of it.",
+  },
+  {
+    slug: "agentic-coding",
+    group: "ai",
+    title: "Working With Coding Agents",
+    summary: "Plan, delegate, set permissions and check the result when an agent edits your repo.",
+    difficulty: "beginner",
+    aiNote: "An agent can change 40 files in a minute. You decide the task, the limits and what gets merged.",
+  },
+  {
+    slug: "reviewing-ai-code",
+    group: "ai",
+    title: "Reviewing AI-Written Code",
+    summary: "Read generated code like a pull request from a confident junior.",
+    difficulty: "medium",
+    aiNote: "Plausible-looking code is the hardest kind to catch.",
+  },
+  {
+    slug: "debugging-unfamiliar-code",
+    group: "ai",
+    title: "Debugging Code You Didn't Write",
+    summary: "Form a hypothesis, narrow it down, fix the cause instead of re-prompting.",
+    difficulty: "medium",
+    aiNote: "Re-prompting until the error disappears is not a fix.",
+  },
+  {
+    slug: "llm-apis-tool-use",
+    group: "ai",
+    title: "LLM APIs & Tool Use",
+    summary: "Messages, streaming, structured output, function calling, cost and failures.",
+    difficulty: "medium",
+    aiNote: "Calling a model is an API integration with an unreliable dependency.",
+  },
+  {
+    slug: "rag-embeddings",
+    group: "ai",
+    title: "RAG & Embeddings",
+    summary: "Embeddings, vector search and retrieval: ground a model's answers in your own data.",
+    difficulty: "medium",
+    aiNote: "A model only knows its training data. Retrieval is how it answers about yours.",
+  },
+  {
+    slug: "mcp",
+    group: "ai",
+    title: "MCP (Model Context Protocol)",
+    summary: "Servers that give models tools and data: tools, resources, transports and permissions.",
+    difficulty: "medium",
+    aiNote: "MCP is how agents plug into your systems. Every server you connect is access you grant.",
+  },
+  {
+    slug: "agents-orchestration",
+    group: "ai",
+    title: "AI Agents & Orchestration",
+    summary: "Agent loops, subagents, handoffs and human checkpoints: systems where models take steps on their own.",
     difficulty: "hard",
-    aiNote: "The base for evals: is this model really better, or just lucky?",
+    aiNote: "One model call is easy. A loop that acts, fails and retries on its own needs real engineering.",
+  },
+  {
+    slug: "evals-hallucination-checks",
+    group: "ai",
+    title: "Evals & Hallucination Checks",
+    summary: "Test sets and graders that measure whether an AI feature works.",
+    difficulty: "hard",
+    aiNote: "Without evals, every prompt change is a guess.",
+  },
+  {
+    slug: "ai-in-production",
+    group: "ai",
+    title: "AI in Production",
+    summary: "Cost, latency, caching, model choice, fallbacks and tracing for features that call a model.",
+    difficulty: "hard",
+    aiNote: "Demos ignore the bill and the timeouts. Production can't.",
+  },
+  {
+    slug: "ai-security",
+    group: "ai",
+    title: "AI Security",
+    summary: "Prompt injection, over-permissioned agents and untrusted model output.",
+    difficulty: "hard",
+    aiNote: "Anything the model reads can try to give it orders.",
   },
   {
     slug: "linear-algebra",
-    group: "core",
+    group: "ai",
     title: "Linear Algebra",
     summary: "Vectors, matrices, dot products and transformations.",
     difficulty: "hard",
+    optional: true,
     aiNote: "Embeddings and attention are matrix operations.",
   },
   {
     slug: "calculus-for-ml",
-    group: "core",
+    group: "ai",
     title: "Calculus for ML",
     summary: "Derivatives, gradients and the chain rule behind backpropagation.",
     difficulty: "hard",
+    optional: true,
     aiNote: "Gradients are how models learn; the math hasn't changed.",
   },
 
@@ -211,6 +292,14 @@ export const TOPICS = [
     summary: "Naming, small functions, removing duplication and changing code safely.",
     difficulty: "medium",
     aiNote: "AI adds code faster than anyone deletes it. Refactoring keeps it readable.",
+  },
+  {
+    slug: "design-patterns",
+    group: "eng",
+    title: "Design Patterns",
+    summary: "Named, proven solutions to problems that keep coming back.",
+    difficulty: "medium",
+    aiNote: "A shared vocabulary to direct AI and review what it builds.",
   },
   {
     slug: "api-design",
@@ -276,56 +365,6 @@ export const TOPICS = [
     difficulty: "hard",
     aiNote: "Async pipelines multiply the bugs AI can't reproduce for you.",
   },
-
-  // ── AI era ────────────────────────────────────────────────────────────
-  {
-    slug: "prompting-context",
-    group: "ai",
-    title: "Prompting & Context",
-    summary: "Goals, constraints, examples and the right context in the window.",
-    difficulty: "beginner",
-    aiNote: "The model only knows what you put in front of it.",
-  },
-  {
-    slug: "reviewing-ai-code",
-    group: "ai",
-    title: "Reviewing AI-Written Code",
-    summary: "Read generated code like a pull request from a confident junior.",
-    difficulty: "medium",
-    aiNote: "Plausible-looking code is the hardest kind to catch.",
-  },
-  {
-    slug: "debugging-unfamiliar-code",
-    group: "ai",
-    title: "Debugging Code You Didn't Write",
-    summary: "Form a hypothesis, narrow it down, fix the cause instead of re-prompting.",
-    difficulty: "medium",
-    aiNote: "Re-prompting until the error disappears is not a fix.",
-  },
-  {
-    slug: "llm-apis-tool-use",
-    group: "ai",
-    title: "LLM APIs & Tool Use",
-    summary: "Messages, streaming, structured output, function calling, cost and failures.",
-    difficulty: "medium",
-    aiNote: "Calling a model is an API integration with an unreliable dependency.",
-  },
-  {
-    slug: "evals-hallucination-checks",
-    group: "ai",
-    title: "Evals & Hallucination Checks",
-    summary: "Test sets and graders that measure whether an AI feature works.",
-    difficulty: "hard",
-    aiNote: "Without evals, every prompt change is a guess.",
-  },
-  {
-    slug: "ai-security",
-    group: "ai",
-    title: "AI Security",
-    summary: "Prompt injection, over-permissioned agents and untrusted model output.",
-    difficulty: "hard",
-    aiNote: "Anything the model reads can try to give it orders.",
-  },
 ];
 
 export const TOPIC_GROUPS = [
@@ -336,16 +375,16 @@ export const TOPIC_GROUPS = [
     sub: "What every developer needs, and why it matters more now.",
   },
   {
-    id: "eng",
-    label: "Engineering",
-    title: "Beyond the code",
-    sub: "System design, architecture and the habits that keep real software running.",
-  },
-  {
     id: "ai",
     label: "AI era",
     title: "Skills for the AI era",
     sub: "Work that exists because AI now writes code.",
+  },
+  {
+    id: "eng",
+    label: "Engineering",
+    title: "Beyond the code",
+    sub: "System design, architecture and the habits that keep real software running.",
   },
 ];
 

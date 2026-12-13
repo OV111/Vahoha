@@ -1,19 +1,20 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ChevronDown } from "lucide-react";
-import { roomById, roomOfTrack, tracksInRoom, tracksInSection, trackTitle } from "./rooms";
+import { ArrowLeft } from "lucide-react";
+import { roomById, roomOfTrack, tracksInRoom, tracksInSection } from "./rooms";
 import { LAB_MANIFEST } from "./content/manifest";
 import LabCard from "./components/LabCard";
+import TrackGrid from "./components/TrackGrid";
+import TrackLabs from "./components/TrackLabs";
 import useNextLab from "./hooks/useNextLab";
 import DotSwarm from "./components/dots/DotSwarm";
 import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
 import { trackHasProgress } from "@/features/learn/lib/lessonStatus";
 
-// /labs/:roomId[?section=web&track=javascript] — one room of the Labs building.
-// Open to everyone. A big room is split into sections (tabs); the Languages
-// section adds track chips. Both live in the URL so a link opens the same view.
-// A track the learner has started (and that has labs) opens its lab cards; every
-// other track is a plain name they can open themselves, whether or not it has labs yet.
+// /labs/:roomId[?section=web&track=mern&layer=mern-2] — one room of the Labs building.
+// Open to everyone. A big room is split into sections (tabs). A section shows its
+// tracks as a grid; picking one shows that track's labs one layer at a time. All
+// three live in the URL so Back and shared links open the same view.
 export default function RoomPage() {
   const { roomId } = useParams();
   const [params, setParams] = useSearchParams();
@@ -21,7 +22,6 @@ export default function RoomPage() {
   const roomTracks = useMemo(() => (room ? tracksInRoom(room.id) : []), [room]);
   const roomTrackIds = useMemo(() => new Set(roomTracks.map((t) => t.id)), [roomTracks]);
   const next = useNextLab(roomTrackIds);
-  const [opened, setOpened] = useState(() => new Set());
   const reducedMotion = usePrefersReducedMotion();
   // The room's icon is drawn by the dot swarm (components/dots); the real icon only
   // sits invisibly in the slot, so the swarm can read its outline.
@@ -44,20 +44,16 @@ export default function RoomPage() {
 
   const section = room.sections?.find((s) => s.id === params.get("section")) ?? room.sections?.[0] ?? null;
   const sectionTracks = section ? tracksInSection(room, section.id) : roomTracks;
-  const pickedTrack = section?.pickTrack ? sectionTracks.find((t) => t.id === params.get("track")) ?? null : null;
-  const visibleTracks = pickedTrack ? [pickedTrack] : sectionTracks;
+  const pickedTrack = sectionTracks.find((t) => t.id === params.get("track")) ?? null;
 
   const roomLabs = LAB_MANIFEST.filter((lab) => roomOfTrack(lab.trackId) === room.id);
   const labsOf = (trackId) => roomLabs.filter((l) => l.trackId === trackId);
-  const entries = visibleTracks.map((track) => ({ track, labs: labsOf(track.id) }));
-  const inProgress = entries.filter((e) => e.labs.length && trackHasProgress(e.track.id));
-  const others = entries.filter((e) => !inProgress.includes(e));
-  const toggle = (id) =>
-    setOpened((prev) => {
-      const next = new Set(prev);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  const gridTracks = sectionTracks.map((track) => {
+    const labCount = labsOf(track.id).length;
+    return { track, labCount, started: labCount > 0 && trackHasProgress(track.id) };
+  });
+  // Without a layer in the URL, open where the learner is on this track.
+  const layerId = params.get("layer") ?? (next && next.lab.trackId === pickedTrack?.id ? next.lab.layerId : null);
 
   // "Continue" when the learner has progress; otherwise "Start here" with the
   // first ready lab in this room. One card, one clear action.
@@ -73,7 +69,11 @@ export default function RoomPage() {
   // a new navigation and jumps to the top, which looks like a full re-render.
   const viewOnly = { replace: true, preventScrollReset: true };
   const openSection = (id) => setParams(id === room.sections[0].id ? {} : { section: id }, viewOnly);
-  const pickTrack = (id) => setParams({ section: section.id, ...(id ? { track: id } : {}) }, viewOnly);
+  const sectionQuery = section && section.id !== room.sections[0].id ? { section: section.id } : {};
+  const hrefWith = (query) => {
+    const search = new URLSearchParams({ ...sectionQuery, ...query }).toString();
+    return search ? `?${search}` : `/labs/${room.id}`;
+  };
 
   return (
     <section>
@@ -98,7 +98,8 @@ export default function RoomPage() {
             <div>
               <p className={`text-[13px] ${room.accent.text}`}>Lab room · {roomTracks.length} tracks</p>
               <h1 className="mt-1 text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-balance text-white">{room.title}</h1>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-neutral-300">{room.tagline}</p>
+              {/* Build Software's flow line already says what its tagline says. */}
+              {room.id !== "build-software" && <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-neutral-300">{room.tagline}</p>}
               <p className="mt-2 text-[13px] text-neutral-400">{flowLine}</p>
             </div>
           </div>
@@ -140,92 +141,17 @@ export default function RoomPage() {
           </div>
         )}
 
-        {/* Languages: pick one language instead of scrolling through all of them */}
-        {section?.pickTrack && (
-          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Pick a language">
-            {[{ id: null, title: "All" }, ...sectionTracks].map((t) => {
-              const active = (pickedTrack?.id ?? null) === t.id;
-              return (
-                <button
-                  key={t.id ?? "all"}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => pickTrack(t.id)}
-                  className={`min-h-9 rounded-full border px-3 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
-                    active ? `${room.accent.border} text-white` : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
-                  }`}
-                >
-                  {t.id ? trackTitle(t.id) : t.title}
-                  {t.id && labsOf(t.id).length > 0 && <span className="ml-1 text-emerald-300">●</span>}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {inProgress.length > 0 && (
-          <div className="mt-8 space-y-10">
-            {inProgress.map(({ track, labs }) => (
-              <div key={track.id}>
-                <h2 className="text-lg font-semibold text-white">{track.title}</h2>
-                <ul className="mt-3 space-y-3">
-                  {labs.map((lab) => (
-                    <li key={lab.slug}>
-                      <LabCard lab={lab} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {others.length > 0 && (
-          <>
-            <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map(({ track }) => {
-                const isOpen = opened.has(track.id);
-                return (
-                  <li key={track.id}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => toggle(track.id)}
-                      className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-4 text-left text-sm text-neutral-200 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
-                        isOpen ? room.accent.border : "border-neutral-800 hover:border-neutral-600"
-                      }`}
-                    >
-                      <span className="truncate">{track.title}</span>
-                      <ChevronDown size={14} aria-hidden="true" className={`shrink-0 text-neutral-400 transition-transform duration-150 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Tracks the learner opened themselves, in the order they opened them */}
-            <div className="mt-8 space-y-10">
-              {[...opened]
-                .map((id) => others.find((e) => e.track.id === id))
-                .filter(Boolean)
-                .map(({ track, labs }) => (
-                  <div key={track.id}>
-                    <h2 className="text-lg font-semibold text-white">{track.title}</h2>
-                    {labs.length > 0 ? (
-                      <ul className="mt-3 space-y-3">
-                        {labs.map((lab) => (
-                          <li key={lab.slug}>
-                            <LabCard lab={lab} />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-2 text-sm text-neutral-400">No labs for this track yet. Its lessons are on the roadmap.</p>
-                    )}
-                  </div>
-                ))}
-            </div>
-          </>
+        {pickedTrack ? (
+          <TrackLabs
+            track={pickedTrack}
+            labs={labsOf(pickedTrack.id)}
+            layerId={layerId}
+            backHref={hrefWith({})}
+            layerHref={(id) => hrefWith({ track: pickedTrack.id, layer: id })}
+            accent={room.accent}
+          />
+        ) : (
+          <TrackGrid tracks={gridTracks} hrefOf={(id) => hrefWith({ track: id })} accent={room.accent} />
         )}
       </div>
     </section>

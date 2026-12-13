@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check, ExternalLink, FlaskConical, X } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, FlaskConical, X } from "lucide-react";
 import ExplainBack from "@/features/learn/components/ExplainBack";
 
 const heading = "text-xl font-semibold leading-tight tracking-tight text-white";
@@ -45,7 +45,8 @@ export function ExplainSection({ topic, session }) {
   );
 }
 
-export function SummarySection({ topic, done, next, layerHref, labHref }) {
+/** `end` is { href, label } for the main button when there is no next topic; `prev` is an optional { href, title }. */
+export function SummarySection({ topic, done, next, prev, end, labHref }) {
   return (
     <section id="summary" className={sectionClass}>
       <h2 className={heading}>Summary</h2>
@@ -80,10 +81,10 @@ export function SummarySection({ topic, done, next, layerHref, labHref }) {
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
-            to={next?.href ?? layerHref}
+            to={next?.href ?? end.href}
             className="inline-flex min-h-12 items-center rounded-xl bg-purple-600 px-7 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
           >
-            {next ? "Next topic" : "Back to the layer"}
+            {next ? "Next topic" : end.label}
           </Link>
           {labHref && (
             <Link
@@ -91,6 +92,14 @@ export function SummarySection({ topic, done, next, layerHref, labHref }) {
               className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-neutral-700 px-5 text-sm text-neutral-200 transition-colors hover:border-purple-500"
             >
               <FlaskConical size={15} aria-hidden="true" /> Practice in the lab
+            </Link>
+          )}
+          {prev && (
+            <Link
+              to={prev.href}
+              className="inline-flex min-h-12 items-center gap-2 px-2 text-sm text-neutral-400 transition-colors hover:text-white"
+            >
+              <ArrowLeft size={15} aria-hidden="true" /> {prev.title}
             </Link>
           )}
         </div>

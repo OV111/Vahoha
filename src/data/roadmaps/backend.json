@@ -98,7 +98,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-basics"
             },
             {
               "title": "HTTPS & TLS Handshake",
@@ -464,7 +465,8 @@
                   "url": "https://nodejs.org/en/learn/asynchronous-work/promises-in-node-js",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             }
           ]
         },
@@ -681,7 +683,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Glossary/REST",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "Input Validation with Zod or Joi",
@@ -697,7 +700,8 @@
                   "url": "https://github.com/hapijs/joi",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             }
           ]
         }
@@ -841,7 +845,8 @@
                   "url": "https://use-the-index-luke.com/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "sql-joins"
             },
             {
               "title": "Schema Design — Normalization & Foreign Keys",
@@ -857,7 +862,8 @@
                   "url": "https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-normalization/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-schema-design"
             }
           ]
         },
@@ -894,7 +900,8 @@
                   "url": "https://node-postgres.com/features/queries#parameterized-query",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "sql-injection"
             }
           ]
         }
@@ -917,7 +924,8 @@
                   "url": "https://www.mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "document-modeling"
             },
             {
               "title": "Indexes & the Aggregation Pipeline",
@@ -954,7 +962,8 @@
                   "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "Partial & Covering Indexes",
@@ -1037,7 +1046,8 @@
                   "url": "https://www.npmjs.com/package/bcrypt",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "Salt — Why Random Salts Matter",
@@ -1074,7 +1084,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Refresh Token Rotation & Token Revocation",
@@ -1090,7 +1101,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         }
@@ -1150,7 +1162,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/CORS_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "helmet.js & Security Headers",
@@ -1166,7 +1179,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "xss"
             }
           ]
         }
@@ -1320,7 +1334,8 @@
                   "url": "https://node-postgres.com/features/queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             }
           ]
         },
@@ -2004,7 +2019,8 @@
                   "url": "https://use-the-index-luke.com/sql/preface",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-schema-design"
             },
             {
               "title": "Data Types & Schema Contracts",
@@ -2020,7 +2036,8 @@
                   "url": "https://dev.mysql.com/doc/refman/8.0/en/data-types.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-data-types"
             }
           ]
         },
@@ -2041,7 +2058,8 @@
                   "url": "https://dev.mysql.com/doc/refman/8.0/en/mysql-acid.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             },
             {
               "title": "SQL vs NoSQL — When Each Fits",
@@ -2057,7 +2075,8 @@
                   "url": "https://www.youtube.com/watch?v=oeYBdghaIjc",
                   "type": "video"
                 }
-              ]
+              ],
+              "topic": "db-sql-vs-nosql"
             }
           ]
         }
@@ -2080,7 +2099,8 @@
                   "url": "https://use-the-index-luke.com/sql/anatomy",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "db-query-execution"
             },
             {
               "title": "Connection Management",
@@ -2096,7 +2116,8 @@
                   "url": "https://www.pgbouncer.org/usage.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-connections"
             }
           ]
         },
@@ -2203,7 +2224,8 @@
                   "url": "https://sqlbolt.com/lesson/select_queries_with_joins",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "sql-joins"
             },
             {
               "title": "Aggregate Functions & GROUP BY",
@@ -2220,6 +2242,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-aggregates"
             },
             {
               "title": "Self Joins & Cross Joins",
@@ -2241,6 +2265,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-set-operations"
             },
             {
               "title": "String & Date/Time Functions",
@@ -2262,6 +2288,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "sql-set-operations"
             }
           ]
         },
@@ -2283,6 +2311,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-subqueries-ctes"
             },
             {
               "title": "Window Functions",
@@ -2299,6 +2329,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-window-functions"
             },
             {
               "title": "Subquery Types — Scalar, Row, Table, Correlated",
@@ -2320,6 +2352,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "sql-subqueries-ctes"
             },
             {
               "title": "Ranking & Offset Window Functions",
@@ -2341,6 +2375,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-window-functions"
             }
           ]
         }
@@ -2364,6 +2400,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-nulls"
             },
             {
               "title": "Set Operations — UNION, INTERSECT, EXCEPT",
@@ -2380,6 +2418,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-set-operations"
             },
             {
               "title": "COALESCE & NULLIF",
@@ -2396,6 +2436,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "sql-nulls"
             }
           ]
         },
@@ -2417,6 +2459,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "db-transactions"
             },
             {
               "title": "CASE Expressions & Conditional Logic",
@@ -2433,6 +2477,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "sql-aggregates"
             }
           ]
         }
@@ -2494,6 +2540,8 @@
                   "type": "video"
                 }
               ]
+            ,
+              "topic": "db-normalization"
             },
             {
               "title": "BCNF & When to Stop Normalizing",
@@ -2510,6 +2558,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "db-normalization"
             }
           ]
         },
@@ -2531,6 +2581,8 @@
                   "type": "video"
                 }
               ]
+            ,
+              "topic": "db-normalization"
             },
             {
               "title": "CHECK, UNIQUE & NOT NULL Constraints",
@@ -2547,6 +2599,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "db-keys-constraints"
             }
           ]
         }
@@ -2570,6 +2624,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "db-keys-constraints"
             },
             {
               "title": "Cascading Actions & Referential Integrity",
@@ -2586,6 +2642,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "db-keys-constraints"
             }
           ]
         },
@@ -2606,7 +2664,8 @@
                   "url": "https://www.postgresql.org/docs/current/ddl-schemas.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             },
             {
               "title": "Zero-Downtime Schema Changes",
@@ -2623,6 +2682,8 @@
                   "type": "article"
                 }
               ]
+            ,
+              "topic": "db-migrations"
             }
           ]
         }
@@ -2684,6 +2745,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-jsonb"
             },
             {
               "title": "Views & Materialized Views",
@@ -2700,6 +2763,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-views"
             }
           ]
         },
@@ -2721,6 +2786,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-functions-triggers"
             },
             {
               "title": "Triggers — Power & Pitfalls",
@@ -2737,6 +2804,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-functions-triggers"
             }
           ]
         }
@@ -2760,6 +2829,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-extensions"
             },
             {
               "title": "Full-Text Search with tsvector & tsquery",
@@ -2776,6 +2847,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-fulltext-search"
             }
           ]
         },
@@ -2813,6 +2886,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "pg-vacuum"
             }
           ]
         }
@@ -2874,6 +2949,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-innodb"
             },
             {
               "title": "Transaction Isolation Levels in MySQL",
@@ -2890,6 +2967,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-transactions"
             }
           ]
         },
@@ -2911,6 +2990,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-vs-postgres"
             },
             {
               "title": "Deadlocks & How to Detect Them",
@@ -2927,6 +3008,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-transactions"
             }
           ]
         }
@@ -2950,6 +3033,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-config"
             },
             {
               "title": "Slow Query Log & Performance Schema",
@@ -2966,6 +3051,8 @@
                   "type": "docs"
                 }
               ]
+            ,
+              "topic": "mysql-performance"
             }
           ]
         },
@@ -3079,7 +3166,8 @@
                   "url": "https://www.mongodb.com/docs/manual/core/data-model-design/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "document-modeling"
             }
           ]
         },
@@ -3382,7 +3470,8 @@
                   "url": "https://redis.io/docs/latest/develop/interact/transactions/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -3443,7 +3532,8 @@
                   "url": "https://www.postgresql.org/docs/current/indexes-types.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "GIN, BRIN & Hash Indexes",
@@ -3556,7 +3646,8 @@
                   "url": "https://www.postgresql.org/docs/current/performance-tips.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "PgBouncer & Connection Pooling",
@@ -3952,7 +4043,8 @@
                   "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         }
@@ -6144,7 +6236,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "xss"
             },
             {
               "title": "HSTS, X-Frame-Options & CORS",
@@ -6297,7 +6390,8 @@
                   "url": "https://auth0.com/resources/ebooks/jwt-handbook",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "JWT Security Pitfalls",
@@ -6334,7 +6428,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "Multi-Factor Authentication (MFA)",
@@ -6410,7 +6505,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             },
             {
               "title": "Token Revocation & Logout",
@@ -6563,7 +6659,8 @@
                   "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "Vertical vs. Horizontal Privilege Escalation",
@@ -6769,7 +6866,8 @@
                   "url": "https://csrc.nist.gov/publications/detail/sp/800-132/final",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             }
           ]
         },
@@ -6867,7 +6965,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             },
             {
               "title": "Parameterized Queries & ORM Safety",
@@ -6883,7 +6982,8 @@
                   "url": "https://portswigger.net/web-security/sql-injection",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "sql-injection"
             }
           ]
         },
@@ -6959,7 +7059,8 @@
                   "url": "https://owasp.org/Top10/A05_2021-Security_Misconfiguration/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         },
@@ -7073,7 +7174,8 @@
                   "url": "https://portswigger.net/web-security/cors",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         },
@@ -7094,7 +7196,8 @@
                   "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             },
             {
               "title": "DDoS Mitigation",
@@ -7819,7 +7922,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-status-codes"
             },
             {
               "title": "Node.js Event Loop & Module System",
@@ -8806,7 +8910,8 @@
                   "url": "https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "DataLoader — Batching & Per-request Caching",
@@ -9165,7 +9270,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -9241,7 +9347,8 @@
                   "url": "https://the-guild.dev/blog/graphql-authorization-with-shield",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         },
@@ -9278,7 +9385,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html#query-allow-listing-aka-persisted-queries",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -9850,7 +9958,8 @@
                   "url": "https://restfulapi.net",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             }
           ]
         }
@@ -10138,7 +10247,8 @@
                   "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-methods"
             },
             {
               "title": "Service Discovery",
@@ -12626,7 +12736,8 @@
                   "url": "https://go.dev/doc/database/sql-injection",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "sql-injection"
             }
           ]
         }
@@ -12649,7 +12760,8 @@
                   "url": "https://pkg.go.dev/database/sql#Tx",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             },
             {
               "title": "Schema Migrations with golang-migrate",
@@ -12702,7 +12814,8 @@
                   "url": "https://pkg.go.dev/database/sql#DB.QueryContext",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             }
           ]
         }
@@ -12763,7 +12876,8 @@
                   "url": "https://pkg.go.dev/github.com/golang-jwt/jwt/v5",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Storing Tokens & Refresh Patterns",
@@ -12779,7 +12893,8 @@
                   "url": "https://jwt.io/#debugger-io",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -12816,7 +12931,8 @@
                   "url": "https://gobyexample.com/rate-limiting",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -12855,7 +12971,8 @@
                   "url": "https://datatracker.ietf.org/doc/html/rfc7807",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-errors"
             }
           ]
         },
@@ -12876,7 +12993,8 @@
                   "url": "https://github.com/rs/cors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "Secrets Management",
@@ -14968,7 +15086,8 @@
                   "url": "https://docs.rs/sqlx/latest/sqlx/macro.query.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "PostgreSQL EXPLAIN ANALYZE",
@@ -16583,7 +16702,8 @@
                   "url": "https://www.baeldung.com/cs/authentication-vs-authorization",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         },
@@ -16604,7 +16724,8 @@
                   "url": "https://www.baeldung.com/spring-security-oauth-jwt",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Token Expiry, Refresh & Revocation",
@@ -16620,7 +16741,8 @@
                   "url": "https://www.baeldung.com/spring-security-oauth2-refresh-token-angular",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         }
@@ -16680,7 +16802,8 @@
                   "url": "https://www.baeldung.com/spring-security-registration-password-encoding-bcrypt",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "CSRF Protection in REST APIs",
@@ -16696,7 +16819,8 @@
                   "url": "https://www.baeldung.com/spring-security-csrf",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "cookies-csrf"
             }
           ]
         }
@@ -17339,6 +17463,7 @@
             },
             {
               "title": "Virtual Environments & pip",
+                "topic": "py-environments",
               "description": "Every Python project should live in an isolated virtual environment. Without venv or a similar tool, pip installs packages globally, causing version conflicts across projects that manifest as ImportError at runtime or, worse, subtly wrong behavior when a newer library breaks an older API. Understanding how sys.path is modified by venv is essential to debugging import issues.",
               "resources": [
                 {
@@ -17360,6 +17485,7 @@
           "children": [
             {
               "title": "Data Structures & Comprehensions",
+                "topic": "py-comprehensions",
               "description": "Python's built-in list, dict, set, and tuple each carry different time complexities for lookup, insertion, and membership tests. Choosing a list where a set is appropriate turns an O(1) membership check into O(n), a subtle bug that only surfaces at scale. Comprehensions are not just syntactic sugar — they produce bytecode that avoids repeated attribute lookups, making them measurably faster than equivalent for-loops.",
               "resources": [
                 {
@@ -17376,6 +17502,7 @@
             },
             {
               "title": "Functions, Scope & Closures",
+                "topic": "py-closures",
               "description": "Python resolves names using the LEGB rule (Local, Enclosing, Global, Built-in). Misunderstanding scope causes the classic mutable default argument bug — a default list or dict is created once at function definition time and shared across all calls. Closures capture variables by reference, not by value, which causes the well-known loop-variable trap in callback-heavy code.",
               "resources": [
                 {
@@ -17436,6 +17563,7 @@
           "children": [
             {
               "title": "Exceptions & the Exception Hierarchy",
+                "topic": "py-exceptions",
               "description": "Python exceptions form an inheritance tree rooted at BaseException. Catching BaseException or using a bare except swallows KeyboardInterrupt and SystemExit, preventing clean shutdowns. Raising a string instead of an exception instance fails with a TypeError in Python 3. Mastering try/except/else/finally and the distinction between re-raising and chaining (raise ... from) is non-negotiable for production code.",
               "resources": [
                 {
@@ -17514,6 +17642,7 @@
           "children": [
             {
               "title": "Classes, Dunder Methods & the Data Model",
+                "topic": "py-class-internals",
               "description": "Python's data model is the contract between your objects and the interpreter. Dunder methods like __repr__, __eq__, __hash__, and __len__ control how your objects behave with built-in functions and operators. Defining __eq__ without __hash__ silently makes instances unhashable, breaking their use as dict keys or set members — a bug that only appears when the wrong collection type is chosen.",
               "resources": [
                 {
@@ -17530,6 +17659,7 @@
             },
             {
               "title": "Inheritance, MRO & Composition",
+                "topic": "py-class-internals",
               "description": "Python resolves method lookup using the C3 linearization algorithm (MRO), which becomes critical when using multiple inheritance. Calling super() without understanding MRO can skip base class initializers entirely. In most cases, composition — holding a reference to another object rather than inheriting from it — produces more testable, maintainable code and avoids the fragile base class problem.",
               "resources": [
                 {
@@ -17551,6 +17681,7 @@
           "children": [
             {
               "title": "Type Annotations & mypy",
+                "topic": "py-mypy",
               "description": "Python's type hints (PEP 484) are evaluated lazily at runtime but checked statically by mypy and pyright. Without type annotations, refactoring a function signature silently breaks all callers until runtime — a problem that compounds in large codebases. Running mypy in CI catches entire classes of bugs before code ever executes, particularly around Optional values where None is not handled.",
               "resources": [
                 {
@@ -17567,6 +17698,7 @@
             },
             {
               "title": "Dataclasses & NamedTuples",
+                "topic": "py-dataclasses",
               "description": "Dataclasses (PEP 557) auto-generate __init__, __repr__, and __eq__ from field annotations, eliminating boilerplate. Using plain dicts for structured data instead of dataclasses hides schema intent, makes refactoring risky, and prevents IDE auto-complete. NamedTuples add immutability and tuple-compatible unpacking, making them preferable when field order has semantic meaning.",
               "resources": [
                 {
@@ -17590,6 +17722,7 @@
           "children": [
             {
               "title": "Decorators & Descriptors",
+                "topic": "py-decorators",
               "description": "Decorators are higher-order functions that wrap other callables, used ubiquitously in web frameworks for routing, authentication, and caching. Misunderstanding that decorators execute at import time (not call time) leads to initialization bugs and circular imports. Descriptors — the protocol behind @property and @classmethod — let you intercept attribute access, which is how ORM field definitions work under the hood.",
               "resources": [
                 {
@@ -17606,6 +17739,7 @@
             },
             {
               "title": "Generators & Iterators",
+                "topic": "py-iterators-generators",
               "description": "Generators produce values lazily, allowing you to process datasets larger than RAM without loading everything into memory. Replacing a list comprehension that builds a million-item list with a generator expression reduces peak memory from hundreds of MB to nearly zero. Understanding StopIteration, the iterator protocol, and how for loops desugar to __iter__/__next__ calls is essential for writing memory-efficient data pipelines.",
               "resources": [
                 {
@@ -17627,6 +17761,7 @@
           "children": [
             {
               "title": "The Global Interpreter Lock (GIL)",
+                "topic": "py-concurrency-models",
               "description": "The CPython GIL ensures only one thread executes Python bytecode at a time, making CPU-bound multithreading effectively single-threaded. Developers who add threads expecting parallelism on CPU-bound workloads see no speedup — or worse, slowdown from context-switching overhead. For CPU-bound work, the solution is multiprocessing or external C extensions that release the GIL; for I/O-bound work, threading or asyncio works fine.",
               "resources": [
                 {
@@ -17643,6 +17778,7 @@
             },
             {
               "title": "Threading vs Multiprocessing",
+                "topic": "py-concurrency-models",
               "description": "Python's threading module shares memory space between threads, making data races possible when multiple threads mutate shared state without locks. The multiprocessing module spawns separate interpreter processes each with their own GIL, enabling true CPU parallelism but requiring explicit serialization (pickle) to pass data between processes. Choosing the wrong model causes either race conditions (threading) or unexpected serialization failures (multiprocessing).",
               "resources": [
                 {
@@ -17710,6 +17846,7 @@
           "children": [
             {
               "title": "Path Operations & Dependency Injection",
+              "topic": "py-fastapi-routing-di",
               "description": "FastAPI's dependency injection system (Depends) is not just a convenience — it is the correct pattern for sharing database sessions, auth context, and configuration across route handlers without global state. Bypassing it with module-level globals leads to test-unfriendly code where you cannot substitute fakes, and to thread-safety bugs when the global is mutated per-request.",
               "resources": [
                 {
@@ -17726,6 +17863,7 @@
             },
             {
               "title": "Request & Response Models",
+                "topic": "py-fastapi-models",
               "description": "FastAPI serializes and validates all input/output through Pydantic models. Skipping response_model and returning raw dicts leaks internal fields (like passwords or internal IDs), breaks API contract documentation, and disables output validation. Defining separate request, response, and database schemas — rather than reusing one model everywhere — prevents accidental data exposure and makes schema evolution safer.",
               "resources": [
                 {
@@ -17747,6 +17885,7 @@
           "children": [
             {
               "title": "Pydantic Models & Validators",
+                "topic": "py-typed-containers",
               "description": "Pydantic v2 validates data at model construction time and raises ValidationError with detailed field-level messages when input is malformed. Relying on manual if/isinstance checks instead of Pydantic validators duplicates logic, misses edge cases, and pushes validation errors into business logic rather than the API boundary where they belong. Field validators and model validators let you express invariants once and enforce them everywhere.",
               "resources": [
                 {
@@ -17763,6 +17902,7 @@
             },
             {
               "title": "Pydantic Settings & Configuration",
+              "topic": "py-pydantic-settings",
               "description": "pydantic-settings reads environment variables and .env files into typed, validated Python objects. Accessing os.environ directly scatters configuration reads throughout the codebase, makes typos in variable names silently return None, and couples business logic to the environment. A single Settings model with validation catches missing or malformed config at startup rather than at the moment a request first exercises that code path.",
               "resources": [
                 {
@@ -17798,10 +17938,12 @@
                   "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "OpenAPI & Auto-Generated Documentation",
+                "topic": "py-openapi",
               "description": "FastAPI automatically generates OpenAPI 3.x schemas from your route definitions and Pydantic models, serving interactive Swagger UI and ReDoc at /docs and /redoc. Undocumented APIs force consumers to reverse-engineer behavior from source code or trial and error. Investing in accurate response models and docstrings means your API documentation is always in sync with implementation — a guarantee manual documentation cannot provide.",
               "resources": [
                 {
@@ -17823,6 +17965,7 @@
           "children": [
             {
               "title": "ASGI — The Async Server Gateway Interface",
+              "topic": "py-asgi-uvicorn",
               "description": "ASGI is the async successor to WSGI, enabling a single server process to handle thousands of concurrent connections without threads. FastAPI is an ASGI application — running it behind a WSGI server like gunicorn (without uvicorn workers) fails on the first request with a TypeError, because a WSGI worker cannot call an ASGI app. Understanding the ASGI lifespan protocol is also required to properly initialize database connection pools on startup.",
               "resources": [
                 {
@@ -17839,6 +17982,7 @@
             },
             {
               "title": "Middleware & Request Lifecycle",
+              "topic": "py-fastapi-middleware",
               "description": "FastAPI middleware wraps every request-response cycle, making it the right place for cross-cutting concerns like CORS, request logging, tracing headers, and rate limiting. Adding logic directly in route handlers for these concerns duplicates it across every endpoint. Understanding the order in which middleware stacks execute — and that exceptions in middleware can bypass your exception handlers — prevents subtle security and logging gaps.",
               "resources": [
                 {
@@ -17913,7 +18057,8 @@
                   "url": "https://docs.sqlalchemy.org/en/20/orm/session.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-session"
             },
             {
               "title": "Declarative Models & Relationships",
@@ -17929,7 +18074,8 @@
                   "url": "https://docs.sqlalchemy.org/en/20/orm/mapper_config.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-models"
             }
           ]
         },
@@ -17950,7 +18096,8 @@
                   "url": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-alembic"
             },
             {
               "title": "Safe Schema Migrations in Production",
@@ -17966,7 +18113,8 @@
                   "url": "https://alembic.sqlalchemy.org/en/latest/ops.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         }
@@ -17989,7 +18137,8 @@
                   "url": "https://www.postgresql.org/docs/current/sql-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "Transactions & Isolation Levels",
@@ -18005,7 +18154,8 @@
                   "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         },
@@ -18026,7 +18176,8 @@
                   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-pool"
             },
             {
               "title": "Async SQLAlchemy with asyncpg",
@@ -18042,7 +18193,8 @@
                   "url": "https://magicstack.github.io/asyncpg/current/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "py-sqlalchemy-async"
             }
           ]
         }
@@ -18104,7 +18256,8 @@
                   "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Access Tokens vs Refresh Tokens",
@@ -18120,7 +18273,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -18157,7 +18311,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             }
           ]
         }
@@ -18180,7 +18335,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             },
             {
               "title": "Rate Limiting & Input Sanitization",
@@ -18217,7 +18373,8 @@
                   "url": "https://realpython.com/fastapi-authentication/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "Secrets Management & Environment Security",
@@ -18283,6 +18440,7 @@
           "children": [
             {
               "title": "asyncio — The Event Loop Model",
+                "topic": "py-asyncio-basics",
               "description": "asyncio runs coroutines on a single-threaded event loop, using cooperative multitasking: a coroutine must explicitly yield control with await for other coroutines to run. A single blocking call — a synchronous database driver, time.sleep(), or a CPU-intensive loop — freezes the entire event loop and starves every other concurrent request. Understanding this cooperative model explains why you must use async-compatible libraries (asyncpg, httpx, aiofiles) throughout the async stack.",
               "resources": [
                 {
@@ -18299,6 +18457,7 @@
             },
             {
               "title": "Coroutines, Tasks & Concurrency Primitives",
+                "topic": "py-asyncio-basics",
               "description": "asyncio.gather() runs multiple coroutines concurrently on the same event loop, allowing you to fan out I/O-bound operations (parallel HTTP calls, parallel DB queries) without threads. asyncio.create_task() schedules a coroutine as a background task but requires holding a reference to prevent premature garbage collection — a common bug where background work silently stops. Locks, semaphores, and queues from asyncio prevent race conditions between concurrent coroutines.",
               "resources": [
                 {
@@ -18474,6 +18633,7 @@
           "children": [
             {
               "title": "Test Discovery, Fixtures & Parametrize",
+                "topic": "py-pytest-fixtures",
               "description": "pytest discovers tests by file and function naming conventions and injects dependencies via fixtures — functions that set up and tear down test state. Fixtures with the right scope (function, module, session) control how often expensive setup (like creating a database) runs. @pytest.mark.parametrize eliminates copy-pasted tests by running the same test body against multiple input/output pairs, making edge cases easy to add without new test functions.",
               "resources": [
                 {
@@ -18490,6 +18650,7 @@
             },
             {
               "title": "Assertions & pytest Output",
+                "topic": "py-pytest-basics",
               "description": "pytest rewrites assert statements using AST transformation, producing detailed failure messages that show the actual and expected values, including diffs for complex objects. Using unittest's self.assertEqual inside pytest works but loses this introspection. Structuring tests with Arrange-Act-Assert (AAA) — one conceptual action per test, one assertion per logical outcome — makes failures immediately point to the cause rather than requiring debugging.",
               "resources": [
                 {
@@ -18550,6 +18711,7 @@
           "children": [
             {
               "title": "unittest.mock & MagicMock",
+                "topic": "py-mocking-coverage",
               "description": "unittest.mock replaces real dependencies (HTTP clients, email services, payment gateways) with controllable fakes that record how they were called. Patching at the wrong import path — patching the original module rather than the name as imported by the module under test — causes the mock to be installed but never used, letting the real code run and making tests fragile. Understanding where to patch is the single most common mocking mistake.",
               "resources": [
                 {
@@ -18566,6 +18728,7 @@
             },
             {
               "title": "respx & httpx for HTTP Mocking",
+                "topic": "py-mocking-coverage",
               "description": "When your service calls external HTTP APIs, tests should not make real network requests — they are slow, non-deterministic, and consume API quota. respx intercepts httpx requests and returns pre-configured responses, allowing you to test error handling (timeouts, 500s, malformed responses) that would be impossible to trigger reliably against a real API. Testing only the happy path leaves retry logic, circuit breakers, and error propagation untested.",
               "resources": [
                 {
@@ -18587,6 +18750,7 @@
           "children": [
             {
               "title": "pytest-cov & Coverage Analysis",
+                "topic": "py-mocking-coverage",
               "description": "pytest-cov instruments your code with coverage.py during the test run and reports which lines, branches, and conditions were exercised. 90% line coverage sounds reassuring but can miss all error paths if branch coverage is not measured. Coverage reports are most valuable when reviewed to find untested branches — not as a target metric to game by writing low-value tests that execute code without asserting behavior.",
               "resources": [
                 {
@@ -18778,6 +18942,7 @@
           "children": [
             {
               "title": "GitHub Actions for FastAPI",
+                "topic": "py-ci-tooling",
               "description": "A CI pipeline runs linting, type checking, and the test suite on every push, catching regressions before merge. Without CI, broken tests are only discovered when a developer runs them locally — if they remember to. A typical FastAPI pipeline: install dependencies, run mypy, run pytest with coverage, build the Docker image, and push to a registry on merge to main. Failing to test the Docker build in CI means the first broken image is discovered in production.",
               "resources": [
                 {
@@ -21165,7 +21330,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Closures & Lexical Scope",
@@ -21181,7 +21347,8 @@
                   "url": "https://javascript.info/closure",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -21257,7 +21424,8 @@
                   "url": "https://javascript.info/promise-api",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promise-combinators"
             }
           ]
         },
@@ -21751,7 +21919,8 @@
                   "url": "https://fastify.dev/docs/latest/Reference/Routes/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             }
           ]
         },
@@ -21811,7 +21980,8 @@
                   "url": "https://restfulapi.net/resource-naming/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "rest-design"
             },
             {
               "title": "HTTP Status Codes & Error Responses",
@@ -21827,7 +21997,8 @@
                   "url": "https://httpwg.org/specs/rfc9110.html#overview.of.status.codes",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "http-status-codes"
             }
           ]
         },
@@ -22001,7 +22172,8 @@
                   "url": "https://www.postgresql.org/docs/current/sql-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             },
             {
               "title": "Transactions & ACID Guarantees",
@@ -22115,7 +22287,8 @@
                   "url": "https://datatracker.ietf.org/doc/html/rfc7519",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Refresh Token Rotation",
@@ -22131,7 +22304,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -22152,7 +22326,8 @@
                   "url": "https://github.com/kelektiv/node.bcrypt.js",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "Timing Attacks & Constant-Time Comparison",
@@ -22191,7 +22366,8 @@
                   "url": "https://github.com/fastify/fastify-jwt",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             },
             {
               "title": "CORS & Security Headers",
@@ -22207,7 +22383,8 @@
                   "url": "https://helmetjs.github.io/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "cors"
             }
           ]
         },
@@ -22244,7 +22421,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             }
           ]
         }
@@ -22305,7 +22483,8 @@
                   "url": "https://zod.dev/?id=safeparse",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "api-validation"
             },
             {
               "title": "Zod + TypeScript Type Inference",
@@ -23159,7 +23338,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             }
           ]
         },
@@ -23880,7 +24060,8 @@
                   "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-migrations"
             }
           ]
         }
@@ -23903,7 +24084,8 @@
                   "url": "https://typeorm.io/find-options",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-n-plus-one"
             },
             {
               "title": "Transactions",
@@ -23919,7 +24101,8 @@
                   "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             }
           ]
         },
@@ -23956,7 +24139,8 @@
                   "url": "https://www.postgresql.org/docs/current/using-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         }
@@ -24017,7 +24201,8 @@
                   "url": "https://docs.nestjs.com/security/encryption-and-hashing",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "password-hashing"
             },
             {
               "title": "JWT Access & Refresh Tokens",
@@ -24033,7 +24218,8 @@
                   "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-sessions"
             }
           ]
         },
@@ -24109,7 +24295,8 @@
                   "url": "https://docs.nestjs.com/security/authorization#integrating-casl",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         },
@@ -24130,7 +24317,8 @@
                   "url": "https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             },
             {
               "title": "Helmet & CORS",
@@ -25729,7 +25917,8 @@
                   "url": "https://learn.microsoft.com/en-us/ef/core/miscellaneous/connection-resiliency",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-transactions"
             },
             {
               "title": "Optimistic Concurrency",
@@ -25782,7 +25971,8 @@
                   "url": "https://www.postgresql.org/docs/current/using-explain.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "db-indexes"
             }
           ]
         }
@@ -25956,7 +26146,8 @@
                   "url": "https://www.rfc-editor.org/rfc/rfc8725",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "OpenID Connect & External Providers",
@@ -26011,7 +26202,8 @@
                   "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "authorization"
             }
           ]
         },
@@ -26032,7 +26224,8 @@
                   "url": "https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "rate-limiting"
             },
             {
               "title": "CORS, HTTPS & Data Protection",

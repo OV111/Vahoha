@@ -42,12 +42,15 @@ export default function MapSkeleton({ ownerType }) {
       <div inert>
         <LensPicker />
       </div>
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-5 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <div inert>
+      {/* Same grid and order as ProjectMapEditor: map on the left, parts on the right from lg up. */}
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_13rem]">
+        <div inert className="lg:order-2">
           <NodePalette lens={DEFAULT_LENS} />
         </div>
-        <div className={CANVAS}>
-          <CanvasSkeleton />
+        <div className="relative min-w-0">
+          <div className={CANVAS}>
+            <CanvasSkeleton />
+          </div>
         </div>
       </div>
     </section>

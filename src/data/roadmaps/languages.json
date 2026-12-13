@@ -53,6 +53,7 @@
           "children": [
             {
               "title": "Variables are references",
+              "topic": "py-references-mutability",
               "description": "Every Python variable is a label pointing to an object in memory, not a container — reassigning it just moves the label.",
               "resources": [
                 {
@@ -69,6 +70,7 @@
             },
             {
               "title": "Mutable vs immutable",
+              "topic": "py-references-mutability",
               "description": "Immutable objects (str, int, tuple) can't change after creation; mutable ones (list, dict) can — this drives how Python copies and hashes data.",
               "resources": [
                 {
@@ -90,6 +92,7 @@
           "children": [
             {
               "title": "Duck typing",
+              "topic": "py-types-truthiness",
               "description": "Python checks what methods an object supports, not what class it belongs to — if it walks like a duck, it is a duck.",
               "resources": [
                 {
@@ -106,6 +109,7 @@
             },
             {
               "title": "Lists, dicts, sets, tuples",
+              "topic": "py-core-collections",
               "description": "Each collection has a purpose: lists for ordered sequences, dicts for key lookups, sets for uniqueness, tuples for immutable records.",
               "resources": [
                 {
@@ -122,6 +126,7 @@
             },
             {
               "title": "Type conversion and truthiness",
+              "topic": "py-types-truthiness",
               "description": "Python never converts types silently in arithmetic, so input() strings must be turned into numbers with int() or float(), which raise ValueError on bad input. Every object also has a truth value: empty containers, 0, None and \"\" are falsy, which is why `if items:` is the idiomatic emptiness check.",
               "resources": [
                 {
@@ -145,6 +150,7 @@
           "children": [
             {
               "title": "Virtual environments",
+              "topic": "py-environments",
               "description": "python -m venv creates an isolated package space per project so dependencies never conflict between projects.",
               "resources": [
                 {
@@ -161,6 +167,7 @@
             },
             {
               "title": "uv: projects, venvs, and Python versions",
+              "topic": "py-environments",
               "description": "uv is the current standard tool for Python projects: uv init creates a pyproject.toml, uv add installs a dependency into an automatic .venv, and uv python install fetches the interpreter version you need. It replaces juggling pip, venv, pyenv and requirements.txt, and is far faster. Conda is still common in data science when you need non-Python binaries.",
               "resources": [
                 {
@@ -187,6 +194,7 @@
           "children": [
             {
               "title": "F-strings",
+              "topic": "py-strings",
               "description": "F-strings embed any Python expression directly inside a string literal and are the fastest, most readable formatting option.",
               "resources": [
                 {
@@ -203,6 +211,7 @@
             },
             {
               "title": "Unpacking",
+              "topic": "py-core-collections",
               "description": "Assign multiple variables from one iterable in a single line; use * to capture the remaining items into a list.",
               "resources": [
                 {
@@ -268,6 +277,7 @@
           "children": [
             {
               "title": "LEGB scope rules",
+              "topic": "py-scope",
               "description": "Python looks up a name in Local → Enclosing → Global → Built-in order — understanding this prevents accidental shadowing.",
               "resources": [
                 {
@@ -284,6 +294,7 @@
             },
             {
               "title": "Functions as objects",
+              "topic": "py-scope",
               "description": "Functions are first-class values: store them in variables, pass them as arguments, or return them from other functions.",
               "resources": [
                 {
@@ -300,6 +311,7 @@
           "children": [
             {
               "title": "*args / **kwargs",
+              "topic": "py-function-args",
               "description": "*args packs extra positional arguments into a tuple; **kwargs packs extra keyword arguments into a dict.",
               "resources": [
                 {
@@ -316,6 +328,7 @@
             },
             {
               "title": "Lambda expressions",
+              "topic": "py-function-args",
               "description": "lambda creates a throwaway one-expression function inline — most useful as a key= argument to sorted() or map().",
               "resources": [
                 {
@@ -339,6 +352,7 @@
           "children": [
             {
               "title": "Modules & packages",
+              "topic": "py-modules",
               "description": "A module is any .py file; a package is a directory with __init__.py — splitting code this way keeps each file focused and importable.",
               "resources": [
                 {
@@ -355,6 +369,7 @@
             },
             {
               "title": "Standard library",
+              "topic": "py-modules",
               "description": "Python ships batteries-included: os, sys, pathlib, math, random, json, csv — know what exists before reaching for a third-party package.",
               "resources": [
                 {
@@ -376,6 +391,7 @@
           "children": [
             {
               "title": "Type hints",
+              "topic": "py-annotations",
               "description": "Annotations like def f(x: int) -> str tell tools and readers what types are expected without enforcing them at runtime.",
               "resources": [
                 {
@@ -392,6 +408,7 @@
             },
             {
               "title": "Docstrings",
+              "topic": "py-annotations",
               "description": "A docstring inside the function body documents its purpose, arguments, and return value in a format IDEs and Sphinx can parse.",
               "resources": [
                 {
@@ -461,6 +478,7 @@
           "children": [
             {
               "title": "Method Resolution Order",
+              "topic": "py-class-internals",
               "description": "Python's MRO (C3 algorithm) determines which class's method wins in a multiple-inheritance chain — inspect it with ClassName.__mro__.",
               "resources": [
                 {
@@ -477,6 +495,7 @@
             },
             {
               "title": "Dunder methods",
+              "topic": "py-class-internals",
               "description": "Implement __str__, __eq__, __lt__ etc. to make your objects work with print(), ==, sorted() and other built-in operations.",
               "resources": [
                 {
@@ -498,6 +517,7 @@
           "children": [
             {
               "title": "@dataclass",
+              "topic": "py-dataclasses",
               "description": "@dataclass auto-generates __init__, __repr__, and __eq__ from annotated fields, eliminating repetitive constructor code.",
               "resources": [
                 {
@@ -514,6 +534,7 @@
             },
             {
               "title": "frozen=True",
+              "topic": "py-dataclasses",
               "description": "frozen=True prevents attribute mutation and makes the dataclass hashable, so instances can be used as dict keys or set members.",
               "resources": [
                 {
@@ -537,6 +558,7 @@
           "children": [
             {
               "title": "@property",
+              "topic": "py-properties",
               "description": "@property exposes a method as a read-only attribute — the caller uses dot access and never sees the underlying function call.",
               "resources": [
                 {
@@ -553,6 +575,7 @@
             },
             {
               "title": "Property setters",
+              "topic": "py-properties",
               "description": "Pair @name.setter with @property to run validation before storing a value, keeping invariants in one place.",
               "resources": [
                 {
@@ -574,6 +597,7 @@
           "children": [
             {
               "title": "@classmethod factories",
+              "topic": "py-class-methods",
               "description": "@classmethod receives the class as cls, enabling factory methods like from_json() that construct instances in multiple ways.",
               "resources": [
                 {
@@ -590,6 +614,7 @@
             },
             {
               "title": "@staticmethod",
+              "topic": "py-class-methods",
               "description": "@staticmethod groups a pure helper inside a class without needing self or cls — it is a namespace choice, not an OOP one.",
               "resources": [
                 {
@@ -659,6 +684,7 @@
           "children": [
             {
               "title": "Iteration protocol",
+              "topic": "py-iterators-generators",
               "description": "A for loop calls iter() to get an iterator then next() repeatedly until StopIteration — implement __iter__/__next__ to make any object iterable.",
               "resources": [
                 {
@@ -675,6 +701,7 @@
             },
             {
               "title": "yield mechanics",
+              "topic": "py-iterators-generators",
               "description": "yield pauses the function and returns a value to the caller; the next next() call resumes from exactly that point with all locals intact.",
               "resources": [
                 {
@@ -696,6 +723,7 @@
           "children": [
             {
               "title": "Generator expressions",
+              "topic": "py-comprehensions",
               "description": "(x for x in y) yields one value at a time instead of building a full list — critical when processing large files or infinite sequences.",
               "resources": [
                 {
@@ -712,6 +740,7 @@
             },
             {
               "title": "Infinite generators",
+              "topic": "py-itertools",
               "description": "Generators can model infinite sequences because they only compute the next value on demand; use itertools.islice to take a finite slice.",
               "resources": [
                 {
@@ -733,6 +762,7 @@
           "children": [
             {
               "title": "deque for stacks and queues",
+              "topic": "py-collections-module",
               "description": "A list is a fine stack (append/pop at the end), but popping from the front is O(n). collections.deque gives O(1) appends and pops at both ends, and maxlen turns it into a fixed-size buffer of recent items.",
               "resources": [
                 {
@@ -749,6 +779,7 @@
             },
             {
               "title": "Counter and defaultdict",
+              "topic": "py-collections-module",
               "description": "Counter counts hashable items in one line and answers most_common() queries. defaultdict creates a default value for missing keys, which removes the `if key not in d` boilerplate when grouping. Both are plain dict subclasses, so they work anywhere a dict does.",
               "resources": [
                 {
@@ -770,6 +801,7 @@
             },
             {
               "title": "heapq priority queues",
+              "topic": "py-collections-module",
               "description": "heapq turns a plain list into a min-heap: push and pop the smallest item in O(log n). Use it for priority queues, scheduling, and nsmallest/nlargest on big inputs. Store (priority, item) tuples to order by priority.",
               "resources": [
                 {
@@ -786,6 +818,7 @@
             },
             {
               "title": "bisect on sorted lists",
+              "topic": "py-collections-module",
               "description": "bisect finds where a value belongs in a sorted list with binary search in O(log n), and insort keeps the list sorted as you insert. It is the standard tool for grade bands, ranges, and lookups in sorted data.",
               "resources": [
                 {
@@ -804,6 +837,7 @@
           "children": [
             {
               "title": "Comprehensions",
+              "topic": "py-comprehensions",
               "description": "[x for x in y], {k: v}, {x} transform iterables concisely and run faster than equivalent for-loops due to C-level iteration.",
               "resources": [
                 {
@@ -820,6 +854,7 @@
             },
             {
               "title": "Comprehension filters",
+              "topic": "py-comprehensions",
               "description": "Add an if clause to keep only matching elements — equivalent to filter() but more readable inline.",
               "resources": [
                 {
@@ -841,6 +876,7 @@
           "children": [
             {
               "title": "chain & islice",
+              "topic": "py-itertools",
               "description": "itertools.chain concatenates iterables lazily; islice takes a fixed slice from any iterator including infinite ones — no intermediate lists.",
               "resources": [
                 {
@@ -857,6 +893,7 @@
             },
             {
               "title": "Combinatorics",
+              "topic": "py-itertools",
               "description": "itertools.combinations, permutations, and product generate the full combinatorial space lazily — essential for search and test matrices.",
               "resources": [
                 {
@@ -927,6 +964,7 @@
           "children": [
             {
               "title": "Custom exceptions",
+              "topic": "py-exceptions",
               "description": "Subclass Exception with a descriptive name so callers can catch your errors specifically; use raise ... from to preserve the original traceback.",
               "resources": [
                 {
@@ -943,6 +981,7 @@
             },
             {
               "title": "try/except/else/finally",
+              "topic": "py-exceptions",
               "description": "else runs only when no exception was raised; finally always runs — use it for cleanup regardless of what happened in the try block.",
               "resources": [
                 {
@@ -959,6 +998,7 @@
             },
             {
               "title": "Exception groups and except*",
+              "topic": "py-exceptions",
               "description": "Since Python 3.11 an ExceptionGroup can carry several unrelated errors at once, which is what asyncio.TaskGroup raises when multiple tasks fail. except* lets you handle each exception type inside the group separately, while the rest keep propagating.",
               "resources": [
                 {
@@ -985,6 +1025,7 @@
           "children": [
             {
               "title": "__enter__ / __exit__",
+              "topic": "py-context-managers",
               "description": "with calls __enter__ on entry and __exit__ on exit — even if an exception is raised — guaranteeing resources are always released.",
               "resources": [
                 {
@@ -1001,6 +1042,7 @@
             },
             {
               "title": "@contextmanager",
+              "topic": "py-context-managers",
               "description": "@contextmanager turns a generator function into a context manager: code before yield is setup, code after is teardown.",
               "resources": [
                 {
@@ -1019,6 +1061,7 @@
           "children": [
             {
               "title": "open() with with",
+              "topic": "py-files-pathlib",
               "description": "Always open files in a with block so they close automatically; use 'r'/'w' for text, 'rb'/'wb' for binary data.",
               "resources": [
                 {
@@ -1035,6 +1078,7 @@
             },
             {
               "title": "pathlib.Path",
+              "topic": "py-files-pathlib",
               "description": "pathlib.Path gives an object-oriented, cross-platform API for file paths, replacing fragile os.path string concatenation.",
               "resources": [
                 {
@@ -1056,6 +1100,7 @@
           "children": [
             {
               "title": "json module",
+              "topic": "py-json-csv",
               "description": "json.dump writes a Python dict/list to a file; json.load reads it back — use indent=2 for human-readable output.",
               "resources": [
                 {
@@ -1072,6 +1117,7 @@
             },
             {
               "title": "csv.DictReader",
+              "topic": "py-json-csv",
               "description": "csv.DictReader maps each CSV row to a dict keyed by column headers, eliminating fragile positional index access.",
               "resources": [
                 {
@@ -1093,6 +1139,7 @@
           "children": [
             {
               "title": "Regular expressions with re",
+              "topic": "py-regex",
               "description": "The re module matches text patterns: re.search finds a match anywhere, re.fullmatch checks a whole string (the right choice for validation), and re.findall returns every match. Always write patterns as raw strings (r\"...\") so backslashes reach the regex engine intact.",
               "resources": [
                 {
@@ -1114,6 +1161,7 @@
             },
             {
               "title": "Groups, substitution, and compiled patterns",
+              "topic": "py-regex",
               "description": "Named groups (?P<name>...) pull structured fields out of a match, and re.sub rewrites text with a replacement string or function. Compile a pattern with re.compile when you reuse it, and reach for a real parser instead of regex for nested formats like HTML or JSON.",
               "resources": [
                 {
@@ -1183,6 +1231,7 @@
           "children": [
             {
               "title": "Closure capture",
+              "topic": "py-closures",
               "description": "A closure remembers the variables from the scope where it was defined — even after that scope has exited — enabling factories and callbacks.",
               "resources": [
                 {
@@ -1199,6 +1248,7 @@
             },
             {
               "title": "nonlocal keyword",
+              "topic": "py-closures",
               "description": "Without nonlocal, assigning to a name in a nested function creates a new local variable instead of mutating the enclosing one.",
               "resources": [
                 {
@@ -1215,6 +1265,7 @@
           "children": [
             {
               "title": "Decorator mechanics",
+              "topic": "py-decorators",
               "description": "A decorator is a function that takes a callable and returns a new one with added behaviour — @ is just syntactic sugar for wrapping.",
               "resources": [
                 {
@@ -1231,6 +1282,7 @@
             },
             {
               "title": "functools.wraps",
+              "topic": "py-decorators",
               "description": "@wraps copies __name__, __doc__, and __module__ from the original onto the wrapper so introspection keeps working.",
               "resources": [
                 {
@@ -1254,6 +1306,7 @@
           "children": [
             {
               "title": "Decorator factories",
+              "topic": "py-decorators",
               "description": "A factory returns a decorator so you can pass arguments: @retry(times=3) adds one extra nesting level but makes the decorator configurable.",
               "resources": [
                 {
@@ -1270,6 +1323,7 @@
             },
             {
               "title": "Stacking decorators",
+              "topic": "py-decorators",
               "description": "When decorators are stacked the bottom one wraps first, then each outer one wraps the result — order matters for auth and caching.",
               "resources": [
                 {
@@ -1291,6 +1345,7 @@
           "children": [
             {
               "title": "@lru_cache",
+              "topic": "py-functools",
               "description": "@lru_cache stores return values keyed by arguments so repeated calls with the same input are instant — no repeated computation.",
               "resources": [
                 {
@@ -1307,6 +1362,7 @@
             },
             {
               "title": "functools.partial",
+              "topic": "py-functools",
               "description": "partial creates a new callable with some arguments already bound — useful for adapting a function to a callback interface with fewer parameters.",
               "resources": [
                 {
@@ -1378,6 +1434,7 @@
           "children": [
             {
               "title": "AAA pattern",
+              "topic": "py-pytest-basics",
               "description": "Split every test into Arrange (setup), Act (call the code), Assert (check the result) — it makes tests easy to read and debug.",
               "resources": [
                 {
@@ -1394,6 +1451,7 @@
             },
             {
               "title": "Test isolation",
+              "topic": "py-pytest-basics",
               "description": "Tests that share mutable state can pass alone but fail together; each test must set up and tear down its own state independently.",
               "resources": [
                 {
@@ -1415,6 +1473,7 @@
           "children": [
             {
               "title": "Red-Green-Refactor",
+              "topic": "py-pytest-basics",
               "description": "Write a failing test (red), add just enough code to pass it (green), then clean up the implementation (refactor) without changing behaviour.",
               "resources": [
                 {
@@ -1426,6 +1485,7 @@
             },
             {
               "title": "Test-first design",
+              "topic": "py-pytest-basics",
               "description": "Writing the test before the code forces you to define the API and expected behaviour upfront, revealing design flaws early.",
               "resources": [
                 {
@@ -1442,6 +1502,7 @@
           "children": [
             {
               "title": "unittest basics",
+              "topic": "py-unittest-doctest",
               "description": "unittest is the xUnit-style framework built into Python: tests are methods on a TestCase subclass and use self.assertEqual and friends. New projects usually prefer pytest, but pytest runs unittest suites unchanged, so you can migrate gradually.",
               "resources": [
                 {
@@ -1458,6 +1519,7 @@
             },
             {
               "title": "doctest",
+              "topic": "py-unittest-doctest",
               "description": "doctest runs the interactive examples in your docstrings and checks their output, so documentation can't silently go stale. It is best for small, pure functions; real test logic still belongs in pytest.",
               "resources": [
                 {
@@ -1481,6 +1543,7 @@
           "children": [
             {
               "title": "@pytest.fixture",
+              "topic": "py-pytest-fixtures",
               "description": "Fixtures provide reusable setup/teardown code injected by name; conftest.py makes them available across a directory without imports.",
               "resources": [
                 {
@@ -1497,6 +1560,7 @@
             },
             {
               "title": "parametrize",
+              "topic": "py-pytest-fixtures",
               "description": "@pytest.mark.parametrize runs the same test with multiple input sets, reporting each case separately with a single declaration.",
               "resources": [
                 {
@@ -1518,6 +1582,7 @@
           "children": [
             {
               "title": "mock.patch",
+              "topic": "py-mocking-coverage",
               "description": "@patch swaps a real object with a MagicMock for the duration of the test, isolating the unit from external services and the filesystem.",
               "resources": [
                 {
@@ -1534,6 +1599,7 @@
             },
             {
               "title": "pytest-cov",
+              "topic": "py-mocking-coverage",
               "description": "pytest-cov reports which lines and branches were executed, surfacing untested paths before they turn into production regressions.",
               "resources": [
                 {
@@ -1605,6 +1671,7 @@
           "children": [
             {
               "title": "The GIL",
+                "topic": "py-concurrency-models",
               "description": "Python's GIL allows only one thread to execute bytecode at a time — threading helps I/O waits but cannot parallelise CPU work.",
               "resources": [
                 {
@@ -1621,6 +1688,7 @@
             },
             {
               "title": "Concurrency model choice",
+                "topic": "py-concurrency-models",
               "description": "I/O-bound tasks: asyncio or threading. CPU-bound tasks: multiprocessing. Pick based on where time is spent, not familiarity.",
               "resources": [
                 {
@@ -1637,6 +1705,7 @@
             },
             {
               "title": "Free-threaded Python (3.13+)",
+                "topic": "py-concurrency-models",
               "description": "CPython 3.13 ships an optional free-threaded build (python3.13t) with the GIL disabled, so threads can run Python code on multiple cores in parallel. It is still opt-in and some C extensions are not ready, so for CPU-bound work today multiprocessing remains the safe default.",
               "resources": [
                 {
@@ -1658,6 +1727,7 @@
           "children": [
             {
               "title": "Event loop scheduling",
+                "topic": "py-asyncio-basics",
               "description": "The event loop runs tasks cooperatively — when one awaits I/O it yields control, letting another task run without threads.",
               "resources": [
                 {
@@ -1674,6 +1744,7 @@
             },
             {
               "title": "Coroutine vs Task vs Future",
+                "topic": "py-asyncio-basics",
               "description": "async def returns a coroutine; create_task wraps it in a scheduled Task; Future is a placeholder for a result not yet ready.",
               "resources": [
                 {
@@ -1697,6 +1768,7 @@
           "children": [
             {
               "title": "async / await",
+                "topic": "py-asyncio-basics",
               "description": "async def defines a coroutine; await suspends it until the result is ready; asyncio.run() starts the event loop for the top-level coroutine.",
               "resources": [
                 {
@@ -1713,6 +1785,7 @@
             },
             {
               "title": "asyncio.gather()",
+                "topic": "py-asyncio-gather",
               "description": "gather() runs multiple coroutines concurrently and returns all results as a list once every task completes.",
               "resources": [
                 {
@@ -1729,6 +1802,7 @@
             },
             {
               "title": "asyncio.TaskGroup",
+                "topic": "py-asyncio-gather",
               "description": "TaskGroup (3.11+) is the modern, structured way to run tasks concurrently: every task started in the async with block is awaited before it exits, and if one fails the others are cancelled. Prefer it over gather() for new code, because gather can leave orphaned tasks running after an error.",
               "resources": [
                 {
@@ -1750,6 +1824,7 @@
           "children": [
             {
               "title": "httpx AsyncClient",
+                "topic": "py-asyncio-io",
               "description": "httpx is a modern HTTP client with a requests-style API that works both sync and async. Create one AsyncClient and reuse it for all requests so connections are pooled, and always set a timeout. It is what FastAPI's test client is built on.",
               "resources": [
                 {
@@ -1766,6 +1841,7 @@
             },
             {
               "title": "Timeouts with asyncio.timeout",
+                "topic": "py-asyncio-io",
               "description": "Network calls can hang forever, so wrap awaits in async with asyncio.timeout(seconds) (3.11+), which cancels the work and raises TimeoutError. It replaces the older asyncio.wait_for and composes cleanly with TaskGroup.",
               "resources": [
                 {
@@ -1837,6 +1913,7 @@
           "children": [
             {
               "title": "Protocol",
+                "topic": "py-type-advanced",
               "description": "Protocol defines an interface by required methods, not by class hierarchy — any object that has those methods satisfies the protocol.",
               "resources": [
                 {
@@ -1853,6 +1930,7 @@
             },
             {
               "title": "TypeVar & Generics",
+                "topic": "py-type-advanced",
               "description": "TypeVar declares a type placeholder resolved at call time — combined with Generic it lets you write type-safe containers and utilities.",
               "resources": [
                 {
@@ -1869,6 +1947,7 @@
             },
             {
               "title": "PEP 695 generics and the type statement",
+                "topic": "py-type-advanced",
               "description": "Python 3.12 added built-in generic syntax: def first[T](items: list[T]) -> T and class Box[T] declare type parameters without importing TypeVar, and type Pair = tuple[int, int] creates a lazy type alias. Use it in new code; TypeVar stays for older Python versions.",
               "resources": [
                 {
@@ -1895,6 +1974,7 @@
           "children": [
             {
               "title": "match / case",
+                "topic": "py-modern-idioms",
               "description": "Python 3.10's match statement destructures values by shape, replacing long if/elif chains and making control flow easier to read.",
               "resources": [
                 {
@@ -1911,6 +1991,7 @@
             },
             {
               "title": "Walrus operator :=",
+                "topic": "py-modern-idioms",
               "description": "The walrus operator assigns and returns a value in the same expression — avoids repeating expensive calls inside while or if conditions.",
               "resources": [
                 {
@@ -1934,6 +2015,7 @@
           "children": [
             {
               "title": "mypy --strict",
+                "topic": "py-mypy",
               "description": "--strict enables all mypy checks; fixing the errors incrementally drives you to fully annotate your codebase.",
               "resources": [
                 {
@@ -1950,6 +2032,7 @@
             },
             {
               "title": "mypy config",
+                "topic": "py-mypy",
               "description": "[tool.mypy] in pyproject.toml centralises settings like strict, ignore_missing_imports, and per-module overrides.",
               "resources": [
                 {
@@ -1966,6 +2049,7 @@
             },
             {
               "title": "pyright",
+                "topic": "py-mypy",
               "description": "pyright is Microsoft's fast type checker and the engine behind Pylance in VS Code, so many developers see its errors as they type. It follows the typing spec closely and is often stricter than mypy on inference; teams usually pick one checker and run it in CI.",
               "resources": [
                 {
@@ -1987,6 +2071,7 @@
           "children": [
             {
               "title": "TypedDict",
+                "topic": "py-typed-containers",
               "description": "TypedDict describes expected keys and value types of a dict so type checkers can validate dict access without a full class.",
               "resources": [
                 {
@@ -1998,6 +2083,7 @@
             },
             {
               "title": "NamedTuple",
+                "topic": "py-typed-containers",
               "description": "typing.NamedTuple creates a typed tuple subclass with named fields — supports unpacking, hashing, and all tuple operations.",
               "resources": [
                 {
@@ -2014,6 +2100,7 @@
             },
             {
               "title": "Pydantic models",
+                "topic": "py-typed-containers",
               "description": "Type hints are not checked at runtime, so data from JSON, APIs or env vars can still be wrong. Pydantic models use the same annotations to parse and validate that data, raising clear errors. Use dataclasses for internal data and Pydantic at trust boundaries; FastAPI is built on it.",
               "resources": [
                 {
@@ -2086,6 +2173,7 @@
           "children": [
             {
               "title": "PEP 517 / 518",
+                "topic": "py-packaging",
               "description": "PEP 518 standardised build dependencies in pyproject.toml; PEP 517 defined the hook interface any build backend must implement.",
               "resources": [
                 {
@@ -2102,6 +2190,7 @@
             },
             {
               "title": "Wheel vs sdist",
+                "topic": "py-packaging",
               "description": "A wheel installs without compiling; an sdist ships source and requires a build step. pip prefers wheels for speed.",
               "resources": [
                 {
@@ -2118,6 +2207,7 @@
             },
             {
               "title": "uv projects and uv.lock",
+                "topic": "py-packaging",
               "description": "uv add records dependencies in pyproject.toml and pins every exact version in uv.lock, so uv sync rebuilds the identical environment on any machine or CI runner. Commit the lockfile for applications. This replaces pip-tools and Poetry for most new projects.",
               "resources": [
                 {
@@ -2144,6 +2234,7 @@
           "children": [
             {
               "title": "cProfile",
+                "topic": "py-profiling",
               "description": "cProfile records call counts and cumulative time per function; sort pstats output by tottime to find the real bottlenecks.",
               "resources": [
                 {
@@ -2160,6 +2251,7 @@
             },
             {
               "title": "tracemalloc",
+                "topic": "py-profiling",
               "description": "tracemalloc snapshots memory allocations and their source locations — compare two snapshots to find what is responsible for growth.",
               "resources": [
                 {
@@ -2183,6 +2275,7 @@
           "children": [
             {
               "title": "build & twine",
+                "topic": "py-publishing",
               "description": "python -m build produces a wheel and sdist in dist/; twine upload pushes them to PyPI authenticated by an API token.",
               "resources": [
                 {
@@ -2199,6 +2292,7 @@
             },
             {
               "title": "Trusted publishing",
+                "topic": "py-publishing",
               "description": "PyPI trusted publishers lets GitHub Actions publish without a stored token — it verifies identity via OIDC instead.",
               "resources": [
                 {
@@ -2220,6 +2314,7 @@
           "children": [
             {
               "title": "CI matrix strategy",
+                "topic": "py-ci-tooling",
               "description": "GitHub Actions matrix strategy runs your test job in parallel across every Python version, catching version-specific regressions automatically.",
               "resources": [
                 {
@@ -2236,6 +2331,7 @@
             },
             {
               "title": "Ruff: linter and formatter",
+                "topic": "py-ci-tooling",
               "description": "Ruff is one fast tool that replaces Flake8, isort, pyupgrade and Black: ruff check lints (with --fix for safe autofixes) and ruff format formats. Configure it in pyproject.toml, run it in CI, and add it as a pre-commit hook so bad code never gets committed.",
               "resources": [
                 {
@@ -2262,6 +2358,7 @@
           "children": [
             {
               "title": "Documentation with Sphinx and MkDocs",
+                "topic": "py-docs-frameworks",
               "description": "Sphinx is the long-standing standard (it builds docs.python.org) and generates API reference from docstrings. MkDocs with the Material theme writes docs in Markdown and is popular for newer projects. Either one publishes easily to Read the Docs or GitHub Pages.",
               "resources": [
                 {
@@ -2283,6 +2380,7 @@
             },
             {
               "title": "Web frameworks map: FastAPI, Django, Flask",
+                "topic": "py-docs-frameworks",
               "description": "FastAPI is the modern choice for typed, async JSON APIs (it builds on type hints and Pydantic). Django is batteries-included, with an ORM, admin and auth, for full web apps. Flask is a small, flexible micro-framework. The Python backend track goes deep on building with them.",
               "resources": [
                 {
@@ -2322,7 +2420,8 @@
               "slug": "variables-scope-and-hoisting",
               "short": "Variables and hoisting",
               "title": "Variables, scope and hoisting",
-              "description": "const, let and var, block and function scope, the temporal dead zone, and why hoisting surprises beginners."
+              "description": "const, let and var, block and function scope, the temporal dead zone, and why hoisting surprises beginners.",
+              "topic": "js-variables-scope"
             }
           ]
         },
@@ -2338,7 +2437,8 @@
               "also": [
                 "bigint-and-symbol",
                 "typeof-and-its-quirks"
-              ]
+              ],
+              "topic": "js-data-types"
             }
           ]
         },
@@ -2355,7 +2455,8 @@
                 "vs-and-coercion-rules",
                 "truthy-and-falsy-values",
                 "equality-algorithms-object-is-and-samevaluezero"
-              ]
+              ],
+              "topic": "js-coercion-equality"
             }
           ]
         },
@@ -2367,7 +2468,8 @@
               "slug": "control-flow-loops-and-strict-mode",
               "short": "Control flow and strict mode",
               "title": "Control flow, loops and strict mode",
-              "description": "if, switch and the loop forms, break and continue, and the mistakes strict mode turns into errors."
+              "description": "if, switch and the loop forms, break and continue, and the mistakes strict mode turns into errors.",
+              "topic": "js-control-flow"
             }
           ]
         },
@@ -2383,7 +2485,8 @@
               "also": [
                 "v8-jit-compilation",
                 "parsing-and-ast"
-              ]
+              ],
+              "topic": "js-engine"
             }
           ]
         },
@@ -2401,7 +2504,8 @@
                 "eslint-prettier",
                 "chrome-devtools-console",
                 "dev-servers-and-watch-mode"
-              ]
+              ],
+              "topic": "js-runtimes"
             }
           ]
         }
@@ -2660,7 +2764,8 @@
               "description": "Hoisting for declarations, values and bindings for expressions, first-class functions, and the IIFE pattern.",
               "also": [
                 "iife-pattern"
-              ]
+              ],
+              "topic": "js-functions"
             }
           ]
         },
@@ -2675,7 +2780,8 @@
               "description": "How the call site picks this, why arrows capture their outer this, and call, apply and bind.",
               "also": [
                 "partial-application"
-              ]
+              ],
+              "topic": "js-this-binding"
             }
           ]
         },
@@ -2692,7 +2798,8 @@
                 "lexical-environment",
                 "variable-capture",
                 "memory-and-closures"
-              ]
+              ],
+              "topic": "js-closures"
             }
           ]
         },
@@ -2709,7 +2816,8 @@
                 "call-stack-and-hoisting",
                 "devtools-scope-panel",
                 "console-trace-and-groups"
-              ]
+              ],
+              "topic": "js-engine"
             }
           ]
         }
@@ -2915,7 +3023,8 @@
               "also": [
                 "enumerable-writable-configurable",
                 "getters-and-setters"
-              ]
+              ],
+              "topic": "js-object-properties"
             }
           ]
         },
@@ -2930,7 +3039,8 @@
               "description": "The [[Prototype]] link, property lookup, shared methods, and the legacy __proto__ accessor.",
               "also": [
                 "prototype-linkage"
-              ]
+              ],
+              "topic": "js-prototypes"
             }
           ]
         },
@@ -2946,7 +3056,8 @@
               "also": [
                 "object-create-and-delegation",
                 "factory-functions-vs-classes"
-              ]
+              ],
+              "topic": "js-constructors"
             }
           ]
         },
@@ -2958,7 +3069,8 @@
               "slug": "es6-classes",
               "short": "ES6 classes",
               "title": "ES6 class syntax",
-              "description": "Classes as functions, prototype methods, extends and super, instance fields and the detached-method trap."
+              "description": "Classes as functions, prototype methods, extends and super, instance fields and the detached-method trap.",
+              "topic": "js-classes"
             }
           ]
         },
@@ -2970,7 +3082,8 @@
               "slug": "private-fields-and-statics",
               "short": "Private fields and statics",
               "title": "Private fields and static members",
-              "description": "# fields and methods, brand checks, static members, and what privacy does and does not protect."
+              "description": "# fields and methods, brand checks, static members, and what privacy does and does not protect.",
+              "topic": "js-private-statics"
             }
           ]
         },
@@ -2985,7 +3098,8 @@
               "description": "Object and class mixins with Object.assign, collisions and shared state, and choosing composition for has-a.",
               "also": [
                 "mixin-pattern"
-              ]
+              ],
+              "topic": "js-mixins"
             }
           ]
         },
@@ -3001,7 +3115,8 @@
               "also": [
                 "four-binding-rules",
                 "arrow-functions-and-this"
-              ]
+              ],
+              "topic": "js-this-binding"
             }
           ]
         }
@@ -3242,7 +3357,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Microtask queue",
@@ -3258,7 +3374,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-event-loop"
             },
             {
               "title": "Timers: setTimeout and setInterval",
@@ -3274,7 +3391,8 @@
                   "url": "https://javascript.info/settimeout-setinterval",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-timers"
             }
           ]
         },
@@ -3295,7 +3413,8 @@
                   "url": "https://www.digitalocean.com/community/tutorials/understanding-javascript-promises",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Promise chaining vs nesting",
@@ -3311,7 +3430,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Promise.withResolvers and Promise.try",
@@ -3327,7 +3447,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/try",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-promise-helpers"
             }
           ]
         }
@@ -3350,7 +3471,8 @@
                   "url": "https://www.freecodecamp.org/news/asynchronous-javascript-explained/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "Promise.all and Promise.race",
@@ -3366,7 +3488,8 @@
                   "url": "https://javascript.info/promise-api",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promise-combinators"
             }
           ]
         },
@@ -3387,7 +3510,8 @@
                   "url": "https://www.valentinog.com/blog/error/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-promises"
             },
             {
               "title": "AbortController for cancellation",
@@ -3403,7 +3527,8 @@
                   "url": "https://javascript.info/fetch-abort",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "js-fetch"
             }
           ]
         }
@@ -3467,7 +3592,8 @@
                   "url": "https://javascript.info/dom-nodes",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "Reflow and repaint",
@@ -3483,7 +3609,8 @@
                   "url": "https://github.com/wilsonpage/fastdom",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-rendering"
             }
           ]
         },
@@ -3504,7 +3631,8 @@
                   "url": "https://javascript.info/bubbling-and-capturing",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-events"
             },
             {
               "title": "Event delegation",
@@ -3520,7 +3648,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling#event_delegation",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "web-events"
             }
           ]
         }
@@ -3543,7 +3672,8 @@
                   "url": "https://www.digitalocean.com/community/tutorials/how-to-modify-the-dom",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-dom"
             },
             {
               "title": "IntersectionObserver",
@@ -3559,7 +3689,8 @@
                   "url": "https://www.smashingmagazine.com/2018/01/deferring-lazy-loading-intersection-observer-api/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-observers"
             }
           ]
         },
@@ -3580,7 +3711,8 @@
                   "url": "https://developers.google.com/speed/articles/javascript-dom",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-dom-performance"
             },
             {
               "title": "requestAnimationFrame",
@@ -3596,7 +3728,8 @@
                   "url": "https://web.dev/articles/animations-guide",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "web-dom-performance"
             }
           ]
         }
@@ -4010,7 +4143,8 @@
                   "url": "https://nodejs.org/api/modules.html#cycles",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         },
@@ -4482,7 +4616,8 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-array-methods"
             }
           ]
         },

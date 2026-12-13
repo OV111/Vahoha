@@ -98,7 +98,7 @@ export default function SearchResults({ query = "", onSelect, boundaryRef }) {
   return (
     <div
       id="search-results"
-      className="absolute right-0 top-[calc(100%+8px)] z-50 w-full md:w-[360px] overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)]"
+      className="absolute right-0 top-[calc(100%+8px)] z-50 w-full md:w-[360px] overflow-hidden rounded-xl border border-neutral-800 bg-[#121212] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)]"
     >
       <div
         className="max-h-80 overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded-full"

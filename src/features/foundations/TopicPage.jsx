@@ -7,6 +7,7 @@ import NotFound from "@/components/screens/NotFound";
 import "./foundations-theme.css";
 import { ExplainBack, TryItList } from "./components/TryIt.jsx";
 import { TOPICS, TOPIC_GROUPS } from "./topics/topics.js";
+import FoundationsTopic from "./FoundationsTopic.jsx";
 import Seo from "@/seo/Seo";
 import { jsonLdFor } from "@/seo/siteMeta";
 import { lessonMeta } from "@/seo/lessonPages";
@@ -70,6 +71,15 @@ export default function TopicPage() {
     );
   }
   const meta = lessonMeta(topic);
+
+  if (lesson?.topicId) {
+    return (
+      <>
+        <Seo {...meta} path={path} jsonLd={jsonLdFor({ ...meta, path })} />
+        <FoundationsTopic topic={topic} content={lesson} />
+      </>
+    );
+  }
 
   const group = TOPIC_GROUPS.find((g) => g.id === topic.group);
   const next = TOPICS.slice(index + 1).find((t) => t.lesson);

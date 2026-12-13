@@ -54,6 +54,16 @@ const block = z.discriminatedUnion("type", [
     code: source.optional(),
   }),
   strict({ type: z.literal("compare"), id, wrong: source, right: source, why: text }),
+  // Done on the learner's own machine, in their terminal: the page can't run it, so it says what to expect.
+  strict({
+    type: z.literal("terminal"),
+    id,
+    title: line,
+    steps: z.array(line).min(1).max(10),
+    command: source.optional(),
+    windows: line.optional(), // what differs on Windows
+    expect: text,
+  }),
   strict({ type: z.literal("question"), ...questionFields }),
 ]);
 
@@ -158,6 +168,9 @@ export const publishIssues = (topic) => {
   if (!topic.reviewedBy) issues.push("Nobody has reviewed it");
   return issues;
 };
+
+/** GET /api/learn/topics/:topicId */
+export const topicParamsSchema = strict({ topicId: id });
 
 export const topicSchema = topicShape.superRefine((topic, ctx) => {
   const issues = linkIssues(topic);

@@ -63,13 +63,13 @@ Example for MERN: an Express handler checks stock, then decrements it in two sep
 
 ## 4. Rooms: where a lab lives
 
-`src/features/labs/rooms.js`: 10 rooms that group labs by how people practice, not by topic name. A track's room comes from its roadmap category, with two hand-moved exceptions: **DB Engineer** (backend) practices in Data Storage, and **Security Dev** (backend) practices in Security. 181 tracks in total.
+`src/features/labs/rooms.js`: 10 rooms that group labs by how people practice, not by topic name. A track's room comes from its roadmap category, with two hand-moved exceptions: **DB Engineer** (backend) practices in Databases, and **Security Dev** (backend) practices in Security. 181 tracks in total.
 
 | # | Room | Tracks | Kinds it can use | Workspace | Proof the learner gives |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Foundations | — | lesson practice, System Lab | Lesson plus System Lab | Predicted the failure, fixed it, defended the tradeoff |
 | 2 | Build Software | 68 | `code`, `preview`, `python`, `diagram` | Editor and tests, live preview for UI | Tests pass, and their own test catches the AI's bug |
-| 3 | Data Storage | 11 | `sql`, `nosql` | Query editor, schema designer, simulated cluster | Right rows, a good query plan, data that survives a failover |
+| 3 | Databases | 11 | `sql`, `nosql` | Query editor, schema designer, simulated cluster | Right rows, a good query plan, data that survives a failover |
 | 4 | Data & AI | 20 | `python` | Python notebook in the browser | A metric beats the target, a wrong conclusion gets caught |
 | 5 | Infrastructure & Cloud | 20 | `terminal` | Simulated terminal and config files | The system reaches the right state, the outage is fixed |
 | 6 | Security | 13 | `terminal`, `code`, `none` | Simulated vulnerable app, logs and traffic | The flag is captured, the attack is blocked |
@@ -94,7 +94,7 @@ Only Build Software has sections, one per category. The others are a flat list.
 - **CS fundamentals (4):** Data Structures & Algorithms, Software Design & Architecture, LeetCode Patterns, System Design.
 - **Languages (28):** Python, JavaScript, TypeScript, Go, Rust, Java, C++, C#, Ruby, PHP, C, Kotlin, Swift, Dart, Elixir, Scala, Haskell, Lua, R, Julia, Zig, Bash, Perl, Clojure, F#, Groovy, OCaml, Assembly.
 
-**Data Storage (11).** DB Engineer, PostgreSQL DBA, MySQL DBA, MongoDB Admin, Data Modeler, NoSQL Engineer, Database Reliability Eng, Redis Engineer, Cassandra Engineer, Vector DB Engineer, Graph DB Engineer.
+**Databases (11).** DB Engineer, PostgreSQL DBA, MySQL DBA, MongoDB Admin, Data Modeler, NoSQL Engineer, Database Reliability Eng, Redis Engineer, Cassandra Engineer, Vector DB Engineer, Graph DB Engineer.
 
 **Data & AI (20).**
 
@@ -149,7 +149,7 @@ The eight planned kinds sit between `code` and `none`: enough practice surfaces 
 
 ### The eight planned kinds
 
-`**sql` — query editor and result table.** For database tracks (Data Storage room).
+`**sql` — query editor and result table.** For database tracks (Databases room).
 
 - **Why a kind:** the code runner only executes JS. SQL needs a server that keeps state between statements and hands rows back.
 - **The learner:** writes real SQL against a seeded schema with enough rows to hurt, then tunes a query that is correct but slow.

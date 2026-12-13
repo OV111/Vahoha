@@ -7,11 +7,11 @@ const API = "http://api.test";
 
 describe("keysForWrite", () => {
   it.each([
-    ["/api/exams/submit", ["mastery", "journey", "readiness", "roadmap-progress", "profile"]],
-    ["/api/exams/submit-teach-back", ["mastery", "journey", "readiness", "roadmap-progress", "profile"]],
-    ["/api/challenges/submit/two-sum", ["mastery", "journey", "readiness", "profile"]],
+    ["/api/exams/submit", ["mastery", "fog", "journey", "readiness", "roadmap-progress", "profile"]],
+    ["/api/exams/submit-teach-back", ["mastery", "fog", "journey", "readiness", "roadmap-progress", "profile"]],
+    ["/api/challenges/submit/two-sum", ["mastery", "fog", "journey", "readiness", "profile"]],
     ["/api/capstone/api-dev/submit", ["capstone", "readiness", "profile"]],
-    ["/api/roadmaps/progress", ["roadmap-progress", "journey", "readiness"]],
+    ["/api/roadmaps/progress", ["roadmap-progress", "fog", "journey", "readiness"]],
     ["/api/mentor/stream", ["journey"]],
     ["/my-profile/notifications/abc/read", ["notifications"]],
     ["/my-profile/settings", ["profile"]],

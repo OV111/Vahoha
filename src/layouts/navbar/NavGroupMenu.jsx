@@ -12,7 +12,7 @@ const ICON_MOTION = {
 };
 
 const itemClass = ({ isActive }) =>
-  `flex rounded-md px-3 py-2 text-sm transition-colors ${
+  `group flex rounded-lg px-3 py-2 text-sm transition-colors ${
     isActive ? "text-purple-500" : "text-gray-200 hover:bg-white/5 hover:text-white"
   }`;
 
@@ -26,23 +26,40 @@ const RichItem = ({ label, to, icon: Icon, description, locked, isActive }) => (
     className={itemClass({ isActive })}
     aria-label={locked ? `${label}: sign up to use` : undefined}
   >
-    <span className="mt-0.5 mr-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-purple-600">
+    <span
+      className={`mt-0.5 mr-3 flex shrink-0 transition-colors ${
+        isActive ? "text-purple-500" : "text-gray-400 group-hover:text-white"
+      }`}
+    >
       <span data-motion={ICON_MOTION[label] ?? "pulse"} className="flex">
-        <Icon size={16} />
+        <Icon size={17} strokeWidth={1.75} />
       </span>
     </span>
     <span>
-      <span className="flex items-center gap-1.5 font-medium">
+      <span className="flex items-center gap-1.5 font-semibold">
         {label}
         {locked && <Lock size={11} className="text-gray-500" aria-hidden="true" />}
       </span>
-      <span className="block text-xs text-gray-400">{description}</span>
+      <span className="block text-xs leading-snug text-gray-500">{description}</span>
     </span>
   </NavLink>
 );
 
 const PlainItem = ({ label, to, isActive }) => (
   <NavLink to={to} className={itemClass({ isActive })}>
+    {label}
+  </NavLink>
+);
+
+const TrackItem = ({ label, to, trackIcon: Icon, isActive }) => (
+  <NavLink to={to} className={`${itemClass({ isActive })} items-center gap-2.5 whitespace-nowrap py-1.5`}>
+    {Icon && (
+      <Icon
+        size={15}
+        strokeWidth={1.75}
+        className={`shrink-0 transition-colors ${isActive ? "" : "text-gray-500 group-hover:text-white"}`}
+      />
+    )}
     {label}
   </NavLink>
 );
@@ -106,7 +123,7 @@ const NavGroupMenu = ({ group, activePath, isOpen, onOpen, onClose, onTriggerCli
           tracks.length ? "w-[32rem]" : isRich ? "w-72" : "w-40"
         }`}
       >
-        <div className={tracks.length ? "grid grid-cols-[1fr_11rem] gap-2" : ""}>
+        <div className={tracks.length ? "grid grid-cols-[1fr_12rem] gap-2" : ""}>
           <ul>
             {group.items.map((item) => (
               <li key={item.label}>
@@ -121,13 +138,13 @@ const NavGroupMenu = ({ group, activePath, isOpen, onOpen, onClose, onTriggerCli
 
           {tracks.length > 0 && (
             <div className="border-l border-white/10 pl-2">
-              <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+              <p className="px-3 pt-2 pb-1 text-xs font-medium text-gray-500">
                 Career tracks
               </p>
               <ul>
                 {tracks.map((item) => (
                   <li key={item.to}>
-                    <PlainItem {...item} isActive={isItemActive(item)} />
+                    <TrackItem {...item} isActive={isItemActive(item)} />
                   </li>
                 ))}
               </ul>

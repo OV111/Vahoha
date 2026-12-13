@@ -30,7 +30,7 @@ export const FoundationsIcon = icon(["M3.5 15h7v5.5h-7z", "M13.5 15h7v5.5h-7z", 
 // Build Software: code brackets with a slash.
 export const BuildIcon = icon(["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M14 4l-4 16"]);
 
-// Data Storage: a database.
+// Databases: a database.
 export const DataStorageIcon = icon([
   "M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z",
   "M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6",

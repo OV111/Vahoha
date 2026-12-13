@@ -849,6 +849,58 @@ export const LAB_MANIFEST = [
       { type: "review", title: "The spinner spins forever" },
     ],
   },
+  {
+    trackId: "db-engineer",
+    layerId: "db-engineer-1",
+    layerTitle: "Database Fundamentals",
+    slug: "acid-properties-explained",
+    lessonTitle: "ACID Properties Explained",
+    minutes: 20,
+    tasks: [
+      { type: "fix", title: "The transfer that lost the money" },
+      { type: "write", title: "Apply a batch, all or nothing" },
+      { type: "review", title: "The AI sold the last seat twice" },
+    ],
+  },
+  {
+    trackId: "db-engineer",
+    layerId: "db-engineer-8",
+    layerTitle: "Indexing & Query Optimization",
+    slug: "the-n-1-query-problem",
+    lessonTitle: "The N+1 Query Problem",
+    minutes: 20,
+    tasks: [
+      { type: "fix", title: "The feed that makes 51 queries" },
+      { type: "write", title: "Build a batching user loader" },
+      { type: "review", title: "The AI's fix reads the whole users table" },
+    ],
+  },
+  {
+    trackId: "llm-engineer",
+    layerId: "llm-engineer-2",
+    layerTitle: "Prompting & Context",
+    slug: "structured-outputs",
+    lessonTitle: "Structured Outputs",
+    minutes: 20,
+    tasks: [
+      { type: "fix", title: "The router that broke when the model got chatty" },
+      { type: "write", title: "Validate the model's ticket before you use it" },
+      { type: "review", title: "The AI let the model call any backend function" },
+    ],
+  },
+  {
+    trackId: "ai-agents",
+    layerId: "ai-agents-2",
+    layerTitle: "Prompting and Structured Outputs",
+    slug: "validation-with-pydantic-or-zod",
+    lessonTitle: "Validation with Pydantic or Zod",
+    minutes: 20,
+    tasks: [
+      { type: "fix", title: "The router that broke when the model got chatty" },
+      { type: "write", title: "Validate the model's ticket before you use it" },
+      { type: "review", title: "The AI let the model call any backend function" },
+    ],
+  },
 ];
 
 export const labKey = (lab) => `${lab.trackId}/${lab.layerId}/${lab.slug}`;

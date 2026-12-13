@@ -1,7 +1,7 @@
 # Vahoha — Vision
 
 > Living document. Business/product framing only — architecture detail and the business model live in `docs/engineering/ARCHITECTURE.md` and `docs/founder/business-model.md`.
-> Last updated: 2026-12-12. "Unknown unknowns" problem added (devs ask ChatGPT but don't know what they're missing). Earlier (2026-12-09): short "Future" list added. Earlier (2026-11-21): AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
+> Last updated: 2026-12-13. Fog added: the AI-era problem (misunderstanding + anxiety, code cheap / concepts valued), the fog map and Ask → Understand → Prove (`Problem.md`, `docs/product/FOG.md`). Earlier (2026-12-12): "Unknown unknowns" problem added (devs ask ChatGPT but don't know what they're missing). Earlier (2026-12-09): short "Future" list added. Earlier (2026-11-21): AI-era positioning, judgment simulator (stage 1) and the built voice exam added.
 > Earlier (2026-11-02): Added the roadmap UX fixes from a side-by-side review against roadmap.sh.
 > Earlier (2026-10-21): Synced with the code and `docs/PILOT_STATUS.md`: lessons and labs, the pilot-track question, product docs and founder docs added; the deleted build plan is no longer cited. Earlier (2026-10-11): Positioning sharpened by the competitor matrix (`docs/founder/competitor-matrix.md`): the difference is defended, reviewed evidence, not gating or an AI tutor. Traction, XP and Build Teams updated to match the code.
 > Earlier (2026-10-02): corrected against the code; exam-integrity and "no competitor" claims were overstated.
@@ -30,6 +30,19 @@ Two groups feel this acutely:
 - **Career switchers and bootcamp grads** who followed a curriculum but have no verified record of what they actually retained.
 
 **The ChatGPT gap (2026-12-12).** Most developers now learn by asking ChatGPT. It answers the question you ask, but you can only ask about what you already know is missing. Nobody tells you which gaps you have, which ones matter for the job, or what to learn next. You don't know what you don't know, and a chatbot won't find it for you. Vahoha does: the exams and the mentor map what you actually know and don't, show you the gaps you didn't know you had, and tell you what to learn next.
+
+**Misunderstanding and anxiety (2026-12-13).** AI made code cheap. What's valued now is conceptual understanding, which is why seniors get hired first. Developers feel two things at once:
+
+- **Misunderstanding.** The code works, so they think they understand it.
+- **Anxiety.** They want to learn, but there's no system for learning in the AI era.
+
+The two feed each other: hidden gaps lead to anxiety, and anxiety leads to more reliance on AI. Vahoha's answer is **fog**: a map of your concepts that shows proven, weak, fading and unknown, built only from proof. It runs on one method, **Ask → Understand → Prove**:
+
+1. **Ask.** Use AI freely.
+2. **Understand.** Vahoha shows what you didn't ask.
+3. **Prove.** A short check without AI clears the fog.
+
+Message: "AI writes the code. Vahoha proves you understand it." Full write-up: `Problem.md`. Spec: `docs/product/FOG.md`.
 
 Today they solve it by grinding LeetCode (tests algorithms, not the job), collecting free certificates from freeCodeCamp (no verification of understanding), or paying for a bootcamp (expensive, fixed pace, no personalized follow-up).
 

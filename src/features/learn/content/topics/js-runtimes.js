@@ -59,7 +59,7 @@ export default {
           lang: "js",
           runnable: true,
           source: "console.log(JSON.stringify({ a: 1 }));\nconsole.log(Math.max(1, 5));\nconsole.log([1, 2, 3].map((n) => n * 2));",
-          output: ["{\"a\":1}", "5", "[ 2, 4, 6 ]"],
+          output: ["{\"a\":1}", "5", "[2,4,6]"],
         },
         {
           id: "host-case",

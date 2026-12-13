@@ -21,15 +21,15 @@ const whenIdle = (fn) =>
  * the click then opens without a wait. Failures are ignored: it's a head start,
  * not a requirement.
  */
-function usePrefetchNext(trackId, layerId, slug) {
+function usePrefetchNext(layer, slug) {
   useEffect(() => {
     if (!slug) return;
     const id = whenIdle(() => {
       import("./TopicPage").catch(() => {});
-      topicLoader(trackId, layerId, slug)?.().catch(() => {});
+      topicLoader(layer, slug)?.().catch(() => {});
     });
     return () => ("cancelIdleCallback" in window ? cancelIdleCallback(id) : clearTimeout(id));
-  }, [trackId, layerId, slug]);
+  }, [layer, slug]);
 }
 
 /** Only ready topics count: one that isn't written yet can't be finished. */
@@ -60,9 +60,9 @@ export default function LayerLearnPage() {
   const { trackId, layerId } = useParams();
   const { status, track, layer, lessons, layerCount } = useLearnLayer(trackId, layerId);
   const statuses = useLayerStatuses(trackId, layerId);
-  const isWritten = (slug) => hasTopic(trackId, layerId, slug);
+  const isWritten = (slug) => hasTopic(layer, slug);
   const next = nextLesson(lessons, statuses, isWritten);
-  usePrefetchNext(trackId, layerId, next?.slug);
+  usePrefetchNext(layer, next?.slug);
   const { auth } = useAuthStore();
   const verifiedLayers = useVerifiedLayers(Boolean(auth));
 
@@ -80,7 +80,7 @@ export default function LayerLearnPage() {
     href: `${base}/${lesson.slug}`,
     state: statuses[lesson.slug] === "done" ? "done" : lesson === next ? "next" : "todo",
     written: isWritten(lesson.slug),
-    ...topicMeta(track.id, layer.id, lesson.slug), // minutes and mystery, when written
+    ...topicMeta(layer, lesson.slug), // minutes and mystery, when written
   }));
 
   const row = rows.find((l) => l.state === "next");

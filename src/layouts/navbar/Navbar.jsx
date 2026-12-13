@@ -44,7 +44,7 @@ const Navbar = () => {
       {/* Left: logo */}
       <div className="flex-1">
         <Wordmark
-          markOnMobile
+          size="sm"
           look="text-[#E6E6E6] transition-transform duration-200 hover:scale-[1.03]"
           className="leading-6 md:text-[21px]"
         />

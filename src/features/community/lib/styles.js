@@ -1,4 +1,4 @@
-export const CARD = "rounded-2xl border border-white/10 bg-[#0b0b0d] p-6 sm:p-8";
+export const CARD = "rounded-2xl border border-white/10 bg-[#0b0b0d] p-5 sm:p-8";
 
 export const TILE =
   "group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.06]";

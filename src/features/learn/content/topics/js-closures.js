@@ -6,7 +6,7 @@ export default {
   mystery: "Why does every button say 3?",
   minutes: 30,
   lang: "js",
-  requires: ["js-scope"],
+  requires: ["js-variables-scope"],
 
   shortAnswer:
     "A closure is a function together with the variables around it. The function keeps access to those variables even after the code that created them has finished.",

@@ -62,9 +62,11 @@ const LearnHomePage = lazy(() => import("./features/learn/LearnHomePage"));
 const LayerLearnPage = lazy(() => import("./features/learn/LayerLearnPage"));
 const LearnTopicPage = lazy(() => import("./features/learn/TopicPage"));
 const ProgressPage = lazy(() => import("./features/mastery/ProgressPage"));
+const FogPage = lazy(() => import("./features/fog/FogPage"));
 const VoiceExamPage = lazy(() => import("./features/voice-exam/VoiceExamPage"));
 const JudgmentHubPage = lazy(() => import("./features/judgment/JudgmentHubPage"));
 const JudgmentRunPage = lazy(() => import("./features/judgment/JudgmentRunPage"));
+const PlacementPage = lazy(() => import("./features/placement/PlacementPage"));
 
 const LibsPage = lazy(() => import("./features/coding-libs/LibsPage"));
 const BookDetailPage = lazy(() => import("./features/coding-libs/BookDetailPage"));
@@ -185,7 +187,9 @@ const protectedRoutes = [
   { path: "voice-exam/:layerId", element: <VoiceExamPage /> },
   { path: "judgment", element: <JudgmentHubPage /> },
   { path: "judgment/run/:runId", element: <JudgmentRunPage /> },
+  { path: "placement/:trackId", element: <PlacementPage /> },
   { path: "progress", element: <ProgressPage /> },
+  { path: "fog", element: <FogPage /> },
   { path: "billing", element: <BillingPage /> },
 
   { path: "libs", element: <LibsPage /> },

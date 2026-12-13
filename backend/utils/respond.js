@@ -9,10 +9,14 @@ import { HttpError } from "./httpErrors.js";
 
 export const dbOf = (req) => req.app.locals.db;
 
-/** @param {{status?: number}} opts  e.g. 201 for a create */
-export const respond = (run, { status = 200 } = {}) => async (req, res, next) => {
+/**
+ * @param {{status?: number, headers?: Record<string, string>}} opts  e.g. 201 for a create.
+ * `headers` go on successful answers only, so an error is never cached as if it were content.
+ */
+export const respond = (run, { status = 200, headers } = {}) => async (req, res, next) => {
   try {
     const data = await run(req);
+    if (headers) res.set(headers);
     res.status(status).json(data === undefined ? { success: true } : { success: true, data });
   } catch (err) {
     next(err);

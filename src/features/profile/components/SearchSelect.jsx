@@ -60,7 +60,7 @@ export default function SearchSelect({
       <ComboboxOptions
         anchor="bottom start"
         transition
-        className="z-50 mt-1 max-h-64 w-(--input-width) overflow-y-auto rounded-lg border border-gray-200 bg-white p-1 shadow-xl outline-none [--anchor-gap:4px] empty:invisible dark:border-white/10 dark:bg-neutral-950 transition duration-100 ease-out data-closed:opacity-0"
+        className="z-50 mt-1 max-h-64 w-(--input-width) overflow-y-auto rounded-lg border border-gray-200 bg-white p-1 shadow-xl outline-none [--anchor-gap:4px] empty:invisible dark:border-white/10 dark:bg-[#121212] transition duration-100 ease-out data-closed:opacity-0"
       >
         {visible.length === 0 && (
           <div className="px-3 py-2 text-sm text-gray-500 dark:text-[#8A8A93]">{emptyText}</div>

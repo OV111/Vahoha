@@ -22,9 +22,11 @@ export const PRODUCT_LINKS = [
 ];
 export const AI_LINKS = [
   { title: "Judgment Simulator", to: "/judgment" },
+  // Placement preview (sample data) on the one track it has content for so far.
+  { title: "Find your level", to: "/placement/javascript" },
+  { title: "Your fog", to: "/fog" },
   // Exams start from a roadmap layer; there is no standalone exam page yet.
   { title: "Voice exams", to: "/roadmaps" },
-  { title: "Foundations", to: "/labs/foundations" },
   { title: "Mentor", to: "/mentor" },
 ];
 export const COMPANY_LINKS = [

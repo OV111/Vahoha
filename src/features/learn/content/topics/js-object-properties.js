@@ -59,7 +59,7 @@ export default {
           lang: "js",
           runnable: true,
           source: "const user = { name: \"Ada\", age: 36 };\nconsole.log(Object.keys(user));\nconsole.log(user.name);\nuser.age = 37;\nconsole.log(user.age);",
-          output: ["[ 'name', 'age' ]", "Ada", "37"],
+          output: ['["name","age"]', "Ada", "37"],
         },
         {
           id: "q-literal",

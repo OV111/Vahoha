@@ -13,7 +13,7 @@ export default function LensPicker({ lens, onChange }) {
               type="button"
               aria-pressed={active}
               onClick={() => onChange(l.id)}
-              className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-purple-400 ${
+              className={`shrink-0 cursor-pointer rounded-lg border px-4 py-2 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-purple-400 ${
                 active ? "border-purple-500 bg-purple-500/15 text-white" : "border-neutral-700 text-neutral-300 hover:border-neutral-500 hover:text-white"
               }`}
             >

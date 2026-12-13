@@ -96,7 +96,7 @@ const HowItWorks = () => {
               {steps.map(({ to, title, body, icon: Icon, soon }) => (
                 <li
                   key={title}
-                  className="relative after:absolute after:top-11 after:-bottom-3 after:left-[15px] after:w-px after:bg-gradient-to-b after:from-purple-400/40 after:to-white/10 last:after:hidden"
+                  className="relative after:absolute after:top-11 after:-bottom-3 after:left-[23.5px] after:w-px after:bg-gradient-to-b after:from-purple-400/40 after:to-white/10 last:after:hidden"
                 >
                   <Link
                     to={to}

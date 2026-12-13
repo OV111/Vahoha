@@ -3,7 +3,7 @@ import { GamesIcon } from "./components/RoomIcons";
 import {
   Layers, Database, BrainCircuit, ServerCog, ShieldCheck, Bug, Blocks, Atom, Globe, Plug,
   Smartphone, Brain, Languages, Table2, Braces, Network, BarChart3, Cloud,
-  Swords, Radar, Microscope, Workflow, TestTube2, ClipboardCheck, Binary, Cpu, Orbit, Sparkles, Waypoints,
+  CloudUpload, Swords, Radar, Microscope, Workflow, TestTube2, ClipboardCheck, Binary, Cpu, Orbit, Sparkles, Waypoints,
 } from "lucide-react";
 import { TRACKS } from "@shared/roadmapPaths";
 import { TOPICS } from "@/features/foundations/topics/topics.js";
@@ -46,7 +46,7 @@ export const ROOMS = [
       { id: "backend", title: "Backend & APIs", Icon: Plug, categories: ["backend"] },
       { id: "mobile", title: "Mobile", Icon: Smartphone, categories: ["mobile"] },
       { id: "cs", title: "CS fundamentals", Icon: Brain, categories: ["cs"] },
-      { id: "languages", title: "Languages", Icon: Languages, categories: ["languages"], pickTrack: true },
+      { id: "languages", title: "Languages", Icon: Languages, categories: ["languages"] },
     ],
     surface: "Editor and tests, with a live preview for UI",
     proof: "Tests pass, and your own test catches the AI's bug",
@@ -57,7 +57,7 @@ export const ROOMS = [
   },
   {
     id: "data-storage",
-    title: "Data Storage",
+    title: "Databases",
     Icon: Database,
     tagline: "Model, query and keep databases alive.",
     categories: ["database"],
@@ -94,7 +94,7 @@ export const ROOMS = [
   {
     id: "infra-cloud",
     title: "Infrastructure & Cloud",
-    Icon: ServerCog,
+    Icon: CloudUpload,
     tagline: "Deploy, observe and fix outages.",
     categories: ["devops", "cloud"],
     sections: [

@@ -68,7 +68,7 @@ const ProfileSkeleton = () => (
             <Bone className="mt-2 h-3 w-[25%]" />
           </BonePanel>
 
-          <SectionHeader title="Capstones" right="AI-reviewed" />
+          <SectionHeader title="Capstones" />
           <BonePanel className="px-5 py-6">
             <Bone className="h-4 w-[35%]" />
             <Bone className="mt-2 h-3.5 w-[60%]" />

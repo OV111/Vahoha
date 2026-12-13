@@ -10,7 +10,7 @@ import {
 } from "@/constants/community";
 
 const NAV_ITEM =
-  "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-white";
+  "flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm lg:min-h-0 transition-colors hover:bg-white/5 hover:text-white";
 
 const navItemClass = ({ isActive }) =>
   `${NAV_ITEM} ${isActive ? "bg-white/5 text-white" : "text-[#A1A0AB]"}`;
@@ -23,7 +23,7 @@ const SECTION_LINKS = [
 const SectionNav = () => (
   <nav
     aria-label="Community sections"
-    className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-2 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0"
+    className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-2 sm:-mx-10 sm:px-10 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0"
   >
     <p className="hidden px-3 pb-2 text-[11px] font-semibold tracking-wider text-neutral-500 uppercase lg:block">
       Explore
@@ -51,8 +51,8 @@ const CommunityLayout = () => {
   const auth = useAuthStore((state) => state.auth);
 
   return (
-    <div className={`dark ${PAGE.dashboard} py-16 pt-28`}>
-      <header className="mb-10">
+    <div className={`dark ${PAGE.dashboard} pt-10 pb-12 sm:py-16 sm:pt-28`}>
+      <header className="mb-8 sm:mb-10">
         <p className="mb-3 text-[11px] font-semibold tracking-wider text-purple-500 uppercase">Learn in public</p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#F7F7F8] sm:text-4xl">{COPY.title}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#A1A0AB] sm:text-base">{COPY.intro}</p>
@@ -73,7 +73,7 @@ const CommunityLayout = () => {
       </header>
 
       <div className="grid items-start gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
-        <aside className="lg:sticky lg:top-[calc(var(--navbar-h,64px)+24px)]">
+        <aside className="min-w-0 lg:sticky lg:top-[calc(var(--navbar-h,64px)+24px)]">
           <SectionNav />
         </aside>
 

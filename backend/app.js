@@ -29,12 +29,14 @@ import capstoneRoutes from "./modules/capstone/index.js";
 import teamsRoutes from "./modules/teams/index.js";
 import recruiterRoutes from "./modules/recruiter/index.js";
 import readinessRoutes from "./modules/readiness/index.js";
+import fogRoutes from "./modules/fog/index.js";
 import onboardingRoutes from "./modules/onboarding/index.js";
 import voiceExamRoutes from "./modules/voice-exam/index.js";
 import judgmentRoutes from "./modules/judgment/index.js";
 import hiringRoutes from "./modules/hiring/index.js";
 import introsRoutes from "./modules/intros/index.js";
 import communityRoutes from "./modules/community/index.js";
+import learnRoutes from "./modules/learn/index.js";
 import { blockRecruiters } from "./middleware/blockRecruiters.js";
 import { notFound } from "./middleware/notFound.js";
 import { globalIpLimiter } from "./middleware/rateLimits.js";
@@ -152,12 +154,14 @@ export function createApp(db) {
   app.use("/api/system-maps", caseRoutes);
   app.use("/api/recruiter", recruiterRoutes);
   app.use("/api/readiness", noAccess, readinessRoutes);
+  app.use("/api/fog", noAccess, fogRoutes);
   app.use("/api/onboarding", onboardingRoutes);
   app.use("/api/voice-exam", noAccess, voiceExamRoutes);
   app.use("/api/judgment", noAccess, judgmentRoutes);
   app.use("/api/hiring", hiringRoutes);
   app.use("/api/intros", noAccess, introsRoutes);
   app.use("/api/community", noAccess, communityRoutes);
+  app.use("/api/learn", viewOnly, learnRoutes);
   app.use("/api/admin", analyticsRoutes);
 
   // Catches 5xx errors from routes that have no module error handler of their own.

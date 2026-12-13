@@ -51,7 +51,7 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
       cx: a.left + window.scrollX + a.width / 2,
       cy: a.top + window.scrollY + a.height / 2,
       size: Math.min(a.width, a.height),
-      points: sampleShape(icon.id, icon.svg, COUNT),
+      points: sampleShape(icon.svg, COUNT),
       dotRadius: look.dot,
       color: color ?? look.color,
       glow: look.glow,
