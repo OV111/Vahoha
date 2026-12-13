@@ -52,3 +52,6 @@ At $15 and a worst-case $1.50 AI cost, margin is not the problem. Acquiring and 
 
 ## Later ideas
 - Book Digest as a Pro feature. Its cost is an offline LLM pass per book, not per user.
+- **Sponsored real project.** A company pays Vahoha to get a project built. Vahoha forms a Build Team of learners, runs the board and AI lead from `BUILD_TEAMS_SPEC.md`, and delivers the result. Learners get real work to prove skills; revenue is per project, not per seat. The old docs say $2-5K per project, which is unverified. Open: how learners are rewarded (pay, credit or both), who owns the code, and who is accountable for delivery quality. Only worth trying after Build Teams work with real learners.
+- **Screening as a service.** Companies, universities and bootcamps use Vahoha's server-graded exams, voice exams and capstones to screen or verify people, the way CodeSignal does. Two shapes: (a) a company sends candidates through a layer exam and gets a report; (b) a university or bootcamp pays for a team plan with a license per user and gives its students Pro. Needs organisation accounts and seat management, org billing in Polar, result reports, and the exam integrity work in `docs/product/EXAM_INTEGRITY.md`. Same rule as the Teams row above: stays unbuilt until Pro has payers.
+- **Voice AI progress review.** See "Future ideas" in `docs/product/VOICE_EXAM.md`.

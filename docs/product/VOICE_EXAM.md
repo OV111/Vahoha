@@ -70,3 +70,16 @@ The whole exam has 15 minutes, held by the server.
 ## Not needed now
 
 Voice biometrics, storing audio, webcam, an exam that unlocks layers.
+
+## Future ideas (noted 2026-12-13, not decided)
+
+**Voice AI progress review: learn, prove, sell.** A learner learns a topic, proves they understand it by explaining it aloud, and that proof is what they show to employers. As noted by the owner, the idea has three parts:
+
+1. **Progress review by voice.** Spoken explanations of topics are graded against the topic's ideas, so progress over time is visible per topic, not only per layer exam.
+2. **Data collection** of voices and topic explanations, to learn how people explain a topic and where they go wrong.
+3. **Identify voice AI progress.** Meaning to be clarified: tracking a learner's progress from their voice explanations, or telling a real learner's voice from a synthetic one.
+
+Open questions before any of this is built:
+- What "sell" means: selling the learner's proven skill to employers (the recruiter side, see `docs/founder/business-model.md`), or selling voice data. The second is a very different product and needs its own decision.
+- This conflicts with "Not needed now" above (voice biometrics, storing audio). Collecting voices means storing audio, which needs its own opt-in consent separate from the exam consent, a way to delete it, a stated purpose, and a legal review (voice can be biometric data) before the first recording is kept.
+- Whether a learner owns their explanations, and whether they can opt out and keep the badge.
