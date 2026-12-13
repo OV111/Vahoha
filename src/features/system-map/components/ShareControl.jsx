@@ -6,7 +6,7 @@ import { captureEvent } from "@/lib/posthog";
 const COPIED_MS = 1800;
 
 const button =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 px-3 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400 disabled:cursor-wait disabled:opacity-60";
+  "inline-flex h-[39px] cursor-pointer items-center gap-2 rounded-lg border border-neutral-700 px-4 text-[14px] font-medium text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400 disabled:cursor-wait disabled:opacity-60";
 
 const publicMapUrl = (publicId) => `${window.location.origin}/map/${publicId}`;
 
@@ -66,7 +66,7 @@ export default function ShareControl({ mapId, initialShared, initialPublicId }) 
 
   return (
     <>
-      <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 text-sm text-emerald-300">
+      <span className="inline-flex h-[39px] items-center gap-1.5 rounded-lg bg-emerald-500/10 px-4 text-[14px] font-medium text-emerald-300">
         <Globe size={14} aria-hidden="true" /> Public
       </span>
       <button type="button" className={button} onClick={() => copyText("link", publicMapUrl(sharing.publicId))}>
