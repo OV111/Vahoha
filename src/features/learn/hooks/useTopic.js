@@ -11,7 +11,7 @@ export default function useTopic(trackId, layer, slug) {
     if (!load) return;
     let ignore = false;
     load()
-      .then((mod) => !ignore && setState({ key, status: "ready", topic: mod.default }))
+      .then((topic) => !ignore && setState({ key, status: "ready", topic }))
       .catch(() => !ignore && setState({ key, status: "error", topic: null }));
     return () => {
       ignore = true;

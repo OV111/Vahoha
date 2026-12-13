@@ -13,13 +13,13 @@ import TopicSummary from "./components/topic/TopicSummary";
 
 /** The written topic to open after this one, or null. */
 function nextTopicLink(track, layer, lessons, lesson) {
-  const isWritten = (slug) => hasTopic(track.id, layer.id, slug);
+  const isWritten = (slug) => hasTopic(layer, slug);
   const others = lessons.filter((l) => l.slug !== lesson.slug && isWritten(l.slug));
   const next = nextLesson(others, layerStatuses(track.id, layer.id), isWritten);
   return (
     next && {
       href: `/learn/${track.id}/${layer.id}/${next.slug}`,
-      title: topicMeta(track.id, layer.id, next.slug).mystery,
+      title: topicMeta(layer, next.slug).mystery,
     }
   );
 }
@@ -27,7 +27,7 @@ function nextTopicLink(track, layer, lessons, lesson) {
 export default function TopicPage() {
   const { trackId, layerId, topicSlug } = useParams();
   const { status, track, layer, lessons } = useLearnLayer(trackId, layerId);
-  const { status: topicStatus, topic } = useTopic(trackId, layerId, topicSlug);
+  const { status: topicStatus, topic } = useTopic(trackId, layer, topicSlug);
 
   // Opening a real lesson marks it "in progress" on the roadmap; no manual ticking.
   const exists = status === "ready" && lessons.some((l) => l.slug === topicSlug);

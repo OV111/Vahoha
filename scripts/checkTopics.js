@@ -12,35 +12,13 @@ import process from "node:process";
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { buildLessons } from "../src/features/learn/lib/curriculum.js";
+import { readTopicFiles } from "./topicFiles.js";
 
 const ROADMAPS = "src/data/roadmaps";
-const TOPICS = "src/features/learn/content/topics";
 const DEFAULT_DOMAINS = ["fullstack", "backend", "languages"];
 
-// Topic files import through the `@/` alias, which Node can't resolve, so the
-// fields needed here are read as text.
-const quoted = (src, field) => {
-  const m = src.match(new RegExp(`${field}:\\s*"((?:[^"\\\\]|\\\\.)*)"`));
-  return m ? JSON.parse(`"${m[1]}"`) : undefined;
-};
-const topicFiles = readdirSync(TOPICS).filter((f) => f.endsWith(".js") && f !== "index.js");
-const fileTopics = new Map(
-  topicFiles.map((f) => {
-    const src = readFileSync(join(TOPICS, f), "utf8");
-    const id = src.match(/topicId:\s*"([^"]+)"/)?.[1];
-    const requires = [...(src.match(/requires:\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-    const minutes = Number(src.match(/minutes:\s*(\d+)/)?.[1]);
-    return [basename(f, ".js"), { id, requires, minutes, mystery: quoted(src, "mystery") }];
-  }),
-);
-// index.js repeats minutes and mystery so lists needn't download the topic; they must match the file.
-const registry = new Map(
-  readFileSync(join(TOPICS, "index.js"), "utf8")
-    .split(/\r?\n/)
-    .filter((line) => /^\s*"[a-z0-9-]+":\s*\{\s*load:/.test(line))
-    .map((line) => [line.match(/"([a-z0-9-]+)"/)[1], { minutes: Number(line.match(/minutes:\s*(\d+)/)?.[1]), mystery: quoted(line, "mystery") }]),
-);
-const registered = new Set(registry.keys());
+const fileTopics = readTopicFiles();
+const registered = new Set(fileTopics.keys());
 
 const domains = readdirSync(ROADMAPS)
   .filter((f) => f.endsWith(".json"))
@@ -48,15 +26,12 @@ const domains = readdirSync(ROADMAPS)
 
 const errors = [];
 
-for (const [file, { id, requires }] of fileTopics) {
+for (const [file, { id, requires, minutes, mystery }] of fileTopics) {
   if (id !== file) errors.push(`topics/${file}.js: topicId is "${id}", must match the file name`);
-  if (!registered.has(file)) errors.push(`topics/${file}.js is not listed in topics/index.js`);
+  // splitRoadmaps.js copies these onto each lesson, so lists show them without loading the topic.
+  if (!minutes || !mystery) errors.push(`topics/${file}.js needs minutes and mystery`);
   for (const r of requires) if (!fileTopics.has(r)) errors.push(`topics/${file}.js requires unknown topic "${r}"`);
-  const listed = registry.get(file);
-  if (listed && (listed.minutes !== fileTopics.get(file).minutes || listed.mystery !== fileTopics.get(file).mystery))
-    errors.push(`topics/index.js: minutes or mystery of "${file}" differ from topics/${file}.js`);
 }
-for (const id of registered) if (!fileTopics.has(id)) errors.push(`topics/index.js lists "${id}" but topics/${id}.js is missing`);
 
 for (const [domain, tracks] of domains)
   for (const [trackId, layers] of Object.entries(tracks))

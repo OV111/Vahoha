@@ -39,8 +39,8 @@ const inTeachingOrder = (lessons, steps) => {
   const ordered = steps.flatMap(({ title: step, about: stepAbout, lessons: entries }) =>
     entries
       .filter(({ slug, title }) => bySlug.has(slug) || title)
-      .map(({ slug, short, title, description, also, topic }) => ({
-        ...(bySlug.get(slug) ?? { slug, title, description: description ?? "", resources: [], section: step, topic }),
+      .map(({ slug, short, title, description, also, topic, topicInfo }) => ({
+        ...(bySlug.get(slug) ?? { slug, title, description: description ?? "", resources: [], section: step, topic, topicInfo }),
         short,
         also: also ?? [],
         step,
@@ -79,6 +79,7 @@ const mapLessons = (layer) => {
         resources: (child.resources ?? []).filter((r) => r.url),
         section: section.title,
         topic: child.topic,
+        topicInfo: child.topicInfo, // minutes and mystery, from scripts/splitRoadmaps.js
       };
     }),
   );
