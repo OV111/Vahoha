@@ -292,7 +292,7 @@ const MyProfile = () => {
             {/* Same SectionHeader as "For hiring" in the right column, so both
                 columns start on the same line (the header carries the top margin). */}
             <section>
-              <SectionHeader title="Verified results" right="from graded work" />
+              <SectionHeader title="Verified results" />
               <ResultsStrip
                 summary={summary}
                 xp={challenges.data?.xpTotal}
@@ -302,7 +302,7 @@ const MyProfile = () => {
 
             {/* CAPSTONES */}
             <section>
-              <SectionHeader title="Capstones" right="AI-reviewed" />
+              <SectionHeader title="Capstones" />
               <AsyncSection
                 {...certificates}
                 onRetry={() => reload("certificates")}
@@ -326,7 +326,7 @@ const MyProfile = () => {
 
             {/* BUILD TEAM: next step after a capstone, so it sits right under it */}
             <section>
-              <SectionHeader title="Build team" right="real repo, real PRs" />
+              <SectionHeader title="Build team" />
               <AsyncSection
                 {...team}
                 rows={1}

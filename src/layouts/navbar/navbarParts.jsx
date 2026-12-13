@@ -3,6 +3,7 @@ import { useState } from "react";
 import useProfileStore from "@/stores/useProfileStore";
 import useNotificationStore from "@/stores/useNotificationStore";
 import { Link } from "react-router-dom";
+import { SURFACE } from "@/components/primitives/styles";
 
 // Small pieces shared by several navbar menus (desktop dropdowns, avatar menu,
 // mobile menu). Anything used by one menu only lives in that menu's file.
@@ -20,7 +21,7 @@ export const DropdownPanel = ({ open, id, className = "", children }) => (
   <div
     id={id}
     aria-hidden={!open}
-    className={`absolute top-full z-40 origin-top overflow-hidden rounded-md border border-white/10 bg-neutral-900 shadow-lg shadow-black/40 transition-[opacity,translate,scale,visibility] duration-[180ms] ease-out motion-reduce:transition-none ${
+    className={`absolute top-full z-40 origin-top overflow-hidden ${SURFACE} transition-[opacity,translate,scale,visibility] duration-[180ms] ease-out motion-reduce:transition-none ${
       open ? "visible translate-y-0 scale-100 opacity-100" : "pointer-events-none invisible -translate-y-1.5 scale-[0.97] opacity-0"
     } ${className}`}
   >
@@ -36,10 +37,10 @@ export const GuestActions = ({ fullWidth = false, className = "" }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <Link
       to="/get-started?mode=login"
-      className={`text-sm font-medium text-gray-100 transition hover:text-purple-500 ${
+      className={`font-medium text-gray-100 transition hover:text-purple-500 ${
         fullWidth
           ? "flex min-h-11 flex-1 items-center justify-center rounded-md border border-white/20 text-center text-base"
-          : "py-1.5"
+          : "py-1.5 text-sm"
       }`}
     >
       Log in

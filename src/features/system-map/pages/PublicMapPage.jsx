@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BadgeCheck, Map as MapIcon } from "lucide-react";
+import { BadgeCheck, Map as MapIcon, Workflow } from "lucide-react";
 import UserAvatar from "@/components/primitives/UserAvatar";
 import useAuthStore from "@/stores/useAuthStore";
 import ReadOnlyMap from "@/features/system-map/components/ReadOnlyMap";
@@ -49,7 +49,8 @@ function Viewer({ map, graph }) {
 
   return (
     <section className="mx-auto max-w-[1500px] px-4 pt-6 pb-16 sm:px-6">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+        <Workflow size={13} aria-hidden="true" />
         Project map{graph.lens !== DEFAULT_LENS && ` · ${lensInfo(graph.lens).title}`}
       </p>
       <h1 className="mt-1 text-2xl font-bold text-white">{map.title}</h1>

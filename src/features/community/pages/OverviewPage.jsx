@@ -8,8 +8,8 @@ import PostGrid from "@/features/community/components/PostGrid";
 import { fetchMyCommunity } from "@/features/community/lib/communityApi";
 import { BUTTON, CARD, TILE } from "@/features/community/lib/styles";
 
-const Stat = ({ label, value }) => (
-  <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
+const Stat = ({ label, value, className = "" }) => (
+  <div className={`rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 ${className}`}>
     <p className="text-xs text-[#A1A0AB]">{label}</p>
     <p className="mt-1 truncate text-lg font-semibold text-[#F7F7F8]">{value}</p>
   </div>
@@ -21,7 +21,7 @@ const MyStats = () => {
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <Stat label="Your layer" value={data.track ? `${data.track.title} · ${data.layer}` : "Pick a track"} />
+      <Stat className="col-span-2 lg:col-span-1" label="Your layer" value={data.track ? `${data.track.title} · ${data.layer}` : "Pick a track"} />
       <Stat label="Streak" value={`${data.streak} ${data.streak === 1 ? "day" : "days"}`} />
       <Stat label="Your posts" value={data.postsCount} />
       <Stat label="Following" value={data.followingCount} />

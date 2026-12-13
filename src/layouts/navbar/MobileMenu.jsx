@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ChevronDown, Lock, LogOut } from "lucide-react";
+import { Lock, LogOut } from "lucide-react";
 import {
   AVATAR_MENU_ITEMS,
   AVATAR_MENU_ITEMS_RECRUITER,
@@ -8,7 +7,6 @@ import {
   NAV_GROUPS_AUTH,
   NAV_GROUPS_GUEST,
   NAV_LINKS_GUEST,
-  TRACK_LINKS,
 } from "@/constants/navbar";
 import SearchBar from "./SearchBar";
 import { NavSearchResults } from "./NavSearch";
@@ -23,43 +21,6 @@ const MobileNavLink = ({ to, children, className = "" }) => (
     </NavLink>
   </li>
 );
-
-// Collapsible track list (10 items would bury the rest of the menu).
-// Its open state lives here, so it resets whenever the menu closes and unmounts.
-const MobileTracks = ({ label }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <li className="text-base font-medium">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex w-full cursor-pointer items-center gap-1 py-2.5 transition hover:text-purple-300"
-      >
-        {label}
-        <ChevronDown
-          size={15}
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <ul className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-white/20 pl-3">
-          {TRACK_LINKS.map(({ label: title, to }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                className={({ isActive }) =>
-                  `flex min-h-11 items-center text-base transition ${isActive ? "text-purple-400" : "text-purple-100 hover:text-white"}`
-                }
-              >
-                {title}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      )}
-    </li>
-  );
-};
 
 // Full-width menu under the navbar on small screens, with a backdrop that closes it.
 export default function MobileMenu({ auth, showSearch, searchValue, onSearchChange, onClose, onLogout }) {
@@ -87,7 +48,7 @@ export default function MobileMenu({ auth, showSearch, searchValue, onSearchChan
               value={searchValue}
               onChange={onSearchChange}
               onSubmit={onClose}
-              placeholder="Search posts..."
+              placeholder="Search…"
             />
             <NavSearchResults query={searchValue} />
           </li>
@@ -114,7 +75,6 @@ export default function MobileMenu({ auth, showSearch, searchValue, onSearchChan
                   )}
                 </MobileNavLink>
               ))}
-              {group.showTracks && <MobileTracks label="Career tracks" />}
             </ul>
           </li>
         ))}

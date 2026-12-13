@@ -177,7 +177,6 @@ export function CertificateCard({ cert }) {
         </span>
         <div className="flex items-center gap-2">
           {cert.testData && <Chip tone="neutral">Test data</Chip>}
-          <Chip tone="green">AI-reviewed</Chip>
         </div>
       </div>
 

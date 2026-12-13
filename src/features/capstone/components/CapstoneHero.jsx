@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Rocket } from "lucide-react";
 import GradientText from "./GradientText";
 import CapstoneStepper from "./CapstoneStepper";
 import { PrimaryButton } from "./ui";
@@ -62,7 +62,10 @@ export default function CapstoneHero({ status, busy, actions }) {
         {...fadeUp(0.04)}
         className="flex items-center gap-2 text-sm text-neutral-400"
       >
-        <span className="font-semibold text-purple-300">Capstone</span>
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <Rocket size={14} aria-hidden="true" />
+          Capstone
+        </span>
         <span aria-hidden="true" className="text-neutral-600">
           /
         </span>

@@ -21,15 +21,33 @@ import {
   Building2,
   BriefcaseBusiness,
   Send,
+  Blocks,
+  Braces,
+  Layers,
+  BrainCircuit,
+  Infinity as InfinityIcon,
+  ChartLine,
+  ShieldCheck,
 } from "lucide-react";
 import { CATEGORY_OPTIONS, categoryHref } from "@shared/categories";
 import { FEATURES } from "./features";
 import { DEVELOPER_SIGNUP_PATH } from "./site";
 
+const TRACK_ICONS = {
+  foundations: Layers,
+  languages: Braces,
+  fullstack: Blocks,
+  aiml: BrainCircuit,
+  devops: InfinityIcon,
+  datascience: ChartLine,
+  cybersecurity: ShieldCheck,
+};
+
 // Career-track pages, shared by the Learn menu and the guests' Tracks menu.
 export const TRACK_LINKS = CATEGORY_OPTIONS.map((category) => ({
   label: category.title,
   to: categoryHref(category),
+  trackIcon: TRACK_ICONS[category.id],
 }));
 
 // Paths are absolute on purpose: a relative `to` resolves against the route
