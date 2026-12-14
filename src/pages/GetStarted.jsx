@@ -12,6 +12,7 @@ import SocialSignIn from "@/features/auth/components/SocialSignIn";
 import { tapArea } from "@/features/auth/authStyles";
 import { logIn, signUp } from "@/features/auth/authApi";
 import { landingPath } from "@/features/hiring/lib/landingPath";
+import { safeNextPath } from "@/features/auth/lib/nextPath";
 import { HIRING_LOGIN, JOIN_AS } from "@/constants/hiring";
 import JoinAsChoice from "@/features/hiring/components/JoinAsChoice";
 import PixelBackground from "@/components/home/PixelBackground";
@@ -47,6 +48,8 @@ const GetStarted = () => {
   // "Start free" links switch the form even while this page is mounted.
   const [searchParams, setSearchParams] = useSearchParams();
   const isSignedUp = searchParams.get("mode") !== "login";
+  const nextPath = safeNextPath(searchParams.get("next"));
+  const withNext = (params) => (nextPath ? { ...params, next: nextPath } : params);
   // ?for=hiring: the same login, worded for recruiters. Where the user lands
   // after it is decided by their account (landingPath), not by this flag.
   const isHiring = FEATURES.hiring && searchParams.get("for") === "hiring" && !isSignedUp;
@@ -77,7 +80,7 @@ const GetStarted = () => {
       login(result.accessToken);
       reset();
       // A new account starts at the roadmap, where the first tour is.
-      navigate(isSignedUp ? "/roadmaps" : await landingPath("/"));
+      navigate(isSignedUp ? nextPath ?? "/roadmaps" : await landingPath(nextPath ?? "/"));
     } catch (err) {
       if (err.status === 429) {
         showError(err.message || "Too many attempts. Please try again later.");
@@ -94,7 +97,7 @@ const GetStarted = () => {
   };
 
   const toggleMode = () => {
-    setSearchParams({ mode: isSignedUp ? "login" : "signup" }, { replace: true });
+    setSearchParams(withNext({ mode: isSignedUp ? "login" : "signup" }), { replace: true });
     setAuthUiMessage("");
     reset();
   };
@@ -124,7 +127,7 @@ const GetStarted = () => {
         )}
 
         {showJoinAs ? (
-          <JoinAsChoice onDeveloper={() => setSearchParams({ mode: "signup", as: "developer" }, { replace: true })} />
+          <JoinAsChoice onDeveloper={() => setSearchParams(withNext({ mode: "signup", as: "developer" }), { replace: true })} />
         ) : (
         <>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

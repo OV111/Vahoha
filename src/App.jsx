@@ -7,6 +7,7 @@ import LoadingSuspense from "@/components/feedback/LoadingSuspense";
 import AppToaster from "@/components/feedback/AppToaster";
 import useBlogInteractionsStore from "@/features/blogs/useBlogInteractionsStore";
 import { setPlanRequiredHandler, setViewOnlyHandler } from "@/lib/session";
+import { signInPathFor } from "@/features/auth/lib/nextPath";
 import useAuthStore from "@/stores/useAuthStore";
 import useNotificationStore from "@/stores/useNotificationStore";
 import useProfileStore from "@/stores/useProfileStore";
@@ -55,7 +56,7 @@ const App = () => {
   useEffect(() => {
     if (!expiredAt) return;
     toast.error("Your session expired. Please sign in again.");
-    router.navigate("/get-started");
+    router.navigate(signInPathFor(router.state.location));
   }, [expiredAt]);
 
   useEffect(() => {

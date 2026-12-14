@@ -3,6 +3,7 @@
 // Sign-up for learners. Pages that are clearly for learners link here, so they
 // skip the "Join as developer or hiring" choice on /get-started.
 export const DEVELOPER_SIGNUP_PATH = "/get-started?as=developer";
+export const SIGN_IN_PATH = "/get-started?mode=login";
 
 export const SITE = {
   name: "Vahoha",

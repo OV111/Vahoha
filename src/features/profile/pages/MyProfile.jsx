@@ -30,6 +30,7 @@ import {
 import { BlogCardSkeletonGrid } from "@/features/blogs/components/BlogCardSkeleton";
 import ProfileBanner from "@/features/profile/components/ProfileBanner";
 import ProfileAvatar from "@/features/profile/components/ProfileAvatar";
+import { SIGN_IN_PATH } from "@/constants/site";
 
 const TRACKS_PREVIEW = 3;
 
@@ -118,7 +119,7 @@ const MyProfile = () => {
       fetchProfile().then((result) => {
         if (result === "unauthorized") {
           logout();
-          navigate("/get-started");
+          navigate(SIGN_IN_PATH);
           return;
         }
         if (result?.userId) isActive(result.userId);

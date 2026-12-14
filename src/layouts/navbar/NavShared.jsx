@@ -3,6 +3,7 @@ import { useState } from "react";
 import useProfileStore from "@/stores/useProfileStore";
 import useNotificationStore from "@/stores/useNotificationStore";
 import { Link } from "react-router-dom";
+import { SIGN_IN_PATH } from "@/constants/site";
 import { SURFACE } from "@/components/primitives/styles";
 import { avatarUrl } from "@/utils/cloudinary";
 
@@ -24,7 +25,7 @@ export const DropdownPanel = ({ open, id, className = "", children }) => (
 export const GuestActions = ({ fullWidth = false, className = "" }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <Link
-      to="/get-started?mode=login"
+      to={SIGN_IN_PATH}
       className={`font-medium text-gray-100 transition hover:text-purple-500 ${
         fullWidth
           ? "flex min-h-11 flex-1 items-center justify-center rounded-md border border-white/20 text-center text-base"

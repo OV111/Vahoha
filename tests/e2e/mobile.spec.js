@@ -43,8 +43,8 @@ test.describe('Mobile - Navbar', () => {
     await expect(page).toHaveURL(/\/roadmaps/);
   });
 
-  test('Log in link is visible in mobile nav', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /^log in$/i })).toBeVisible();
+  test('Sign in link is visible in mobile nav', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /^sign in$/i })).toBeVisible();
   });
 });
 

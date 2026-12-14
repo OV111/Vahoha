@@ -6,7 +6,7 @@ import NotFound from "@/components/screens/NotFound";
 import useAuthStore from "@/stores/useAuthStore";
 import MapSkeleton from "@/features/system-map/components/MapSkeleton";
 import useInitialMap from "@/features/system-map/hooks/useInitialMap";
-import { DEVELOPER_SIGNUP_PATH } from "@/constants/site";
+import { SIGN_IN_PATH } from "@/constants/site";
 
 // Only signed-in learners reach the editor; guests stop at the sign-in screen,
 // so the heavy canvas/export code stays out of the page's own chunk.
@@ -42,7 +42,7 @@ function ProjectMapLoader({ owner }) {
         <p className="text-lg font-semibold text-white">Prove you understand what you built</p>
         <p className="mt-2 text-sm text-neutral-400">Map your project in 3D, verify it against your repo, and share one link that shows it. Sign in to start.</p>
         <Link
-          to={DEVELOPER_SIGNUP_PATH}
+          to={SIGN_IN_PATH}
           className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-neutral-700 px-4 text-sm text-neutral-200 hover:border-neutral-500 hover:text-white"
         >
           Sign in

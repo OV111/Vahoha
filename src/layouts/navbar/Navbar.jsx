@@ -8,6 +8,7 @@ import AvatarMenu from "./AvatarMenu";
 import MobileMenu from "./MobileMenu";
 import { focusRing, GuestActions, AvatarPlaceholder } from "./NavShared";
 import { useNavbarMenus, useNavbarHeightVar } from "./useNavbar";
+import { SIGN_IN_PATH } from "@/constants/site";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
-    navigate("/get-started");
+    navigate(SIGN_IN_PATH);
   };
 
   return (

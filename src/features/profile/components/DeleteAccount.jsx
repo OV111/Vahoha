@@ -51,7 +51,7 @@ const DeleteAccount = () => {
       );
       toast.success(response?.message || "Account deleted successfully");
       logout();
-      navigate("/get-started");
+      navigate("/");
     } catch (error) {
       toast.error(
         error.message || "Server is unavailable. Please try again later.",

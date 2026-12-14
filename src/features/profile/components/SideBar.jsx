@@ -7,6 +7,7 @@ import useIntroStore from "@/features/profile/hooks/useIntroStore.js";
 import useViewOnly from "@/features/hiring/useViewOnly";
 import { toast } from "sonner";
 import { LogOut } from "lucide-react";
+import { SIGN_IN_PATH } from "@/constants/site";
 
 const hasIntros = sidebarArr.some((g) => g.items.some((i) => i.badge === "intros"));
 
@@ -36,7 +37,7 @@ export default function SideBar() {
     // request, so this only handles the UI feedback around it.
     await logout();
     toast.success("Logged out", { duration: 1500 });
-    navigate("/get-started");
+    navigate(SIGN_IN_PATH);
   };
 
   return (
