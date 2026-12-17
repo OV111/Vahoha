@@ -1,13 +1,12 @@
 import { lazy, Suspense, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
+import { categoryHref } from "@shared/categories";
 import SearchBar from "./SearchBar";
-import { focusRing } from "./navbarParts";
+import { focusRing } from "./NavShared";
 
-// Only shown once someone opens search, so it stays out of every page's first load.
 const SearchResults = lazy(() => import("./SearchResults"));
 
-// Desktop search: an icon that expands into a search field on hover or click.
 export default function NavSearch({
   isOpen,
   onOpen,
@@ -23,13 +22,8 @@ export default function NavSearch({
       ref={searchRef}
       className="relative hidden items-center gap-2 md:flex"
       onMouseEnter={onOpen}
-      // Keep it open while there is a query, so moving the mouse away
-      // doesn't throw away what was typed.
       onMouseLeave={() => !value && onClose()}
     >
-      {/* CSS width transition, no animation library on the critical path.
-          The field stays mounted (invisible when closed, so it can't be
-          tabbed into); results only exist while it is open. */}
       <div
         aria-hidden={!isOpen}
         className={`overflow-hidden transition-[width,opacity,visibility] duration-[250ms] ease-out motion-reduce:transition-none ${
@@ -54,15 +48,13 @@ export default function NavSearch({
   );
 }
 
-// Search results shared by the desktop and mobile search, with one place
-// deciding where each kind of result navigates to.
 export function NavSearchResults({ query, boundaryRef }) {
   const navigate = useNavigate();
 
   const handleSelect = (item) => {
     if (item.type === "user") navigate(`/users/${item.username}`);
     else if (item.type === "post") navigate(`/?search=${encodeURIComponent(item.title)}`);
-    else if (item.type === "category") navigate(item.path ?? `/roadmaps?domain=${item.id}`);
+    else if (item.type === "category") navigate(categoryHref(item));
   };
 
   return (

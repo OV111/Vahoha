@@ -147,10 +147,10 @@ const publicRoutes = [
 ];
 
 const authRoutes = [
-  { element: <RequireGuest />, children: [{ path: "get-started", element: <GetStarted /> }] },
+  { element: <RequireGuest />, children: [{ path: "get-started", element: <GetStarted />, handle: { hideSearch: true } }] },
   { path: "oauth-success", element: <OAuthSuccess /> },
-  { path: "forgot-password", element: <ForgotPassword /> },
-  { path: "reset-password", element: <ResetPassword /> },
+  { path: "forgot-password", element: <ForgotPassword />, handle: { hideSearch: true } },
+  { path: "reset-password", element: <ResetPassword />, handle: { hideSearch: true } },
   { path: "unsubscribe", element: <Unsubscribe /> },
 ];
 

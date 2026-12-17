@@ -122,7 +122,7 @@ export const NAV_LINKS_GUEST = [{ label: "Pricing", to: "/pricing" }];
 export const AVATAR_MENU_ITEMS = [
   { label: "My Profile", to: "/my-profile", icon: User },
   { label: "Progress", to: "/progress", icon: TrendingUp },
-  { label: "Notifications", to: "/my-profile/notifications", icon: Bell },
+  { label: "Notifications", to: "/my-profile/notifications", icon: Bell, unread: true },
   { label: "Billing", to: "/billing", icon: CreditCard },
   { label: "Settings", to: "/my-profile/settings", icon: SettingsIcon },
 ];
@@ -155,6 +155,6 @@ export const NAV_GROUPS_RECRUITER = [
 
 export const AVATAR_MENU_ITEMS_RECRUITER = [
   { label: "Hiring home", to: "/hiring/home", icon: Building2 },
-  { label: "Notifications", to: "/my-profile/notifications", icon: Bell },
+  { label: "Notifications", to: "/my-profile/notifications", icon: Bell, unread: true },
   { label: "Settings", to: "/my-profile/settings", icon: SettingsIcon },
 ];

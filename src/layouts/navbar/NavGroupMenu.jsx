@@ -2,9 +2,9 @@ import { NavLink } from "react-router-dom";
 import { ChevronDown, Lock } from "lucide-react";
 import { TRACK_LINKS } from "@/constants/navbar";
 import { navItemPath } from "@/utils/navigation";
-import { focusRing, DropdownPanel } from "./navbarParts";
+import { focusRing, DropdownPanel } from "./NavShared";
 
-// Which motion each dropdown icon plays on hover (defined in index.css).
+// Motion names must match the keyframes in index.css.
 const ICON_MOTION = {
   Roadmaps: "sway", "Code Library": "wiggle", Blog: "wiggle", Challenges: "code",
   Tests: "hop", Labs: "hop", Mentor: "wiggle", Capstone: "launch", Team: "pulse",
@@ -16,9 +16,6 @@ const itemClass = ({ isActive }) =>
     isActive ? "text-purple-500" : "text-gray-200 hover:bg-white/5 hover:text-white"
   }`;
 
-// Icon + label + one-line description: explains the product, not just links to it.
-// `locked` (guests only): still shown, so guests see the whole product, but
-// marked and sent to signup.
 const RichItem = ({ label, to, icon: Icon, description, locked, isActive }) => (
   <NavLink
     to={to}
@@ -64,11 +61,6 @@ const TrackItem = ({ label, to, trackIcon: Icon, isActive }) => (
   </NavLink>
 );
 
-// One desktop menu. Groups with a `to` (Learn/Practice/Build) get a label
-// that is a real link plus a chevron button for keyboard and touch; groups
-// without one (the guests' Tracks) are a single toggle button.
-// `activePath` is decided once for the whole navbar (findActiveNavPath), so
-// only one item, and one group, can be active at a time.
 const NavGroupMenu = ({ group, activePath, isOpen, onOpen, onClose, onTriggerClick }) => {
   const id = `nav-menu-${group.label.toLowerCase()}`;
   const tracks = group.showTracks ? TRACK_LINKS : [];

@@ -1,7 +1,4 @@
-/* Pill with a gradient line travelling around its border.
-   --mentor-angle is registered with @property so the browser can
-   interpolate it; a plain custom property would just jump. */
-
+/* @property lets the browser animate --mentor-angle; a plain custom property would jump. */
 @property --mentor-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -21,8 +18,6 @@
   background: rgb(168 85 247 / 0.2);
 }
 
-/* The border: a conic gradient on a pseudo-element, with the middle masked
-   out so only a 1px ring shows. Works on any navbar background. */
 .mentor-pill::before {
   content: "";
   position: absolute;

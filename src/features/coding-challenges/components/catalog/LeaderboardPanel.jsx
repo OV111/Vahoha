@@ -1,6 +1,7 @@
 import { Bone, SkeletonRegion } from "@/components/feedback/Skeleton";
 import { Fragment } from "react";
 import { Trophy } from "lucide-react";
+import { avatarUrl } from "@/utils/cloudinary";
 
 const RANGE_LABEL = { "7d": "this week", "30d": "this month", all: "all time" };
 
@@ -25,7 +26,7 @@ const Avatar = ({ initial, profileImage, you }) => (
   >
     {profileImage ? (
       <img
-        src={profileImage.replace("/upload/", "/upload/w_48,h_48,c_fill,f_auto,q_auto/")}
+        src={avatarUrl(profileImage, 48)}
         alt=""
         className="h-full w-full object-cover"
       />

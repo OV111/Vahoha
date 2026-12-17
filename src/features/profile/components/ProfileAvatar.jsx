@@ -1,7 +1,6 @@
 import { Bone } from "@/components/feedback/Skeleton";
 import { useState } from "react";
-
-const avatarSrc = (url) => url.replace("/upload/", "/upload/w_112,h_112,c_fill,f_auto,q_auto/");
+import { avatarUrl } from "@/utils/cloudinary";
 
 /**
  * The round profile photo. Pulses while the profile or the photo is still
@@ -20,7 +19,7 @@ export default function ProfileAvatar({ url, firstName, lastName, loading = fals
       </div>
     );
 
-  const src = avatarSrc(url);
+  const src = avatarUrl(url, 112);
   const loaded = loadedSrc === src;
   return (
     <div className="relative h-full w-full">

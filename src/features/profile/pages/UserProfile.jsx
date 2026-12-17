@@ -3,6 +3,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Ellipsis, MapPin, MessageSquare, Pencil } from "lucide-react";
 import { fetchUserProfile, toggleFollow } from "@/services/usersApi";
+import { avatarUrl } from "@/utils/cloudinary";
 import { fetchUserBlogs } from "@/services/blogsApi";
 import BlogCard from "@/features/blogs/components/BlogCard";
 import useProfileStore from "@/stores/useProfileStore";
@@ -174,7 +175,7 @@ export default function UserProfile() {
             <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-full overflow-hidden border-3 border-white dark:border-gray-900 shadow-sm">
               {stats?.profileImage ? (
                 <img
-                  src={stats.profileImage.replace("/upload/", "/upload/w_112,h_112,c_fill,f_auto,q_auto/")}
+                  src={avatarUrl(stats.profileImage, 112)}
                   alt={`${user?.firstName} ${user?.lastName}`}
                   className="w-full h-full object-cover"
                 />

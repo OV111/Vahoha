@@ -10,7 +10,7 @@ export const categoryHref = ({ id, path }) => path ?? `/roadmaps?domain=${id}`;
  * Domains that only live on /roadmaps belong in ROADMAP_DOMAINS, not here.
  */
 export const CATEGORY_OPTIONS = [
-  { id: "foundations", title: "Foundations", slug: "foundations", path: "/foundations" },
+  { id: "foundations", title: "Foundations", slug: "foundations", path: "/labs/foundations" },
   { id: "languages", title: "Languages", slug: "languages" },
   { id: "fullstack", title: "Full Stack", slug: "fullstack" },
   { id: "aiml", title: "AI & ML", slug: "ai&ml" },

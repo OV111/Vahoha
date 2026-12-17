@@ -33,7 +33,7 @@ function SkeletonRow() {
 }
 
 export default function SearchResults({ query = "", onSelect, boundaryRef }) {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,7 +63,7 @@ export default function SearchResults({ query = "", onSelect, boundaryRef }) {
 
     loadResults();
     return () => { ignore = true; };
-  }, [auth, normalizedQuery]);  
+  }, [auth, normalizedQuery]);
 
   useEffect(() => {
     setOpen(Boolean(normalizedQuery));
@@ -93,8 +93,6 @@ export default function SearchResults({ query = "", onSelect, boundaryRef }) {
     onSelect?.(item);
   };
 
-  // Anchored to the right edge of the search wrapper and 360px wide on desktop, so it is
-  // never as narrow as the 220px animated input it hangs under (full width inside the mobile menu).
   return (
     <div
       id="search-results"

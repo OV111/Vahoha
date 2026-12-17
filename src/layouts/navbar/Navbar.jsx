@@ -1,35 +1,27 @@
 import { useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useMatches, useNavigate } from "react-router-dom";
 import useAuthStore from "@/stores/useAuthStore";
 import Wordmark from "@/layouts/Wordmark";
 import DesktopNav from "./DesktopNav";
 import NavSearch from "./NavSearch";
 import AvatarMenu from "./AvatarMenu";
 import MobileMenu from "./MobileMenu";
-import { focusRing, GuestActions, AvatarPlaceholder } from "./navbarParts";
+import { focusRing, GuestActions, AvatarPlaceholder } from "./NavShared";
 import { useNavbarMenus, useNavbarHeightVar } from "./useNavbar";
 
-const HIDE_SEARCH_ROUTES = new Set(["/get-started", "/forgot-password", "/reset-password"]);
-
-/**
- * Site navbar. This file owns the layout and the auth decisions; each region
- * is its own component under ./navbar, and menu state lives in useNavbarMenus.
- */
 const Navbar = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const { auth, sessionHint, logout } = useAuthStore();
-  // Wait for the session check only if this browser had a session last time.
-  // Everyone else gets the guest layout immediately, matching the prerendered HTML.
+  const auth = useAuthStore((s) => s.auth);
+  const sessionHint = useAuthStore((s) => s.sessionHint);
+  const logout = useAuthStore((s) => s.logout);
   const authPending = !auth && sessionHint;
-  // While the check runs (or the server can't answer it), a returning user already sees the signed-in layout.
   const authLayout = auth || authPending;
 
   const navRef = useRef(null);
   useNavbarHeightVar(navRef);
   const menus = useNavbarMenus(auth);
 
-  const showSearch = !HIDE_SEARCH_ROUTES.has(pathname);
+  const showSearch = !useMatches().some((m) => m.handle?.hideSearch);
 
   const handleLogout = () => {
     logout();
@@ -41,7 +33,6 @@ const Navbar = () => {
       ref={navRef}
       className="sticky top-0.5 z-50 flex w-full items-center bg-black pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] text-white backdrop-blur-md lg:px-6"
     >
-      {/* Left: logo */}
       <div className="flex-1">
         <Wordmark
           size="sm"
@@ -50,8 +41,6 @@ const Navbar = () => {
         />
       </div>
 
-      {/* Center: nav links (desktop). A returning user gets the signed-in links
-          straight away instead of a bare bar while the session is checked. */}
       <DesktopNav
         auth={authLayout}
         openDropdown={menus.openDropdown}
@@ -60,7 +49,6 @@ const Navbar = () => {
         handleTriggerClick={menus.handleTriggerClick}
       />
 
-      {/* Right: search, avatar / guest actions (desktop), hamburger (mobile) */}
       <div className="flex flex-1 items-center justify-end gap-1">
         {showSearch && (
           <NavSearch
@@ -94,7 +82,6 @@ const Navbar = () => {
           aria-controls="mobile-menu"
           className={`-mr-2 flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-white/10 md:hidden ${focusRing}`}
         >
-          {/* Two bars that morph into an X (instead of swapping two icons). */}
           <span className="relative block h-[7px] w-4" aria-hidden="true">
             {[
               menus.isMobileOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0",

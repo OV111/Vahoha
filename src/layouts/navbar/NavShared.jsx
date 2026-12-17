@@ -4,19 +4,11 @@ import useProfileStore from "@/stores/useProfileStore";
 import useNotificationStore from "@/stores/useNotificationStore";
 import { Link } from "react-router-dom";
 import { SURFACE } from "@/components/primitives/styles";
+import { avatarUrl } from "@/utils/cloudinary";
 
-// Small pieces shared by several navbar menus (desktop dropdowns, avatar menu,
-// mobile menu). Anything used by one menu only lives in that menu's file.
-
-// Shared keyboard focus style for every navbar control.
 export const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400";
 
-// The panel stays mounted and animates with a CSS transition, so the navbar
-// doesn't need an animation library on every page's first load. `invisible`
-// (visibility: hidden) also takes the closed panel's links out of the tab
-// order and the accessibility tree; visibility is in the transition list so it
-// flips only after the fade-out has finished.
 export const DropdownPanel = ({ open, id, className = "", children }) => (
   <div
     id={id}
@@ -29,10 +21,6 @@ export const DropdownPanel = ({ open, id, className = "", children }) => (
   </div>
 );
 
-// One entry point for guests. New visitors sign up from the home page hero, so
-// the navbar serves returning users and opens straight on the login form
-// (/get-started still has its own "sign up instead" toggle).
-// `fullWidth` makes it a thumb-sized button for the mobile menu.
 export const GuestActions = ({ fullWidth = false, className = "" }) => (
   <div className={`flex items-center gap-3 ${className}`}>
     <Link
@@ -48,30 +36,20 @@ export const GuestActions = ({ fullWidth = false, className = "" }) => (
   </div>
 );
 
-// Ask Cloudinary for a 64px crop instead of downloading the full upload.
-const thumbnail = (url) =>
-  url.replace("/upload/", "/upload/w_64,h_64,c_fill,f_auto,q_auto/");
-
 const initials = (user) =>
   `${user?.firstName?.[0] ?? ""}${user?.lastName?.[0] ?? ""}`.toUpperCase();
 
-// The navbar shows this, same size and spot as the avatar, while the session
-// is checked, so nothing shifts when the real avatar takes its place.
 export const AvatarPlaceholder = ({ className = "" }) => (
   <Bone as="span" className={`my-1 block h-7 w-7 shrink-0 rounded-full ${className}`} />
 );
 
 export const AvatarImage = ({ inDropdown = false }) => {
-  const { user, stats } = useProfileStore();
-  const src = stats?.profileImage ? thumbnail(stats.profileImage) : null;
-  // A picture that fails to load (an expired Google or GitHub link, say) falls
-  // back to the initials instead of a broken-image icon. Keyed on the URL, so a
-  // new picture gets a fresh try.
+  const user = useProfileStore((s) => s.user);
+  const profileImage = useProfileStore((s) => s.stats?.profileImage);
+  const src = profileImage ? avatarUrl(profileImage, 64) : null;
   const [failedSrc, setFailedSrc] = useState(null);
   const [loadedSrc, setLoadedSrc] = useState(null);
 
-  // Signed in but the profile isn't here yet: keep the placeholder rather
-  // than an empty circle that fills with initials a moment later.
   if (!user) return <AvatarPlaceholder />;
 
   return (
@@ -89,7 +67,6 @@ export const AvatarImage = ({ inDropdown = false }) => {
           decoding="async"
           onLoad={() => setLoadedSrc(src)}
           onError={() => setFailedSrc(src)}
-          // Fades in over the placeholder colour instead of popping in.
           className={`h-full w-full rounded-full bg-white/10 object-cover transition-opacity duration-200 ${
             loadedSrc === src ? "opacity-100" : "opacity-0"
           }`}
@@ -107,9 +84,8 @@ export const AvatarImage = ({ inDropdown = false }) => {
   );
 };
 
-// Avatar + name + @handle. Shared by the desktop dropdown and the mobile menu.
 export const UserSummary = ({ inDropdown = false, className = "" }) => {
-  const { user } = useProfileStore();
+  const user = useProfileStore((s) => s.user);
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
@@ -128,7 +104,6 @@ export const UserSummary = ({ inDropdown = false, className = "" }) => {
   );
 };
 
-// Unread notification count. `dot` is the small corner marker for the avatar.
 export function UnreadBadge({ dot = false, className = "" }) {
   const unread = useNotificationStore((s) => s.unreadCount);
   if (unread <= 0) return null;

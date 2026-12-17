@@ -1,32 +1,21 @@
 import { NavLink } from "react-router-dom";
 import { Lock, LogOut } from "lucide-react";
-import {
-  AVATAR_MENU_ITEMS,
-  AVATAR_MENU_ITEMS_RECRUITER,
-  NAV_GROUPS_RECRUITER,
-  NAV_GROUPS_AUTH,
-  NAV_GROUPS_GUEST,
-  NAV_LINKS_GUEST,
-} from "@/constants/navbar";
+import { NAV_LINKS_GUEST } from "@/constants/navbar";
 import SearchBar from "./SearchBar";
 import { NavSearchResults } from "./NavSearch";
-import { GuestActions, UserSummary, UnreadBadge } from "./navbarParts";
-import { useIsRecruiter } from "./useNavbar";
+import { GuestActions, UserSummary, UnreadBadge } from "./NavShared";
+import { useNavMenuItems } from "./useNavbar";
 
 const MobileNavLink = ({ to, children, className = "" }) => (
   <li className="text-base font-medium transition hover:text-purple-300">
-    {/* py-2.5 gives a ~44px touch target (WCAG 2.5.5 / Apple HIG minimum). */}
     <NavLink to={to} className={`block py-2.5 ${className}`}>
       {children}
     </NavLink>
   </li>
 );
 
-// Full-width menu under the navbar on small screens, with a backdrop that closes it.
 export default function MobileMenu({ auth, showSearch, searchValue, onSearchChange, onClose, onLogout }) {
-  const isRecruiter = useIsRecruiter();
-  const navGroups = isRecruiter ? NAV_GROUPS_RECRUITER : auth ? NAV_GROUPS_AUTH : NAV_GROUPS_GUEST;
-  const avatarItems = isRecruiter ? AVATAR_MENU_ITEMS_RECRUITER : AVATAR_MENU_ITEMS;
+  const { navGroups, avatarItems } = useNavMenuItems(auth);
 
   return (
     <>
@@ -38,8 +27,6 @@ export default function MobileMenu({ auth, showSearch, searchValue, onSearchChan
 
       <ul
         id="mobile-menu"
-        // Capped to the viewport and scrollable, so an expanded Categories
-        // list on a short phone can't push links off-screen.
         className="absolute top-full left-0 z-50 flex max-h-[calc(100dvh-var(--navbar-h))] w-full flex-col overflow-y-auto overscroll-contain rounded-b-2xl border-y border-white/10 bg-black pt-3 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] text-gray-100 shadow-xl md:hidden"
       >
         {showSearch && (
@@ -54,9 +41,6 @@ export default function MobileMenu({ auth, showSearch, searchValue, onSearchChan
           </li>
         )}
 
-        {/* Headed sections instead of accordions: the whole map is visible in
-            one scroll, no extra taps. Same data as desktop, so guests see the
-            same map with protected items locked. */}
         {navGroups.map((group) => (
           <li key={group.label} className="mt-3">
             <p className="pb-1 text-xs font-semibold tracking-wider text-gray-500 uppercase">
@@ -84,11 +68,11 @@ export default function MobileMenu({ auth, showSearch, searchValue, onSearchChan
             <li className="mt-2 border-t border-white/20 pt-3">
               <UserSummary />
             </li>
-            {avatarItems.map(({ label, to, icon: Icon }) => (
+            {avatarItems.map(({ label, to, icon: Icon, unread }) => (
               <MobileNavLink key={to} to={to} className="flex items-center gap-2">
                 <Icon size={14} />
                 {label}
-                {to === "/my-profile/notifications" && <UnreadBadge />}
+                {unread && <UnreadBadge />}
               </MobileNavLink>
             ))}
 

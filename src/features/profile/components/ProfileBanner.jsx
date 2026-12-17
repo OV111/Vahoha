@@ -1,5 +1,6 @@
 import { Bone } from "@/components/feedback/Skeleton";
 import React, { useState } from "react";
+import { cloudinaryUrl } from "@/utils/cloudinary";
 
 // The grid pattern for the empty state: reads as designed, not as a missing photo.
 const GRID_PATTERN = {
@@ -15,8 +16,8 @@ const GRID_PATTERN = {
  */
 function BannerImage({ url }) {
   const [loaded, setLoaded] = useState(false);
-  const full = url.replace("/upload/", "/upload/w_1500,h_350,c_fill,g_auto,f_auto,q_auto/");
-  const tiny = url.replace("/upload/", "/upload/w_40,h_10,c_fill,g_auto,e_blur:300,q_30/");
+  const full = cloudinaryUrl(url, "w_1500,h_350,c_fill,g_auto,f_auto,q_auto");
+  const tiny = cloudinaryUrl(url, "w_40,h_10,c_fill,g_auto,e_blur:300,q_30");
   return (
     <div
       className="relative h-40 w-full bg-gray-900 bg-cover bg-center sm:h-56"

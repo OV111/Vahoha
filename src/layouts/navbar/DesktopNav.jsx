@@ -1,21 +1,11 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { findActiveNavPath, isNavLinkActive } from "@/utils/navigation";
-import {
-  NAV_GROUPS_AUTH,
-  NAV_GROUPS_GUEST,
-  NAV_GROUPS_RECRUITER,
-  NAV_LINKS_GUEST,
-  TRACK_LINKS,
-} from "@/constants/navbar";
-import { useIsRecruiter } from "./useNavbar";
-import NavGroupMenu from "./NavGroupMenu";
 import { Sparkles } from "lucide-react";
+import { findActiveNavPath, isNavLinkActive } from "@/utils/navigation";
+import { NAV_LINKS_GUEST, TRACK_LINKS } from "@/constants/navbar";
+import { useNavMenuItems } from "./useNavbar";
+import NavGroupMenu from "./NavGroupMenu";
 import "./mentorButton.css";
 
-// Center links on desktop. Guests get the same menus with protected items
-// locked (see constants), plus a few plain links.
-// Mentor is the flagship feature, so it sits in a pill with a light line
-// travelling around the border. CSS-only and respects reduced motion.
 const MentorButton = ({ className = "" }) => (
   <NavLink
     to="/mentor"
@@ -28,16 +18,14 @@ const MentorButton = ({ className = "" }) => (
 
 export default function DesktopNav({ auth, openDropdown, setOpenDropdown, closeDropdown, handleTriggerClick }) {
   const location = useLocation();
-  const isRecruiter = useIsRecruiter();
-  const navGroups = isRecruiter ? NAV_GROUPS_RECRUITER : auth ? NAV_GROUPS_AUTH : NAV_GROUPS_GUEST;
-  // One winner across every menu, so two items sharing a page can't both light up.
+  const { isRecruiter, navGroups } = useNavMenuItems(auth);
   const activePath = findActiveNavPath(
     location.pathname,
     navGroups.flatMap((g) => [...g.items, ...(g.showTracks ? TRACK_LINKS : [])]),
   );
 
   return (
-    // nav-guest: index.html hides these in the prerendered copy for returning users.
+    // nav-guest must match the class index.html hides for returning users.
     <ul
       className={`hidden items-center gap-0.5 text-sm font-medium text-gray-100 md:flex ${auth ? "" : "nav-guest"}`}
     >
