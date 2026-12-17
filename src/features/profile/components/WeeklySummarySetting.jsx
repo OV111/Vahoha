@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { getEmailPrefs, setEmailPrefs } from "@/services/emailPrefsApi";
+import { getEmailPrefs, setEmailPrefs } from "@/features/profile/emailPrefsApi";
 import { WEEKLY_SUMMARY_COPY as COPY } from "@shared/weeklySummary";
 
 /**

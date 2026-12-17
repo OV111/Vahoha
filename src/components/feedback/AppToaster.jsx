@@ -1,7 +1,6 @@
 import { Toaster } from "sonner";
 import useThemeStore from "@/stores/useThemeStore";
 
-// Sonner reads its colours from these CSS variables.
 const DARK_STYLE = {
   "--normal-bg": "#0d0d0d",
   "--normal-text": "#e5e5e5",
@@ -22,11 +21,6 @@ const TOAST_OPTIONS = {
   },
 };
 
-/**
- * The app's only toast host, mounted once in App.jsx. Pages call `toast.*`
- * from "sonner" directly; a second Toaster would render every toast twice.
- * Bottom-right keeps the navbar clear; on phones Sonner goes full-width.
- */
 export default function AppToaster() {
   const isDark = useThemeStore((s) => s.theme) !== "light";
 

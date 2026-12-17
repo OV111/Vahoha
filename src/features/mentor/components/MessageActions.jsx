@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Copy, Check, ThumbsUp, ThumbsDown } from "lucide-react";
 import useMentorStore from "@/features/mentor/hooks/useMentorStore";
-import { rateMessage } from "@/services/mentorApi";
+import { rateMessage } from "@/features/mentor/mentorApi";
 import { MESSAGE_FEEDBACK_COPY as COPY } from "@/constants/mentor";
 
 /** Action row under an agent response: Copy, and 👍/👎 once the answer is saved. */

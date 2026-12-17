@@ -7,7 +7,7 @@ import {
   fetchLibraryResourceCounts,
   fetchSavedResourceIds,
   toggleSaveResource,
-} from "@/services/libraryApi";
+} from "./libraryApi";
 import FilterSidebar from "./FilterSidebar";
 import ActiveFilters from "./ActiveFilters";
 import LibCard from "./LibCard";

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { capstoneApi } from "@/features/capstone/capstoneApi";
 import { teamsApi } from "@/features/teams/teamsApi";
-import { fetchChallengeStats, fetchExamHistory } from "@/services/profileApi";
+import { fetchChallengeStats, fetchExamHistory } from "@/features/profile/profileApi";
 
 /**
  * Real learning data for the signed-in user's own profile, one section per

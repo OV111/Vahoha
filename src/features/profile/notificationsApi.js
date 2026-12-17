@@ -14,11 +14,7 @@ const fetchNotifications = async () => {
   return request.json();
 };
 
-/**
- * The inbox: from the cache when it is under 30 s old (the app loads it at
- * login, so opening the page right after does not ask again), otherwise from
- * the server. `force` always asks. Null when the request fails.
- */
+/** Null when the request fails, so callers can tell an error from an empty inbox. */
 export const getNotifications = async ({ force = false } = {}) => {
   try {
     return await queryCache.load(NOTIFICATIONS_KEY, fetchNotifications, { staleMs: NOTIFICATIONS_STALE_MS, force });
@@ -28,7 +24,6 @@ export const getNotifications = async ({ force = false } = {}) => {
   }
 };
 
-// Writes throw on failure so the page can roll back its optimistic update.
 const write = async (path, method) => {
   const res = await apiFetch(`${API_BASE_URL}/my-profile/notifications${path}`, {
     method,

@@ -72,7 +72,6 @@ export const toggleSaveResource = async (id) => {
   return data.saved;
 };
 
-// A book's digest, or null when it has none or this user may not see it yet.
 export const fetchDigest = async (id, signal) => {
   const res = await apiFetch(`${API_BASE_URL}/api/library/${id}/digest`, { headers: authHeaders(), signal });
   if (res.status === 404) return null;
@@ -90,7 +89,6 @@ export const setConceptKnown = async (id, conceptKey, known) => {
   if (!res.ok) throw new Error("Failed to save");
 };
 
-// Answers a concept's "check yourself" question; the server grades it.
 export const submitConceptCheck = async (id, conceptKey, answerIndex) => {
   const res = await apiFetch(`${API_BASE_URL}/api/library/${id}/digest/check/${conceptKey}`, {
     method: "POST",

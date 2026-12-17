@@ -1,9 +1,9 @@
 import { create } from "zustand";
-import { getAccessToken } from "@/constants/api";
+import { getAccessToken } from "@/lib/session";
 import posthog, { isPostHogConfigured } from "@/lib/posthog";
 import { queryCache } from "@/lib/queryCache";
-import { fetchMyProfile } from "@/services/profileApi";
-import { fetchUserBlogs } from "@/services/blogsApi";
+import { fetchMyProfile } from "@/features/profile/profileApi";
+import { fetchUserBlogs } from "@/features/blogs/blogsApi";
 
 const PROFILE_KEY = "profile";
 const PROFILE_STALE_MS = 60_000;
@@ -14,8 +14,6 @@ const useProfileStore = create((set, get) => ({
   blogs: [],
   isLoading: false,
   isBlogsLoading: false,
-  // Skips the request if the profile is under a minute old; a call while one is
-  // already out joins it. Writes mark it stale (lib/queryInvalidation.js).
   fetchProfile: async ({ force = false } = {}) => {
     const token = getAccessToken();
     if (!token) return "unauthorized";

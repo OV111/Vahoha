@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { unsubscribeWithToken } from "@/services/emailPrefsApi";
+import { unsubscribeWithToken } from "@/features/profile/emailPrefsApi";
 import { WEEKLY_SUMMARY_COPY } from "@shared/weeklySummary";
 
 const COPY = WEEKLY_SUMMARY_COPY.unsubscribePage;

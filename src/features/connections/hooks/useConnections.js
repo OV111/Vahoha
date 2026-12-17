@@ -4,7 +4,7 @@ import {
   fetchFollowers,
   fetchFollowing,
   toggleFollow,
-} from "@/services/followersApi";
+} from "@/features/connections/followersApi";
 
 const PAGE_SIZE = 20;
 const FETCH = { followers: fetchFollowers, following: fetchFollowing };

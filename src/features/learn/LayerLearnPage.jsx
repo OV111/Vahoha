@@ -63,7 +63,7 @@ export default function LayerLearnPage() {
   const isWritten = (slug) => hasTopic(layer, slug);
   const next = nextLesson(lessons, statuses, isWritten);
   usePrefetchNext(layer, next?.slug);
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const verifiedLayers = useVerifiedLayers(Boolean(auth));
 
   if (status !== "ready") return <LearnState status={status} />;

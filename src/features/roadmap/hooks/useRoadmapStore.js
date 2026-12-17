@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import useAuthStore from "@/stores/useAuthStore";
 import { queryCache } from "@/lib/queryCache";
-import { fetchRoadmapProgress, saveRoadmapProgress, startRoadmapPath } from "@/services/roadmapApi";
+import { fetchRoadmapProgress, saveRoadmapProgress, startRoadmapPath } from "@/features/roadmap/roadmapApi";
 
 const PROGRESS_KEY = "roadmap-progress";
 const PROGRESS_STALE_MS = 30_000;

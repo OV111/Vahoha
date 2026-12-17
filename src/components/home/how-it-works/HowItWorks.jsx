@@ -14,14 +14,14 @@ import {
   Users,
 } from "lucide-react";
 import { TO } from "@/constants/howItWorks";
-import { SoonTag } from "./SoonTag";
+import { SoonTag } from "@/components/home/SoonTag";
 
-// The animated diagram (and the motion library it pulls in) is desktop-only.
+// The scroll-driven diagram is desktop-only.
 const HowItWorksDiagram = lazy(() => import("./HowItWorksDiagram"));
 
 // Below lg the diagram does not fit, so phones get the same steps as a list. Not
-// mounting the diagram there (instead of hiding it with CSS) keeps its timers,
-// re-renders and ~45 KB of motion code off the phone entirely.
+// mounting the diagram there (instead of hiding it with CSS) keeps its frame loop
+// and its tall pinned section off the phone entirely.
 const LG = "(min-width: 1024px)";
 const subscribeLg = (onChange) => {
   const mq = window.matchMedia(LG);
@@ -78,7 +78,8 @@ const HowItWorks = () => {
         Every step is earned. Every win becomes proof.
       </p>
 
-      <div className="mx-auto mt-16 hidden aspect-[1200/560] w-full max-w-6xl lg:block">
+      {/* Same height as the diagram's pinned section, so nothing below jumps when it loads. */}
+      <div className="mx-auto mt-6 hidden w-full max-w-6xl lg:block lg:h-[260vh] lg:motion-reduce:h-auto">
         {isDesktop && (
           <Suspense fallback={null}>
             <HowItWorksDiagram />
@@ -126,7 +127,7 @@ const HowItWorks = () => {
         ))}
       </div>
 
-      <div className="mt-10 flex justify-center lg:mt-20">
+      <div className="mt-10 flex justify-center lg:mt-6">
         <Link
           to="/roadmaps"
           className="flex min-h-11 items-center rounded-full bg-white px-6 py-3 text-base leading-[20px] font-medium text-black sm:text-[14px] transition hover:bg-neutral-200"

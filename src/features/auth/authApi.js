@@ -1,10 +1,8 @@
 import { API_BASE_URL, authHeaders, apiFetch, netFetch } from "@/constants/api";
 
-// GitHub sign-in and account linking are full-page redirects; the server reads the refresh cookie.
 export const GITHUB_AUTH_URL = `${API_BASE_URL}/auth/github`;
 export const GITHUB_LINK_URL = `${API_BASE_URL}/auth/github/link`;
 
-// Failed requests throw with the server's message and the HTTP status; network errors have no status.
 const postAuth = async (path, body) => {
   const res = await netFetch(`${API_BASE_URL}/${path}`, {
     method: "POST",

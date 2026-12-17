@@ -11,7 +11,7 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
   deleteNotification,
-} from "@/services/notificationsApi";
+} from "@/features/profile/notificationsApi";
 import useNotificationStore from "@/stores/useNotificationStore";
 import {
   FILTERS,
@@ -174,8 +174,9 @@ function Notice({ title, body, action }) {
 const Notifications = () => {
   const [activeFilter, setActiveFilter] = useState("All");
   const [status, setStatus] = useState("loading"); // "loading" | "ready" | "error"
-  const { notifications, unreadCount, setNotifications } =
-    useNotificationStore();
+  const notifications = useNotificationStore((s) => s.notifications);
+  const unreadCount = useNotificationStore((s) => s.unreadCount);
+  const setNotifications = useNotificationStore((s) => s.setNotifications);
 
   const load = useCallback(async ({ force = false } = {}) => {
     setStatus("loading");

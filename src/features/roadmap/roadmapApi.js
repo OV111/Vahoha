@@ -1,7 +1,6 @@
 import { API_BASE_URL, authHeaders, apiFetch } from "@/constants/api";
 
-// Failed responses throw with the server's message and the HTTP status, so callers can tell
-// a cooldown (429) from other failures. Network errors throw without a status.
+// Errors carry the HTTP status so callers can tell a cooldown (429) from other failures.
 const request = async (path, { method = "GET", body, keepalive } = {}) => {
   const res = await apiFetch(`${API_BASE_URL}${path}`, {
     method,
@@ -23,7 +22,6 @@ export const fetchRoadmapProgress = async () => (await request("/api/roadmaps/pr
 export const saveRoadmapProgress = (layerProgress, activePath) =>
   request("/api/roadmaps/progress", { method: "POST", body: { layerProgress, activePath } });
 
-// `setup` is the Path Setup answers (skillLevel, goal, background, weeklyTime, about), when the panel sent them.
 export const startRoadmapPath = (activePath, setup = {}) =>
   request("/api/roadmaps/start", {
     method: "POST",
@@ -36,7 +34,7 @@ export const generateExam = (path, layer) =>
 export const answerExamQuestion = (attemptId, questionId, choice) =>
   request("/api/exams/answer", { method: "POST", body: { attemptId, questionId, choice } });
 
-// keepalive: sent while the tab goes to the background, so the request must still go out.
+// keepalive: the tab may be closing, and the request must still go out.
 export const reportExamLeave = (attemptId) =>
   request("/api/exams/leave", { method: "POST", body: { attemptId }, keepalive: true });
 

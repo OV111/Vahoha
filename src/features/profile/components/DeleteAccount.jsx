@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import useAuthStore from "@/stores/useAuthStore";
 import useProfileStore from "@/stores/useProfileStore";
-import { deleteAccount } from "@/services/profileApi";
+import { deleteAccount } from "@/features/profile/profileApi";
 
 // Must match DELETE_CONFIRMATION in backend/modules/account/services/accountService.js.
 const CONFIRM_WORD = "DELETE";
@@ -14,7 +14,7 @@ const inputClass =
 
 const DeleteAccount = () => {
   const navigate = useNavigate();
-  const { logout } = useAuthStore();
+  const logout = useAuthStore((s) => s.logout);
   const user = useProfileStore((s) => s.user);
   // Google and GitHub accounts have no password, so they confirm by typing a
   // word instead. `undefined` (profile not loaded yet) is treated as "has one".

@@ -1,7 +1,3 @@
-// PostHog is ~440 KB, so it is loaded after the page is idle instead of on the
-// critical path. Callers use the same API (capture/identify/reset); calls made
-// before the SDK arrives are queued and replayed once it loads.
-
 const projectToken = import.meta.env.VITE_POSTHOG_KEY;
 const apiHost = import.meta.env.VITE_POSTHOG_HOST;
 const missingConfig = !projectToken
@@ -25,9 +21,7 @@ async function load() {
   ph.init(projectToken, {
     api_host: apiHost,
     defaults: "2026-05-30",
-    // No surveys are used; this skips downloading the ~30 KB surveys bundle.
     disable_surveys: true,
-    // Sentry reports errors (src/instrument.js); PostHog is for analytics only.
     capture_exceptions: false,
   });
   client = ph;
@@ -35,12 +29,8 @@ async function load() {
 }
 
 if (missingConfig) {
-  // Local dev has no key on purpose, so its clicks stay out of production analytics.
   if (import.meta.env.DEV) console.info(`PostHog is off: ${missingConfig} is not set.`);
 } else if (typeof window !== "undefined") {
-  // Browser only: the build-time prerender imports this module in Node.
-  // Starts on the first interaction, or after a few seconds for a visitor who
-  // only reads, whichever comes first. Either way it stays off the load path.
   let started = false;
   const start = () => {
     if (started) return;
@@ -62,7 +52,6 @@ const posthog = {
 
 export default posthog;
 
-/** Capture an event when PostHog is configured; a no-op otherwise. */
 export const captureEvent = (name, props) => {
   if (isPostHogConfigured) posthog.capture(name, props);
 };

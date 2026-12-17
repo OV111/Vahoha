@@ -1,12 +1,14 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SOCIAL_LINKS from "@/constants/socialLinks";
 import LoadingSuspense from "@/components/feedback/LoadingSuspense";
 import SideBar from "@/features/profile/components/SideBar";
 import useProfileStore from "@/stores/useProfileStore";
 import useAuthStore from "@/stores/useAuthStore";
+import useCachedResource from "@/hooks/useCachedResource";
+import { fetchUserBlogs } from "@/features/blogs/blogsApi";
 import BlogCard from "@/features/blogs/components/BlogCard";
-import { updateLastActive, saveSettings, removeCv } from "@/services/profileApi";
+import { updateLastActive, saveSettings, removeCv } from "@/features/profile/profileApi";
 import { toast } from "sonner";
 import { Pencil, PenLine } from "lucide-react";
 import { SectionHeader, ForHiringPanel } from "@/features/profile/components/ProfileSections";
@@ -33,17 +35,21 @@ const TRACKS_PREVIEW = 3;
 
 const MyProfile = () => {
   const navigate = useNavigate();
-  const { logout } = useAuthStore();
-  const {
-    user,
-    stats,
-    blogs,
-    isLoading,
-    isBlogsLoading,
-    fetchProfile,
-    updateStats,
-    fetchUserBlogs,
-  } = useProfileStore();
+  const logout = useAuthStore((s) => s.logout);
+  const user = useProfileStore((s) => s.user);
+  const stats = useProfileStore((s) => s.stats);
+  const isLoading = useProfileStore((s) => s.isLoading);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
+  const updateStats = useProfileStore((s) => s.updateStats);
+
+  const userId = stats?.userId;
+  // "community" prefix: any /blogs write invalidates it (lib/queryInvalidation.js).
+  const loadBlogs = useCallback(() => fetchUserBlogs(userId), [userId]);
+  const { data: blogs, loading: blogsLoading } = useCachedResource(
+    `community:user-blogs:${userId}`,
+    loadBlogs,
+    { enabled: Boolean(userId) },
+  );
 
   const { tracks, challenges, certificates, exams, team, reload } =
     useProfileProgress();
@@ -115,16 +121,10 @@ const MyProfile = () => {
           navigate("/get-started");
           return;
         }
-        if (result?.userId) {
-          isActive(result.userId);
-          fetchUserBlogs(result.userId);
-        }
+        if (result?.userId) isActive(result.userId);
       });
     } else {
-      if (stats?.userId) {
-        isActive(stats.userId);
-        fetchUserBlogs(stats.userId);
-      }
+      if (stats?.userId) isActive(stats.userId);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -427,9 +427,9 @@ const MyProfile = () => {
             {/* BLOGS */}
             <section>
               <SectionHeader title="Posts" />
-              {isBlogsLoading || !stats?.userId ? (
+              {blogsLoading || !userId ? (
                 <BlogCardSkeletonGrid count={3} />
-              ) : blogs.length === 0 ? (
+              ) : !blogs?.length ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full border-[0.5px] border-white text-white">
                     <PenLine size={34} strokeWidth={1.5} aria-hidden="true" />

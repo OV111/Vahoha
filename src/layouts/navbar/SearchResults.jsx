@@ -1,6 +1,6 @@
 import { Bone, SkeletonRegion } from "@/components/feedback/Skeleton";
 import React, { useEffect, useState } from "react";
-import { fetchCategoryData, fetchUserData } from "@/services/searchApi";
+import { fetchCategoryData, fetchUserData } from "./searchApi";
 import useAuthStore from "@/stores/useAuthStore";
 
 function TagIcon() {

@@ -12,7 +12,7 @@ import {
   DIFFICULTIES,
   RECOMMENDED_TAGS,
 } from "@/constants/addBlog.js";
-import { fetchBlogById, updateBlog } from "@/services/blogsApi.js";
+import { fetchBlogById, updateBlog } from "@/features/blogs/blogsApi.js";
 import LayerPicker from "@/features/blogs/components/LayerPicker";
 
 const EMPTY = {

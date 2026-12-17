@@ -65,7 +65,7 @@ function SmallMenu({ children }) {
  * (`done`: this topic is finished now), and `end` is where the last button goes when there is no next topic.
  */
 export default function TopicArticle({ topic, progress, back, renderNav, eyebrow, mentorPath, next, prev, end, labHref }) {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const navigate = useNavigate();
   const [mentorOpen, setMentorOpen] = useState(false);
   const closeMentor = useCallback(() => setMentorOpen(false), []);

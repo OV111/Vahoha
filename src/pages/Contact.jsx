@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion as Motion } from "motion/react";
 import { Mail, Send, Github, Instagram, CheckCircle2, ChevronDown } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
-import { sendContactMessage } from "@/services/contactApi";
+import { sendContactMessage } from "./contactApi";
 import { SITE } from "@/constants/site";
 import { CONTACT_TOPICS, CONTACT_LIMITS } from "@shared/contact";
 

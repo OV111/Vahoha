@@ -15,8 +15,9 @@ const applyTheme = (theme) => {
   document.documentElement.classList.toggle("dark", theme === "dark");
   try {
     localStorage.setItem(STORAGE_KEY, theme);
+    return true;
   } catch {
-    // Storage can be blocked in private mode.
+    return false;
   }
 };
 

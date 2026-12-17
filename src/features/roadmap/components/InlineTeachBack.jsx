@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { GraduationCap, Mic, MicOff, Sparkles } from "lucide-react";
-import { submitTeachBack, submitTeachBackFollowUp } from "@/services/roadmapApi";
+import { submitTeachBack, submitTeachBackFollowUp } from "@/features/roadmap/roadmapApi";
 import { useSpeechDictation } from "@/features/mentor/lib/useSpeechDictation";
 import TeachBackCard from "@/features/mentor/components/TeachBackCard";
 

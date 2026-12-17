@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor, act } from "@testing-library/react";
 
-vi.mock("@/services/followersApi", () => ({
+vi.mock("@/features/connections/followersApi", () => ({
   fetchFollowers: vi.fn(),
   fetchFollowing: vi.fn(),
   toggleFollow: vi.fn(),
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
 
-import { fetchFollowers, toggleFollow } from "@/services/followersApi";
+import { fetchFollowers, toggleFollow } from "@/features/connections/followersApi";
 import { toast } from "sonner";
 import useConnections from "@/features/connections/hooks/useConnections";
 

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { fetchSavedIds, fetchLikedIds } from "@/services/blogsApi";
+import { fetchSavedIds, fetchLikedIds } from "./blogsApi";
 
 const useBlogInteractionsStore = create((set, get) => ({
   savedIds: new Set(),

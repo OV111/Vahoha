@@ -7,7 +7,7 @@ import { PLANS } from "./plans";
 import { DEVELOPER_SIGNUP_PATH } from "@/constants/site";
 
 const PricingPage = () => {
-  const { auth: isAuthed } = useAuthStore();
+  const isAuthed = useAuthStore((s) => s.auth);
   // Logged-out visitors can see prices but have no subscription to load.
   const { status, busy, startCheckout } = useBilling({ enabled: Boolean(isAuthed) });
 

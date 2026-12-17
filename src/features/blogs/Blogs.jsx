@@ -4,7 +4,7 @@ import { Search, X, ChevronLeft, ChevronRight } from "lucide-react";
 import BlogCard from "@/features/blogs/components/BlogCard";
 import { BlogCardSkeletonGrid } from "@/features/blogs/components/BlogCardSkeleton";
 import useDebouncedValue from "@/hooks/useDebouncedValue";
-import { fetchBlogs } from "@/services/blogsApi";
+import { fetchBlogs } from "./blogsApi";
 import FilterMenu from "./components/FilterMenu";
 import { PAGE } from "@/constants/layout";
 import {

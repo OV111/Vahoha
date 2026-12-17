@@ -7,19 +7,15 @@ const REFUSED_RETRY_MS = 10_000;
 
 const closed = new WeakSet();
 
-/** Opens a socket to the API. Socket.IO reconnects by itself after a dropped connection. */
 export const openSocket = () => {
   const socket = io(import.meta.env.VITE_WS_URL, {
     transports: ["websocket"],
-    // A function, so every reconnect sends the current token, not the one from page load.
     auth: (send) => send({ token: getAccessToken() }),
     reconnectionDelay: RECONNECT_BASE_MS,
     reconnectionDelayMax: RECONNECT_MAX_MS,
     randomizationFactor: 0.25,
   });
 
-  // Socket.IO stops retrying once the server refuses a handshake. An expired token
-  // (a laptop waking from sleep) is worth another try; anything else is not.
   socket.on("connect_error", async (err) => {
     if (socket.active || err.message !== "unauthorized") return;
     await ensureFreshToken();

@@ -3,11 +3,8 @@ import { SESSIONS_PAGE_SIZE } from "@/constants/mentor";
 
 const MENTOR_URL = `${API_BASE_URL}/api/mentor`;
 
-// Only bodies need Content-Type; plain GET and DELETE calls send just the token.
 const jsonHeaders = () => ({ "Content-Type": "application/json", ...authHeaders() });
 
-// One failure path for every call: a non-2xx answer throws, so callers handle
-// errors in a single catch instead of checking `res.ok` each time.
 const request = async (url, { method = "GET", json } = {}) => {
   const res = await apiFetch(url, {
     method,
@@ -50,17 +47,11 @@ export const rateMessage = async (sessionId, messageId, { vote, reason = null })
   });
 };
 
-/** What the `/context` command shows: model, limits, tools and today's usage. */
 export const getMentorContext = async () => (await request(`${MENTOR_URL}/context`)).json();
 
-/** Messages and tokens over the last `days` (1 to 90), for the Mentor usage view. */
 export const getMentorUsage = async (days = 30) => (await request(`${MENTOR_URL}/usage?days=${days}`)).json();
 
-/**
- * Grade a teach-back explanation. It lives on the exams API but is only used from
- * the mentor chat. Unlike the calls above it reads the error text from the body,
- * because the grader explains why an answer was refused.
- */
+// Reads the error text from the body: the grader explains why an answer was refused.
 export const submitTeachBack = async (body, { followUp = false } = {}) => {
   const res = await apiFetch(
     `${API_BASE_URL}/api/exams/submit-teach-back${followUp ? "-followup" : ""}`,

@@ -7,7 +7,7 @@ import PageShell from "@/features/profile/components/PageShell";
 import SaveBar from "@/features/profile/components/SaveBar";
 import useProfileStore from "@/stores/useProfileStore";
 import ImageDropZone from "@/features/profile/components/ImageDropZone";
-import { saveSettings, checkUsernameAvailable } from "@/services/profileApi";
+import { saveSettings, checkUsernameAvailable } from "@/features/profile/profileApi";
 import { Loader2, Check, X } from "lucide-react";
 import { INPUT_CLASS } from "@/components/primitives/styles";
 import ConfirmDialog from "@/components/feedback/ConfirmDialog";
@@ -93,8 +93,12 @@ const withScheme = (value) =>
   value && !/^https?:\/\//i.test(value.trim()) ? `https://${value.trim()}` : value;
 
 const Settings = () => {
-  const { user, stats, isLoading, fetchProfile, updateStats, updateUser } =
-    useProfileStore();
+  const user = useProfileStore((s) => s.user);
+  const stats = useProfileStore((s) => s.stats);
+  const isLoading = useProfileStore((s) => s.isLoading);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
+  const updateStats = useProfileStore((s) => s.updateStats);
+  const updateUser = useProfileStore((s) => s.updateUser);
   const [formData, setFormData] = useState({
     fname: "",
     lname: "",

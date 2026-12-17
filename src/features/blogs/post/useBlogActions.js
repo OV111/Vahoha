@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import useAuthStore from "@/stores/useAuthStore";
 import useBlogInteractionsStore from "@/features/blogs/useBlogInteractionsStore";
-import { toggleBlogFavourite, toggleBlogLike } from "@/services/blogsApi";
+import { toggleBlogFavourite, toggleBlogLike } from "@/features/blogs/blogsApi";
 import { captureEvent } from "@/lib/posthog";
 
 /**
@@ -11,7 +11,7 @@ import { captureEvent } from "@/lib/posthog";
  * Built-in ("sys") posts and signed-out visitors can't interact.
  */
 export default function useBlogActions({ rawId, isDefault, initialLikes }) {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const { savedIds, likedIds, toggleSaved, toggleLiked } = useBlogInteractionsStore();
 
   const [likesCount, setLikesCount] = useState(initialLikes);

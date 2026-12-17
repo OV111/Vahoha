@@ -5,8 +5,8 @@ import useProfileStore from "@/stores/useProfileStore";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { toast } from "sonner";
-import { saveSettings } from "@/services/profileApi";
-import { disconnectGitHub as requestGitHubDisconnect, GITHUB_LINK_URL } from "@/services/authApi";
+import { saveSettings } from "@/features/profile/profileApi";
+import { disconnectGitHub as requestGitHubDisconnect, GITHUB_LINK_URL } from "@/features/auth/authApi";
 
 
 const SOCIAL_FIELDS = [
@@ -37,8 +37,11 @@ const SOCIAL_FIELDS = [
 ];
 
 const ConnectedAccounts = () => {
-  const { user, stats, isLoading, fetchProfile, updateStats } =
-    useProfileStore();
+  const user = useProfileStore((s) => s.user);
+  const stats = useProfileStore((s) => s.stats);
+  const isLoading = useProfileStore((s) => s.isLoading);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
+  const updateStats = useProfileStore((s) => s.updateStats);
 
   const [links, setLinks] = useState({
     githubLink: "",

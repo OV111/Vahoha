@@ -19,7 +19,7 @@ import { captureEvent } from "@/lib/posthog";
 
 export default function RoadmapPage() {
   const { selectedCategory, selectedTrack, layerProgress, progressLoaded, submitOnboarding, closePanel, setCategory } = useRoadmapStore();
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const hasOpenedLessons = useTrackHasProgress(selectedTrack?.id);
   // "Start Path" begins a path, so it goes away once the learner has begun this one.
   // While progress is still loading it stays hidden rather than flashing and vanishing.

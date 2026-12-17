@@ -50,7 +50,6 @@ src/
   layouts/             MainLayout, Footer, Wordmark, guards/ (RequireAuth, RequireGuest), navbar/
   components/          shared UI by role: code/ feedback/ primitives/ screens/ home/ tour/
   hooks/ lib/ stores/  shared hooks, session/cache/socket, Zustand stores
-  services/            *Api.js fetch wrappers for older areas
   constants/           frontend-only copy, link lists, nav, page config (may use React/icons)
   data/roadmaps/       authored roadmap JSON (the source of truth for layers)
   router.jsx           lazy-loaded routes
@@ -113,6 +112,7 @@ In the frontend, a file in the same folder uses `./name`, and everything else us
 ## Frontend rules
 
 - Put new code in `src/features/<name>/`. Put a page in `src/pages/` only if it's standalone.
+- API calls live next to their feature as `<name>Api.js` (`features/teams/teamsApi.js`). There is no shared `services/` folder.
 - Reads go through `useCachedResource(key, fetcher)` (`src/hooks/useCachedResource.js`) with a module-level fetcher. After a write, invalidate through `src/lib/queryInvalidation.js`.
 - Calls that need auth use `apiFetch` / `authHeaders` from `src/lib/session.js` (re-exported by `src/constants/api.js`). The access token lives **only in memory**. Never put tokens in localStorage.
 - Analytics go through `captureEvent` (`src/lib/posthog.js`), never through `posthog.capture` directly.
@@ -120,6 +120,7 @@ In the frontend, a file in the same folder uses `./name`, and everything else us
 - Styling uses Tailwind v4 utilities. Reuse the shared pieces in `src/components` (Dropdown, ConfirmDialog, Skeleton, CodeBlock, `SURFACE`/`INPUT_CLASS`) before building new ones. Teams has its own scoped theme (`.teams-theme`, `t-*`).
 - Page copy, link lists and per-page config go in `src/constants/<page>.js`, not inline in components.
 - Feature flags live in `src/constants/features.js`.
+- without comments , only in the hardest logics we can add them 
 
 ## Code style
 

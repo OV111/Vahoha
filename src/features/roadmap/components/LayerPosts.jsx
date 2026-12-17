@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
-import { fetchBlogs } from "@/services/blogsApi";
+import { fetchBlogs } from "@/features/blogs/blogsApi";
 
 const MAX_POSTS = 5;
 

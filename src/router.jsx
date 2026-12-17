@@ -113,7 +113,7 @@ const PublicMapPage = lazy(() => import("./features/system-map/pages/PublicMapPa
 const ProjectMapPage = lazy(() => import("./features/system-map/pages/ProjectMapPage"));
 
 const publicRoutes = [
-  { path: "/", element: <Home /> },
+  { path: "/", element: <Home />, handle: { clipX: true } },
   { path: "about", element: <About /> },
   { path: "contact", element: <Contact /> },
   { path: "privacy", element: <Privacy /> },

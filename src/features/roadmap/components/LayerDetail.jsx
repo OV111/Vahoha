@@ -50,7 +50,7 @@ function MoreToRead({ layer, onNavigate }) {
 }
 
 function Actions({ layer, track, category, isDone, verified, onNavigate }) {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const isViewOnly = useViewOnly();
   const path = category?.id ?? "backend";
   const voice = hasVoiceExam(layer.id);
@@ -117,7 +117,7 @@ function Actions({ layer, track, category, isDone, verified, onNavigate }) {
 /** A layer at a glance: what it gives, what is inside, and the buttons to act on it. */
 const LayerDetail = () => {
   const { activeLayer: layer, closePanel, layerProgress, selectedCategory, selectedTrack } = useRoadmapStore();
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const verifiedLayers = useVerifiedLayers(Boolean(auth));
 
   if (!layer) return null;

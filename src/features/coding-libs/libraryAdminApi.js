@@ -2,8 +2,7 @@ import { API_BASE_URL, authHeaders, apiFetch } from "@/constants/api";
 
 const BASE = `${API_BASE_URL}/api/library/admin`;
 
-// Errors carry the HTTP status (404 = not an admin, 409 = publish refused)
-// and, for a bad import file, the Zod issues.
+// Errors carry the status (404 = not an admin, 409 = publish refused) and any Zod issues.
 const request = async (path, options = {}) => {
   const res = await apiFetch(`${BASE}${path}`, {
     ...options,

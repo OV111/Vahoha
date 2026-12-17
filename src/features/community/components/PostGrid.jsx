@@ -3,7 +3,7 @@ import BlogCard from "@/features/blogs/components/BlogCard";
 import { BlogCardSkeletonGrid } from "@/features/blogs/components/BlogCardSkeleton";
 import EmptyState from "@/features/community/components/EmptyState";
 import { GHOST_BUTTON } from "@/features/community/lib/styles";
-import { fetchBlogs } from "@/services/blogsApi";
+import { fetchBlogs } from "@/features/blogs/blogsApi";
 
 const PAGE_SIZE = 12;
 const PREVIEW_SIZE = 3;

@@ -7,14 +7,14 @@ vi.mock("@/features/capstone/capstoneApi", () => ({
 vi.mock("@/features/teams/teamsApi", () => ({
   teamsApi: { mine: vi.fn() },
 }));
-vi.mock("@/services/profileApi", () => ({
+vi.mock("@/features/profile/profileApi", () => ({
   fetchExamHistory: vi.fn(),
   fetchChallengeStats: vi.fn(),
 }));
 
 import { capstoneApi } from "@/features/capstone/capstoneApi";
 import { teamsApi } from "@/features/teams/teamsApi";
-import { fetchChallengeStats, fetchExamHistory } from "@/services/profileApi";
+import { fetchChallengeStats, fetchExamHistory } from "@/features/profile/profileApi";
 import useProfileProgress from "@/features/profile/hooks/useProfileProgress";
 
 beforeEach(() => {

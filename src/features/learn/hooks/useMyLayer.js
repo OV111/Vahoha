@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import useAuthStore from "@/stores/useAuthStore";
 import { queryCache } from "@/lib/queryCache";
-import { fetchRoadmapProgress } from "@/services/roadmapApi";
+import { fetchRoadmapProgress } from "@/features/roadmap/roadmapApi";
 import { useTrackLayers } from "@/features/roadmap/hooks/useTrackLayers";
 import { layerStatus } from "@/features/roadmap/lib/layerPrereqs";
 import { findTrack } from "@/features/learn/lib/tracks";
@@ -12,7 +12,8 @@ import { findTrack } from "@/features/learn/lib/tracks";
  * `status` is "loading" | "ready" | "no-path" | "path-done" | "error".
  */
 export default function useMyLayer() {
-  const { auth, isLoading: authLoading } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
+  const authLoading = useAuthStore((s) => s.isLoading);
   const [progress, setProgress] = useState({ status: "loading", data: null });
 
   useEffect(() => {

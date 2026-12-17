@@ -10,7 +10,7 @@ import TextField from "@/features/auth/components/TextField";
 import PasswordField from "@/features/auth/components/PasswordField";
 import SocialSignIn from "@/features/auth/components/SocialSignIn";
 import { tapArea } from "@/features/auth/authStyles";
-import { logIn, signUp } from "@/services/authApi";
+import { logIn, signUp } from "@/features/auth/authApi";
 import { landingPath } from "@/features/hiring/lib/landingPath";
 import { HIRING_LOGIN, JOIN_AS } from "@/constants/hiring";
 import JoinAsChoice from "@/features/hiring/components/JoinAsChoice";
@@ -40,7 +40,7 @@ const linkClass =
 
 const GetStarted = () => {
   const navigate = useNavigate();
-  const { login } = useAuthStore();
+  const login = useAuthStore((s) => s.login);
   const [isLoading, setIsLoading] = useState(false);
   const [authUiMessage, setAuthUiMessage] = useState("");
   // The URL owns the mode (?mode=login | signup) so the navbar's "Log in" /

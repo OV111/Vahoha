@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Ellipsis, MapPin, MessageSquare, Pencil } from "lucide-react";
-import { fetchUserProfile, toggleFollow } from "@/services/usersApi";
+import { fetchUserProfile, toggleFollow } from "@/features/profile/usersApi";
 import { avatarUrl } from "@/utils/cloudinary";
-import { fetchUserBlogs } from "@/services/blogsApi";
+import { fetchUserBlogs } from "@/features/blogs/blogsApi";
 import BlogCard from "@/features/blogs/components/BlogCard";
 import useProfileStore from "@/stores/useProfileStore";
 import ProfileSkeleton from "./ProfileSkeleton";
@@ -46,7 +46,7 @@ const OUTLINE_BUTTON =
 export default function UserProfile() {
   const { username } = useParams();
   const navigate = useNavigate();
-  const { user: loggedInUser } = useProfileStore();
+  const loggedInUser = useProfileStore((s) => s.user);
   const isOwnProfile = loggedInUser?.username === username;
   const [user, setUser] = useState(null);
   const [stats, setStats] = useState({});

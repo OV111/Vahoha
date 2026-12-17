@@ -21,7 +21,7 @@ import {
   deleteAllSessions,
   getMentorContext,
   submitTeachBack,
-} from "@/services/mentorApi";
+} from "./mentorApi";
 
 /**
  * Placeholder title shown for the second or so before the generated one arrives.

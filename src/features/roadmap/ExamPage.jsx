@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { EXAM_RULES } from "@shared/exam";
 import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore";
-import { answerExamQuestion, generateExam, reportExamLeave } from "@/services/roadmapApi";
+import { answerExamQuestion, generateExam, reportExamLeave } from "./roadmapApi";
 import InlineTeachBack from "./components/InlineTeachBack";
 import useCountdown from "@/hooks/useCountdown";
 import NoCopy from "@/components/primitives/NoCopy";

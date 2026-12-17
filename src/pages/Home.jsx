@@ -5,7 +5,7 @@ import RiseText from "@/components/home/RiseText";
 import PixelBackground from "@/components/home/PixelBackground";
 import vahohaMark from "@/assets/brand/vahoha-mark-96.webp";
 
-const HowItWorks = lazy(() => import("@/components/home/HowItWorks"));
+const HowItWorks = lazy(() => import("@/components/home/how-it-works/HowItWorks"));
 
 const Home = () => {
   const auth = useAuthStore((state) => state.auth);
@@ -31,7 +31,7 @@ const Home = () => {
             <img src={vahohaMark} alt="" width={32} height={32} className="h-7 w-7 rounded-full md:h-8 md:w-8" />
             <span className="max-md:sr-only">Vahoha</span>
           </span>
-          <span className="text-neutral-600" aria-hidden="true">|</span>
+          <span className="text-neutral-600 max-md:hidden" aria-hidden="true">|</span>
           <span className="text-sm leading-6 font-normal text-neutral-300 sm:text-base sm:leading-7 md:text-[18px] md:leading-[29.25px]">
             Built by devs, for devs
           </span>

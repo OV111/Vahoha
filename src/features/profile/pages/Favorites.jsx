@@ -3,7 +3,7 @@ import PageShell from "@/features/profile/components/PageShell";
 import BlogCard from "@/features/blogs/components/BlogCard";
 import { Bookmark } from "lucide-react";
 import { Link } from "react-router-dom";
-import { fetchFavourites as fetchFavouritesApi } from "@/services/blogsApi";
+import { fetchFavourites as fetchFavouritesApi } from "@/features/blogs/blogsApi";
 import { BlogCardSkeletonGrid } from "@/features/blogs/components/BlogCardSkeleton";
 const Favorites = () => {
   const [blogs, setBlogs] = useState([]);

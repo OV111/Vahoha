@@ -16,7 +16,9 @@ const loginOf = (user, stats) => {
  * left out: they rarely describe the learner's own project.
  */
 export default function useMyRepos(signedIn) {
-  const { user, stats, fetchProfile } = useProfileStore();
+  const user = useProfileStore((s) => s.user);
+  const stats = useProfileStore((s) => s.stats);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
   const login = signedIn ? loginOf(user, stats) : null;
   const [repos, setRepos] = useState([]);
 

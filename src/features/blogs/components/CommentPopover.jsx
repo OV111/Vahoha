@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Send, Trash2, Loader2 } from "lucide-react";
 import LoadingSuspense from "@/components/feedback/LoadingSuspense";
-import { fetchComments, postComment, deleteComment } from "@/services/commentsApi";
+import { fetchComments, postComment, deleteComment } from "@/features/blogs/commentsApi";
 import useAuthStore from "@/stores/useAuthStore";
 import useProfileStore from "@/stores/useProfileStore";
 import { toast } from "sonner";
@@ -20,8 +20,8 @@ function timeAgo(dateStr) {
 }
 
 const CommentPopover = ({ blogId, onClose, onCountChange }) => {
-  const { auth } = useAuthStore();
-  const { user } = useProfileStore();
+  const auth = useAuthStore((s) => s.auth);
+  const user = useProfileStore((s) => s.user);
   const listRef = useRef(null);
 
   const [comments, setComments] = useState([]);

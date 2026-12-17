@@ -1,57 +1,52 @@
 import { create } from "zustand";
-import { setAccessToken, clearAccessToken } from "@/constants/api";
-import { refreshSession, withSessionLock, setSessionEndHandler, setWriteHandler, startSessionWatch } from "@/lib/session";
+import {
+  clearAccessToken,
+  refreshSession,
+  setAccessToken,
+  setSessionEndHandler,
+  setWriteHandler,
+  startSessionWatch,
+  withSessionLock,
+} from "@/lib/session";
 import { queryCache } from "@/lib/queryCache";
 import { createWriteHandler } from "@/lib/queryInvalidation";
 import posthog, { isPostHogConfigured } from "@/lib/posthog";
-import { logOut } from "@/services/authApi";
+import { logOut } from "@/features/auth/authApi";
 
 const HINT_KEY = "hasSession";
 const PENDING_LOGOUT_KEY = "pendingLogout";
 const CHANNEL_NAME = "vahoha-auth";
 const RETRY_MS = 5000;
 
-// Only a UI hint (the refresh cookie is the real proof): lets returning users skip the guest layout flash.
-const readHint = () => {
+const readFlag = (key) => {
   try {
-    return localStorage.getItem(HINT_KEY) === "1";
+    return localStorage.getItem(key) === "1";
+  } catch {
+    return null;
+  }
+};
+
+const writeFlag = (key, on) => {
+  try {
+    if (on) localStorage.setItem(key, "1");
+    else localStorage.removeItem(key);
+    return true;
   } catch {
     return false;
   }
 };
 
-const writeHint = (on) => {
-  try {
-    if (on) localStorage.setItem(HINT_KEY, "1");
-    else localStorage.removeItem(HINT_KEY);
-  } catch {
-    // Storage can be blocked in private mode.
-  }
-};
+const readHint = () => readFlag(HINT_KEY) ?? false;
+const writeHint = (on) => writeFlag(HINT_KEY, on);
 
-// Set from the moment someone logs out until the server confirms it. The refresh
-// cookie is httpOnly, so only the server can remove it: without this, logging out
-// while the server is down would sign the person back in on the next visit.
-let pendingLogout = false; // for when storage is blocked
-const isLogoutPending = () => {
-  try {
-    return localStorage.getItem(PENDING_LOGOUT_KEY) === "1";
-  } catch {
-    return pendingLogout;
-  }
-};
+let pendingLogout = false;
+const isLogoutPending = () => readFlag(PENDING_LOGOUT_KEY) ?? pendingLogout;
 
 const setLogoutPending = (on) => {
   pendingLogout = on;
-  try {
-    if (on) localStorage.setItem(PENDING_LOGOUT_KEY, "1");
-    else localStorage.removeItem(PENDING_LOGOUT_KEY);
-  } catch {
-    // Storage can be blocked in private mode.
-  }
+  writeFlag(PENDING_LOGOUT_KEY, on);
 };
 
-// Opened lazily: in the Node prerender an open channel keeps the process alive.
 let channel = null;
 const broadcast = (type) => channel?.postMessage(type);
 
@@ -75,30 +70,27 @@ const useAuthStore = create((set, get) => {
     set({ auth: false, sessionHint: false });
   };
 
-  // Tells the server about a logout, and keeps trying until it confirms.
   const finishLogout = async () => {
     clearTimeout(retryTimer);
     forgetSession();
     const done = await withSessionLock(async () => {
-      if (!isLogoutPending()) return true; // signed in again, or another tab finished it
+      if (!isLogoutPending()) return true;
       try {
         return (await logOut()).ok;
       } catch {
         return false;
       }
     });
-    if (get().auth) return; // signed in again meanwhile
-    clearAccessToken(); // a refresh that was out when the logout started may have set one
+    if (get().auth) return;
+    clearAccessToken();
     if (done) setLogoutPending(false);
     else retryTimer = setTimeout(retry, RETRY_MS);
   };
 
-  // "offline" is a network failure, not "no session": keep the hint and retry quietly.
   const refresh = async () => {
     clearTimeout(retryTimer);
     if (isLogoutPending()) return finishLogout();
     const result = await refreshSession();
-    // Logged out (here or in another tab) while the refresh was out.
     if (isLogoutPending()) return finishLogout();
     if (result === "ok") signIn();
     else if (result === "offline") retryTimer = setTimeout(retry, RETRY_MS);
@@ -133,14 +125,13 @@ const useAuthStore = create((set, get) => {
       set({ isLoading: false });
     },
 
-    // A returning user whose session check couldn't reach the server: try again now.
     retryNow: () => {
       if (get().sessionHint) retry();
     },
 
     login: (token) => {
       clearTimeout(retryTimer);
-      setLogoutPending(false); // the new session's cookie replaced the old one
+      setLogoutPending(false);
       setAccessToken(token);
       signIn();
       broadcast("login");
@@ -153,7 +144,6 @@ const useAuthStore = create((set, get) => {
       await finishLogout();
     },
 
-    // Refresh cookie expired or revoked. Several failing requests can land here; only the first counts.
     expire: () => {
       if (!get().auth) return;
       signOut();
@@ -165,7 +155,6 @@ const useAuthStore = create((set, get) => {
 
 setSessionEndHandler(() => useAuthStore.getState().expire());
 
-// Cached reads belong to the signed-in user; clear them when the user changes.
 useAuthStore.subscribe((state, prev) => {
   if (state.auth !== prev.auth || state.session !== prev.session) queryCache.clear();
 });

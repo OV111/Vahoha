@@ -1,0 +1,33 @@
+/* One-shot icon moves for the desktop diagram. Each plays when its class is added,
+   and replays the next time the step lights up after scrolling back. */
+
+@keyframes hiw-split-l { 35%, 60% { transform: translateX(-3px); } }
+@keyframes hiw-split-r { 35%, 60% { transform: translateX(3px); } }
+@keyframes hiw-split-slash { 35%, 60% { opacity: 0; } }
+.hiw-split-l { animation: hiw-split-l 1.1s ease-in-out; }
+.hiw-split-r { animation: hiw-split-r 1.1s ease-in-out; }
+.hiw-split-slash { animation: hiw-split-slash 1.1s ease-in-out; }
+
+@keyframes hiw-pop {
+  40% { transform: scale(1.3) rotate(-12deg); }
+  70% { transform: scale(1.1) rotate(10deg); }
+}
+.hiw-pop { animation: hiw-pop 0.7s ease-out; }
+
+@keyframes hiw-badge { 50% { transform: scale(1.5); } }
+.hiw-badge { animation: hiw-badge 0.5s ease-out; }
+
+@keyframes hiw-spin { to { transform: rotate(-360deg); } }
+.hiw-spin { animation: hiw-spin 0.6s ease-in-out; }
+
+@keyframes hiw-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.hiw-shake { animation: hiw-shake 0.4s; }
+
+/* "Get seen": two rings ripple out for as long as the step stays lit. */
+@keyframes hiw-ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+.hiw-ping { animation: hiw-ping 1.4s ease-out infinite; }
+.hiw-ping-late { animation-delay: 0.5s; }
+
+/* The caption under the diagram fades up each time the beat changes. */
+@keyframes hiw-fade { from { opacity: 0; transform: translateY(6px); } }
+.hiw-fade { animation: hiw-fade 0.4s ease-out; }

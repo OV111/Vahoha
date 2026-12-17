@@ -15,7 +15,7 @@ function getGreeting() {
  * stays mounted.
  */
 export default function AgentHero({ compact = false }) {
-  const { user } = useProfileStore();
+  const user = useProfileStore((s) => s.user);
   const greeting = `${getGreeting()}, ${user?.firstName || "there"}`;
 
   // Narrow side-panel variant (the challenge arena): one small greeting and a

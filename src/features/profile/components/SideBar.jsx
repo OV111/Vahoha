@@ -13,7 +13,7 @@ const hasIntros = sidebarArr.some((g) => g.items.some((i) => i.badge === "intros
 export default function SideBar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { logout } = useAuthStore();
+  const logout = useAuthStore((s) => s.logout);
   const isRecruiter = useViewOnly();
   const introsPending = useIntroStore((s) => s.pending);
   const loadIntrosPending = useIntroStore((s) => s.loadPending);

@@ -59,3 +59,6 @@ backups/
 
 # PostHog wizard output
 .posthog/
+
+# brainstorm mockups
+.superpowers/

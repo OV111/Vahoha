@@ -7,6 +7,10 @@ vi.mock("@/constants/api", () => ({
   authHeaders: () => ({ Authorization: "Bearer token" }),
   apiFetch: (...args) => apiFetch(...args),
 }));
+vi.mock("@/lib/session", async (importOriginal) => ({
+  ...(await importOriginal()),
+  getAccessToken: () => "token",
+}));
 vi.mock("@/lib/posthog", () => ({ default: { identify: vi.fn(), reset: vi.fn() }, isPostHogConfigured: false }));
 
 import useProfileStore from "@/stores/useProfileStore";

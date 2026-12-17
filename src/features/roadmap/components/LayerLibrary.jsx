@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink, Library } from "lucide-react";
-import { fetchLibraryResources } from "@/services/libraryApi";
+import { fetchLibraryResources } from "@/features/coding-libs/libraryApi";
 
 const MAX_ITEMS = 5;
 

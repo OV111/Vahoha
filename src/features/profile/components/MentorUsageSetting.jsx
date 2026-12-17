@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getMentorUsage } from "@/services/mentorApi";
+import { getMentorUsage } from "@/features/mentor/mentorApi";
 import {
   MENTOR_USAGE_COPY as COPY,
   MENTOR_USAGE_DEFAULT_DAYS,

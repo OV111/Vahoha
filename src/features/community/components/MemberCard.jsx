@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import UserAvatar from "@/components/primitives/UserAvatar";
 import { BUTTON, GHOST_BUTTON } from "@/features/community/lib/styles";
-import { toggleFollow } from "@/services/usersApi";
+import { toggleFollow } from "@/features/profile/usersApi";
 
 const MemberCard = ({ member }) => {
   const [following, setFollowing] = useState(member.isFollowing);

@@ -10,7 +10,7 @@ import {
   DIFFICULTIES,
   RECOMMENDED_TAGS,
 } from "@/constants/addBlog.js";
-import { createBlog } from "@/services/blogsApi.js";
+import { createBlog } from "@/features/blogs/blogsApi.js";
 import LayerPicker from "@/features/blogs/components/LayerPicker";
 
 const AUTOSAVE_KEY = "blog-draft-autosave";

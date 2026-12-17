@@ -72,7 +72,7 @@ const CTA = {
  */
 const LayerNode = memo(({ layer, index, view, summary, connectorId, connectorRef }) => {
   const { activeLayer, setActiveLayer, selectedTrack, selectedCategory } = useRoadmapStore();
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const isActive = activeLayer?.id === layer.id;
   const tone = TONES[view.tone] ?? TONES.locked;
   const layerName = `Layer ${layer.order ?? index + 1}`;

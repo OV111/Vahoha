@@ -11,7 +11,7 @@ import PageIntro from "@/features/community/components/PageIntro";
 import SignInPrompt from "@/features/community/components/SignInPrompt";
 import { fetchMyPosts } from "@/features/community/lib/communityApi";
 import { BUTTON, chipClass } from "@/features/community/lib/styles";
-import { fetchFavourites } from "@/services/blogsApi";
+import { fetchFavourites } from "@/features/blogs/blogsApi";
 
 const ROW = "flex items-center justify-between gap-4 border-b border-white/5 px-5 py-4 last:border-0";
 const LIST = "rounded-2xl border border-white/10 bg-[#0b0b0d]";

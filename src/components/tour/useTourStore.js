@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import useAuthStore from "@/stores/useAuthStore";
-import { fetchSeenTours, markTourSeen } from "@/services/tourApi";
+import { fetchSeenTours, markTourSeen } from "./tourApi";
 
 const INITIAL_STATE = { seen: null, status: "idle" };
 

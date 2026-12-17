@@ -6,7 +6,7 @@ import { FcGoogle } from "react-icons/fc";
 import { FaGithub } from "react-icons/fa";
 import useAuthStore from "@/stores/useAuthStore";
 import { githubButtonClass, googleButtonClass } from "@/features/auth/authStyles";
-import { googleAuth, GITHUB_AUTH_URL } from "@/services/authApi";
+import { googleAuth, GITHUB_AUTH_URL } from "@/features/auth/authApi";
 import { landingPath } from "@/features/hiring/lib/landingPath";
 
 
@@ -17,7 +17,7 @@ import { landingPath } from "@/features/hiring/lib/landingPath";
  */
 const SocialSignIn = ({ github = true }) => {
   const navigate = useNavigate();
-  const { login } = useAuthStore();
+  const login = useAuthStore((s) => s.login);
   const googleBtnRef = useRef(null);
 
   const handleGoogleLogin = async (credentialResponse) => {

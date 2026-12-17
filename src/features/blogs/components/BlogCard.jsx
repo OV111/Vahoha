@@ -6,7 +6,7 @@ import CommentPopover from "./CommentPopover";
 import { toast } from "sonner";
 import useAuthStore from "@/stores/useAuthStore";
 import useBlogInteractionsStore from "@/features/blogs/useBlogInteractionsStore";
-import { toggleBlogFavourite, toggleBlogLike } from "@/services/blogsApi";
+import { toggleBlogFavourite, toggleBlogLike } from "@/features/blogs/blogsApi";
 
 import fs1React    from "@/features/blogs/assets/covers/fullstack-react.webp";
 import buildingApi from "@/features/blogs/assets/covers/building-rest-api.webp";
@@ -92,7 +92,7 @@ const normalizePost = (post) => {
 };
 
 const BlogCard = ({ card }) => {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const { savedIds, likedIds, toggleSaved, toggleLiked } = useBlogInteractionsStore();
 
   const post = normalizePost(card);

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
-import { confirmPasswordReset } from "@/services/authApi";
+import { confirmPasswordReset } from "@/features/auth/authApi";
 import { newPasswordError } from "@shared/password";
 
 const inputBase =

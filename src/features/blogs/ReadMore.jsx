@@ -4,7 +4,7 @@ import LoadingSuspense from "@/components/feedback/LoadingSuspense";
 import { DynamicIslandTOC } from "./components/DynamicIslandTOC";
 import { ArrowLeft, Heart, MessageCircle, Share2 } from "lucide-react";
 import useAuthStore from "@/stores/useAuthStore";
-import { fetchComments } from "@/services/commentsApi";
+import { fetchComments } from "./commentsApi";
 import CommentPopover from "./components/CommentPopover";
 import SharePopover from "./components/SharePopover";
 import PostMarkdown from "./post/PostMarkdown";
@@ -65,7 +65,7 @@ function Avatar({ author, className, fallbackClass }) {
 // Everything that needs the loaded post lives here, so its hooks start with
 // real data (like counts) instead of placeholders.
 function LoadedPost({ id, raw }) {
-  const { auth } = useAuthStore();
+  const auth = useAuthStore((s) => s.auth);
   const { type, rawId } = decodePostId(id);
   const post = toPostView(raw);
   const { author } = post;

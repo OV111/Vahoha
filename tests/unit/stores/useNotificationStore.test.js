@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const getNotifications = vi.hoisted(() => vi.fn());
-vi.mock("@/services/notificationsApi", () => ({ getNotifications: (...args) => getNotifications(...args) }));
-vi.mock("@/constants/api", () => ({ getAccessToken: () => "token" }));
+vi.mock("@/features/profile/notificationsApi", () => ({ getNotifications: (...args) => getNotifications(...args) }));
 
 // A Socket.IO client the test drives by hand.
 const sockets = vi.hoisted(() => []);
@@ -44,7 +43,7 @@ beforeEach(() => {
   queryCache.clear();
   disconnectWs();
   sockets.length = 0;
-  useNotificationStore.setState({ notifications: [], unreadCount: 0, ws: null });
+  useNotificationStore.setState({ notifications: [], unreadCount: 0 });
 });
 afterEach(() => {
   disconnectWs();

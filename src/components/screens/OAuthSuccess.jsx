@@ -6,7 +6,7 @@ import { landingPath } from "@/features/hiring/lib/landingPath";
 const OAuthSuccess = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { init } = useAuthStore();
+  const init = useAuthStore((s) => s.init);
 
   useEffect(() => {
     const linked = searchParams.get("linked");
