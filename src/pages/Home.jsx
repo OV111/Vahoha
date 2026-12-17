@@ -29,7 +29,7 @@ const Home = () => {
         >
           <span className="inline-flex items-center gap-2.5 text-sm leading-6 font-normal text-neutral-300 sm:text-base sm:leading-7 md:text-[18px] md:leading-[29.25px]">
             <img src={vahohaMark} alt="" width={32} height={32} className="h-7 w-7 rounded-full md:h-8 md:w-8" />
-            Vahoha
+            <span className="max-md:sr-only">Vahoha</span>
           </span>
           <span className="text-neutral-600" aria-hidden="true">|</span>
           <span className="text-sm leading-6 font-normal text-neutral-300 sm:text-base sm:leading-7 md:text-[18px] md:leading-[29.25px]">
