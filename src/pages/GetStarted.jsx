@@ -43,7 +43,7 @@ const GetStarted = () => {
   const login = useAuthStore((s) => s.login);
   const [isLoading, setIsLoading] = useState(false);
   const [authUiMessage, setAuthUiMessage] = useState("");
-  // The URL owns the mode (?mode=login | signup) so the navbar's "Log in" /
+  // The URL owns the mode (?mode=login | signup) so the navbar's "Sign in" /
   // "Start free" links switch the form even while this page is mounted.
   const [searchParams, setSearchParams] = useSearchParams();
   const isSignedUp = searchParams.get("mode") !== "login";

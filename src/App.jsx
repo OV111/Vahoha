@@ -54,7 +54,7 @@ const App = () => {
 
   useEffect(() => {
     if (!expiredAt) return;
-    toast.error("Your session expired. Please log in again.");
+    toast.error("Your session expired. Please sign in again.");
     router.navigate("/get-started");
   }, [expiredAt]);
 

@@ -58,7 +58,7 @@ const HiringJoinPage = () => {
       login(data.accessToken);
       next();
     } catch (err) {
-      setSubmitError(err.status === 409 ? "An account with this email already exists. Log in instead." : err.message);
+      setSubmitError(err.status === 409 ? "An account with this email already exists. Sign in instead." : err.message);
     }
   };
 
@@ -115,7 +115,7 @@ const HiringJoinPage = () => {
 
               {step < 4 && <p className="mt-6 text-center text-[13px] text-neutral-500">
                 Already have a hiring account?{" "}
-                <Link to={HIRING_LOGIN_PATH} className="text-purple-500 hover:underline">Log in</Link>
+                <Link to={HIRING_LOGIN_PATH} className="text-purple-500 hover:underline">Sign in</Link>
               </p>}
             </>
           )}

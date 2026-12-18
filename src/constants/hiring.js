@@ -69,7 +69,7 @@ export const TRUST_COPY = {
 // The shared login page (/get-started) with ?for=hiring.
 export const HIRING_LOGIN = {
   title: "Sign in to your hiring account",
-  subtitle: "Welcome back. Log in to see your candidates.",
+  subtitle: "Welcome back. Sign in to see your candidates.",
   emailPlaceholder: "you@company.com",
   newHere: "New to hiring on Vahoha? ",
   createLink: "Create a hiring account",

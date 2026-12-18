@@ -31,7 +31,7 @@ export const GuestActions = ({ fullWidth = false, className = "" }) => (
           : "py-1.5 text-sm"
       }`}
     >
-      Log in
+      Sign in
     </Link>
   </div>
 );

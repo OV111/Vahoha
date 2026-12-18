@@ -40,7 +40,7 @@ export const nodeState = ({ entry, isMember, mine }) => {
       kind: "locked",
       interactive: false,
       title: entry.briefTitle,
-      hint: "Log in and pass every layer test of this track to unlock it.",
+      hint: "Sign in and pass every layer test of this track to unlock it.",
     };
   }
 

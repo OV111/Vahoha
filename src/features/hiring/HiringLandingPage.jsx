@@ -23,7 +23,7 @@ const HiringLandingPage = () => (
         to={HIRING_LOGIN_PATH}
         className="rounded-xl border border-neutral-700 px-5 py-3 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-500"
       >
-        Log in
+        Sign in
       </Link>
     </div>
 

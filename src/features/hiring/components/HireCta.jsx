@@ -27,7 +27,7 @@ const HireCta = ({ name }) => {
           {HIRE_CTA.create}
         </Link>
         <Link to={HIRING_LOGIN_PATH} className="text-purple-300 hover:underline">
-          Log in
+          Sign in
         </Link>
       </div>
     </aside>
