@@ -9,7 +9,7 @@ const files = import.meta.env.DEV
 // Plain fetch, no auth header: the CDN only caches requests without Authorization.
 const fetchTopic = async (topicId) => {
   const res = await fetch(`/api/learn/topics/${encodeURIComponent(topicId)}`);
-  if (!res.ok) throw new Error(`Topic ${topicId}: HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`Topic ${topicId}: HTTP ${res.status}`), { status: res.status });
   return (await res.json()).data;
 };
 

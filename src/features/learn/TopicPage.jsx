@@ -29,7 +29,7 @@ function nextTopicLink(track, layer, lessons, lesson) {
 export default function TopicPage() {
   const { trackId, layerId, topicSlug } = useParams();
   const { status, track, layer, lessons } = useLearnLayer(trackId, layerId);
-  const { status: topicStatus, topic } = useTopic(trackId, layer, topicSlug);
+  const { status: topicStatus, topic, retry } = useTopic(trackId, layer, topicSlug);
 
   // Opening a real lesson marks it "in progress" on the roadmap; no manual ticking.
   const exists = status === "ready" && lessons.some((l) => l.slug === topicSlug);
@@ -44,7 +44,16 @@ export default function TopicPage() {
   const found = findLesson(lessons, topicSlug);
   if (!found) return <LearnState status="missing" />;
   if (topicStatus === "loading") return <LearnState status="loading" variant="article" />;
-  if (topicStatus === "error") return <LearnState status="error" what="topic" />;
+  if (topicStatus === "error") {
+    return (
+      <LearnState
+        status="error"
+        what="topic"
+        onRetry={retry}
+        back={{ to: `/learn/${track.id}/${layer.id}`, label: `Back to ${layer.title}` }}
+      />
+    );
+  }
 
   const labHref = hasLab(track.id, layer.id, topicSlug) ? `/learn/${track.id}/${layer.id}/${topicSlug}/lab` : null;
 

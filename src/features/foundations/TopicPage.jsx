@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { mentorOrigin } from "@/features/mentor/lib/mentorOrigin";
-import LoadingSuspense from "@/components/feedback/LoadingSuspense";
+import LearnState from "@/features/learn/components/LearnState";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import NotFound from "@/components/screens/NotFound";
 import "./foundations-theme.css";
@@ -16,6 +16,7 @@ import { lessonMeta } from "@/seo/lessonPages";
 // syllabus never downloads lesson text and a lesson page only fetches one.
 function useLesson(topic) {
   const [state, setState] = useState({ slug: null, lesson: null, error: false });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!topic?.lesson) return;
@@ -28,10 +29,15 @@ function useLesson(topic) {
     return () => {
       cancelled = true;
     };
-  }, [topic]);
+  }, [topic, attempt]);
+
+  const retry = () => {
+    setState({ slug: null, lesson: null, error: false });
+    setAttempt((n) => n + 1);
+  };
 
   // State left over from the previous topic counts as "still loading".
-  return state.slug === topic?.slug ? state : { lesson: null, error: false };
+  return state.slug === topic?.slug ? { ...state, retry } : { lesson: null, error: false, retry };
 }
 
 function CheckItem({ item, index }) {
@@ -57,7 +63,7 @@ export default function TopicPage() {
   const { slug } = useParams();
   const index = TOPICS.findIndex((t) => t.slug === slug);
   const topic = TOPICS[index];
-  const { lesson, error } = useLesson(topic);
+  const { lesson, error, retry } = useLesson(topic);
 
   // Unknown slugs and topics without a written lesson are both 404s:
   // the syllabus never links to them.
@@ -71,6 +77,23 @@ export default function TopicPage() {
     );
   }
   const meta = lessonMeta(topic);
+
+  // Loading and failure use the Learn reader's states, so a Learn-format topic
+  // doesn't flash the old lesson layout before it swaps in.
+  if (!lesson) {
+    return (
+      <>
+        <Seo {...meta} path={path} jsonLd={jsonLdFor({ ...meta, path })} />
+        <LearnState
+          status={error ? "error" : "loading"}
+          variant="article"
+          what="lesson"
+          onRetry={retry}
+          back={{ to: "/labs/foundations", label: "Back to Foundations" }}
+        />
+      </>
+    );
+  }
 
   if (lesson?.topicId) {
     return (
@@ -102,93 +125,82 @@ export default function TopicPage() {
           <p className="f-lede">{topic.summary}</p>
         </header>
 
-        {error && (
-          <p className="f-empty">
-            This lesson didn't load. Check your connection and refresh the page.
-          </p>
-        )}
-        {!lesson && !error && <div className="flex min-h-[40vh]"><LoadingSuspense fill /></div>}
+        <section className="f-lesson-section">
+          <h2>What it is</h2>
+          {lesson.whatItIs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
 
-        {lesson && (
-          <>
-            <section className="f-lesson-section">
-              <h2>What it is</h2>
-              {lesson.whatItIs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </section>
+        <section className="f-lesson-section f-why-now">
+          <h2>Why it matters now</h2>
+          <p>{lesson.whyNow}</p>
+        </section>
 
-            <section className="f-lesson-section f-why-now">
-              <h2>Why it matters now</h2>
-              <p>{lesson.whyNow}</p>
-            </section>
+        <section className="f-lesson-section">
+          <h2>Key ideas</h2>
+          <dl className="f-ideas">
+            {lesson.keyIdeas.map((k) => (
+              <div key={k.term} className="f-idea">
+                <dt>{k.term}</dt>
+                <dd>{k.explain}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-            <section className="f-lesson-section">
-              <h2>Key ideas</h2>
-              <dl className="f-ideas">
-                {lesson.keyIdeas.map((k) => (
-                  <div key={k.term} className="f-idea">
-                    <dt>{k.term}</dt>
-                    <dd>{k.explain}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+        <section className="f-lesson-section">
+          <h2>Try it</h2>
+          <p className="f-hint">No account needed. Do these on your own machine.</p>
+          <TryItList items={lesson.tryIt} topicSlug={topic.slug} />
+        </section>
 
-            <section className="f-lesson-section">
-              <h2>Try it</h2>
-              <p className="f-hint">No account needed. Do these on your own machine.</p>
-              <TryItList items={lesson.tryIt} topicSlug={topic.slug} />
-            </section>
+        <section className="f-lesson-section">
+          <h2>Check yourself</h2>
+          <p className="f-hint">Answer in your head first, then reveal.</p>
+          <ol className="f-checks">
+            {lesson.checkYourself.map((item, i) => (
+              // key = slug + index resets revealed answers when the topic changes
+              <CheckItem key={`${topic.slug}-${i}`} item={item} index={i} />
+            ))}
+          </ol>
+        </section>
 
-            <section className="f-lesson-section">
-              <h2>Check yourself</h2>
-              <p className="f-hint">Answer in your head first, then reveal.</p>
-              <ol className="f-checks">
-                {lesson.checkYourself.map((item, i) => (
-                  // key = slug + index resets revealed answers when the topic changes
-                  <CheckItem key={`${topic.slug}-${i}`} item={item} index={i} />
-                ))}
-              </ol>
-            </section>
+        <section className="f-lesson-section">
+          <h2>Explain it back</h2>
+          <ExplainBack key={topic.slug} explainBack={lesson.explainBack} />
+        </section>
 
-            <section className="f-lesson-section">
-              <h2>Explain it back</h2>
-              <ExplainBack key={topic.slug} explainBack={lesson.explainBack} />
-            </section>
-
-            <section className="f-lesson-section">
-              <h2>More practice</h2>
-              <p className="f-hint">Optional. These need a free account.</p>
-              <ul className="f-practice">
-                {lesson.practice.challenges.map((c) => (
-                  <li key={c.slug}>
-                    <Link to={`/coding-challenges/${c.slug}`} className="f-practice-link">
-                      <span>
-                        <span className="f-practice-kind">Challenge</span>
-                        {c.title}
-                      </span>
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    to="/mentor"
-                    state={mentorOrigin("lesson", { topic: topic.title, path: "foundations" })}
-                    className="f-practice-link"
-                  >
-                    <span>
-                      <span className="f-practice-kind">Mentor</span>
-                      Explain {topic.title} back to the mentor
-                    </span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
-          </>
-        )}
+        <section className="f-lesson-section">
+          <h2>More practice</h2>
+          <p className="f-hint">Optional. These need a free account.</p>
+          <ul className="f-practice">
+            {lesson.practice.challenges.map((c) => (
+              <li key={c.slug}>
+                <Link to={`/coding-challenges/${c.slug}`} className="f-practice-link">
+                  <span>
+                    <span className="f-practice-kind">Challenge</span>
+                    {c.title}
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                to="/mentor"
+                state={mentorOrigin("lesson", { topic: topic.title, path: "foundations" })}
+                className="f-practice-link"
+              >
+                <span>
+                  <span className="f-practice-kind">Mentor</span>
+                  Explain {topic.title} back to the mentor
+                </span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
+        </section>
 
         <nav className="f-lesson-nav" aria-label="Next topic">
           {next ? (
