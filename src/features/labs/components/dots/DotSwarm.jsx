@@ -33,7 +33,6 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
   const canvasRef = useRef(null);
   const [swarm] = useState(() => new ParticleSwarm(COUNT));
   const st = useRef({ index: 0, nextCycle: Infinity, dirty: true, started: false });
-  const pointer = useRef(null); // client coordinates, or null when the mouse is away
   const targetRef = useRef(target);
   // First effect, so the ones below always measure the latest target.
   useEffect(() => {
@@ -117,14 +116,6 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     let raf = 0;
     const onScroll = () => { s.dirty = true; };
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Mouse only: a touch would leave the dots pulled toward where the finger last was.
-    const onMove = (e) => { pointer.current = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null; };
-    const onLeave = () => { pointer.current = null; };
-    if (!reducedMotion) {
-      window.addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
-      window.addEventListener("blur", onLeave);
-    }
 
     const frame = (now) => {
       const { icons } = targetRef.current;
@@ -135,9 +126,7 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
         s.nextCycle = now + MORPH.duration + MORPH.spread + CYCLE_MS;
       }
       const moving = swarm.step(now);
-      const p = pointer.current;
-      const pulled = swarm.magnet(!reducedMotion && p ? { x: p.x + window.scrollX, y: p.y + window.scrollY } : null);
-      if (moving || pulled || s.dirty) {
+      if (moving || s.dirty) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (s.started) {
@@ -146,7 +135,7 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
           swarm.draw(ctx);
         }
         // One extra frame after the motion ends clears the streaks.
-        s.dirty = moving || pulled;
+        s.dirty = moving;
       }
       raf = requestAnimationFrame(frame);
     };
@@ -156,9 +145,6 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("blur", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [reducedMotion, swarm]);

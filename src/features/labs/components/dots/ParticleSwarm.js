@@ -4,12 +4,6 @@
 
 const GLOW_RGB = [176, 120, 255];
 
-// Magnet: only the dots within MAGNET_RADIUS of the pointer lean toward it, up to
-// MAGNET_PULL of the distance, and eases back when the pointer leaves.
-const MAGNET_RADIUS = 28;
-const MAGNET_PULL = 0.85;
-const MAGNET_EASE = 0.16;
-
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -41,7 +35,6 @@ export class ParticleSwarm {
     this.fx = mk(); this.fy = mk(); this.fr = mk();
     this.tx = mk(); this.ty = mk(); this.tr = mk();
     this.delay = mk(); this.bow = mk();
-    this.ox = mk(); this.oy = mk(); // magnet offset per dot
     this.start = 0;
     this.duration = 1;
     this.spread = 0;
@@ -179,34 +172,6 @@ export class ParticleSwarm {
     return true;
   }
 
-  /**
-   * Ease each dot toward (or back from) the pointer. Returns true while any
-   * dot is still shifting, so the caller keeps painting.
-   * @param {{ x: number, y: number } | null} pointer in the same space as the dots; null = none
-   */
-  magnet(pointer) {
-    let busy = false;
-    for (let i = 0; i < this.count; i++) {
-      let wx = 0, wy = 0;
-      if (pointer) {
-        const dx = pointer.x - this.x[i];
-        const dy = pointer.y - this.y[i];
-        const d = Math.hypot(dx, dy);
-        if (d < MAGNET_RADIUS) {
-          const f = (1 - d / MAGNET_RADIUS) ** 2 * MAGNET_PULL;
-          wx = dx * f;
-          wy = dy * f;
-        }
-      }
-      const mx = (wx - this.ox[i]) * MAGNET_EASE;
-      const my = (wy - this.oy[i]) * MAGNET_EASE;
-      this.ox[i] += mx;
-      this.oy[i] += my;
-      if (Math.abs(mx) > 0.01 || Math.abs(my) > 0.01 || Math.abs(this.ox[i]) > 0.02 || Math.abs(this.oy[i]) > 0.02) busy = true;
-    }
-    return busy;
-  }
-
   draw(ctx) {
     const { glow, color } = this;
     if (glow.a > 0.01 && glow.s > 0) {
@@ -225,9 +190,8 @@ export class ParticleSwarm {
     ctx.strokeStyle = rgb;
     ctx.lineCap = "round";
     for (let i = 0; i < this.count; i++) {
-      const bx = this.x[i], by = this.y[i], r = this.r[i];
-      const x = bx + this.ox[i], y = by + this.oy[i];
-      const vx = bx - this.px[i], vy = by - this.py[i];
+      const x = this.x[i], y = this.y[i], r = this.r[i];
+      const vx = x - this.px[i], vy = y - this.py[i];
       const speed = Math.hypot(vx, vy);
       if (speed > r * 1.5) {
         // A short motion streak while in flight.
@@ -242,8 +206,8 @@ export class ParticleSwarm {
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
       }
-      this.px[i] = bx;
-      this.py[i] = by;
+      this.px[i] = x;
+      this.py[i] = y;
     }
     ctx.globalAlpha = 1;
   }
