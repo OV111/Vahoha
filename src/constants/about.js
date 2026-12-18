@@ -32,51 +32,76 @@ export const ABOUT_STATUS = [
   {
     done: true,
     label: "Gated roadmaps",
-    desc: "Layer-by-layer paths with progress tracking.",
+    desc: "Layer-by-layer paths; each layer unlocks only after a server-graded test.",
   },
   {
     done: true,
-    label: "Tests & weak spots",
-    desc: "Server-graded tests that record what you missed.",
-  },
-  {
-    done: true,
-    label: "Mentor",
-    desc: "Grounded in your progress, test history and weak spots.",
-  },
-  {
-    done: true,
-    label: "Coding challenges",
-    desc: "Practice problems you solve in the browser.",
-  },
-  {
-    done: true,
-    label: "Capstones & certificates",
-    desc: "Build a real project, defend it, and earn a certificate anyone can verify.",
-  },
-  {
-    done: true,
-    label: "Build Teams",
-    desc: "Build with others; every member's part is reviewed and rated.",
-  },
-  {
-    done: true,
-    label: "Project maps",
-    desc: "Draw how a system fits together, or scan a repo to start one.",
+    label: "Learn topics",
+    desc: "Interactive written lessons with code you run in the page and questions on every idea. MERN, PERN, Python, JavaScript and backend paths go deepest.",
   },
   {
     done: true,
     label: "Labs",
-    desc: "The Foundations room and the first hands-on system lab.",
+    desc: "Hands-on tasks next to the lessons: fix broken code, write it yourself, review what an AI wrote. Plus the Foundations room.",
+  },
+  {
+    done: true,
+    label: "Mentor",
+    desc: "Grounded in your progress, test history and weak spots. It guides you instead of handing over the answer.",
+  },
+  {
+    done: true,
+    label: "Your fog",
+    desc: "A map of where you have proof and where you don't. Only a check, an exam or an explanation done without AI clears it.",
+  },
+  {
+    done: true,
+    label: "Find your level",
+    desc: "Already know some of a path? Explain, show your code and make a call to start higher. No quiz.",
+  },
+  {
+    done: true,
+    label: "Voice exams",
+    desc: "Explain a layer out loud and get graded on your understanding.",
+  },
+  {
+    done: true,
+    label: "Judgment simulator",
+    desc: "Run a realistic incident, make calls under pressure, see the consequences and get a debrief.",
+  },
+  {
+    done: true,
+    label: "Coding challenges",
+    desc: "Practice problems you solve in the browser, tied to your current layer.",
+  },
+  {
+    done: true,
+    label: "Capstones & certificates",
+    desc: "Build a real project, defend it under a timer, and earn a certificate anyone can verify.",
+  },
+  {
+    done: true,
+    label: "Build Teams & Project Maps",
+    desc: "Build with others, with every member's part reviewed and rated. Draw how a system fits together, or scan a repo to start one.",
   },
   {
     done: false,
-    label: "More test-ready paths",
-    desc: "Backend is first; more paths get full tests next.",
+    label: "Every path written",
+    desc: "Learn topics and labs for every layer of every path, starting with the most popular ones.",
   },
   {
     done: false,
-    label: "Spoken teach-back",
-    desc: "Explain a topic out loud and get graded on your understanding. The written version is live.",
+    label: "A mentor that diagnoses",
+    desc: "Every question you ask becomes evidence: the mentor spots gaps and knowledge that is fading, and sends you to the right review.",
+  },
+  {
+    done: false,
+    label: "Deeper judgment practice",
+    desc: "Spoken reasoning graded like the voice exam, scenarios built on your own project, and harder levels.",
+  },
+  {
+    done: false,
+    label: "Proof that travels",
+    desc: "An evidence profile that shows each skill with the work behind it, which you can choose to share with recruiters.",
   },
 ];
