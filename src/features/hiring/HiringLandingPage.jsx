@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { PAGE } from "@/constants/layout";
 import { HIRING_EVIDENCE, HIRING_HERO, HIRING_LOGIN_PATH, HIRING_STEPS } from "@/constants/hiring";
 
 const CARD = "rounded-2xl border border-neutral-800 bg-neutral-950 p-5";
 
 // /hiring: the public door for companies.
 const HiringLandingPage = () => (
-  <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+  <div className={`${PAGE.wide} py-12 sm:py-16`}>
     <p className="text-sm font-medium text-purple-400">{HIRING_HERO.eyebrow}</p>
     <h1 className="mt-3 max-w-2xl text-3xl font-semibold text-balance text-white sm:text-4xl">{HIRING_HERO.title}</h1>
     <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-neutral-400">{HIRING_HERO.body}</p>

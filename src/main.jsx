@@ -7,6 +7,7 @@ import "@fontsource-variable/dm-sans/opsz.css";
 import "@fontsource-variable/dm-sans/opsz-italic.css";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/arimo/wght.css";
 import "./index.css";
 import "./lib/posthog";
 

@@ -14,13 +14,12 @@ import { ErrorBanner, PrimaryButton, SURFACE } from "./ui";
 import { TrackSkeleton } from "./CapstoneSkeleton";
 import { markIntroPlayed } from "@/features/capstone/lib/motion";
 import CapstoneTour from "./CapstoneTour";
-
-const PAGE = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-12";
+import { PAGE } from "@/constants/layout";
 
 /** Full-page load failure: what happened, and one way forward. */
 function LoadError({ error, onRetry }) {
   return (
-    <div className={`${PAGE} pb-20 pt-14`}>
+    <div className={`${PAGE.wide} pb-20 pt-18`}>
       <div
         role="alert"
         className={`${SURFACE} mx-auto flex max-w-lg flex-col items-start gap-4 p-7`}
@@ -99,7 +98,7 @@ export default function CapstoneTrack({ trackId }) {
       <CapstoneTour />
 
       {/* ── Hero + agent ── */}
-      <div className={`${PAGE} pt-12 sm:pt-14`}>
+      <div className={`${PAGE.wide} pt-18`}>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-12">
           <CapstoneHero status={status} busy={busy} actions={actions} />
           <div data-tour="capstone-agent" className="lg:mt-10">
@@ -118,7 +117,7 @@ export default function CapstoneTrack({ trackId }) {
       {showReview && (
         <div
           id="review"
-          className={`${PAGE} mt-14 flex scroll-mt-24 flex-col gap-6 sm:mt-16`}
+          className={`${PAGE.wide} mt-14 flex scroll-mt-24 flex-col gap-6 sm:mt-16`}
         >
           <AgentReviewFullCard
             review={review}
@@ -131,7 +130,7 @@ export default function CapstoneTrack({ trackId }) {
       )}
 
       {/* ── The work (left) + context (right) ── */}
-      <div className={`${PAGE} ${showReview ? "mt-6" : "mt-14 sm:mt-16"}`}>
+      <div className={`${PAGE.wide} ${showReview ? "mt-6" : "mt-14 sm:mt-16"}`}>
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_360px]">
           <div className="flex min-w-0 flex-col gap-6">
             {building ? (

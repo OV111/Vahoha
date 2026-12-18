@@ -1,10 +1,5 @@
 import { Bone, BoneControl, BoneLines, BonePanel, SkeletonRegion } from "@/components/feedback/Skeleton";
-
-/**
- * Loading placeholder that mirrors CapstoneTrack's layout (hero + CTA +
- * stepper, agent card, work grid), so nothing jumps when data lands.
- */
-const PAGE = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-12";
+import { PAGE } from "@/constants/layout";
 
 /** Compact bar on mobile, six circles on a rail from sm up — like CapstoneStepper. */
 function StepperSkeleton() {
@@ -27,11 +22,15 @@ function StepperSkeleton() {
   );
 }
 
+/**
+ * Loading placeholder that mirrors CapstoneTrack's layout (hero + CTA +
+ * stepper, agent card, work grid), so nothing jumps when data lands.
+ */
 export function TrackSkeleton() {
   return (
     <SkeletonRegion label="Loading capstone" className="min-h-screen pb-24">
       {/* hero + agent card */}
-      <div className={`${PAGE} pt-12 sm:pt-14`}>
+      <div className={`${PAGE.wide} pt-18`}>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-12">
           <div className="flex flex-col gap-6">
             <Bone className="h-3.5 w-50" />
@@ -66,7 +65,7 @@ export function TrackSkeleton() {
       </div>
 
       {/* work grid */}
-      <div className={`${PAGE} mt-14 sm:mt-16`}>
+      <div className={`${PAGE.wide} mt-14 sm:mt-16`}>
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_360px]">
           <BonePanel className="flex flex-col gap-4 p-6 sm:p-7">
             <Bone className="h-3 w-20" />

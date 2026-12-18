@@ -7,6 +7,7 @@ import ReadOnlyMap from "@/features/system-map/components/ReadOnlyMap";
 import { fetchPublicMap } from "@/features/system-map/systemMapApi";
 import { fromGraph } from "@/features/system-map/lib/mapGraph";
 import { DEFAULT_LENS, lensInfo } from "@/features/system-map/lib/lenses";
+import { PAGE } from "@/constants/layout";
 
 // /map/:publicId — a Project Map its owner chose to share. Open to anyone and
 // read-only: viewers can pan, zoom and click a part, never change it. The API
@@ -48,7 +49,7 @@ function Viewer({ map, graph }) {
   const { owner } = map;
 
   return (
-    <section className="mx-auto max-w-[1500px] px-4 pt-6 pb-16 sm:px-6">
+    <section className={`${PAGE.wide} pt-18 pb-16`}>
       <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-amber-300">
         <Workflow size={13} aria-hidden="true" />
         Project map{graph.lens !== DEFAULT_LENS && ` · ${lensInfo(graph.lens).title}`}

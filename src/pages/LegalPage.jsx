@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SITE } from "@/constants/site";
+import { PAGE } from "@/constants/layout";
 
 const linkClass = "text-purple-400 hover:text-purple-300";
 
@@ -26,7 +27,7 @@ const ScrollToHash = () => {
  * `crossLink`: { to, label } for a "See also our …" link after it.
  */
 const LegalPage = ({ title, effectiveDate, sections, intro, contactLead, crossLink }) => (
-  <div className="mx-auto grid max-w-5xl gap-12 px-4 py-12 sm:px-6 sm:py-20 lg:grid-cols-[200px_1fr]">
+  <div className={`${PAGE.wide} grid gap-12 py-12 sm:py-20 lg:grid-cols-[200px_1fr]`}>
     <ScrollToHash />
     <nav aria-label="On this page" className="hidden lg:block">
       <div className="sticky top-[calc(var(--navbar-h,56px)+32px)] flex flex-col gap-2">

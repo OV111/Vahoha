@@ -51,7 +51,7 @@ const CommunityLayout = () => {
   const auth = useAuthStore((state) => state.auth);
 
   return (
-    <div className={`dark ${PAGE.dashboard} pt-10 pb-12 sm:py-16 sm:pt-28`}>
+    <div className={`dark ${PAGE.wide} pt-10 pb-12 sm:py-16 sm:pt-28`}>
       <header className="mb-8 sm:mb-10">
         <p className="mb-3 text-[11px] font-semibold tracking-wider text-purple-500 uppercase">Learn in public</p>
         <h1 className="text-3xl font-semibold tracking-tight text-[#F7F7F8] sm:text-4xl">{COPY.title}</h1>

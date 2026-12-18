@@ -17,7 +17,7 @@ const FloatingLoad = () => {
       <p className="rm-mono rounded-lg border border-white/10 px-4 py-2 text-xs tracking-[0.2px] text-neutral-600 dark:text-neutral-400">
         <Motion.span
           aria-hidden="true"
-          className="mr-1 inline-block text-purple-400"
+          className="mr-1 inline-block text-neutral-500 dark:text-neutral-300"
           animate={reduce ? undefined : { y: [0, -4, 0] }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
         >

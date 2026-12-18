@@ -45,11 +45,21 @@
   overflow-x: clip;
 }
 
+/* Side gutter must match PAGE.wide in src/constants/layout.js (24 / 40 / 56px). */
 .foundations-theme .f-wrap {
   position: relative;
-  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 32px 120px;
+  padding: 0 24px 120px;
+}
+@media (min-width: 640px) {
+  .foundations-theme .f-wrap {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .foundations-theme .f-wrap {
+    padding-inline: 56px;
+  }
 }
 
 /* Hero: the one cinematic moment */
@@ -735,7 +745,7 @@
     min-height: 100dvh;
   }
   .foundations-theme .f-wrap {
-    padding: 0 16px 80px;
+    padding-bottom: 80px;
   }
   .foundations-theme .f-hero {
     min-height: 70svh;

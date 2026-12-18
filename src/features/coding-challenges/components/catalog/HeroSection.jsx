@@ -4,6 +4,7 @@ import { FONT_MONO } from "@/features/coding-challenges/lib/arenaTheme";
 import StatCell from "./StatCell";
 import StatCellSkeleton from "./StatCellSkeleton";
 import DailyChallengeCard from "./DailyChallengeCard";
+import { PAGE } from "@/constants/layout";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -43,7 +44,7 @@ const buildStats = (stats) => [
 export default function HeroSection({ daily, stats, loading, heroRef }) {
   const statCells = buildStats(stats);
   return (
-    <div ref={heroRef} className="px-6 sm:px-10 lg:px-14 pt-10 pb-8">
+    <div ref={heroRef} className={`${PAGE.wide} pt-10 pb-8`}>
       <div className="flex flex-col lg:mr-10 lg:flex-row lg:items-start gap-8 lg:gap-0">
         <div className="flex-1 min-w-0">
           <Motion.div {...fadeUp(0)} className="mb-6">

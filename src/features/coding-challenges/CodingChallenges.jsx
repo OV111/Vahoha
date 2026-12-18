@@ -7,6 +7,7 @@ import ChallengeGrid from "./components/catalog/ChallengeGrid";
 import CatalogSidebar from "./components/catalog/CatalogSidebar";
 import useChallengeFilters from "./hooks/useChallengeFilters";
 import useChallengeStore from "@/features/coding-challenges/hooks/useChallengeStore";
+import { PAGE } from "@/constants/layout";
 
 export default function CodingChallenges() {
   const heroRef = useRef(null);
@@ -68,7 +69,7 @@ export default function CodingChallenges() {
         total={listLoading && challenges.length === 0 ? null : total}
       />
 
-      <div className="flex flex-col lg:flex-row gap-6 px-6 sm:px-10 lg:px-14 py-6">
+      <div className={`flex flex-col lg:flex-row gap-6 py-6 ${PAGE.wide}`}>
         <ChallengeGrid
           challenges={challenges}
           total={total}

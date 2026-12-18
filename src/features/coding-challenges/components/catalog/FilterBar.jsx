@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 import FilterGroup from "./FilterGroup";
 import MoreFiltersPopover from "./MoreFiltersPopover";
 import { STATUS_OPTIONS } from "@/features/coding-challenges/lib/statuses";
+import { PAGE } from "@/constants/layout";
 
 /** Sticky toolbar: search, then Path / Layer / Difficulty / Status, recommended, more filters, and the result count. */
 export default function FilterBar({ filters, topics, tracks, shownTrack, total = null }) {
@@ -46,7 +47,7 @@ export default function FilterBar({ filters, topics, tracks, shownTrack, total =
   return (
     // Not sticky on phones: the wrapped toolbar is several rows tall and would
     // eat the screen. `relative` there anchors the full-width dropdowns below.
-    <div className="relative sm:sticky sm:top-[var(--navbar-h)] z-30 px-6 sm:px-10 lg:px-14 py-3 flex flex-wrap items-center gap-2 sm:gap-3 backdrop-blur-sm border-b border-[#1a1a1a]">
+    <div className={`relative sm:sticky sm:top-[var(--navbar-h)] z-30 ${PAGE.wide} py-3 flex flex-wrap items-center gap-2 sm:gap-3 backdrop-blur-sm border-b border-[#1a1a1a]`}>
       <FilterGroup
         label="Path"
         allLabel="All paths"

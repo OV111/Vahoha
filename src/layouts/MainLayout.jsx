@@ -12,12 +12,11 @@ const MainLayout = () => {
   const matches = useMatches();
   const appShell = matches.some((m) => m.handle?.appShell);
   const reading = matches.some((m) => m.handle?.reading);
-  const clipX = reading || matches.some((m) => m.handle?.clipX);
 
   return (
-    <div
-      className={`relative bg-black min-h-dvh ${clipX ? "overflow-x-clip" : "overflow-x-hidden"}`}
-    >
+    // overflow-x-clip, never -hidden: hidden makes this div a scroll container,
+    // and the sticky navbar would then scroll away with the page.
+    <div className="relative min-h-dvh overflow-x-clip bg-black">
       <ScrollRestoration />
       <RouteSeo />
       <Navbar />

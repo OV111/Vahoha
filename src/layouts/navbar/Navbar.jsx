@@ -31,8 +31,14 @@ const Navbar = () => {
   return (
     <nav
       ref={navRef}
-      className="sticky top-0.5 z-50 flex w-full items-center bg-black pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] text-white backdrop-blur-md lg:px-6"
+      className="sticky top-0 z-50 flex w-full items-center bg-black pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] text-white backdrop-blur-md lg:px-6"
     >
+      {/* Soft bottom edge: content scrolling under the bar fades and blurs out
+          instead of being cut by a hard line. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-full h-6 bg-gradient-to-b from-black to-transparent backdrop-blur-sm [mask-image:linear-gradient(to_bottom,black,transparent)]"
+      />
       <div className="flex-1">
         <Wordmark
           size="sm"

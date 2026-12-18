@@ -1,9 +1,10 @@
 import { Workflow } from "lucide-react";
 import { OWNER_COPY } from "@/constants/projectMap";
+import { PAGE as LAYOUT } from "@/constants/layout";
 
-export const PAGE = "mx-auto max-w-[1500px] px-4 pt-4 pb-16 sm:px-6 sm:pt-6";
+export const PAGE = `${LAYOUT.wide} pt-18 pb-16`;
 export const CANVAS =
-  "relative h-[max(340px,min(66svh,600px))] scroll-mt-20 overflow-hidden rounded-2xl border border-neutral-800 bg-[#050505] sm:h-[480px] lg:h-[calc(100vh-14rem)] lg:min-h-[480px]";
+  "relative h-[max(340px,min(66svh,600px))] scroll-mt-20 overflow-hidden rounded-2xl border border-neutral-800 bg-[#050505] sm:h-[480px] lg:h-[calc(100vh-17rem)] lg:min-h-[480px]";
 
 export default function MapHeader({ ownerType, status, children }) {
   const copy = OWNER_COPY[ownerType] ?? OWNER_COPY.personal;

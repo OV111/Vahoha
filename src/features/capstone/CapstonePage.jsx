@@ -10,6 +10,7 @@ import { capstoneApi } from "./capstoneApi";
 import CapstoneTrack from "./components/CapstoneTrack";
 import { SURFACE } from "./components/ui";
 import { TrackSkeleton } from "./components/CapstoneSkeleton";
+import { PAGE } from "@/constants/layout";
 
 // Shown when the learner has nothing open yet: the locked page with their progress.
 const DEFAULT_TRACK_ID = "api-dev";
@@ -43,7 +44,7 @@ const STATE = {
 /** The learner has several capstones to act on: one card per track. */
 function Picker({ items }) {
   return (
-    <div className="max-w-5xl mx-auto px-6 lg:px-12 pt-14 pb-24 text-white">
+    <div className={`${PAGE.wide} pt-18 pb-24 text-white`}>
       <h1 className="text-3xl font-bold">Your capstones</h1>
       <p className="mt-2 text-sm text-neutral-400">
         You have more than one capstone available. Pick one to continue.

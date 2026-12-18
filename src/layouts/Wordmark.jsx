@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 // The brand name is a logo, so it must render identically everywhere: same
-// typeface as the hero headline (Geist), same weight, same tracking. Only the
+// typeface (Arimo, used only here), same weight, same tracking. Only the
 // size changes per placement, and only through these presets.
 const SIZES = {
   sm: "text-xl",
@@ -21,10 +21,12 @@ const Wordmark = ({ size = "md", look = DEFAULT_LOOK, className = "" }) => (
   <Link
     to="/"
     aria-label="Vahoha home"
-    className={`font-bold tracking-[-0.04em] ${SIZES[size]} ${look} ${className}`}
-    style={{ fontFamily: '"Geist Variable", system-ui, sans-serif' }}
+    className={`font-bold tracking-[-0.05em] ${SIZES[size]} ${look} ${className}`}
+    style={{ fontFamily: '"Arimo Variable", Arial, sans-serif' }}
   >
-    {NAME}
+    {/* Arimo has no width axis, so the narrow, short letters come from a scale;
+        the negative margin gives back the width the scale leaves empty. */}
+    <span className="-mr-[0.38em] inline-block origin-left scale-x-[0.88] scale-y-[0.85]">{NAME}</span>
   </Link>
 );
 
