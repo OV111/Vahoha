@@ -73,6 +73,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.13",
     "@emoji-mart/data": "^1.2.1",
+    "@fontsource-variable/arimo": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
@@ -108,7 +109,7 @@
     "ldrs": "^1.1.9",
     "lucide-react": "^0.536.0",
     "mammoth": "1.13.0",
-    "mongodb": "^6.19.0",
+    "mongodb": "^7.10.1",
     "motion": "^12.38.0",
     "picomatch": "^4.0.7",
     "posthog-js": "^1.407.2",
@@ -162,7 +163,7 @@
     "nodemon": "^3.1.11",
     "supertest": "^7.2.2",
     "tailwindcss": "^4.1.17",
-    "vite": "^7.0.4",
+    "vite": "^7.3.8",
     "vitest": "^4.1.2"
   }
 }
