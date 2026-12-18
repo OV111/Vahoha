@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
+import fs from "node:fs";
 import path from "path";
 import process from "node:process";
 
@@ -37,6 +38,25 @@ const preloadFonts = () => ({
 const preconnectApi = (apiUrl) => ({
   name: "preconnect-api",
   transformIndexHtml: () => (apiUrl ? [{ tag: "link", attrs: { rel: "preconnect", href: new URL(apiUrl).origin, crossorigin: "use-credentials" }, injectTo: "head" }] : []),
+});
+
+// `vite preview` answers every route with the home page's prerendered index.html.
+// Vercel serves dist/<route>/index.html (cleanUrls) and rewrites the rest to /spa
+// (vercel.json). Match it, or local Lighthouse runs measure the wrong HTML.
+const previewLikeVercel = () => ({
+  name: "preview-like-vercel",
+  configurePreviewServer(server) {
+    const outDir = path.resolve(__dirname, server.config.build.outDir);
+    server.middlewares.use((req, _res, next) => {
+      const [pathname, query = ""] = req.url.split("?");
+      if (pathname === "/" || path.extname(pathname) || pathname.startsWith("/api/")) return next();
+      const route = pathname.replace(/\/$/, "");
+      const page = path.join(outDir, route, "index.html");
+      const file = page.startsWith(outDir) && fs.existsSync(page) ? `${route}/index.html` : "/spa.html";
+      req.url = `${file}${query && `?${query}`}`;
+      next();
+    });
+  },
 });
 
 // package name -> vendor chunk. Everything else is split by Vite as usual.
@@ -82,6 +102,7 @@ export default defineConfig(({ command, mode, isSsrBuild }) => {
       react(),
       tailwindcss(),
       preloadFonts(),
+      previewLikeVercel(),
       preconnectApi(loadEnv(mode, process.cwd(), "VITE_").VITE_API_BASE_URL),
       sourcemaps &&
         sentryVitePlugin({

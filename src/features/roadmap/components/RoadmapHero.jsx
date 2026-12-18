@@ -1,4 +1,3 @@
-import { motion as Motion, useReducedMotion } from "framer-motion";
 import { Route } from "lucide-react";
 import { ROADMAP_DOMAINS } from "@shared/categories";
 import { TRACKS } from "@shared/roadmapPaths";
@@ -12,18 +11,15 @@ const META = [
   `${ALL_TRACKS.filter((t) => t.available).length} available`,
 ];
 
-/** Presentational only: static intro, no store access. */
+/**
+ * Presentational only: static intro, no store access. No entrance fade: the
+ * title is the page's LCP, and a fade ships it at opacity 0 in the prerendered
+ * HTML, hidden until the JS loads.
+ */
 export default function RoadmapHero() {
-  const reduce = useReducedMotion();
-
   return (
     <div className="relative mb-16 pt-16 text-center">
-      <Motion.div
-        className="relative"
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-      >
+      <div className="relative">
         <p className="rm-mono inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.8px] text-neutral-600 dark:text-neutral-400">
           <Route size={13} aria-hidden="true" />
           Roadmaps
@@ -45,7 +41,7 @@ export default function RoadmapHero() {
             </span>
           ))}
         </p>
-      </Motion.div>
+      </div>
     </div>
   );
 }

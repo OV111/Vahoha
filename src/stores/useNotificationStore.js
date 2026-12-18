@@ -2,9 +2,11 @@ import { create } from "zustand";
 import { getAccessToken } from "@/lib/session";
 import { getNotifications } from "@/features/profile/notificationsApi";
 import { queryCache } from "@/lib/queryCache";
-import { closeSocket, openSocket } from "@/lib/socket";
 
+// socket.io-client is loaded only once someone signs in, so guests never download it.
+let socketLib = null;
 let ws = null;
+let connecting = null;
 
 const useNotificationStore = create((set, get) => ({
   notifications: [],
@@ -13,9 +15,20 @@ const useNotificationStore = create((set, get) => ({
     const data = await getNotifications({ force });
     if (Array.isArray(data)) get().setNotifications(data);
   },
-  connectWs: () => {
-    if (!getAccessToken() || ws) return;
-    ws = openSocket();
+  connectWs: async () => {
+    if (!getAccessToken() || ws || connecting) return;
+    const attempt = import("@/lib/socket");
+    connecting = attempt;
+    try {
+      socketLib = await attempt;
+    } catch {
+      if (connecting === attempt) connecting = null;
+      return;
+    }
+    // Signed out (or switched account) while the chunk was downloading.
+    if (connecting !== attempt) return;
+    connecting = null;
+    ws = socketLib.openSocket();
     let connectedBefore = false;
     ws.on("connect", () => {
       if (connectedBefore) get().loadNotifications({ force: true });
@@ -34,7 +47,8 @@ const useNotificationStore = create((set, get) => ({
     });
   },
   disconnectWs: () => {
-    if (ws) closeSocket(ws);
+    connecting = null;
+    if (ws) socketLib.closeSocket(ws);
     ws = null;
   },
   setNotifications: (notifications) => {

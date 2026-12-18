@@ -72,7 +72,8 @@ export default function RoadmapPage() {
 
       <CategoryBar />
 
-      <AnimatePresence mode="wait">
+      {/* initial={false}: the first view is in the prerendered HTML, so it must not start at opacity 0. */}
+      <AnimatePresence mode="wait" initial={false}>
         {selectedCategory ? (
           <TrackSelector key={selectedCategory.id} />
         ) : (

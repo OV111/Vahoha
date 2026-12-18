@@ -53,8 +53,8 @@ afterEach(() => {
 });
 
 describe("notification socket reconnects", () => {
-  it("asks Socket.IO for the growing, capped, randomised wait between attempts", () => {
-    connectWs();
+  it("asks Socket.IO for the growing, capped, randomised wait between attempts", async () => {
+    await connectWs();
     expect(sockets[0].options).toMatchObject({
       transports: ["websocket"],
       reconnectionDelay: RECONNECT_BASE_MS,
@@ -63,16 +63,16 @@ describe("notification socket reconnects", () => {
     });
   });
 
-  it("sends the token current at each attempt, not the one from connect time", () => {
-    connectWs();
+  it("sends the token current at each attempt, not the one from connect time", async () => {
+    await connectWs();
     session.token = "newer";
     const send = vi.fn();
     sockets[0].options.auth(send);
     expect(send).toHaveBeenCalledWith({ token: "newer" });
   });
 
-  it("refetches the inbox once when a reconnect succeeds, not on the first connection", () => {
-    connectWs();
+  it("refetches the inbox once when a reconnect succeeds, not on the first connection", async () => {
+    await connectWs();
     sockets[0].fire("connect"); // the login already loaded the inbox
     expect(getNotifications).not.toHaveBeenCalled();
 
@@ -85,7 +85,7 @@ describe("notification socket reconnects", () => {
   });
 
   it("refreshes the token and retries after the server refuses an expired one", async () => {
-    connectWs();
+    await connectWs();
     sockets[0].active = false;
     sockets[0].fire("connect_error", new Error("unauthorized"));
     await vi.advanceTimersByTimeAsync(10_000);
@@ -94,7 +94,7 @@ describe("notification socket reconnects", () => {
   });
 
   it("does not retry a refusal for any other reason", async () => {
-    connectWs();
+    await connectWs();
     sockets[0].active = false;
     sockets[0].fire("connect_error", new Error("too_many_connections"));
     await vi.advanceTimersByTimeAsync(60_000);
@@ -102,7 +102,7 @@ describe("notification socket reconnects", () => {
   });
 
   it("stops retrying when disconnected on purpose", async () => {
-    connectWs();
+    await connectWs();
     const socket = sockets[0];
     socket.active = false;
     socket.fire("connect_error", new Error("unauthorized"));
@@ -116,7 +116,7 @@ describe("notification socket reconnects", () => {
 describe("notification inbox cache", () => {
   it("drops the cached inbox when the socket pushes a new notification", async () => {
     await queryCache.load("notifications", async () => [{ _id: "1" }]);
-    connectWs();
+    await connectWs();
     sockets[0].fire("notification", { data: { _id: "2", read: false } });
 
     expect(queryCache.get("notifications").data).toBeUndefined(); // the next visit asks the server

@@ -19,8 +19,6 @@ const Home = () => {
 
   return (
     <>
-      {/* Phones get a full first screen (svh: the height with the browser bars showing),
-          so "How it works" only appears once the user scrolls. */}
       <section className="relative isolate flex min-h-[calc(100svh-var(--navbar-h,56px))] md:min-h-[85dvh] flex-col items-center justify-center px-4 text-center sm:px-6">
         <PixelBackground topOffset={150} sideDensity={2} centerDensity={1} interactive />
         <div
@@ -44,10 +42,10 @@ const Home = () => {
           style={{ fontFamily: '"Geist Variable", system-ui, sans-serif' }}
         />
 
-        <p
-          className="rt-fade mt-4 max-w-xl text-sm leading-6 sm:text-base sm:leading-7 md:text-[18px] md:leading-[29.25px] font-normal text-neutral-300"
-          style={{ "--delay": "650ms" }}
-        >
+        {/* No fade on purpose: this is the page's largest text, so it is the LCP
+            element. Visible at first paint, LCP lands with FCP instead of
+            waiting for the intro animation and the live-app handoff. */}
+        <p className="mt-4 max-w-xl text-sm leading-6 sm:text-base sm:leading-7 md:text-[18px] md:leading-[29.25px] font-normal text-neutral-300">
           Prove what you know, unlock real progress,{" "}
           <br className="hidden sm:block" />
           guided by a mentor that knows your journey.
@@ -75,7 +73,6 @@ const Home = () => {
 
       <hr className="mx-6 border-white/10 sm:mx-10 lg:mx-16" />
 
-      {/* Full-width wrapper so the pixels sit on the screen edges, not the max-w-6xl column. */}
       <div className="relative isolate">
         <PixelBackground sideDensity={2} centerDensity={1} contentWidth={1152} interactive />
         <HowItWorks />

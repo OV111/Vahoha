@@ -196,7 +196,8 @@ export default function PixelBackground({
     let zones = [];
     let zonesAt = -Infinity;
     let frame = 0;
-    let visible = true;
+    // Set by the IntersectionObserver; false until then, so a canvas hidden on phones never starts its loop.
+    let visible = false;
     let lastKey = "";
     let lastNow = 0;
 

@@ -107,10 +107,10 @@ const HowItWorks = () => {
                       <Icon size={15} aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-6 font-medium text-neutral-100">
+                      <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-6 font-medium text-neutral-100">
                         {title}
                         {soon && <SoonTag />}
-                      </h4>
+                      </h3>
                       <p className="mt-0.5 text-sm leading-[1.45] text-neutral-400">{body}</p>
                     </div>
                     <span
