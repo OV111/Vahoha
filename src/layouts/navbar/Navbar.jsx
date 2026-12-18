@@ -21,7 +21,9 @@ const Navbar = () => {
   useNavbarHeightVar(navRef);
   const menus = useNavbarMenus(auth);
 
-  const showSearch = !useMatches().some((m) => m.handle?.hideSearch);
+  // Guests don't get search. authLayout (not auth) keeps the icon steady while a session restores.
+  const hideOnRoute = useMatches().some((m) => m.handle?.hideSearch);
+  const showSearch = Boolean(authLayout) && !hideOnRoute;
 
   const handleLogout = () => {
     logout();
