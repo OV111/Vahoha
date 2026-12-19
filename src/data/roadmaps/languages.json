@@ -4150,7 +4150,6 @@
             },
             {
               "title": "Circular dependencies",
-              "topic": "js-cjs-vs-esm",
               "description": "ESM handles circular imports with partially-evaluated bindings; CommonJS returns the incomplete cached export — circular deps are a design smell worth eliminating.",
               "resources": [
                 {
