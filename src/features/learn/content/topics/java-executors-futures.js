@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-executors-futures",
   title: "Executors, thread pools and CompletableFuture",
-  mystery: "A service creates a new Thread for every request. Under load it slows to a crawl and eventually throws OutOfMemoryError. Reusing threads fixes the crash but introduces a different failure. What has to be managed now?",
+  mystery: "A new Thread per request — under load it crawls, then OutOfMemoryError. Reusing threads fixes the crash but introduces a different failure. What must be managed?",
   minutes: 35,
   lang: "java",
   requires: ["java-threads-sync", "java-lambdas"],

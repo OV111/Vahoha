@@ -2,7 +2,7 @@
 export default {
   topicId: "js-private-statics",
   title: "Private fields and static members",
-  mystery: "An object has state that no outside code can read, not even a subclass. The language enforces it.",
+  mystery: "An object has state no outside code can read — not even a subclass. The language enforces it. How?",
   minutes: 35,
   lang: "js",
   requires: ["js-classes"],

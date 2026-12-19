@@ -2,7 +2,7 @@
 export default {
   topicId: "web-rendering",
   title: "How the browser draws a page",
-  mystery: "The page stays white for four seconds, though the HTML is already there. Why?",
+  mystery: "The page stays white for four seconds though the HTML is already there. Why?",
   minutes: 30,
   lang: "html",
   requires: ["web-dom", "web-devtools"],

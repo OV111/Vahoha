@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-parallel-streams",
   title: "Parallel streams",
-  mystery: "Adding parallel() made a pipeline four times slower and produced a different result on some runs. The data and code were unchanged. What did parallel change?",
+  mystery: "Adding parallel() made a pipeline 4x slower and changed results on some runs. Data and code unchanged. What did parallel change?",
   minutes: 25,
   lang: "java",
   requires: ["java-streams", "java-lambdas"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-lambdas",
   title: "C++ lambdas and closures",
-  mystery: "A lambda captures a local variable by reference — the function returns, the variable dies, but the lambda still 'works'. It compiled, it ran, and it read freed stack memory. What did the capture actually capture?",
+  mystery: "A lambda captures a local by reference, the function returns, the variable dies — the lambda 'works' on freed stack memory. What did it capture?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-basics", "cpp-value-categories"],

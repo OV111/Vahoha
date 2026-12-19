@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "test-pyramid",
   title: "The testing pyramid: where to invest",
-  mystery: "A team wrote only E2E tests — 40 of them, each 30 seconds. CI took 20 minutes, tests were flaky, and a unit-level pricing bug still shipped because no cheap test covered the calculation.",
+  mystery: "Only E2E tests — 40 of them, 30 seconds each, 20-minute CI, flaky results — and a unit-level pricing bug still shipped. What was missing at the bottom?",
   minutes: 30,
   lang: "js",
   requires: ["jest-basics"],

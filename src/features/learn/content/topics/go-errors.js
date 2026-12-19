@@ -13,7 +13,7 @@ export default {
   topicId: "go-errors",
   title: "Error handling in Go",
   mystery:
-    "Your code returns err != nil and the caller checks it — but upstream, the error was wrapped three times with %w and now errors.Is can't find the sentinel anymore. Somewhere a %v replaced a %w. What did that one character cost?",
+    "err was wrapped three times with %w, but somewhere a %v replaced a %w — now errors.Is can't find the sentinel. What did that one character cost?",
   minutes: 20,
   lang: "go",
   requires: ["go-interfaces"],

@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "react-query-mutations",
   title: "useMutation and optimistic updates",
-  mystery: "A 'like' button took 900ms to respond because it waited for the server round-trip before changing — users clicked it five times and ended up with five likes, because each click fired a new mutation.",
+  mystery: "'Like' took 900ms — it waited for the server before changing — and users clicked five times, firing five mutations, ending with five likes.",
   minutes: 30,
   lang: "jsx",
   requires: ["react-query-cache", "server-state"],

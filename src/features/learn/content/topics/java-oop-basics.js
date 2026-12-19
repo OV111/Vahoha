@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-oop-basics",
   title: "Encapsulation, inheritance and dispatch",
-  mystery: "A List<Shape> holds Circle and Square objects. One call to draw() produces two different pictures. The variable type is the same for both. Who decided which method runs?",
+  mystery: "List<Shape> holds Circle and Square — one draw() call produces two pictures. The variable type is identical. Who decided which method runs?",
   minutes: 35,
   lang: "java",
   requires: ["java-types"],

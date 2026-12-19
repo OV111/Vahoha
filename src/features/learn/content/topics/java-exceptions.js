@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-exceptions",
   title: "Checked exceptions, chaining and resources",
-  mystery: "A log line says 'failed to save order' but shows no reason. The original error is still inside the exception. How do you keep it without printing twice?",
+  mystery: "The log says 'failed to save order' with no reason — the original error is still inside the exception. How keep it without printing twice?",
   minutes: 30,
   lang: "java",
   requires: ["java-oop-basics"],

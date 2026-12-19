@@ -2,7 +2,7 @@
 export default {
   topicId: "js-this-binding",
   title: "this, arrow functions and binding",
-  mystery: "A method works, but the same function passed as a callback loses this. Why?",
+  mystery: "A method works fine, but pass the same function as a callback and this becomes undefined. Why?",
   minutes: 30,
   lang: "js",
   requires: [],

@@ -14,7 +14,7 @@ export default {
   topicId: "js-language-evolution",
   title: "How JavaScript evolves: proposals and the spec",
   mystery:
-    "Array.prototype.at() didn't exist in 2021 and is everywhere in 2026. Object.groupBy went from 'stage 3 idea' to Baseline in two years. Who decides what JavaScript becomes — and how do you read the document that decides?",
+    "Array.prototype.at() didn't exist in 2021 and is everywhere in 2026. Who decides what JavaScript becomes — and how do you read that document?",
   minutes: 15,
   lang: "js",
   requires: ["js-engine"],

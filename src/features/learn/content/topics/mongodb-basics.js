@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "mongodb-basics",
   title: "BSON and ObjectId",
-  mystery: "Two documents were inserted in the same second on two servers, and their _id values still came out different and sortable. How?",
+  mystery: "Two documents inserted in the same second on two servers still got different, sortable _ids. How?",
   minutes: 30,
   lang: "js",
   requires: ["document-modeling", "db-sql-vs-nosql"],

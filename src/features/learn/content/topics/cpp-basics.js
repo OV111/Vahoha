@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-basics",
   title: "Modern C++ basics: auto, casts and safe output",
-  mystery: "printf(\"%d\", name) compiled without complaint — the format string is just text to the compiler. At runtime it read a pointer's bytes as an integer and printed garbage, or crashed. Nothing checked anything. What replaced this in modern C++?",
+  mystery: "printf('%d', name) compiled fine — the format string is just text to the compiler. At runtime it read a pointer as an int. What replaced this?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-compilation"],

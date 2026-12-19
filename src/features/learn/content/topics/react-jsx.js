@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-jsx",
   title: "JSX and components",
-  mystery: "The component is written, but the page shows nothing and no error. Why?",
+  mystery: "The component is written correctly, but the page shows nothing — and no error. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["js-basics", "js-modules"],

@@ -4,7 +4,7 @@
 export default {
   topicId: "cors",
   title: "CORS: cross-origin requests",
-  mystery: "The API works in Postman and with curl. From the React app on localhost:5173, the same request fails with a red CORS error. Is the API broken?",
+  mystery: "The API works in Postman and curl but fails from the React app on localhost:5173 with a CORS error. Is the API broken?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

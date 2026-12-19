@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-schema-libraries",
   title: "Schema libraries: Zod, Valibot, ArkType and Standard Schema",
-  mystery: "A form library accepted `z.object(...)` schemas. The team wanted to switch to Valibot for bundle size — but the form library only documented Zod support. Six months later they were still on Zod, paying the bundle cost, because no one checked whether the libraries spoke a common language. Do they?",
+  mystery: "Wanted to switch from Zod to Valibot for bundle size — but the form library only documented Zod. Six months later they were still on Zod. Did the libraries speak a common language?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-runtime-validation", "ts-testing"],

@@ -14,7 +14,7 @@ export default {
   topicId: "js-testing",
   title: "Testing JavaScript: pyramid, doubles, runners, debugging",
   mystery:
-    "Your suite is green, the deploy is live, and users report the checkout button does nothing. Every test passed — so what did they actually prove?",
+    "Suite is green, deploy is live, and the checkout button does nothing. Every test passed — so what did they actually prove?",
   minutes: 30,
   lang: "js",
   requires: ["js-promises"],

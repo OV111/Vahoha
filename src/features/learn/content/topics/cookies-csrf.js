@@ -4,7 +4,7 @@
 export default {
   topicId: "cookies-csrf",
   title: "Cookies and CSRF",
-  mystery: "A user opened a funny cat page. A minute later, their bank account had sent $500 to a stranger. They never clicked anything on the bank's site. How?",
+  mystery: "A user opened a cat page; a minute later their bank sent $500 to a stranger. They never clicked anything on the bank's site. How?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "java-spring-boot",
   title: "Spring Boot and data access",
-  mystery: "A class with no configuration declares a DataSource, a transaction manager and a web server, and the application starts. Who created those objects, and how can you replace one?",
+  mystery: "A class with no configuration declares a DataSource, transaction manager, and web server — and the app starts. Who created them, and how do you replace one?",
   minutes: 35,
   lang: "java",
   requires: ["java-di-aop", "java-build-tools", "db-connections", "db-n-plus-one"],

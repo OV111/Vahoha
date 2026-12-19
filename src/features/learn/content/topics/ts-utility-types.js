@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-utility-types",
   title: "Built-in utility types",
-  mystery: "The update endpoint accepted a partial user — but the type said every field was required, so callers had to send the whole object just to change one field. The fix was one word. Which type was missing?",
+  mystery: "Update endpoint needed a partial user — but the type required every field, so callers sent the whole object to change one. The fix was one word. Which type was missing?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-object-types", "ts-keyof-indexed", "ts-generics"],

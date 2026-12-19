@@ -3,7 +3,7 @@
 export default {
   topicId: "py-class-methods",
   title: "@classmethod, @staticmethod and alternative constructors",
-  mystery: "A Date class needed to build instances from '2026-03-14' strings AND from timestamps — but __init__ only took year, month, day. The team added three positional args 'just in case'. What was the Pythonic answer?",
+  mystery: "Date needed to build from '2026-03-14' strings AND timestamps — but __init__ only took year, month, day. The team added positional args. What was the Pythonic answer?",
   minutes: 30,
   lang: "python",
   requires: ["py-class-internals"],

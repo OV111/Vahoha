@@ -3,7 +3,7 @@
 export default {
   topicId: "py-scope",
   title: "Name resolution: LEGB and functions as objects",
-  mystery: "A config loader read settings['theme'] and got 'dark' even though the caller passed theme='light'. The variable was right there, two lines above the call. Where did Python actually look?",
+  mystery: "config['theme'] returned 'dark' though the caller passed theme='light' — the variable was right there, two lines above. Where did Python actually look?",
   minutes: 30,
   lang: "python",
   requires: ["py-references-mutability"],

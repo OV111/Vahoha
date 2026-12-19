@@ -15,7 +15,7 @@ export default {
   topicId: "go-toolchain",
   title: "The go tool and project layout",
   mystery:
-    "A new Go project has four folders — cmd, internal, pkg, api — and no README explaining why. Six months later a teammate puts a shared helper in pkg/ 'because it's public', and now two internal packages import it through an awkward path. What rule was the folder layout trying to teach?",
+    "Four folders — cmd, internal, pkg, api — and no README. A teammate puts a shared helper in pkg/ 'because it's public'. What rule was the layout teaching?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics"],

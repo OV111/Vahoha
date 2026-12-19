@@ -2,7 +2,7 @@
 export default {
   topicId: "js-promise-combinators",
   title: "Promise.all and race conditions",
-  mystery: "The user searched for \"react\". Why does the page show results for \"re\"?",
+  mystery: "The user typed 'react'; results arrived for 're', 'rea', 'reac', 'react' — four requests. Why?",
   minutes: 35,
   lang: "js",
   requires: ["js-promises"],

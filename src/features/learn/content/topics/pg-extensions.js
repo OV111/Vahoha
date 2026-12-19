@@ -5,7 +5,7 @@ export default {
   topicId: "pg-extensions",
   title: "PostgreSQL extensions",
   mystery:
-    "A product search used LIKE '%term%' and took three seconds. The team added an index and nothing changed, because the index was not the kind that answers a leading wildcard.",
+    "LIKE '%term%' took three seconds; the team added an index and nothing changed — the index wasn't the kind that answers a leading wildcard. Why?",
 
   minutes: 35,
   lang: "js",

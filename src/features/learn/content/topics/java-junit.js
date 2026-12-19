@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-junit",
   title: "JUnit 5, lifecycle and parameterized tests",
-  mystery: "A test passes alone and fails when run after another test. Both tests create their own objects. What state could they be sharing?",
+  mystery: "A test passes alone, fails after another test — both create their own objects. What state could they be sharing?",
   minutes: 30,
   lang: "java",
   requires: ["java-exceptions", "java-build-tools"],

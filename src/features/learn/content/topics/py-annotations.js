@@ -3,7 +3,7 @@
 export default {
   topicId: "py-annotations",
   title: "Type hints and docstrings",
-  mystery: "A function was annotated `-> int` and returned None on one path. It passed every manual test and mypy flagged it in four seconds. What did the annotation actually check?",
+  mystery: "A function annotated -> int returned None on one path. It passed every manual test; mypy flagged it in four seconds. What did the annotation actually check?",
   minutes: 25,
   lang: "python",
   requires: ["py-function-args"],

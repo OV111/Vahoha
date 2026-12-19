@@ -4,7 +4,7 @@
 export default {
   topicId: "db-connections",
   title: "Connection management",
-  mystery: "During a traffic spike every request waited 30 seconds and then failed, while the database was healthy and almost idle.",
+  mystery: "Every request waited 30 seconds and failed during a traffic spike — while the database sat healthy and idle. What ran out?",
   minutes: 30,
   lang: "js",
   requires: ["db-schema-design", "db-transactions"],

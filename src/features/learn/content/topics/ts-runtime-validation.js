@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-runtime-validation",
   title: "Runtime validation: Zod and typed env vars",
-  mystery: "The API returned `{ user: { name: null } }` for a deleted account. The TypeScript type said `name: string`. The compiler was happy, the tests passed, and the UI crashed rendering null.length. Types describe what SHOULD arrive — what checks what ACTUALLY arrives?",
+  mystery: "API returned { user: { name: null } }; the type said name: string. Compiler happy, tests passed, UI crashed on null.length. Types describe what SHOULD arrive — what checks what DOES?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-error-handling", "ts-typed-api-data", "ts-declaration-files"],

@@ -4,7 +4,7 @@
 export default {
   topicId: "api-validation",
   title: "Validating input at the API edge",
-  mystery: "A user made themselves an admin by adding one field to the signup request. How?",
+  mystery: "A user added one field to the signup request and became an admin. How?",
   minutes: 35,
   lang: "js",
   requires: ["http-status-codes"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "js-basics",
   title: "Variables, types and functions",
-  mystery: "The shop added 5 and 5 and got 55. Why?",
+  mystery: "In the shop's code, 5 + 5 evaluated to '55'. Which language rule did that?",
   minutes: 35,
   lang: "js",
   requires: [],

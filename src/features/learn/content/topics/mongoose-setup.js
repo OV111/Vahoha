@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "mongoose-setup",
   title: "Connecting and querying with Mongoose",
-  mystery: "The app booted fine, answered health checks, and then every request hung for 30 seconds. The database URL had a typo — and nothing checked it at startup.",
+  mystery: "The app booted, answered health checks, then every request hung 30 seconds — the database URL had a typo and nothing checked it at startup. Why?",
   minutes: 35,
   lang: "js",
   requires: ["db-connections", "js-promises"],

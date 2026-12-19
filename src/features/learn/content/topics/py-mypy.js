@@ -3,7 +3,7 @@
 export default {
   topicId: "py-mypy",
   title: "Static analysis: mypy, strict mode, and pyright",
-  mystery: "A refactor renamed a field from user_id to uid across 40 files. Tests passed — the app ran — and it crashed in production on a path no test covered. A type checker would have found every break in seconds. Why didn't anyone run one?",
+  mystery: "Renaming user_id to uid across 40 files passed tests and broke production on an uncovered path. A type checker finds every break in seconds. Why didn't anyone run one?",
   minutes: 30,
   lang: "python",
   requires: ["py-annotations", "py-type-advanced"],

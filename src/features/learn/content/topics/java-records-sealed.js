@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-records-sealed",
   title: "Records and sealed hierarchies",
-  mystery: "A hierarchy has six subclasses in one file and eight elsewhere. A switch over the base type has no default branch, yet the compiler says every case is covered. How can it know?",
+  mystery: "Six subclasses in one file, eight elsewhere — a switch over the base has no default, yet the compiler says every case is covered. How does it know?",
   minutes: 30,
   lang: "java",
   requires: ["java-enums-records", "java-solid"],

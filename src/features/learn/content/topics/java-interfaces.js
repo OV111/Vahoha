@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-interfaces",
   title: "Interfaces, abstract classes and nested classes",
-  mystery: "An anonymous inner class keeps an Activity alive after the activity is destroyed. The field looks harmless. What is the object still holding?",
+  mystery: "An anonymous inner class keeps an Activity alive after it's destroyed. The field looks harmless. What is the object still holding?",
   minutes: 30,
   lang: "java",
   requires: ["java-oop-basics"],

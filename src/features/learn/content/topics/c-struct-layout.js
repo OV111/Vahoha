@@ -25,7 +25,7 @@ export default {
   topicId: "c-struct-layout",
   title: "C struct layout: padding, alignment, bit fields",
   mystery:
-    "struct { char a; int b; } reports sizeof = 8, not 5. Three bytes vanished — the compiler inserted padding so b lands on a 4-byte boundary. Those bytes aren't in your source, aren't initialized, and differ between platforms. What are they for, and when can they hurt you?",
+    "struct { char a; int b; } reports sizeof 8, not 5 — padding bytes nobody wrote or initialized. What are they for?",
   minutes: 35,
   lang: "c",
   requires: ["c-memory-layout", "c-integers"],

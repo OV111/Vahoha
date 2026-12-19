@@ -13,7 +13,7 @@ export default {
   topicId: "go-structs-json",
   title: "Structs, embedding, and JSON",
   mystery:
-    "Your API returns {\"Name\":\"Ada\",\"Age\":36} — capitalized field names in JSON — but your frontend expects snake_case. The struct tags were right there in the code, ignored. What makes Go's JSON tags actually apply?",
+    "The API returns {'Name':'Ada'} — capitalized JSON keys — but the frontend expects snake_case. The struct tags were right there, ignored. What makes them apply?",
   minutes: 20,
   lang: "go",
   requires: ["go-basics"],

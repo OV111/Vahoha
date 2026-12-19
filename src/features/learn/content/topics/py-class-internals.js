@@ -3,7 +3,7 @@
 export default {
   topicId: "py-class-internals",
   title: "The object model: MRO and dunder methods",
-  mystery: "A class inherited from two parents that both defined speak(). It printed the grandparent's version — a class neither parent mentioned. Python picked it anyway. How?",
+  mystery: "A class inherited from two parents both defining speak() — it printed the grandparent's version, a class neither parent mentioned. Python picked it anyway. How?",
   minutes: 35,
   lang: "python",
   requires: ["py-types-truthiness"],

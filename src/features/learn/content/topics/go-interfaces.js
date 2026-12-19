@@ -13,7 +13,7 @@ export default {
   topicId: "go-interfaces",
   title: "Interfaces: Go's behavioral typing",
   mystery:
-    "var r io.Reader = &buf — this line compiled even though *buf never mentions io.Reader anywhere. No 'implements' keyword, no inheritance. How does Go know buf satisfies the interface — and why did the same code panic when r was nil?",
+    "var r io.Reader = &buf compiled though *buf never mentions io.Reader. No 'implements', no inheritance. How does Go know — and why did nil panic?",
   minutes: 25,
   lang: "go",
   requires: ["go-structs-json"],

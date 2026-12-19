@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-value-categories",
   title: "C++ value categories",
-  mystery: "`std::move(x)` doesn't move anything — it just changes a label. A 'moved-from' vector isn't empty, it's valid-but-unspecified. And the same expression can be an lvalue in one context and an rvalue in another. What's actually happening?",
+  mystery: "std::move(x) doesn't move anything — it just relabels. A 'moved-from' vector is valid-but-unspecified. The same expression can be lvalue or rvalue. What's actually happening?",
   minutes: 45,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-rule-of-five"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "react-query-cache",
   title: "React Query cache: staleTime, gcTime, invalidation",
-  mystery: "The dashboard refetched all 40 widgets on every tab switch — each query had staleTime: 0, so 'fresh' data was thrown away the instant the component unmounted.",
+  mystery: "The dashboard refetched all 40 widgets on every tab switch — staleTime: 0 meant 'fresh' data was discarded the instant the component unmounted.",
   minutes: 30,
   lang: "jsx",
   requires: ["server-state", "react-fetching"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-code-quality",
   title: "Code quality: golangci-lint, staticcheck, and govulncheck",
   mystery:
-    "Your Go code compiles — but golangci-lint finds 47 issues: unchecked errors, unused variables, security problems the compiler misses. And govulncheck reports your dependencies have 3 known CVEs. How do these tools catch what the compiler can't?",
+    "golangci-lint finds 47 issues the compiler misses; govulncheck reports 3 CVEs in dependencies. How do these tools catch what the compiler can't?",
   minutes: 15,
   lang: "go",
   requires: ["go-modules", "go-testing"],

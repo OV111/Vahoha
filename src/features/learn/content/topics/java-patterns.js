@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-patterns",
   title: "Creational and behavioural patterns",
-  mystery: "A constructor takes twelve arguments, three of them null. A different class has the same problem. Adding a thirteenth argument means changing every caller. What shape would make the next change local?",
+  mystery: "A constructor takes twelve arguments, three of them null; a thirteenth means changing every caller. What shape makes the next change local?",
   minutes: 35,
   lang: "java",
   requires: ["java-interfaces", "java-solid"],

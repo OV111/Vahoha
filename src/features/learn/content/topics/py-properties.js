@@ -3,7 +3,7 @@
 export default {
   topicId: "py-properties",
   title: "Properties and descriptors",
-  mystery: "user.name was a plain attribute for a year. Then it became a computed value backed by first_name and last_name — and not one caller changed. How?",
+  mystery: "user.name was a plain attribute for a year, then became computed from first_name/last_name — and not one caller changed. How?",
   minutes: 30,
   lang: "python",
   requires: ["py-class-internals"],

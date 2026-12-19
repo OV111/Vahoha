@@ -13,7 +13,7 @@ export default {
   topicId: "go-iterators",
   title: "Iterators: iter.Seq and range-over-func",
   mystery:
-    "Go 1.23 let you write 'for x := range myFunc' — iterating over a FUNCTION. No Next() method, no interface implementation, just a function that calls yield for each element. How can a function be an iterator?",
+    "Go 1.23 lets you write 'for x := range myFunc' — iterating over a FUNCTION. No Next(), no interface. How can a function be an iterator?",
   minutes: 15,
   lang: "go",
   requires: ["go-generics", "go-functions-loops"],

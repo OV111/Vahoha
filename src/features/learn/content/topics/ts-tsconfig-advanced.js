@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-tsconfig-advanced",
   title: "tsconfig deep dive: strict flags, target and lib",
-  mystery: "Two files in the same project: one compiled with full strict checks, the other silently accepted `undefined` arithmetic. Same tsconfig — or was it? One folder had its own tsconfig.json extending the base but forgetting to re-enable strict. What does 'extends' actually inherit?",
+  mystery: "One file got full strict checks, another silently accepted undefined arithmetic — a nested tsconfig extended the base but forgot strict. What does 'extends' inherit?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-compiler-setup", "ts-module-resolution"],

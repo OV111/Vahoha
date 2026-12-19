@@ -4,7 +4,7 @@
 export default {
   topicId: "db-query-execution",
   title: "How databases execute queries",
-  mystery: "A query with a WHERE clause read the whole table, while a nearly identical one used an index. Nobody changed the SQL. The planner made the choice.",
+  mystery: "A query with a WHERE clause read the whole table; a nearly identical one used an index. Nobody changed the SQL. Who chose?",
   minutes: 35,
   lang: "js",
   requires: ["db-schema-design", "db-indexes"],

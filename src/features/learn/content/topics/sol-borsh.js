@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-borsh",
   title: "Borsh: turning account data into bytes",
-  mystery: "A harmless refactor swapped two fields in a struct. After the upgrade, every user's level read as 1 and their points as 117 million. No data was written. What changed?",
+  mystery: "A refactor swapped two struct fields — after upgrade, every user's level read as 1 and points as 117 million. No data was written. What changed?",
   minutes: 35,
   lang: "rust",
   requires: ["sol-rust-types"],

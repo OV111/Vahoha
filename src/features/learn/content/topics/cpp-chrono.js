@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-chrono",
   title: "C++ dates and time: std::chrono",
-  mystery: "Two servers in different timezones log 'the same' timestamp — one says 14:00, the other 18:00 — yet both events happened at the same instant. And a '30-day' duration computed with calendar math is wrong by an hour twice a year. Time is harder than it looks.",
+  mystery: "Two servers log 'the same' timestamp differently — and a '30-day' duration is wrong twice a year. Why is time so hard?",
   minutes: 30,
   lang: "cpp",
   requires: ["cpp-basics"],

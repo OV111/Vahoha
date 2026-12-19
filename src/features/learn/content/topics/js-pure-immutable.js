@@ -14,7 +14,7 @@ export default {
   topicId: "js-pure-immutable",
   title: "Pure functions and immutability",
   mystery:
-    "Two functions receive the same cart object. One returns a new cart and the old one is untouched; the other edits the cart in place and a 'saved' snapshot silently changes. Same input, different world — which one is lying to you?",
+    "Two functions get the same cart — one returns a new cart, the other edits in place and a 'saved' snapshot silently changes. Which one is lying?",
   minutes: 25,
   lang: "js",
   requires: ["js-array-methods"],

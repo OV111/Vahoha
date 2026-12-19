@@ -2,7 +2,7 @@
 export default {
   topicId: "web-devtools",
   title: "Browser DevTools",
-  mystery: "The CSS is there, but it has no effect. How do you find out why in 10 seconds?",
+  mystery: "The CSS is there but has no effect. How do you find out why in ten seconds?",
   minutes: 25,
   lang: "html",
   requires: ["web-box-model", "web-dom"],

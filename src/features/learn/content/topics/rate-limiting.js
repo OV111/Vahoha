@@ -4,7 +4,7 @@
 export default {
   topicId: "rate-limiting",
   title: "Rate limiting",
-  mystery: "The login route allowed 5 tries per minute per IP. An attacker still tried 200,000 passwords on one account in a day. How?",
+  mystery: "Login allowed 5 tries/minute per IP — an attacker still tried 200,000 passwords on one account in a day. How?",
   minutes: 30,
   lang: "js",
   requires: ["http-status-codes"],

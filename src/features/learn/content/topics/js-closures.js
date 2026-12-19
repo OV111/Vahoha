@@ -3,7 +3,7 @@
 export default {
   topicId: "js-closures",
   title: "Closures",
-  mystery: "Why does every button say 3?",
+  mystery: "Ten 'Delete item N' buttons were created in a loop — and every one deletes item 3. Why?",
   minutes: 30,
   lang: "js",
   requires: ["js-variables-scope"],

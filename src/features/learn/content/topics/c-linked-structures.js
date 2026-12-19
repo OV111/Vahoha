@@ -11,7 +11,7 @@ export default {
   topicId: "c-linked-structures",
   title: "Linked structures in C: lists, trees, graphs",
   mystery:
-    "A dynamic array wastes memory copying on every insert; a fixed array can't grow. A linked list allocates each node on the heap and links them with pointers — insert anywhere in O(1) if you have the predecessor. How do you build lists, trees, and graphs with raw pointers in C?",
+    "Arrays waste memory copying on insert; fixed arrays can't grow. How do you build lists, trees, and graphs with raw pointers in C?",
   minutes: 35,
   lang: "c",
   requires: ["c-malloc", "c-pointer-types", "c-struct-patterns"],

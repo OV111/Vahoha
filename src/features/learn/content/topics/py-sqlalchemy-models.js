@@ -3,7 +3,7 @@
 export default {
   topicId: "py-sqlalchemy-models",
   title: "Declarative models and relationships in SQLAlchemy 2.0",
-  mystery: "A product page loaded 100 posts and made 101 database queries. Every query was fast — 2 ms each — and the page still took 400 ms. The ORM wasn't slow. It was just asked the same question 100 times. What was it asking?",
+  mystery: "100 posts, 101 queries — each 2 ms, page still 400 ms. The ORM wasn't slow; it was asked the same question 100 times. What was it asking?",
   minutes: 35,
   lang: "python",
   requires: ["py-annotations", "py-dataclasses", "db-schema-design", "db-n-plus-one"],

@@ -4,7 +4,7 @@
 export default {
   topicId: "db-migrations",
   title: "Schema migrations",
-  mystery: "A deploy renamed one column. For four minutes, every request failed, though the migration took one second. Why?",
+  mystery: "A deploy renamed one column. For four minutes every request failed — though the migration itself took one second. Why?",
   minutes: 30,
   lang: "js",
   requires: ["db-schema-design"],

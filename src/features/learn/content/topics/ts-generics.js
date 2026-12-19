@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-generics",
   title: "Generics: type parameters and inference",
-  mystery: "The helper worked for strings, then for numbers, then someone passed an array and got back the array's first element instead of the array. One function, four behaviors — and the type system watched every one. How?",
+  mystery: "The helper worked for strings, then numbers, then someone passed an array and got its first element back. One function, four behaviors — the type system watched them all. How?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-object-types"],

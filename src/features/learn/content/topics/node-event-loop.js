@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "node-event-loop",
   title: "Node's event loop and libuv",
-  mystery: "The server's CPU sat at 2%, yet every request timed out. Deleting three lines of code fixed it. What were those lines doing?",
+  mystery: "CPU at 2%, yet every request timed out. Deleting three lines fixed it. What were those lines doing?",
   minutes: 30,
   lang: "js",
   requires: ["js-event-loop", "js-promises"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-undefined-behavior",
   title: "C++ undefined behavior",
-  mystery: "A bounds check 'passed' — the program read past the array end, printed a plausible value, and passed every test. On the next compiler version it crashed instantly. Nothing about the code changed. What did the compiler assume?",
+  mystery: "A bounds check 'passed' — the program read past the array end, printed plausible output, passed every test. Next compiler version: instant crash. What did it assume?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory"],

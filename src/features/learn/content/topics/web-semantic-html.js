@@ -2,7 +2,7 @@
 export default {
   topicId: "web-semantic-html",
   title: "Semantic HTML",
-  mystery: "The button looks perfect. Why can't some people press it?",
+  mystery: "The button looks perfect and works with a mouse. Why can't keyboard and screen-reader users press it?",
   minutes: 25,
   lang: "html",
   requires: [],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-modules",
   title: "Go modules and dependency management",
   mystery:
-    "Two developers run go build on the same commit and get different binaries — one works, one crashes. Same code, same go.mod. What file did they forget, and why does Go's dependency story feel stricter than npm's?",
+    "Two developers run go build on the same commit and get different binaries — one works, one crashes. Same code, same go.mod. What did they forget?",
   minutes: 25,
   lang: "go",
   requires: ["go-toolchain","go-errors"],

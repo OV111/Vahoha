@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-threads-sync",
   title: "Threads, visibility and locks",
-  mystery: "Two threads increment a shared counter ten thousand times each. The result is usually less than twenty thousand. Every increment is a single line of code. What is missing?",
+  mystery: "Two threads increment a shared counter ten thousand times each — usually less than twenty thousand. Every increment is one line. What's missing?",
   minutes: 35,
   lang: "java",
   requires: ["java-jvm-basics", "how-computers-work"],

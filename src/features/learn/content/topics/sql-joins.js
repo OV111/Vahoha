@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-joins",
   title: "JOINs",
-  mystery: "The report said revenue was $90,000. The bank said $30,000. The query had one JOIN. What happened?",
+  mystery: "The report said revenue was $90,000; the bank said $30,000. The query had one JOIN. What happened?",
   minutes: 35,
   lang: "js",
   requires: ["db-schema-design"],

@@ -14,7 +14,7 @@ export default {
   topicId: "js-bundling",
   title: "Bundlers, Vite, and tree shaking",
   mystery:
-    "Your app imports one function from a 2 MB date library, yet the shipped JavaScript is 40 KB. Nobody deleted the other functions by hand. Where did they go?",
+    "The app imports one function from a 2 MB library, yet the shipped JS is 40 KB — nobody deleted the other functions by hand. Where did they go?",
   minutes: 25,
   lang: "js",
   requires: ["js-modules"],

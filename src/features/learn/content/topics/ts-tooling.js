@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-tooling",
   title: "Running and linting TypeScript",
-  mystery: "The script ran perfectly with `npx tsx`, crashed with `node`, and the editor showed red squiggles the compiler never reported. Three tools, three different answers about the same file. Which one is lying?",
+  mystery: "Script ran perfectly with npx tsx, crashed with node, and the editor showed red squiggles the compiler never reported. Three tools, three answers, one file. Which is lying?",
   minutes: 30,
   lang: "ts",
   requires: ["ts-compiler-setup"],

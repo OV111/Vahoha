@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-object-types",
   title: "Merging, extending and combining object types",
-  mystery: "Two files each declared `interface Config` with different fields, and the app used all of them with no error. Nobody imported one into the other. Where did the extra fields come from?",
+  mystery: "Two files each declared interface Config differently — the app used all fields with no error, and nobody imported one into the other. Where did extras come from?",
   minutes: 40,
   lang: "ts",
   requires: ["ts-type-system"],

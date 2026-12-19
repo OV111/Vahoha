@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-decorators",
   title: "Decorators: standard, legacy and NestJS",
-  mystery: "The @Cacheable decorator looked like magic: methods were wrapped, timed and logged without the class knowing. Six months later a framework upgrade broke every decorator in the app at once. What had they actually been calling?",
+  mystery: "@Cacheable looked like magic — methods wrapped, timed, logged without the class knowing. A framework upgrade broke every decorator at once. What had they been calling?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-classes"],

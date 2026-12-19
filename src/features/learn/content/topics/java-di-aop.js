@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-di-aop",
   title: "Dependency injection, annotations and AOP",
-  mystery: "A logging annotation was added to a service. It works when called from a test and is silently ignored when one method calls another method in the same object. What is standing between the caller and the service?",
+  mystery: "A logging annotation works from a test but is silently ignored when one method calls another in the same object. What stands between caller and service?",
   minutes: 30,
   lang: "java",
   requires: ["java-solid", "java-oop-basics"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "js-data-types",
   title: "Primitive types and typeof",
-  mystery: "typeof null returns \"object\". Why does the language call an empty value an object?",
+  mystery: "In JavaScript, typeof null returns 'object'. Why does the language call an empty value an object?",
   minutes: 30,
   lang: "js",
   requires: [],

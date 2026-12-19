@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "react-router",
   title: "React Router",
-  mystery: "Clicking a link works. Opening that same link in a new tab gives a 404 from the server. The route exists. Why does the server not know it?",
+  mystery: "Clicking the link works; opening it in a new tab gives a server 404. The route exists. Why doesn't the server know it?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-props", "react-events"],

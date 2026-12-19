@@ -2,7 +2,7 @@
 export default {
   topicId: "web-dom-performance",
   title: "Batch DOM changes and animation frames",
-  mystery: "A list of 5,000 rows was built one row at a time and the page froze for two seconds. The rows were cheap. What made it slow?",
+  mystery: "5,000 rows built one at a time froze the page for two seconds — the rows were cheap. What made it slow?",
   minutes: 30,
   lang: "html",
   requires: ["web-rendering"],

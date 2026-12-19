@@ -14,7 +14,7 @@ export default {
   topicId: "js-memory-leaks",
   title: "Memory leaks and V8 performance",
   mystery:
-    "Your Node server has been up for nine days. RSS climbs 40 MB every hour, steady as a metronome, until it dies at the memory limit. Restarting 'fixes' it for a day. What is it holding onto?",
+    "Node server up nine days: RSS climbs 40 MB every hour until it dies. Restarting 'fixes' it for a day. What is it holding onto?",
   minutes: 25,
   lang: "js",
   requires: ["js-engine"],

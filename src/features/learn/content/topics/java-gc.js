@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-gc",
   title: "Garbage collectors: G1 and ZGC",
-  mystery: "Two services allocate at the same rate. One has 200 ms pauses every few seconds; the other has sub-millisecond pauses but uses more CPU. Both are 'correct'. What choice produced the difference?",
+  mystery: "Two services allocate at the same rate — one has 200ms pauses every few seconds, the other sub-millisecond pauses but more CPU. What produced the difference?",
   minutes: 30,
   lang: "java",
   requires: ["java-memory", "java-jvm-basics"],

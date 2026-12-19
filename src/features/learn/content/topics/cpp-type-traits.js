@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-type-traits",
   title: "C++ type traits and fold expressions",
-  mystery: "A template needs to behave differently for pointers vs values, integers vs floats — at compile time, with zero runtime cost. std::is_pointer<T>::value answers 'is T a pointer?' during compilation. How does the compiler 'know' the type's properties?",
+  mystery: "A template must behave differently for pointers vs values at compile time, zero runtime cost. std::is_pointer<T>::value answers during compilation. How does the compiler 'know'?",
   minutes: 30,
   lang: "cpp",
   requires: ["cpp-templates", "cpp-concepts"],

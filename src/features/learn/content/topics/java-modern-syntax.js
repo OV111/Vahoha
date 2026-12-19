@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-modern-syntax",
   title: "Text blocks, var and compact source files",
-  mystery: "A first Java program needs a class, a public static void main and four lines of boilerplate just to print one word. A tutorial shows the same program with one method and no class. Is that a different language?",
+  mystery: "Printing one word needs a class, public static void main, four lines of boilerplate. A tutorial shows it in one method, no class. Is that a different language?",
   minutes: 25,
   lang: "java",
   requires: ["java-types", "java-jvm-basics"],

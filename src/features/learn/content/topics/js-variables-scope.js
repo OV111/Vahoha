@@ -2,7 +2,7 @@
 export default {
   topicId: "js-variables-scope",
   title: "Variables, scope and hoisting",
-  mystery: "A name is printed on line 1, before it is ever assigned. Why is the result undefined instead of an error?",
+  mystery: "A name is printed on line 1, before it is ever assigned — the result is undefined, not an error. Why?",
   minutes: 30,
   lang: "js",
   requires: [],

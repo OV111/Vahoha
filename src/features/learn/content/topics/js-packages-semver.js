@@ -14,7 +14,7 @@ export default {
   topicId: "js-packages-semver",
   title: "Packages, semver, and the lockfile",
   mystery:
-    "Two teammates run npm install on the exact same package.json and get different code. One build works, the other crashes on a missing export. What decided which version each of them got?",
+    "Two teammates run npm install on the same package.json and get different code — one works, one crashes. What decided which version each got?",
   minutes: 25,
   lang: "js",
   requires: ["js-modules"],

@@ -4,7 +4,7 @@
 export default {
   topicId: "db-n-plus-one",
   title: "The N+1 query problem",
-  mystery: "The page shows 50 posts and makes 51 database queries. Each query is fast. Why is the page slow?",
+  mystery: "The page shows 50 posts and makes 51 queries. Each query is fast. Why is the page slow?",
   minutes: 30,
   lang: "js",
   requires: ["sql-joins"],

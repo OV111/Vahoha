@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-pdas",
   title: "Program Derived Addresses (PDAs)",
-  mystery: "A vault holds users' SOL, but no person has its private key, and no private key exists at all. So how does the program sign to pay users out?",
+  mystery: "A vault holds users' SOL, but no person has its private key — none exists at all. How does the program sign to pay users out?",
   minutes: 40,
   lang: "rust",
   requires: ["sol-native-program"],

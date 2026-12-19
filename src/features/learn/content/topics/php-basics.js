@@ -13,7 +13,7 @@ export default {
   topicId: "php-basics",
   title: "PHP basics: variables, types, strings, and match",
   mystery:
-    "A PHP script checks if($count == '0') and it passes even when $count is the string 'abc' — because PHP silently converts types during comparison. The bug shipped to production. What rule of PHP's type system caused it?",
+    "if($count == '0') passed even when $count was 'abc' — PHP silently converts types during comparison. What rule caused it?",
   minutes: 20,
   lang: "php",
   requires: [],

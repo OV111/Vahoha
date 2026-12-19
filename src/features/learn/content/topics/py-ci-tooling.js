@@ -3,7 +3,7 @@
 export default {
   topicId: "py-ci-tooling",
   title: "CI pipelines and Ruff: matrix strategy and the fast linter",
-  mystery: "A test suite passed on the maintainer's laptop and failed on a teammate's Windows machine — same commit, same Python version. CI ran only Ubuntu. The bug was os.path.join vs hardcoded '/' — invisible until CI tested the platform that broke. What does a matrix actually buy you?",
+  mystery: "Tests passed on the maintainer's laptop, failed on a teammate's Windows — same commit, same Python. CI ran only Ubuntu. What does a matrix buy you?",
   minutes: 30,
   lang: "python",
   requires: ["py-pytest-basics", "py-mypy"],

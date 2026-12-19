@@ -4,7 +4,7 @@
 export default {
   topicId: "password-hashing",
   title: "Storing passwords",
-  mystery: "A site's database leaked. Its passwords were hashed, yet half of them were readable by the next morning. How?",
+  mystery: "A site's database leaked. Passwords were hashed — yet half were readable by the next morning. How?",
   minutes: 30,
   lang: "js",
   requires: [],

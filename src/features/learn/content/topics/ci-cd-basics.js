@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ci-cd-basics",
   title: "CI vs CD: continuous integration and deployment",
-  mystery: "'It worked on my machine' shipped to production three times in one sprint — because integration only happened when someone manually deployed on Friday, and nobody had run the combined code together until then.",
+  mystery: "'It worked on my machine' shipped to production three times in one sprint — because integration only happened on Friday deploys.",
   minutes: 30,
   lang: "js",
   requires: ["jest-basics", "test-coverage"],

@@ -14,7 +14,7 @@ export default {
   topicId: "web-vitals",
   title: "Core Web Vitals and page speed",
   mystery:
-    "Your Lighthouse score is 95, your analytics say users love the product, and your bounce rate is climbing anyway. The score measured the wrong moment — the one your users actually feel is invisible to it. What are you missing?",
+    "Lighthouse scores 95 and users 'love' the product — yet bounce rate climbs. The metric measured the wrong moment. What are you missing?",
   minutes: 20,
   lang: "js",
   requires: ["web-dom-performance"],

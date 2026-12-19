@@ -4,7 +4,7 @@ import { compare, jsx, question, realCase, reviewQuestion, text } from "@/featur
 export default {
   topicId: "react-custom-hooks",
   title: "Custom hooks",
-  mystery: "Two components use the same custom hook, and one of them cleared the other's timer. They were supposed to be independent. Why one timer?",
+  mystery: "Two components use the same custom hook — one cleared the other's timer. They were supposed to be independent. Why one timer?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-state", "react-effects"],

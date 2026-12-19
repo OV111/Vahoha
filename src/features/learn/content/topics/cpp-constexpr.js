@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-constexpr",
   title: "C++ compile-time computation",
-  mystery: "A Fibonacci function that computes fib(40) in 0.3 seconds instead of 30 seconds — same algorithm, same result. The only difference: the compiler ran it before your program started, not while it ran. How?",
+  mystery: "fib(40) computes in 0.3s instead of 30s — same algorithm, same result. The compiler ran it before your program started. How?",
   minutes: 30,
   lang: "cpp",
   requires: ["cpp-templates", "cpp-concepts"],

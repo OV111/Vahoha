@@ -23,7 +23,7 @@ export default {
   topicId: "c-stdlib",
   title: "C standard library: parsing, qsort, errno, headers",
   mystery:
-    "atoi(\"42abc\") returns 42 and never complains. strtol on the same string tells you exactly where parsing stopped and why it failed. Both 'parse an int' — only one can be trusted with untrusted input. What does the standard library give you instead of exceptions?",
+    "atoi('42abc') returns 42 and never complains; strtol reports exactly where parsing stopped. Which can you trust with untrusted input?",
   minutes: 30,
   lang: "c",
   requires: ["c-strings", "c-integers"],

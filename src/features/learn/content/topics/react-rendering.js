@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-rendering",
   title: "How React updates the page",
-  mystery: "Only one number changed, but 50 components ran. Is that bad?",
+  mystery: "Only one piece of state changed, but 50 components re-rendered. Is that actually bad?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-state", "react-lists"],

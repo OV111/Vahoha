@@ -25,7 +25,7 @@ export default {
   topicId: "c-make",
   title: "C Makefiles: rules, targets, prerequisites, variables",
   mystery:
-    "You add a new .c file and run make — but the old objects aren't rebuilt even though they all include the new header. The build 'succeeds' with stale objects and the bug only shows in production. What does make check, and why didn't it know the header changed?",
+    "You add a .c file and run make — stale objects aren't rebuilt even though they include the new header. Why didn't make notice?",
   minutes: 30,
   lang: "c",
   requires: ["c-compilation", "c-tooling"],

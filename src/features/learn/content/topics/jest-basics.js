@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "jest-basics",
   title: "Jest basics: describe, it, expect",
-  mystery: "A suite of 200 tests ran in 40 minutes — because every test re-imported the whole app and re-seeded the database inside the test body instead of beforeEach.",
+  mystery: "200 tests took 40 minutes — every test re-imported the app and re-seeded the database inside the test body instead of beforeEach. Why?",
   minutes: 30,
   lang: "js",
   requires: ["js-functions"],

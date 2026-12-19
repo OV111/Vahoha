@@ -13,7 +13,7 @@ export default {
   topicId: "go-maps",
   title: "Maps: hash tables and concurrency",
   mystery:
-    "m := map[string]int{}; go func() { m[\"a\"] = 1 }(); go func() { m[\"b\"] = 2 }() — sometimes this panics with 'concurrent map writes', sometimes it silently corrupts. Reads seem safe though. Why are maps so fragile under goroutines?",
+    "Two goroutines write to the same map — sometimes 'concurrent map writes' panic, sometimes silent corruption. Reads seem safe. Why so fragile?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics", "go-slices"],

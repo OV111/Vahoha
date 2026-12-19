@@ -13,7 +13,7 @@ export default {
   topicId: "go-slices",
   title: "Slices: len, cap, sharing, and append",
   mystery:
-    "s1 := []int{1,2,3}; s2 := s1[:2]; s2[0] = 99 — and s1[0] is now 99 too. You only 'copied' a slice. Meanwhile append(s, x) sometimes modifies the original and sometimes doesn't. What is a slice actually?",
+    "s2 := s1[:2]; s2[0] = 99 — and s1[0] is now 99 too. You only 'copied' a slice. And append sometimes modifies the original. What is a slice?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics", "go-pointers-strings"],

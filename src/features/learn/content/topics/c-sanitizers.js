@@ -12,7 +12,7 @@ export default {
   topicId: "c-sanitizers",
   title: "Sanitizers: Valgrind internals, UBSan, ThreadSanitizer",
   mystery:
-    "Your program works fine until it doesn't — a rare crash, a subtle wrong answer, a race that only shows under load. Sanitizers instrument your binary to catch memory errors, undefined behavior, and data races at the exact line they happen. How do they see what the compiler can't?",
+    "A rare crash, a subtle wrong answer, a race under load — sanitizers catch all three at the exact line. How do they see what the compiler can't?",
   minutes: 30,
   lang: "c",
   requires: ["c-memory-tools", "c-pointer-bugs"],

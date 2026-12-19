@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-jvm-basics",
   title: "Bytecode, class loading and the JIT",
-  mystery: "The same .class file runs on Windows and Linux, and a loop is slow for the first second and fast after. What is actually executing?",
+  mystery: "The same .class runs on Windows and Linux, and a loop is slow for one second then fast. What is actually executing?",
   minutes: 30,
   lang: "java",
   requires: ["how-computers-work"],

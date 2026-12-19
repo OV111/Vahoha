@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-rust-types",
   title: "Structs, enums, traits and Cargo for Solana programs",
-  mystery: "The compiler said: expected `Pubkey`, found `Pubkey`. The same type, the same name. Why would Rust reject it?",
+  mystery: "The compiler said: expected `Pubkey`, found `Pubkey`. Same type, same name. Why would Rust reject it?",
   minutes: 40,
   lang: "rust",
   requires: ["sol-rust-ownership"],

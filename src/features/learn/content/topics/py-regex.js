@@ -3,7 +3,7 @@
 export default {
   topicId: "py-regex",
   title: "Regular expressions with re",
-  mystery: "A validator accepted 'user@' as an email because the regex was r'@' — it matched any string containing an @ anywhere. The 'fix' made it longer and still wrong. What does a real pattern actually specify?",
+  mystery: "A validator accepted 'user@' as email — the regex was r'@', matching any string containing @. The 'fix' made it longer and still wrong. What does a real pattern specify?",
   minutes: 35,
   lang: "python",
   requires: ["py-strings"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-builds",
   title: "Production builds: flags, static binaries, Docker, cross-compilation",
   mystery:
-    "Your Go binary is 50MB with debug symbols and needs glibc — crashes on Alpine. One env var (CGO_ENABLED=0) and two flags (-ldflags, -trimpath) make it 15MB, fully static, and reproducible. How does Go build for anywhere?",
+    "A 50MB binary needs glibc and crashes on Alpine. CGO_ENABLED=0 plus two flags makes it 15MB, static, reproducible. How does Go build for anywhere?",
   minutes: 15,
   lang: "go",
   requires: ["go-modules", "go-toolchain"],

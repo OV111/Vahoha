@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-memory-model",
   title: "C++ memory model and atomics",
-  mystery: "Two threads increment a shared counter — expected 200,000, got 137,421. No crash, no error, just lost updates. The increments 'worked' individually but overlapped invisibly. What does the hardware actually guarantee when two cores touch the same memory?",
+  mystery: "Two threads increment a shared counter — expected 200,000, got 137,421. No crash, just lost updates. What does the hardware actually guarantee?",
   minutes: 45,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-undefined-behavior"],

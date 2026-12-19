@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "js-structured-clone-json",
   title: "JSON and structuredClone",
-  mystery: "The settings object was copied with JSON.parse(JSON.stringify(settings)) — and every Date became a string, every undefined key vanished, and a Map turned into {}. The 'copy' looked right until the code read it. What should have been used instead?",
+  mystery: "JSON.parse(JSON.stringify(settings)) turned Dates into strings, dropped undefined keys, Maps into {}. The 'copy' looked right until read. What should replace it?",
   minutes: 30,
   lang: "js",
   requires: ["js-data-types"],

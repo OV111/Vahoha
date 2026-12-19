@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-jit-tuning",
   title: "JIT compilation, inlining and measurement",
-  mystery: "A benchmark says the new implementation is twice as fast. In production it is slightly slower. The loop ran for two seconds in one JVM with no warmup. What did the benchmark measure?",
+  mystery: "A benchmark says twice as fast; in production it's slightly slower. The loop ran two seconds in one JVM with no warmup. What did the benchmark measure?",
   minutes: 35,
   lang: "java",
   requires: ["java-jvm-basics", "java-production-ops"],

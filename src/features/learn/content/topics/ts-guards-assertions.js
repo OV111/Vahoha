@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-guards-assertions",
   title: "Guards, assertions and overloads",
-  mystery: "The validator ran, the data was fine, and the compiler still refused to believe it. Someone 'fixed' it with `as User` and the bug came back a month later. There was a third option between trusting and forcing. What was it?",
+  mystery: "The validator ran, data was fine, the compiler still refused to believe it. Someone 'fixed' it with `as User` — the bug came back a month later. What was the third option?",
   minutes: 40,
   lang: "ts",
   requires: ["ts-narrowing"],

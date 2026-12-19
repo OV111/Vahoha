@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-concepts",
   title: "C++ concepts and constraints",
-  mystery: "A template exploded with 500 lines of errors for the wrong type — pointing inside std::vector, not the caller. Concepts constrain templates upfront for one clean error.",
+  mystery: "A template exploded with 500 lines of errors inside std::vector, not the caller. Concepts constrain templates upfront for one clean error. How?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-templates", "cpp-type-traits"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "web-responsive",
   title: "Responsive design",
-  mystery: "The page is tiny on the phone, though the CSS is right. What is missing?",
+  mystery: "The page renders microscopic on phones even though every CSS rule is correct. What is missing?",
   minutes: 25,
   lang: "css",
   requires: ["web-flex-grid"],

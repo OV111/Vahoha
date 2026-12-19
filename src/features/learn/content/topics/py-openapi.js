@@ -3,7 +3,7 @@ export default {
   topicId: "py-openapi",
   title: "OpenAPI and generated documentation",
   mystery:
-    "A mobile team generated a client from the API's schema. Every method came back as `any`, and the docs page showed an empty object for each response. The API worked. The schema was generated, but it described nothing. What was missing from the routes?",
+    "A mobile client generated from the API schema — every method came back any, every response an empty object. The API worked; the schema described nothing. What was missing?",
   minutes: 30,
   lang: "python",
   requires: ["py-fastapi-models", "py-docs-frameworks"],

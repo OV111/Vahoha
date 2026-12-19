@@ -3,7 +3,7 @@
 export default {
   topicId: "py-profiling",
   title: "Performance profiling: cProfile and tracemalloc",
-  mystery: "A data pipeline took 6 minutes. A developer 'optimized' the obvious loop — saved 3 seconds. cProfile showed the real cost was 400 identical database queries inside a function called once. What was actually slow?",
+  mystery: "Pipeline took 6 minutes; 'optimizing' the obvious loop saved 3 seconds. cProfile showed 400 identical DB queries inside one function. What was actually slow?",
   minutes: 30,
   lang: "python",
   requires: ["py-pytest-basics"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-functional-options",
   title: "Functional options pattern",
   mystery:
-    "NewServer(\":8080\") works. NewServer(\":8080\", WithTimeout(5s)) works. NewServer(\":8080\", WithTimeout(5s), WithTLS(cert)) works. One function handles unlimited option combinations without breaking when you add option #20. How?",
+    "NewServer(':8080', WithTimeout(5s), WithTLS(cert)) — one function handles unlimited combinations without breaking at option #20. How?",
   minutes: 10,
   lang: "go",
   requires: ["go-basics", "go-functions-loops"],

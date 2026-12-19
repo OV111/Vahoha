@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-set-operations",
   title: "Set operations, self joins and functions",
-  mystery: "Two queries returned the same order, and the combined report showed it twice. Both queries were right. UNION ALL kept both copies.",
+  mystery: "Two queries returned the same order and the combined report showed it twice — both queries were right. UNION ALL kept both copies. What removes them?",
 
   minutes: 35,
   lang: "js",

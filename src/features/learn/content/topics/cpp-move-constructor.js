@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-move-constructor",
   title: "C++ move semantics: constructors, elision, noexcept",
-  mystery: "`std::vector<T>` grew from 3 to 10,000 elements in a loop and never copied a single element — yet every push_back 'added' one. How does a vector double its buffer without copying everything? The answer is in how it moves.",
+  mystery: "vector grew 3 to 10,000 elements and never copied a single one. How does push_back double its buffer without copying everything?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-value-categories", "cpp-rule-of-five"],

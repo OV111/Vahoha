@@ -13,7 +13,7 @@ export default {
   topicId: "go-bench-fuzz",
   title: "Benchmarks, profiling, and fuzzing",
   mystery:
-    "Your 'optimized' function is actually 3x slower — benchmarks caught it. And go test -fuzz found a crash your unit tests missed in 30 seconds by throwing random inputs at your parser. How do these testing superpowers work?",
+    "An 'optimized' function is 3x slower — benchmarks caught it. And go test -fuzz found a crash unit tests missed in 30 seconds. How do these superpowers work?",
   minutes: 20,
   lang: "go",
   requires: ["go-testing", "go-httptest"],

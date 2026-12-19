@@ -2,7 +2,7 @@
 export default {
   topicId: "js-array-methods",
   title: "Array methods",
-  mystery: "The list was sorted once. Why did the original change too?",
+  mystery: "The list was sorted once, and the original array changed too. Which method did that?",
   minutes: 35,
   lang: "js",
   requires: [],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-context",
   title: "context and time packages",
   mystery:
-    "An HTTP handler calls a slow database — the client disconnects after 2 seconds, but your handler keeps querying for 30 more. Millions of abandoned requests pile up, exhausting connections. How does Go know to stop?",
+    "The client disconnects after 2 seconds; the handler keeps querying for 30 more. Abandoned requests pile up, exhausting connections. How does Go know to stop?",
   minutes: 15,
   lang: "go",
   requires: ["go-stdlib-design", "go-net-http"],

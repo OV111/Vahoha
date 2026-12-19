@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "axios-client",
   title: "Axios instance: baseURL and interceptors",
-  mystery: "Every API call carried the same 12 lines of ceremony — base URL, JSON headers, attaching the token, unwrapping errors. Then someone forgot the token on ONE new call and it 401'd in production.",
+  mystery: "Every call repeated the same 12 lines of ceremony — and one new call forgot the token and 401'd in production.",
   minutes: 30,
   lang: "jsx",
   requires: ["js-fetch", "auth-sessions"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-memory-tools",
   title: "C++ memory debugging: Valgrind and AddressSanitizer",
-  mystery: "A program passed every test, ran clean in the debugger, and leaked 2GB over a weekend. The bug was invisible — no crash, no error, just memory slowly disappearing. What tool would have caught it on the first run?",
+  mystery: "Passed every test, ran clean in the debugger — and leaked 2GB over a weekend. No crash, no error. What tool catches it on the first run?",
   minutes: 30,
   lang: "cpp",
   requires: ["cpp-undefined-behavior", "cpp-memory"],

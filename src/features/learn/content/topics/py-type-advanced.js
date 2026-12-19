@@ -3,7 +3,7 @@
 export default {
   topicId: "py-type-advanced",
   title: "Protocols, generics, and PEP 695",
-  mystery: "A function accepted 'anything with a .name and .save()' — no base class, no inheritance. Three unrelated classes worked. The type checker approved them all. What did the annotation actually describe?",
+  mystery: "A function accepted 'anything with .name and .save()' — no base class, no inheritance; three unrelated classes worked and the checker approved them. What did the annotation describe?",
   minutes: 35,
   lang: "python",
   requires: ["py-annotations"],

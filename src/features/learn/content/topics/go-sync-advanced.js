@@ -13,7 +13,7 @@ export default {
   topicId: "go-sync-advanced",
   title: "Advanced sync: Once, Pool, and Map",
   mystery:
-    "sync.Once runs a function exactly once across ALL goroutines — perfect for lazy singletons. sync.Pool recycles objects to reduce GC pressure. sync.Map is a map that doesn't need locks. Each solves a specific problem — but using them wrong makes things slower, not faster.",
+    "sync.Once runs a function exactly once across all goroutines; sync.Pool recycles objects; sync.Map needs no locks. Each solves a specific problem — used wrong, they're slower.",
   minutes: 15,
   lang: "go",
   requires: ["go-sync-basics","go-scheduler"],

@@ -14,7 +14,7 @@ export default {
   topicId: "js-compose-curry",
   title: "compose, pipe, and currying",
   mystery:
-    "You have five small functions that each do one thing — trim, lowercase, slugify, cap length, add prefix. Chaining them inline is unreadable. There's a way to build the pipeline once and reuse it everywhere. What is it?",
+    "Five small functions — trim, lowercase, slugify, cap, prefix — chained inline is unreadable. There's a way to build the pipeline once and reuse it. What is it?",
   minutes: 20,
   lang: "js",
   requires: ["js-functions"],

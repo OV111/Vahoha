@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-unique-ptr",
   title: "C++ unique_ptr and exclusive ownership",
-  mystery: "Two pointers to the same heap object — one deletes it, the other keeps using it. Crash. unique_ptr makes this impossible: only ONE owner can exist, enforced at compile time. How does a smart pointer guarantee single ownership?",
+  mystery: "Two pointers to one heap object — one deletes it, the other keeps using it. Crash. unique_ptr makes this impossible at compile time. How does it guarantee single ownership?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-rule-of-five"],

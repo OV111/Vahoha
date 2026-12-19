@@ -2,7 +2,7 @@
 export default {
   topicId: "web-events",
   title: "Events",
-  mystery: "New rows have no working delete button. Why do the old ones work?",
+  mystery: "Newly added rows have dead delete buttons — the original rows' buttons still work fine. Why?",
   minutes: 35,
   lang: "html",
   requires: ["web-dom"],

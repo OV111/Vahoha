@@ -15,7 +15,7 @@ export default {
   topicId: "go-basics",
   title: "Go basics: syntax, types, and the toolchain",
   mystery:
-    "A JavaScript function returns undefined for a missing key; the same lookup in Go returns the zero value — 0, \"\", or false — with no error at all. Your bug report says 'the count was 0', but the map never had the key. What is Go's rule that makes this possible?",
+    "A missing map key in Go returns the zero value — 0, '', false — with no error. Your bug report says 'the count was 0'. What is Go's rule?",
   minutes: 25,
   lang: "go",
   requires: [],

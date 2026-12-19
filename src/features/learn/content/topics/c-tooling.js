@@ -25,7 +25,7 @@ export default {
   topicId: "c-tooling",
   title: "C tooling: GCC/Clang flags, Make, clangd, Compiler Explorer",
   mystery:
-    "Your teammate's code compiles on their machine but fails on yours with 'undefined reference'. Same source, same gcc version. The difference is one flag nobody wrote down. Which flag, and why does it exist?",
+    "Same source, same gcc version — one machine links, another fails with 'undefined reference'. The difference is one unwritten flag. Which?",
   minutes: 25,
   lang: "c",
   requires: ["c-compilation"],

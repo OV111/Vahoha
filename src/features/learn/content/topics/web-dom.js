@@ -2,7 +2,7 @@
 export default {
   topicId: "web-dom",
   title: "Changing the page with the DOM",
-  mystery: "A comment on the page stole the users' accounts. How can text do that?",
+  mystery: "A comment on the page stole visitors' sessions — no script tag needed. How can text do that?",
   minutes: 35,
   lang: "html",
   requires: ["js-basics", "web-semantic-html"],

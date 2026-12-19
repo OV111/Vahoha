@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-exception-safety",
   title: "C++ exception safety",
-  mystery: "A function modifies a container — inserts elements one by one. On element 500, allocation throws. The container is now half-modified: some elements added, some not, internal state inconsistent. The exception propagated 'safely' but left the object corrupted. What guarantee was missing?",
+  mystery: "Insert throws on element 500 — the container is half-modified, internal state inconsistent. The exception propagated 'safely' but left corruption. What guarantee was missing?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-rule-of-five"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "js-destructuring",
   title: "Destructuring, spread and rest",
-  mystery: "We copied the user. Why did the original change?",
+  mystery: "We copied the user object with a spread — and editing the copy still changed the original. Why?",
   minutes: 30,
   lang: "js",
   requires: [],

@@ -3,7 +3,7 @@
 export default {
   topicId: "py-references-mutability",
   title: "Names, references and mutability",
-  mystery: "Two users opened their settings pages and saw each other's theme. One was supposed to be a copy of the other.",
+  mystery: "Two users opened settings and saw each other's theme — one was supposed to be a copy of the other. Why?",
   minutes: 30,
   lang: "python",
   requires: [],

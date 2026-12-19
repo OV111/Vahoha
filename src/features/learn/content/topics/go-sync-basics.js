@@ -13,7 +13,7 @@ export default {
   topicId: "go-sync-basics",
   title: "sync basics: Mutex, WaitGroup, and the race detector",
   mystery:
-    "Two goroutines increment the same counter 1 million times each. The result is 1,437,221 — not 2,000,000. No errors, no panics, just silently wrong. What happened, and how does one flag catch every occurrence?",
+    "Two goroutines increment a counter a million times each — result: 1,437,221, not 2,000,000. No errors, no panics. What happened, and what flag catches it?",
   minutes: 20,
   lang: "go",
   requires: ["go-scheduler"],

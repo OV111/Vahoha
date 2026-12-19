@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-modules",
   title: "C++ modules",
-  mystery: "A project has 500 headers — every .cpp recompiles all of them, taking 20 minutes. Modules promise 'import what you need' with compiled interfaces — no header re-parsing, no macro pollution, faster builds. But after 5 years, why isn't everyone using them?",
+  mystery: "500 headers — every .cpp recompiles all of them, 20-minute builds. Modules promise compiled interfaces and faster builds. Five years later, why isn't everyone using them?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-compilation", "cpp-tooling"],

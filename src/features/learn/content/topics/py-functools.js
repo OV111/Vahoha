@@ -3,7 +3,7 @@
 export default {
   topicId: "py-functools",
   title: "functools: lru_cache, partial and friends",
-  mystery: "A recursive fibonacci ran in 40 seconds. Adding ONE decorator line made it instant — for inputs it had never seen. What did @lru_cache actually remember?",
+  mystery: "A recursive fibonacci ran 40 seconds — one @lru_cache line made it instant, for inputs it had never seen. What did the decorator remember?",
   minutes: 30,
   lang: "python",
   requires: ["py-decorators"],

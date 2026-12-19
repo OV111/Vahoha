@@ -3,7 +3,7 @@
 export default {
   topicId: "py-pytest-fixtures",
   title: "pytest fixtures and parametrize",
-  mystery: "Forty tests each opened a database connection, inserted a user, and closed it — 120 lines of identical setup copied into every test. One decorator and one conftest.py file deleted all of it. What did the fixture actually provide?",
+  mystery: "Forty tests repeated identical DB setup — 120 lines each. One decorator and one conftest.py deleted all of it. What did the fixture actually provide?",
   minutes: 35,
   lang: "python",
   requires: ["py-pytest-basics"],

@@ -23,7 +23,7 @@ export default {
   topicId: "c-malloc",
   title: "C memory allocation: malloc, calloc, realloc, free",
   mystery:
-    "malloc(1000 * sizeof(int)) asks for 4000 bytes — but if you write malloc(n * sizeof(int)) with n = 1,000,000 on a 32-bit int, the multiplication overflows to a small number and malloc happily returns a tiny block. The program then writes a million ints into it. Where did the size check go wrong?",
+    "malloc(n * sizeof(int)) overflows when n is huge — malloc returns a tiny block. Where did the size check go wrong?",
   minutes: 30,
   lang: "c",
   requires: ["c-memory-layout", "c-pointer-bugs"],

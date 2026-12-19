@@ -4,7 +4,7 @@
 export default {
   topicId: "db-transactions",
   title: "Transactions and concurrent writes",
-  mystery: "Money left one account but never arrived in the other. The server crashed between two lines.",
+  mystery: "Money left one account but never arrived in the other — the server crashed between two lines. What was missing?",
   minutes: 35,
   lang: "js",
   requires: ["db-schema-design"],

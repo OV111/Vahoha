@@ -3,7 +3,7 @@
 export default {
   topicId: "py-alembic",
   title: "Alembic: versioned schema migrations",
-  mystery: "A deploy ran fine for six months. Then someone 'fixed' a missing index by editing the model and calling Base.metadata.create_all() — which did nothing, because the table already existed. The index never got created, and the slow query stayed slow for another month. What step was skipped?",
+  mystery: "For six months a deploy was fine. Someone 'fixed' a missing index with create_all() — which did nothing since the table existed. The index never got created. What was skipped?",
   minutes: 30,
   lang: "python",
   requires: ["py-sqlalchemy-models", "db-migrations"],

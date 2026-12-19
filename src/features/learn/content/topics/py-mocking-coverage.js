@@ -3,7 +3,7 @@
 export default {
   topicId: "py-mocking-coverage",
   title: "Mocking with unittest.mock and coverage with pytest-cov",
-  mystery: "A test 'passed' while the payment API was down — it never touched the network. The mock made the test fast and meaningless at once. What should the mock have replaced, and what should it never replace?",
+  mystery: "A test 'passed' while the payment API was down — it never touched the network. The mock made the test fast and meaningless at once. What should it replace — and never replace?",
   minutes: 35,
   lang: "python",
   requires: ["py-pytest-fixtures", "py-unittest-doctest"],

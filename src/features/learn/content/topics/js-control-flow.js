@@ -2,7 +2,7 @@
 export default {
   topicId: "js-control-flow",
   title: "Control flow, loops and strict mode",
-  mystery: "A loop looks like it should run three times, but it runs forever. What did the check miss?",
+  mystery: "A loop looks like it should run three times but runs forever. What did the check miss?",
   minutes: 35,
   lang: "js",
   requires: [],

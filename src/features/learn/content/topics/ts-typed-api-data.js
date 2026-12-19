@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-typed-api-data",
   title: "Type-safe API data",
-  mystery: "The endpoint renamed `total` to `totalCents` and the frontend kept compiling. It showed NaN on every invoice for a week. The type said the field existed — the server just stopped sending it. What kind of type system lets that through?",
+  mystery: "Endpoint renamed total to totalCents; frontend kept compiling, showed NaN for a week. The type said the field existed; the server stopped sending it. What system allows that?",
   minutes: 35,
   lang: "ts",
   requires: ["ts-tagged-unions", "js-fetch"],

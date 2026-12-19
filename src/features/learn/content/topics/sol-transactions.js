@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "sol-transactions",
   title: "Instructions, transactions and signers",
-  mystery: "A swap moved the user's USDC out, then failed before sending the SOL back. Did the user lose the USDC?",
+  mystery: "A swap moved the user's USDC out, then failed before sending SOL back. Did the user lose the USDC?",
   minutes: 35,
   lang: "rust",
   requires: ["sol-accounts"],

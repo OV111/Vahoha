@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-cache-layout",
   title: "C++ cache layout and performance",
-  mystery: "Two arrays of the same structs — one iterated in order (fast), one 'shuffled' via index indirection (10x slower). Same data, same operations, same algorithm. The only difference: memory access pattern. Your CPU is fast; your memory is slow. Cache is the bridge.",
+  mystery: "Two arrays of the same structs — one iterated in order, one 'shuffled' — same algorithm, 10x slower. The only difference is memory access pattern. Why?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-containers"],

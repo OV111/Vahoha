@@ -13,7 +13,7 @@ export default {
   topicId: "go-pointers-strings",
   title: "Pointers, strings, runes, and bytes",
   mystery:
-    "s[0] gives you a byte, not a character — len(\"héllo\") returns 6, not 5. And *p = 42 changes the original variable while p = 42 doesn't. Go has pointers but no pointer arithmetic. What's going on?",
+    "len('héllo') returns 6, not 5 — s[0] gives a byte, not a character. And *p = 42 changes the original while p = 42 doesn't. What's going on?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics"],

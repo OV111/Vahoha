@@ -25,7 +25,7 @@ export default {
   topicId: "c-optimization",
   title: "C optimization: -O0 to -O3 and LTO",
   mystery:
-    "The same source at -O0 runs far slower than -O2 — and -O2 isn't just 'faster instructions'. The compiler restructures your code: inlines functions, deletes dead code, vectorizes loops. Those transforms are only legal because C says certain things never happen. What can it assume?",
+    "-O2 isn't just faster instructions — the compiler inlines, deletes dead code, vectorizes loops. What can it assume to do that?",
   minutes: 30,
   lang: "c",
   requires: ["c-tooling", "c-compilation"],

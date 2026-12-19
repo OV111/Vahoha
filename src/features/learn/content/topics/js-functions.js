@@ -2,7 +2,7 @@
 export default {
   topicId: "js-functions",
   title: "Functions: declarations, expressions and IIFEs",
-  mystery: "The same function works when declared, but throws when stored in a const. The code looks almost identical. Why?",
+  mystery: "The same function works declared but throws stored in a const. The code looks almost identical. Why?",
   minutes: 30,
   lang: "js",
   requires: [],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-monorepo-builds",
   title: "Monorepos: project references, incremental builds and Turborepo",
-  mystery: "A monorepo with 12 packages took 8 minutes to type-check. Developers ran tsc once in the morning and hoped nothing changed. CI ran the full check on every PR. Half the team had given up on running tests locally. What was missing?",
+  mystery: "12 packages took 8 minutes to type-check — devs ran tsc once each morning; CI ran the full check per PR. Half the team stopped running tests locally. What was missing?",
   minutes: 50,
   lang: "ts",
   requires: ["ts-tsconfig-advanced", "ts-module-resolution", "ts-declaration-files"],

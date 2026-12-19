@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-module-resolution",
   title: "Module resolution and import rules",
-  mystery: "The build worked on every developer's machine and in CI, but the published package crashed on `import` — 'Cannot find module ./utils.js'. The file was utils.ts. The compiler resolved it one way; Node resolved it another. Which tsconfig setting decides who wins?",
+  mystery: "Build worked everywhere and in CI, but the published package crashed — 'Cannot find module ./utils.js'. The file was utils.ts. Which tsconfig setting decides who wins?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-compiler-setup", "ts-tooling"],

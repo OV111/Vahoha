@@ -13,7 +13,7 @@ export default {
   topicId: "go-module-proxy",
   title: "Module proxy, private modules, and tool dependencies",
   mystery:
-    "Your CI can't reach github.com but go mod download works fine — everything comes from proxy.golang.org, a CDN caching all public Go modules. And 'go get -tool' (Go 1.24) puts linters in go.mod like real dependencies. How does Go's module infrastructure actually work?",
+    "CI can't reach github.com but 'go mod download' works — everything comes from proxy.golang.org, a CDN caching public modules. How does Go's module infrastructure work?",
   minutes: 15,
   lang: "go",
   requires: ["go-modules", "go-toolchain"],

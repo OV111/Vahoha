@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-anchor-accounts",
   title: "Creating accounts in Anchor: init, space, seeds and bump",
-  mystery: "Users found that calling 'claim daily reward' twice gave them a fresh account with zero points and a new reward every time. The account already existed. Why was it reset?",
+  mystery: "Calling 'claim daily reward' twice gave a fresh account with zero points and a new reward every time — the account already existed. Why was it reset?",
   minutes: 40,
   lang: "rust",
   requires: ["sol-anchor-basics", "sol-pdas"],

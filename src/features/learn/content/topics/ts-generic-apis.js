@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-generic-apis",
   title: "Generics in React components and API clients",
-  mystery: "The Table component rendered every column as text — including the avatar column, which needed an image. Making it generic broke the build in forty places at once. There had to be a middle way.",
+  mystery: "The Table rendered every column as text — the avatar column needed an image. Making it generic broke the build in forty places. There had to be a middle way.",
   minutes: 40,
   lang: "tsx",
   requires: ["ts-generics"],

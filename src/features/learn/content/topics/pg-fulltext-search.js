@@ -5,7 +5,7 @@ export default {
   topicId: "pg-fulltext-search",
   title: "Full-text search with tsvector and tsquery",
   mystery:
-    "A search for 'running shoes' returned nothing, though the catalogue had hundreds of them. The column said 'run', and a substring match did not know the two words were the same.",
+    "Search for 'running shoes' returned nothing though the catalogue had hundreds — 'run' is a substring, but full-text knows they're the same word. What's the difference?",
 
   minutes: 35,
   lang: "js",

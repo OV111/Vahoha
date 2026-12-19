@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-memory",
   title: "C++ memory: stack, heap, pointers and RAII",
-  mystery: "A function took an int* and the caller passed &n — everything compiled, yet the change was gone. The pointer type was right, the address was right, and the value still didn't move. What does a pointer actually hand over?",
+  mystery: "The caller passed &n, everything compiled, yet the change was gone. The pointer type and address were right. What does a pointer actually hand over?",
   minutes: 45,
   lang: "cpp",
   requires: ["cpp-basics", "how-computers-work"],

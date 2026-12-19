@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-nulls",
   title: "NULL and three-valued logic",
-  mystery: "An open-tickets report said zero. The filter was status <> 'closed', and half the tickets had no status at all. The rows were not closed. They were invisible.",
+  mystery: "An open-tickets report said zero — the filter was status <> 'closed', and half the tickets had NULL status. The rows weren't closed; they were invisible. Why?",
 
   minutes: 30,
   lang: "js",

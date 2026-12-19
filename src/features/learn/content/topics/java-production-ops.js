@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-production-ops",
   title: "Logging, profiling and Docker packaging",
-  mystery: "A service is slow only in production. Adding log statements makes it slower, and a heap dump shows plenty of free memory. How can you find out where the time goes without changing the code?",
+  mystery: "Slow only in production; adding logs makes it slower; heap dump shows free memory. How find where time goes without changing code?",
   minutes: 35,
   lang: "java",
   requires: ["java-jvm-basics", "java-build-tools"],

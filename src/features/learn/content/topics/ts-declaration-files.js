@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-declaration-files",
   title: "Declaration files (.d.ts)",
-  mystery: "A tiny utility package — 40 lines of JS — generated a 200-line error report for every consumer: 'Could not find a declaration file for module utils'. The code worked perfectly. What was missing, and why did TypeScript demand paperwork for working code?",
+  mystery: "A 40-line JS utility generated a 200-line error for every consumer: 'Could not find a declaration file'. The code worked perfectly. What was missing?",
   minutes: 50,
   lang: "ts",
   requires: ["ts-module-resolution", "ts-compiler-setup", "ts-tsconfig-advanced"],

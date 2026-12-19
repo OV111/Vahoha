@@ -3,7 +3,7 @@
 export default {
   topicId: "http-methods",
   title: "HTTP methods: safe and idempotent",
-  mystery: "A user double-clicked \"Pay\" and was charged twice. What in the request let that happen?",
+  mystery: "A user double-clicked 'Pay' and was charged twice. What in the request allowed that?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

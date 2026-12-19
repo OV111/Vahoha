@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "java-spring-testing",
   title: "Spring Boot test slices and Testcontainers",
-  mystery: "A @WebMvcTest starts in two seconds, but a @SpringBootTest for the same controller takes twenty and occasionally fails because a port is in use. Why does one load so much more of the application?",
+  mystery: "@WebMvcTest starts in two seconds; @SpringBootTest takes twenty and occasionally fails on a busy port. Why does one load so much more?",
   minutes: 30,
   lang: "java",
   requires: ["java-junit", "java-di-aop", "java-spring-boot"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-inheritance",
   title: "C++ inheritance",
-  mystery: "Two classes both inherit from Animal. The diamond passes through two paths to the same base — yet the program prints 'Animal' twice and stores the name twice. How does the compiler lay out one object with two copies of its grandparent?",
+  mystery: "Two paths up a diamond pass through the same base — yet the program prints 'Animal' twice and stores the name twice. How does the compiler lay that out?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory"],

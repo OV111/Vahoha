@@ -2,7 +2,7 @@
 export default {
   topicId: "web-box-model",
   title: "The box model",
-  mystery: "Two boxes are 50% wide. Why don't they fit side by side?",
+  mystery: "Two boxes are each 50% of their container's width. Why can't they fit side by side?",
   minutes: 25,
   lang: "css",
   requires: ["web-semantic-html"],

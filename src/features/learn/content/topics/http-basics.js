@@ -3,7 +3,7 @@
 export default {
   topicId: "http-basics",
   title: "HTTP requests and responses",
-  mystery: "The client sent a body. The server says it got nothing. Where did it go?",
+  mystery: "The client sent a request body. The server says it got nothing. Where did it go?",
   minutes: 30,
   lang: "js",
   requires: [],

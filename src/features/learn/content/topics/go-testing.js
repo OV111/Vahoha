@@ -13,7 +13,7 @@ export default {
   topicId: "go-testing",
   title: "Testing in Go: table-driven tests, benchmarks, fuzzing",
   mystery:
-    "One Go test function covers 40 cases in 15 lines — no framework, no mocks library, just a slice of structs and a for loop. And go test -fuzz found a crash your unit tests missed in 30 seconds. How does the testing package do so much with so little?",
+    "One test function covers 40 cases in 15 lines — no framework, no mocks, just a slice and a for loop. And -fuzz found a crash unit tests missed in 30 seconds. How?",
   minutes: 30,
   lang: "go",
   requires: ["go-stdlib-design","go-errors"],

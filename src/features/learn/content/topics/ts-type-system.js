@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-type-system",
   title: "Structural typing and the special types",
-  mystery: "We passed a plain object where a class was expected, and the compiler was happy. A week later a field rename broke production, because the shapes still matched but meant different things. How can the checker be both strict and blind?",
+  mystery: "A plain object passed where a class was expected — compiler happy; a week later a rename broke production: shapes matched, meanings didn't. How can it be strict and blind?",
   minutes: 35,
   lang: "ts",
   requires: ["js-data-types"],

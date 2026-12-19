@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "owasp-top-10",
   title: "OWASP Top 10 essentials for MERN apps",
-  mystery: "The 'secure' app leaked every user's email in one request: /api/users?role[$ne]=x returned the whole table, because the filter took the client's object verbatim.",
+  mystery: "The 'secure' app leaked every user's email in one request — /api/users?role[$ne]=x returned the whole table. What did the filter take verbatim?",
   minutes: 35,
   lang: "js",
   requires: ["api-validation", "auth-sessions"],

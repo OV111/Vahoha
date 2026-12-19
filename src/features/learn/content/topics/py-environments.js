@@ -3,7 +3,7 @@
 export default {
   topicId: "py-environments",
   title: "Environments: venvs, pip and uv",
-  mystery: "The script worked on my machine and crashed on the server: `ModuleNotFoundError: No module named 'requests'`. Both ran Python 3.11.",
+  mystery: "The script worked on my machine, crashed on the server: ModuleNotFoundError: 'requests'. Both ran Python 3.11. What differed?",
   minutes: 25,
   lang: "python",
   requires: [],

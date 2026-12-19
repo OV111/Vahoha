@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "mongoose-schema",
   title: "Mongoose schemas, validators, and middleware",
-  mystery: "A 'free' user upgraded to Pro, and two hours later the database held a user with plan: 'enterprise' — a value the enum should have rejected. The update skipped validation entirely.",
+  mystery: "A 'free' user upgraded to Pro — two hours later the DB held plan: 'enterprise', a value the enum should reject. The update skipped validation. Why?",
   minutes: 40,
   lang: "js",
   requires: ["document-modeling", "db-indexes"],

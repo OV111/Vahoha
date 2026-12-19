@@ -25,7 +25,7 @@ export default {
   topicId: "c-file-io",
   title: "C file I/O: FILE*, buffering, and file descriptors",
   mystery:
-    "fwrite writes 100 bytes to a file, then the program crashes before fclose. The file on disk is empty — not partial, completely empty. Where did the 100 bytes go, and why didn't the crash lose them permanently?",
+    "fwrite wrote 100 bytes, then the program crashed before fclose. The file on disk is empty. Where did the bytes go?",
   minutes: 30,
   lang: "c",
   requires: ["c-stdlib", "c-strings"],

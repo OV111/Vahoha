@@ -2,7 +2,7 @@
 export default {
   topicId: "web-observers",
   title: "IntersectionObserver",
-  mystery: "The page loaded all 10,000 images at once, though the user could see five of them. Why did the browser fetch the rest?",
+  mystery: "The page loaded all 10,000 images at once though the user could see five. Why did the browser fetch the rest?",
   minutes: 30,
   lang: "html",
   requires: ["web-dom", "web-events"],

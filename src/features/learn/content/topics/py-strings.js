@@ -3,7 +3,7 @@
 export default {
   topicId: "py-strings",
   title: "Strings and f-strings",
-  mystery: "A welcome email greeted every user as \"Hi {'name'}\". The braces shipped to production. What did the template engine actually receive?",
+  mystery: "The welcome email greeted every user as 'Hi {name}' — the braces shipped to production. What did the template engine actually receive?",
   minutes: 25,
   lang: "python",
   requires: ["py-core-collections"],

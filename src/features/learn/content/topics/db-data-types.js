@@ -4,7 +4,7 @@
 export default {
   topicId: "db-data-types",
   title: "Data types and schema contracts",
-  mystery: "A date stored as text sorted fine all January, then February's rows came back in the wrong order. The column had accepted every value.",
+  mystery: "Dates stored as text sorted fine all January — then February's rows came back in the wrong order. The column had accepted every value. Why?",
   minutes: 30,
   lang: "js",
   requires: ["db-schema-design"],

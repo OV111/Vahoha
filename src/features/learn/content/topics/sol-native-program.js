@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-native-program",
   title: "A native program: entrypoint, accounts and checks",
-  mystery: "The vault's withdraw only let the stored authority take funds, and the code compared keys. A stranger still emptied it. Which check was missing?",
+  mystery: "Withdraw only let the stored authority take funds, and the code compared keys — a stranger still emptied the vault. Which check was missing?",
   minutes: 45,
   lang: "rust",
   requires: ["sol-accounts", "sol-transactions", "sol-borsh"],

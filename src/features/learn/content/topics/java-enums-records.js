@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-enums-records",
   title: "Enums, records and generated boilerplate",
-  mystery: "Two Point objects with the same coordinates are equal, but two mutable Point classes with the same fields are not. What did the compiler add for one and not the other?",
+  mystery: "Two Point records with same coordinates are equal; two mutable Point classes are not. What did the compiler add for one and not the other?",
   minutes: 30,
   lang: "java",
   requires: ["java-oop-basics", "java-types"],

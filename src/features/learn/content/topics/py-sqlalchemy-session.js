@@ -3,7 +3,7 @@
 export default {
   topicId: "py-sqlalchemy-session",
   title: "The Session: unit of work, flush vs commit, identity map",
-  mystery: "Two requests ran at the same time. Request A updated a user's email but hadn't committed yet — and request B's query returned A's uncommitted value. Tests never caught it because each test used a fresh session. What did the two requests share that they shouldn't have?",
+  mystery: "Two requests ran together — B's query returned A's uncommitted email update. Tests never caught it: each used a fresh session. What did they share?",
   minutes: 35,
   lang: "python",
   requires: ["py-sqlalchemy-models", "db-transactions", "py-context-managers"],

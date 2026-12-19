@@ -3,7 +3,7 @@
 export default {
   topicId: "py-iterators-generators",
   title: "Iterators and generators: the iteration protocol",
-  mystery: "A pipeline processed a 10-million-line log file using 40 MB of RAM. The 'impossible' part: it never loaded the file. What was actually flowing through memory?",
+  mystery: "A pipeline processed a 10-million-line log file in 40 MB of RAM — without ever loading the file. What was actually flowing through memory?",
   minutes: 35,
   lang: "python",
   requires: ["py-core-collections"],

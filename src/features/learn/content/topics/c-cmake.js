@@ -12,7 +12,7 @@ export default {
   topicId: "c-cmake",
   title: "CMake: cross-platform C builds",
   mystery:
-    "Your Makefile works on your machine but fails on a teammate's Mac and a CI Linux box — different compilers, different paths, different flags. CMake generates the right build files for each platform from one description. How does it decide what to generate?",
+    "Your Makefile worked on your machine but failed on a Mac and CI — different compilers, paths, flags. How does CMake decide what to generate?",
   minutes: 30,
   lang: "c",
   requires: ["c-tooling", "c-make"],

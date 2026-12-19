@@ -3,7 +3,7 @@ export default {
   topicId: "py-fastapi-models",
   title: "Request and response models",
   mystery:
-    "A profile endpoint started returning the whole user row. Nothing looked wrong in the app, but a scraper collected password hashes for a week. The route had no response model, so nothing removed the extra fields. What should have guarded the exit?",
+    "The endpoint returned whole user rows — a scraper collected password hashes for a week. No response model removed the extra fields. What should have guarded the exit?",
   minutes: 30,
   lang: "python",
   requires: ["py-typed-containers", "api-validation"],

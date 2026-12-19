@@ -3,7 +3,7 @@
 export default {
   topicId: "py-packaging",
   title: "Python packaging: pyproject.toml, wheels, and uv",
-  mystery: "A teammate cloned the repo, ran pip install -e ., and got 'error: Multiple top-level packages discovered'. setup.py had worked for years — until someone deleted it 'because it's legacy'. What file actually defines a modern Python package?",
+  mystery: "pip install -e . failed with 'Multiple top-level packages discovered' — setup.py had worked for years until someone deleted it as 'legacy'. What file defines a modern package?",
   minutes: 35,
   lang: "python",
   requires: ["py-environments"],

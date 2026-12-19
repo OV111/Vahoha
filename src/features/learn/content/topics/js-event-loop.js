@@ -2,7 +2,7 @@
 export default {
   topicId: "js-event-loop",
   title: "Call stack and queues",
-  mystery: "A 0 ms timer runs last. Why?",
+  mystery: "setTimeout(fn, 0) runs after synchronous code — even code scheduled 'first'. Why does a 0 ms timer run last?",
   minutes: 35,
   lang: "js",
   requires: [],

@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "js-cjs-vs-esm",
   title: "CommonJS vs ESM",
-  mystery: "Two files import each other. In one system the second file gets a half-built object and crashes; in the other it works — until a top-level await reshuffles the order and it breaks differently. Why does the same cycle behave differently?",
+  mystery: "Two files import each other — in one system the second gets a half-built object and crashes; in the other a top-level await breaks it differently. Why?",
   minutes: 40,
   lang: "js",
   requires: ["js-modules", "js-promises"],

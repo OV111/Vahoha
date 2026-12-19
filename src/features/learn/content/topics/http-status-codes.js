@@ -3,7 +3,7 @@
 export default {
   topicId: "http-status-codes",
   title: "Status codes",
-  mystery: "Every error comes back as 200 with an error message inside. Why does monitoring say everything is fine?",
+  mystery: "Every error comes back as 200 with an error message inside. Why does monitoring report everything is fine?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

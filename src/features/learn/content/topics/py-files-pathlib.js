@@ -3,7 +3,7 @@
 export default {
   topicId: "py-files-pathlib",
   title: "Files and pathlib: reading, writing, paths",
-  mystery: "A script built paths with f\"data/{user}/report.csv\". It worked on Linux, crashed on Windows with FileNotFoundError, and silently created 'C:\\\\data' on one machine. What single change fixes all three?",
+  mystery: "f\"data/{user}/report.csv\" worked on Linux, crashed on Windows, and silently created 'C:\\data' once. What single change fixes all three?",
   minutes: 30,
   lang: "python",
   requires: ["py-modules"],

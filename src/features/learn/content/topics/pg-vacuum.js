@@ -5,7 +5,7 @@ export default {
   topicId: "pg-vacuum",
   title: "VACUUM, ANALYZE and autovacuum",
   mystery:
-    "A table held twenty thousand orders and used forty gigabytes. Every row had been updated a dozen times, and none of the old versions had ever been removed.",
+    "Twenty thousand orders used forty gigabytes — every row updated a dozen times, and no old version had ever been removed. What collects them?",
 
   minutes: 35,
   lang: "js",

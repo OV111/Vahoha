@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-containers",
   title: "C++ STL containers",
-  mystery: "Two containers hold the same 10,000 integers. One answers 'is 5,000 here?' in microseconds; the other takes milliseconds. Same data, same algorithm — the difference is entirely in how the container is laid out in memory.",
+  mystery: "Two containers hold the same 10,000 integers — 'is 5,000 here?' takes microseconds vs milliseconds. The difference is entirely memory layout. Why?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-move-constructor"],

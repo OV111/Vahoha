@@ -3,7 +3,7 @@
 export default {
   topicId: "py-comprehensions",
   title: "Comprehensions and generator expressions",
-  mystery: "A reviewer asked why the codebase had zero for-loops building lists — and why one 'optimized' rewrite with map() ran slower. What does a comprehension actually do differently?",
+  mystery: "A reviewer asked why the codebase had zero for-loops building lists — and why a map() rewrite ran slower. What does a comprehension do differently?",
   minutes: 30,
   lang: "python",
   requires: ["py-iterators-generators"],

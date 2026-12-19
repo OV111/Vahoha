@@ -4,7 +4,7 @@ export default {
   topicId: "py-fastapi-routing-di",
   title: "Path operations and dependency injection",
   mystery:
-    "A new /users/me endpoint returned 422 for every logged-in user. The handler was correct and the token was valid. A route declared above it had already taken the request. What decides which route wins, and who owns a request's database session?",
+    "A new /users/me returned 422 for every logged-in user — a route declared above it had already taken the request. What decides which route wins, and who owns the session?",
   minutes: 35,
   lang: "python",
   requires: ["py-annotations", "http-methods", "py-asyncio-basics"],

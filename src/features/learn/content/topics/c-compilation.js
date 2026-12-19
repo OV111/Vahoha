@@ -25,7 +25,7 @@ export default {
   topicId: "c-compilation",
   title: "C compilation: preprocessor, compiler, assembler, linker",
   mystery:
-    "Your program calls printf() but you never defined it — it lives in libc. The compiler happily compiles your file and only fails much later with 'undefined reference to printf'. Which stage catches that, and why does it wait so long?",
+    "printf() was never defined — it lives in libc. Compilation succeeded; linking failed much later. Which stage catches it, and why so late?",
   minutes: 30,
   lang: "c",
   requires: ["how-computers-work"],

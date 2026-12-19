@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "docker-images",
   title: "Docker images: layers and multi-stage builds",
-  mystery: "The production image was 1.8GB — it shipped the entire node_modules including devDependencies, test suites, and source maps, because the Dockerfile copied everything and never pruned.",
+  mystery: "The production image was 1.8GB — node_modules, devDependencies, test suites, source maps — because the Dockerfile copied everything and never pruned. Why?",
   minutes: 35,
   lang: "js",
   requires: ["js-modules", "db-connections"],

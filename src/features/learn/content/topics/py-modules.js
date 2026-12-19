@@ -3,7 +3,7 @@
 export default {
   topicId: "py-modules",
   title: "Modules, packages and the standard library",
-  mystery: "Two files were both named utils.py — one in the project, one in site-packages. `import utils` silently loaded the wrong one, and a helper 'disappeared'. Where does Python actually look?",
+  mystery: "Two utils.py files — one in the project, one in site-packages. import utils silently loaded the wrong one and a helper 'disappeared'. Where does Python actually look?",
   minutes: 30,
   lang: "python",
   requires: ["py-environments"],

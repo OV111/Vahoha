@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-publishing-future",
   title: "Publishing libraries and the future of TypeScript",
-  mystery: "A library author spent a week wiring tsc → rollup → dts-bundle by hand. A new tool bundles, generates types, and writes the exports map automatically — in about a second. What's it called, and what's coming next?",
+  mystery: "A library author spent a week hand-wiring tsc to rollup to dts-bundle. A new tool does all of it in a second. What's it called — and what's next?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-declaration-files", "ts-monorepo-builds", "ts-module-resolution"],

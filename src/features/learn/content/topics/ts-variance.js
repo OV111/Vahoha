@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-variance",
   title: "Variance: who may substitute for whom",
-  mystery: "A function expecting `Animal[]` accepted a `Dog[]` without complaint — and then someone pushed a Cat into it through the Animal[] reference. The array was 'compatible' but not really. What rule was broken?",
+  mystery: "A function expecting Animal[] accepted Dog[] — then someone pushed a Cat through the Animal[] reference. 'Compatible' but not really. What rule was broken?",
   minutes: 35,
   lang: "ts",
   requires: ["ts-generics"],

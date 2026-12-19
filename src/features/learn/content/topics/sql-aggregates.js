@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-aggregates",
   title: "Aggregates, GROUP BY and CASE",
-  mystery: "The leaderboard left out the best customer. The filter that should have removed unpaid rows removed their sales instead.",
+  mystery: "The leaderboard left out the best customer — the unpaid-rows filter removed their sales instead. What else did that filter touch?",
   minutes: 35,
   lang: "js",
   requires: ["sql-joins"],

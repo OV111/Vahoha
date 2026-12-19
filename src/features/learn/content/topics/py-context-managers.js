@@ -3,7 +3,7 @@
 export default {
   topicId: "py-context-managers",
   title: "Context managers: __enter__/__exit__ and @contextmanager",
-  mystery: "A test suite leaked 400 database connections because each test opened one and 'remembered' to close it — except the ones that failed. Who closed them? Nobody. What protocol was designed exactly for this?",
+  mystery: "Tests leaked 400 database connections — each opened one and 'remembered' to close it, except the ones that failed. What protocol was built for exactly this?",
   minutes: 30,
   lang: "python",
   requires: ["py-files-pathlib"],

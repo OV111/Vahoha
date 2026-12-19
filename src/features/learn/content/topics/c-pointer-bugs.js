@@ -23,7 +23,7 @@ export default {
   topicId: "c-pointer-bugs",
   title: "C pointer bugs: NULL, dangling, and buffer overflows",
   mystery:
-    "A program works perfectly for weeks, then crashes one Tuesday with no code change. Investigation shows a pointer that was freed months ago is finally dereferenced. C didn't complain when it was freed — it complained much later, somewhere else entirely. Why is the error reported far from the cause?",
+    "A pointer freed months ago is finally dereferenced — the crash lands far from the cause. Why does C report the error so late?",
   minutes: 35,
   lang: "c",
   requires: ["c-memory-layout"],

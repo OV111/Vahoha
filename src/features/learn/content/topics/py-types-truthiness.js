@@ -3,7 +3,7 @@
 export default {
   topicId: "py-types-truthiness",
   title: "Types, duck typing, conversion and truthiness",
-  mystery: "A settings flag stored the string \"false\". The feature stayed on for every user who ever touched the setting. Why?",
+  mystery: "A settings flag stored the string 'false' — the feature stayed on for every user who touched the setting. Why?",
   minutes: 25,
   lang: "python",
   requires: ["py-core-collections"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-benchmarking",
   title: "C++ benchmarking and profiling",
-  mystery: "A function 'takes 50ms' in production but 5ms in tests — same code, same input. The difference: production runs under different compiler flags, CPU load, and cache state. Timing code with std::chrono in a loop gives misleading results. How do you measure performance correctly?",
+  mystery: "A function 'takes 50ms' in production but 5ms in tests — same code, same input. Compiler flags, load, cache state differ. How do you measure correctly?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-cache-layout", "cpp-tooling"],

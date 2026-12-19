@@ -4,7 +4,7 @@
 export default {
   topicId: "db-sql-vs-nosql",
   title: "SQL vs NoSQL: when each fits",
-  mystery: "The team moved to a document database for flexibility. Six months later, every important page needed a join the database was not designed to do well.",
+  mystery: "The team moved to a document database for flexibility. Six months later every important page needed joins the database wasn't built for. What went wrong?",
   minutes: 35,
   lang: "js",
   requires: ["db-schema-design"],

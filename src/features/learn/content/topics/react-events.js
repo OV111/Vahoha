@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-events",
   title: "Events in React",
-  mystery: "The page renders again and again until it crashes. One pair of parentheses did it. Which?",
+  mystery: "The page renders again and again until it crashes — caused by one pair of parentheses. Which?",
   minutes: 25,
   lang: "jsx",
   requires: ["react-props", "web-events"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-slog",
   title: "Structured logging with log/slog",
   mystery:
-    "Your logs are 'user logged in' — useful until you need to find all logins for user_123 in the last hour across 50 services. Grep can't filter by field. Structured logging turns each log into queryable data. How does slog make it easy?",
+    "Logs say 'user logged in' — useless when you need all logins for user_123 across 50 services. Grep can't filter by field. How does slog make logs queryable?",
   minutes: 10,
   lang: "go",
   requires: ["go-stdlib-design"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-performance",
   title: "Performance: pprof, escape analysis, and tracing",
   mystery:
-    "Your 'optimized' endpoint allocates 2GB/hour — pprof shows exactly which line. And go tool trace reveals your goroutines spend 80% of time blocked on a mutex, not computing. How do you find performance problems before users do?",
+    "pprof shows an endpoint allocating 2GB/hour — and go tool trace reveals goroutines spend 80% blocked on a mutex. How do you find problems before users do?",
   minutes: 15,
   lang: "go",
   requires: ["go-bench-fuzz", "go-sync-basics"],

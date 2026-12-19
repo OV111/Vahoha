@@ -13,7 +13,7 @@ export default {
   topicId: "go-custom-errors-panic",
   title: "Custom error types, panic, and HTTP errors",
   mystery:
-    "Your API returns 500 with 'internal error' — but the real cause was a validation failure three layers down that got wrapped into nothing. And somewhere a goroutine panicked, crashing the whole process. When should Go panic vs return an error?",
+    "The API returns 'internal error' — the real cause, a validation failure three layers down, got wrapped into nothing. When should Go panic vs return an error?",
   minutes: 15,
   lang: "go",
   requires: ["go-errors"],

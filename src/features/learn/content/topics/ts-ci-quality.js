@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-ci-quality",
   title: "CI quality gates: tsc --noEmit and type coverage",
-  mystery: "A PR merged with 40 new `any` types — the compiler passed because any is valid TypeScript. Six months later, a refactor broke 12 call sites that 'worked' because the types were fake. What CI check would have caught the any-infection before merge?",
+  mystery: "A PR merged with 40 new 'any' types — valid TypeScript, compiler happy. Six months later a refactor broke 12 call sites whose types were fake. What CI check catches any-infection?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-compiler-setup", "ts-monorepo-builds"],

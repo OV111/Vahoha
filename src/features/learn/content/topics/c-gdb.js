@@ -12,7 +12,7 @@ export default {
   topicId: "c-gdb",
   title: "GDB: debugging C programs",
   mystery:
-    "Your program crashes only in production — no core dump, no repro. With GDB you can pause the running process, inspect every variable and stack frame, step instruction by instruction, and even examine raw memory. How does it see inside a compiled binary?",
+    "Your program crashes only in production — no repro, no core dump. How does GDB pause it and inspect every variable and stack frame?",
   minutes: 30,
   lang: "c",
   requires: ["c-tooling", "c-compilation"],

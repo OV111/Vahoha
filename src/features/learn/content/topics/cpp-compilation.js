@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-compilation",
   title: "C++ compilation: preprocessing, compiling, linking",
-  mystery: "A program compiled cleanly, linked cleanly, and then crashed instantly — the linker had silently picked a different print function from a system library instead of the one the programmer wrote. The code was 'correct'. What does the three-phase build model have to do with it?",
+  mystery: "It compiled and linked, then crashed: the linker picked a system print function over the programmer's own. Why?",
   minutes: 45,
   lang: "cpp",
   requires: [],

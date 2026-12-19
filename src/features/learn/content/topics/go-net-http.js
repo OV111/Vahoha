@@ -13,7 +13,7 @@ export default {
   topicId: "go-net-http",
   title: "net/http: handlers and ServeMux routing",
   mystery:
-    "Go 1.22's ServeMux understands 'GET /users/{id}' — a pattern that captures path segments AND restricts methods. Before that, routing meant third-party frameworks or manual parsing. How does the standard library router work now?",
+    "Go 1.22's ServeMux understands 'GET /users/{id}' — patterns that capture segments and restrict methods. Before that, routing meant frameworks. How does it work now?",
   minutes: 15,
   lang: "go",
   requires: ["go-stdlib-design", "go-interfaces"],

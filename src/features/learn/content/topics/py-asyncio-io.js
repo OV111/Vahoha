@@ -3,7 +3,7 @@
 export default {
   topicId: "py-asyncio-io",
   title: "Async I/O in practice: httpx and timeouts",
-  mystery: "A scraper used requests inside asyncio.gather — 200 'concurrent' fetches ran one at a time anyway. The event loop was fine; the library wasn't. What property must an HTTP client have to be async?",
+  mystery: "requests inside asyncio.gather — 200 'concurrent' fetches ran one at a time anyway. The event loop was fine; the library wasn't. What property must an async client have?",
   minutes: 30,
   lang: "python",
   requires: ["py-asyncio-gather"],

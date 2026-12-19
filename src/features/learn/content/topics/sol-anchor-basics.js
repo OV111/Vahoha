@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-anchor-basics",
   title: "Anchor: programs, account contexts and errors",
-  mystery: "The client showed 'custom program error: 0x1771'. Nobody on the team wrote that number anywhere. Where did it come from?",
+  mystery: "The client showed 'custom program error: 0x1771' — nobody on the team wrote that number anywhere. Where did it come from?",
   minutes: 40,
   lang: "rust",
   requires: ["sol-native-program"],

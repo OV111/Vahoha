@@ -13,7 +13,7 @@ export default {
   topicId: "go-generics",
   title: "Generics, iterators, context, and advanced sync",
   mystery:
-    "Go resisted generics for a decade — 'we don't need them' was the official line. Then Go 1.18 shipped type parameters and the community split. Meanwhile range-over-func (Go 1.23) lets you write for x := range seq — something that looked impossible. What changed, and why were they so cautious?",
+    "Go resisted generics for a decade, then shipped type parameters in 1.18 — and the community split. Meanwhile range-over-func made 'for x := range seq' legal. What changed?",
   minutes: 30,
   lang: "go",
   requires: ["go-basics","go-scheduler","go-sync-basics"],

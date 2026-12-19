@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "sol-cli-setup",
   title: "Solana CLI, keypairs and clusters",
-  mystery: "You deployed to devnet, switched terminals, and your next command spent real SOL on mainnet. Which file decided that?",
+  mystery: "Deployed to devnet, switched terminals, and the next command spent real SOL on mainnet. Which file decided that?",
   minutes: 30,
   lang: "rust",
   requires: ["sol-accounts"],

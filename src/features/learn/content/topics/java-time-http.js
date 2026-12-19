@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-time-http",
   title: "java.time and the HTTP client",
-  mystery: "A meeting is stored as 'tomorrow at 09:00'. After the clocks change, it moves by an hour for some users. What kind of time was stored?",
+  mystery: "A meeting stored as 'tomorrow at 09:00' shifts by an hour after clocks change. What kind of time was stored?",
   minutes: 35,
   lang: "java",
   requires: ["http-basics", "java-exceptions"],

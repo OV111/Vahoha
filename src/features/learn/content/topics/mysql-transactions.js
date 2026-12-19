@@ -5,7 +5,7 @@ export default {
   topicId: "mysql-transactions",
   title: "MySQL isolation levels and deadlocks",
   mystery:
-    "A transaction counted the same rows twice and got two different numbers. It ran at READ COMMITTED, so each statement looked at a fresh snapshot.",
+    "A transaction counted the same rows twice and got two different numbers — at READ COMMITTED each statement saw a fresh snapshot. Why?",
 
   minutes: 35,
   lang: "js",

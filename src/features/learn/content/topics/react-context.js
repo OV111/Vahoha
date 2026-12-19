@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-context",
   title: "Context",
-  mystery: "The provider re-rendered, and every component that reads the context did too, though the data it read was the same. Why?",
+  mystery: "The provider re-rendered and every context consumer did too — though the data they read was identical. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-props", "react-state"],

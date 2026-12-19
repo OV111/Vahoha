@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-coroutines",
   title: "C++ coroutines",
-  mystery: "A function 'returns' three times — yield 1, yield 2, yield 3 — yet it's a single function call. The caller gets values one at a time, pauses between them, and resumes where it left off. How can one function suspend and resume like a generator?",
+  mystery: "One function 'returns' three times — yield 1, yield 2, yield 3 — yet it's a single call the caller can pause and resume. How?",
   minutes: 45,
   lang: "cpp",
   requires: ["cpp-templates", "cpp-modern-idioms"],

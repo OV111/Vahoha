@@ -2,7 +2,7 @@
 export default {
   topicId: "js-coercion-equality",
   title: "Type coercion and equality",
-  mystery: "0 == false is true, but 0 === false is false. Same values, different answer. Why?",
+  mystery: "0 == false is true but 0 === false is false. Same values, different answer — which operator coerces?",
   minutes: 35,
   lang: "js",
   requires: [],

@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-hashmap",
   title: "HashMap internals",
-  mystery: "A key is inserted into a HashMap, then one of its fields changes. The key object is still there, but get(key) returns null. Where did the value go?",
+  mystery: "A key is inserted, one of its fields changes — the key is still there but get(key) returns null. Where did the value go?",
   minutes: 30,
   lang: "java",
   requires: ["java-collections", "java-oop-basics"],

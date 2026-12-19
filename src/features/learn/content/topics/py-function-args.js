@@ -3,7 +3,7 @@
 export default {
   topicId: "py-function-args",
   title: "Function arguments: *args, **kwargs and lambdas",
-  mystery: "A logging decorator wrapped every API call, but calls with keyword arguments crashed with 'got multiple values for argument'. The wrapper looked correct. What did *args/**kwargs actually receive?",
+  mystery: "A logging decorator wrapped every API call, but keyword-argument calls crashed with 'multiple values for argument'. The wrapper looked correct. What did *args/**kwargs receive?",
   minutes: 30,
   lang: "python",
   requires: ["py-scope"],

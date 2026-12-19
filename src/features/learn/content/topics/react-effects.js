@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-effects",
   title: "Effects",
-  mystery: "The timer runs twice as fast after a while. Who started the second one?",
+  mystery: "A timer runs twice as fast after a while — a second interval nobody remembers starting. Who started it?",
   minutes: 35,
   lang: "jsx",
   requires: ["react-state", "js-closures", "web-events"],

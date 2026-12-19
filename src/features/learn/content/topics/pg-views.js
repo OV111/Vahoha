@@ -4,7 +4,7 @@
 export default {
   topicId: "pg-views",
   title: "Views and materialized views",
-  mystery: "A dashboard got slower every month. The view it read was a saved query, so every page load recomputed a year of totals.",
+  mystery: "The dashboard got slower every month — the view was a saved query, so every page load recomputed a year of totals. What should have been stored instead?",
 
   minutes: 35,
   lang: "js",

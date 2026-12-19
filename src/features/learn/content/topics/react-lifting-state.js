@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-lifting-state",
   title: "Lifting state",
-  mystery: "Two components show the same number, and they disagree. Who is right?",
+  mystery: "Two components each hold their own copy of 'the same' state — and they disagree. Who is right?",
   minutes: 25,
   lang: "jsx",
   requires: ["react-props", "react-state"],

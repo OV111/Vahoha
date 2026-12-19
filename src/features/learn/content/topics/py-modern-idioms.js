@@ -3,7 +3,7 @@
 export default {
   topicId: "py-modern-idioms",
   title: "match/case and the walrus operator",
-  mystery: "A parser had nine nested if/elif branches checking event['type'] — each branch re-testing the same dict lookups. A refactor replaced the whole ladder with one statement and made it exhaustive-checked. What did the replacement actually guarantee that the if-chain didn't?",
+  mystery: "Nine nested if/elif branches re-checked the same dict lookups — a refactor replaced the ladder with one statement, exhaustive-checked. What did it guarantee that the chain didn't?",
   minutes: 25,
   lang: "python",
   requires: ["py-types-truthiness"],

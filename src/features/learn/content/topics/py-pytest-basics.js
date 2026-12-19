@@ -3,7 +3,7 @@
 export default {
   topicId: "py-pytest-basics",
   title: "pytest basics: AAA, isolation and TDD",
-  mystery: "A suite of 400 tests passed locally and failed in CI — same code, same commit. The difference: test order. One test mutated a shared list and the next one tripped over the leftovers. What rule did it break?",
+  mystery: "400 tests passed locally, failed in CI — same commit. The difference: test order. One test mutated a shared list; the next tripped over leftovers. What rule did it break?",
   minutes: 30,
   lang: "python",
   requires: ["py-function-args"],

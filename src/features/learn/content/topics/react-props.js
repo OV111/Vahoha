@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-props",
   title: "Props: data down, events up",
-  mystery: "The child changed its prop. Why did nothing happen?",
+  mystery: "The child component tried to change a prop it received — and nothing happened. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-jsx", "js-destructuring"],

@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "react-testing",
   title: "React Testing Library: queries and async",
-  mystery: "A test passed for weeks while the button was literally invisible — it used getByTestId, which finds elements regardless of whether a user could ever see or click them.",
+  mystery: "Tests passed for weeks while the button was literally invisible — getByTestId finds elements users could never see or click. What did the tests prove?",
   minutes: 35,
   lang: "jsx",
   requires: ["jest-basics", "react-rendering"],

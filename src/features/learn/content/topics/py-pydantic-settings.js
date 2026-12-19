@@ -3,7 +3,7 @@ export default {
   topicId: "py-pydantic-settings",
   title: "Typed settings and configuration",
   mystery:
-    "A service was deployed with DEBUG=false. Debug mode came on anyway, stack traces reached users, and the deploy dashboard stayed green. The code had read the string \"false\" as a boolean. What should have checked the value before the app started?",
+    "Deployed with DEBUG=false — debug mode came on anyway, stack traces reached users, dashboard stayed green. The string 'false' was read as a boolean. What should have checked it?",
   minutes: 30,
   lang: "python",
   requires: ["py-typed-containers", "py-environments"],

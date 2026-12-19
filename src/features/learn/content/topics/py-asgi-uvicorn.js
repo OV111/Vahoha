@@ -3,7 +3,7 @@ export default {
   topicId: "py-asgi-uvicorn",
   title: "ASGI and the server that runs it",
   mystery:
-    "A FastAPI app worked locally and died in staging behind the team's usual Gunicorn setup. Every request returned a TypeError about missing arguments. The app was fine; the server was calling it in a language it did not speak. What contract did the deploy ignore?",
+    "FastAPI worked locally, died in staging — every request a TypeError about missing arguments. The server was calling it in a language it didn't speak. What contract was ignored?",
   minutes: 30,
   lang: "python",
   requires: ["py-asyncio-basics", "http-basics"],

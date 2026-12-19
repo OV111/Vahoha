@@ -13,7 +13,7 @@ export default {
   topicId: "go-channels",
   title: "Channels: unbuffered, buffered, and patterns",
   mystery:
-    "An unbuffered channel deadlocks instantly if the receiver isn't ready — but a buffered one with capacity 10 lets the sender run ahead. And a channel declared <-chan int can only receive. How do channels coordinate goroutines so precisely?",
+    "An unbuffered channel deadlocks if the receiver isn't ready; a buffered one lets the sender run ahead. And <-chan int can only receive. How so precise?",
   minutes: 20,
   lang: "go",
   requires: ["go-basics","go-scheduler"],

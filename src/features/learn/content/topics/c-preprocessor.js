@@ -11,7 +11,7 @@ export default {
   topicId: "c-preprocessor",
   title: "C preprocessor: includes, guards, macros, conditional compilation",
   mystery:
-    "You compile the same .c file twice and get different programs — once with logging, once without. The difference is a -D flag and an #ifdef: the preprocessor pastes text and selects code before the compiler ever runs. What is it really doing?",
+    "The same .c file compiled twice produced different programs — once with logging, once without. A -D flag and an #ifdef did it. How?",
   minutes: 30,
   lang: "c",
   requires: ["c-compilation", "c-tooling"],

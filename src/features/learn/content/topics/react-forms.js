@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-forms",
   title: "Controlled forms",
-  mystery: "You type into the field, and nothing appears. Why?",
+  mystery: "You type into the form field and the text never appears. What is the input missing?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-state", "react-events"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-threads",
   title: "C++ threads and synchronization",
-  mystery: "A thread pool processes tasks — but 'done' callbacks sometimes fire before the work finishes, and shutdown hangs forever. std::async returns a future you must wait on; jthread auto-joins but needs stop tokens; condition variables sleep until signaled. Which tool for which job?",
+  mystery: "'Done' callbacks fire before work finishes, shutdown hangs forever. std::async returns futures; jthread auto-joins; condition variables sleep. Which tool for which job?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory-model"],

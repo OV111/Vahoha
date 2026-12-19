@@ -13,7 +13,7 @@ export default {
   topicId: "go-stdlib-design",
   title: "Standard library design: batteries included, io, bufio, embed",
   mystery:
-    "A Go service needs to read a compressed file, write logs, and serve embedded HTML — all with zero external dependencies. The standard library handles it. Why does Go ship so much in the box?",
+    "A service reads a compressed file, writes logs, serves embedded HTML — zero external dependencies. Why does Go ship so much in the box?",
   minutes: 15,
   lang: "go",
   requires: ["go-interfaces", "go-small-interfaces"],

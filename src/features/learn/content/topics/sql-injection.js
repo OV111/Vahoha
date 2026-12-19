@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-injection",
   title: "Injection: SQL and NoSQL",
-  mystery: "Someone logged in as the admin by typing a quote and two dashes into the email field. How?",
+  mystery: "Someone logged in as admin by typing a quote and two dashes into the email field. How?",
   minutes: 30,
   lang: "js",
   requires: ["api-validation"],

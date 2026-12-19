@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "js-iterators-generators",
   title: "Iterators and generators",
-  mystery: "The function was never called, yet its body ran — one line at a time, only when asked. And the loop over it never ended. How can a loop over an endless thing finish?",
+  mystery: "The function was never called, yet its body ran one line at a time, only when asked. And the loop over it never ended. How can it finish?",
   minutes: 40,
   lang: "js",
   requires: ["js-array-methods", "js-closures"],

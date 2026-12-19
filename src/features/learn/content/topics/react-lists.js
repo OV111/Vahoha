@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-lists",
   title: "Lists, keys and conditions",
-  mystery: "One row was deleted. Why did the text in another row disappear?",
+  mystery: "One item was deleted from the list — and a different row's text vanished too. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-state", "js-array-methods"],

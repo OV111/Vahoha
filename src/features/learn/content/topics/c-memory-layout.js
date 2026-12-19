@@ -23,7 +23,7 @@ export default {
   topicId: "c-memory-layout",
   title: "C memory layout: stack, heap, BSS, data",
   mystery:
-    "Two pointers in the same program live at wildly different addresses — one near the top of memory, one somewhere in the middle. One is a local variable, one came from malloc. Why does the language give you two completely different kinds of memory, and what breaks if you confuse them?",
+    "One pointer lives near the top of memory, another in the middle — one local, one from malloc. Why two kinds of memory?",
   minutes: 30,
   lang: "c",
   requires: ["how-computers-work", "c-compilation"],

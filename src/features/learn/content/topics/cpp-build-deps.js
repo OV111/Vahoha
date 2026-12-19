@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-build-deps",
   title: "C++ dependencies and CI",
-  mystery: "A project depends on 40 libraries — each with its own build system, version requirements, and platform quirks. 'Just clone and build' takes 2 hours and fails on the third machine. How do you manage C++ dependencies sanely?",
+  mystery: "40 libraries, each with its own build system and quirks — 'clone and build' takes 2 hours and fails on the third machine. How do you manage that sanely?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-tooling", "cpp-compilation"],

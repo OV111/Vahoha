@@ -2,7 +2,7 @@
 export default {
   topicId: "js-constructors",
   title: "Object.create, new and factories",
-  mystery: "One function builds objects with new, another returns one directly. They behave differently in ways that matter.",
+  mystery: "One function builds objects with new; another returns one directly. They behave differently in ways that matter. How?",
   minutes: 40,
   lang: "js",
   requires: ["js-prototypes"],

@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-solid",
   title: "SOLID principles in Java",
-  mystery: "A 900-line service has one method per feature, but adding a new payment method means editing it in six places. The class has no obvious bug. Why is a change so risky?",
+  mystery: "A 900-line service needs a change in six places to add a payment method. No obvious bug. Why is a change so risky?",
   minutes: 35,
   lang: "java",
   requires: ["java-interfaces", "java-oop-basics"],

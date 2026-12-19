@@ -4,7 +4,7 @@
 export default {
   topicId: "db-keys-constraints",
   title: "Keys, constraints and referential integrity",
-  mystery: "A customer was deleted, and four thousand orders were still pointing at them. The application joined the two tables and returned nothing for every order.",
+  mystery: "A customer was deleted; four thousand orders still pointed at them and the join returned nothing for each. What constraint was missing?",
 
   minutes: 35,
   lang: "js",

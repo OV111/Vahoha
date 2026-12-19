@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-subqueries-ctes",
   title: "Subqueries and CTEs",
-  mystery: "A report joined the same subquery three times. Each copy read the table again, and one page took a minute instead of a second. The SQL looked like it defined the subquery once.",
+  mystery: "A report joined the same subquery three times — each copy re-read the table, and one page took a minute instead of a second. The SQL looked like it defined it once.",
 
   minutes: 35,
   lang: "js",

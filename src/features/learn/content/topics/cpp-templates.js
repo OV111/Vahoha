@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-templates",
   title: "C++ templates",
-  mystery: "A single `std::vector` implementation serves vector<int>, vector<string>, vector<Widget> — millions of programs use it, yet no one wrote three versions. And the compiler generates a completely different machine code for each. How does one source become many optimized binaries?",
+  mystery: "One std::vector implementation serves vector<int>, vector<string>, vector<Widget> — the compiler generates different machine code for each. How?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-basics"],

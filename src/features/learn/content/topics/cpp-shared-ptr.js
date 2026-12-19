@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-shared-ptr",
   title: "C++ shared_ptr and reference counting",
-  mystery: "Three components need the same connection object — but nobody knows which one will finish last. A shared_ptr counts references automatically: when the count hits zero, the object dies. How does it know when everyone's done?",
+  mystery: "Three components share one connection — nobody knows which finishes last. shared_ptr counts references and deletes at zero. How does it know everyone's done?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-unique-ptr", "cpp-memory"],

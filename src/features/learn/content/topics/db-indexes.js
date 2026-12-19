@@ -4,7 +4,7 @@
 export default {
   topicId: "db-indexes",
   title: "Indexes",
-  mystery: "The same query took 2 ms in development and 9 seconds in production. Nothing in the code changed.",
+  mystery: "The same query took 2 ms in development and 9 seconds in production. Nothing in the code changed. What differed?",
   minutes: 35,
   lang: "js",
   requires: ["db-schema-design"],

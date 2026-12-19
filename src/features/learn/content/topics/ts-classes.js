@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-classes",
   title: "Classes in TypeScript",
-  mystery: "The base class promised every subclass would implement render(). One subclass forgot — and because the method existed on the prototype, the call did not fail until a user opened that screen. TypeScript had a way to make the compiler demand it. Why wasn't it used?",
+  mystery: "Base class promised every subclass implements render() — one forgot; the call didn't fail until a user opened that screen. TS had a way to demand it. Why unused?",
   minutes: 40,
   lang: "ts",
   requires: ["js-classes", "ts-object-types"],

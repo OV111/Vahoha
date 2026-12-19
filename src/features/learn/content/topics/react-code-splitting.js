@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "react-code-splitting",
   title: "Code splitting",
-  mystery: "The bundle was split into six chunks. The first page still takes four seconds, and the network tab shows it downloading almost everything. Why?",
+  mystery: "The bundle split into six chunks, yet the first page still takes four seconds and downloads almost everything. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-jsx", "js-modules"],

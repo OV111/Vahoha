@@ -3,7 +3,7 @@
 export default {
   topicId: "py-exceptions",
   title: "Exceptions: catching, raising and the hierarchy",
-  mystery: "A batch job wrapped everything in `except Exception` and logged 'failed'. When the database hiccuped, it logged the same message as a typo in a filename — and retried the typo forever. What should it have caught instead?",
+  mystery: "except Exception logged 'failed' for everything — a DB hiccup and a filename typo produced the same message, and the typo retried forever. What should it catch?",
   minutes: 35,
   lang: "python",
   requires: ["py-types-truthiness"],

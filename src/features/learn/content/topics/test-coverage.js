@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "test-coverage",
   title: "Coverage reports and CI gates",
-  mystery: "The dashboard showed 94% coverage — and a critical checkout bug shipped anyway. The uncovered 6% was exactly the payment retry logic nobody had ever executed.",
+  mystery: "Coverage showed 94% — and a critical checkout bug shipped anyway. The uncovered 6% was exactly the payment retry logic nobody ever executed. What did coverage measure?",
   minutes: 30,
   lang: "js",
   requires: ["jest-basics"],

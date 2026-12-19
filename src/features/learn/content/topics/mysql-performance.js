@@ -5,7 +5,7 @@ export default {
   topicId: "mysql-performance",
   title: "Finding slow queries: slow log and performance_schema",
   mystery:
-    "The slow query log showed nothing over one second, yet the page took nine seconds to load. The worst query ran two million times at forty milliseconds each.",
+    "The slow query log showed nothing over one second, yet the page took nine. The worst query ran two million times at 40 ms each. Where was the time?",
 
   minutes: 35,
   lang: "js",

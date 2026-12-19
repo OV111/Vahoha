@@ -2,7 +2,7 @@
 export default {
   topicId: "web-flex-grid",
   title: "Flexbox and grid",
-  mystery: "One long word broke the whole layout. How?",
+  mystery: "A single long unbroken word broke the whole page layout. How does one word do that?",
   minutes: 30,
   lang: "css",
   requires: ["web-box-model"],

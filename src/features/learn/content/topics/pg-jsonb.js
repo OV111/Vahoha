@@ -4,7 +4,7 @@
 export default {
   topicId: "pg-jsonb",
   title: "JSONB in PostgreSQL",
-  mystery: "A settings column stored JSON as text. Every page parsed the whole blob, and a query for one key read every row in the table.",
+  mystery: "A settings column stored JSON as text — every page parsed the whole blob, and querying one key read every row. What type was missing?",
 
   minutes: 35,
   lang: "js",

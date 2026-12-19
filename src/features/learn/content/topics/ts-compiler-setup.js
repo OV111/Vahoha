@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "ts-compiler-setup",
   title: "The compiler pipeline, erasure and tsconfig",
-  mystery: "The build printed eleven type errors and still produced a dist folder full of JavaScript. A teammate deleted the folder, sure the build had failed. It hadn't. Why does tsc keep going?",
+  mystery: "The build printed eleven type errors and still produced a dist folder of JavaScript. A teammate deleted it, sure the build failed. It hadn't. Why does tsc keep going?",
   minutes: 35,
   lang: "ts",
   requires: ["ts-type-system"],

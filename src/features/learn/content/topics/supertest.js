@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "supertest",
   title: "Supertest: testing Express endpoints",
-  mystery: "The 'integration test' hit the real server on :5000 — but a teammate's local server was running OLD code, so the tests passed against the wrong build for a week.",
+  mystery: "The 'integration test' hit a real server on :5000 — a teammate's local server running OLD code, so tests passed against the wrong build for a week. How?",
   minutes: 30,
   lang: "js",
   requires: ["jest-basics", "rest-design"],

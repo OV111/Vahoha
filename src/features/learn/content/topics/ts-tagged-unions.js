@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-tagged-unions",
   title: "Tagged unions, literal unions and satisfies",
-  mystery: "The function took a 'shape' that could be a circle or a square. It checked for radius, found none, and crashed — because the union had a third member nobody had handled. The type knew about all three. Why didn't the compiler?",
+  mystery: "The function handled circle-or-square shapes — checked radius, found none, crashed: the union had a third member nobody handled. The type knew all three. Why didn't the compiler?",
   minutes: 40,
   lang: "ts",
   requires: ["ts-object-types"],

@@ -3,7 +3,7 @@
 export default {
   topicId: "py-typed-containers",
   title: "TypedDict, NamedTuple, and Pydantic",
-  mystery: "A JSON payload came in as dict[str, Any]. Code read payload['emial'] — typo included — and crashed in production. The dict had no schema; the typo was invisible to every tool. What container would have caught it at the keyboard?",
+  mystery: "payload['emial'] — typo included — crashed in production. dict[str, Any] had no schema; the typo was invisible to every tool. What container catches it at the keyboard?",
   minutes: 30,
   lang: "python",
   requires: ["py-annotations", "py-dataclasses"],

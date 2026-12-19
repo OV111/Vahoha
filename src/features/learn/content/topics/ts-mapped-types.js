@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-mapped-types",
   title: "Mapped types and template literal types",
-  mystery: "The settings page needed every field of User made optional — except id, which had to stay required. Partial<User> was too blunt, and hand-writing the type meant updating it every time User changed. One line fixed it forever. What was it?",
+  mystery: "Settings needed every User field optional except id — Partial<User> was too blunt, hand-writing meant updating forever. One line fixed it permanently. What was it?",
   minutes: 50,
   lang: "ts",
   requires: ["ts-keyof-indexed", "ts-utility-types", "ts-generics"],

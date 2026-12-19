@@ -3,7 +3,7 @@ export default {
   topicId: "py-fastapi-middleware",
   title: "Middleware and the request lifecycle",
   mystery:
-    "The API answered 500, but the browser reported a CORS error instead. The CORS middleware was installed and worked on every 4xx. The one response that never passed through it was the one that mattered. Where does middleware sit in the stack?",
+    "API returned 500; the browser reported a CORS error — the middleware worked on every 4xx but skipped the one response that mattered. Where does it sit?",
   minutes: 30,
   lang: "python",
   requires: ["py-fastapi-routing-di", "cors", "api-errors"],

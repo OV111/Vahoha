@@ -2,7 +2,7 @@
 export default {
   topicId: "js-promises",
   title: "Promises and async/await",
-  mystery: "The error was caught. Why did the app go on as if all was fine?",
+  mystery: "A promise rejected, the error was caught, and the app carried on as if nothing failed. Why?",
   minutes: 40,
   lang: "js",
   requires: ["js-event-loop"],

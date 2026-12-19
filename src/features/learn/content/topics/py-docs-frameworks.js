@@ -3,7 +3,7 @@
 export default {
   topicId: "py-docs-frameworks",
   title: "Docs tooling and the web framework landscape",
-  mystery: "A library's README said 'see the docs' — the docs were a wiki last updated in 2019, built on a Sphinx theme from Python 2.7. Users filed issues about features that didn't exist in the documented API. What should the docs pipeline have guaranteed?",
+  mystery: "The README said 'see the docs' — a wiki last updated in 2019 on a Python 2.7 Sphinx theme. Users filed issues about features the documented API lacked. What should docs guarantee?",
   minutes: 25,
   lang: "python",
   requires: ["py-annotations"],

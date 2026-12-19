@@ -3,7 +3,7 @@
 export default {
   topicId: "py-collections-module",
   title: "collections, heapq and bisect: beyond the basics",
-  mystery: "A task queue processed jobs in arrival order while 'urgent' jobs waited behind 10,000 routine ones. The fix imported one module and added two lines. Which data structure was hiding in the standard library all along?",
+  mystery: "A queue processed jobs in arrival order while 'urgent' ones waited behind 10,000 routine jobs. The fix: one import, two lines. Which stdlib structure was hiding?",
   minutes: 30,
   lang: "python",
   requires: ["py-core-collections"],

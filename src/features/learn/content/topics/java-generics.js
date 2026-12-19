@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-generics",
   title: "Generics, erasure and wildcards",
-  mystery: "A method accepts List<String> and another accepts List<Integer>. At run time both see the same class. Why can the compiler stop one kind of mistake but not the other?",
+  mystery: "List<String> and List<Integer> are the same class at run time. Why can the compiler stop one mistake but not the other?",
   minutes: 35,
   lang: "java",
   requires: ["java-collections", "java-oop-basics"],

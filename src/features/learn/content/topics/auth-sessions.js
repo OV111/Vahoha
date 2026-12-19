@@ -4,7 +4,7 @@
 export default {
   topicId: "auth-sessions",
   title: "Sessions, tokens and where to keep them",
-  mystery: "One injected script on a product page, and 2,000 users' accounts were taken over in an hour. The passwords were never leaked. How?",
+  mystery: "One injected script took over 2,000 accounts in an hour. The passwords were never leaked. How?",
   minutes: 35,
   lang: "js",
   requires: ["jwt"],

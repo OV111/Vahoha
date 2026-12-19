@@ -5,7 +5,7 @@ export default {
   topicId: "mysql-vs-postgres",
   title: "MySQL and PostgreSQL behaviour that changes code",
   mystery:
-    "A migration test passed on one engine and failed on the other. An ORDER BY returned tied rows in a different order, and a column that accepted an empty string was rejected.",
+    "A migration passed on one engine and failed on the other — ORDER BY returned tied rows differently, and a column accepted '' on one but not the other. What differed?",
 
   minutes: 35,
   lang: "js",

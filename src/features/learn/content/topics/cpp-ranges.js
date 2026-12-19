@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-ranges",
   title: "C++ ranges and views",
-  mystery: "A pipeline transforms a million elements — filter evens, square them, take the first 10 — yet it processes all a million before returning 10. std::views should be lazy... why did it do all the work?",
+  mystery: "A lazy pipeline filters a million elements and takes the first 10 — yet it processed all a million first. std::views should be lazy. Why did it do all the work?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-algorithms", "cpp-containers"],

@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-virtual-threads",
   title: "Virtual threads, scoped values and structured concurrency",
-  mystery: "A server with 200 platform threads stops accepting connections at 200 concurrent requests, though each request spends most of its time waiting on a database. A rewrite handles 20,000 requests with the same memory. What changed?",
+  mystery: "200 platform threads stop accepting connections at 200 concurrent requests — each mostly waits on a database. A rewrite handles 20,000 with same memory. What changed?",
   minutes: 35,
   lang: "java",
   requires: ["java-threads-sync", "java-executors-futures"],

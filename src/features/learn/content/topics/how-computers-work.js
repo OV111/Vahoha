@@ -3,7 +3,7 @@
 export default {
   topicId: "how-computers-work",
   title: "How computers work",
-  mystery: "A recursive function handles 100 items fine and crashes on a million with \"Maximum call stack size exceeded\". A plain loop does the same job without a problem. Why?",
+  mystery: "A recursive function handles 100 items fine, crashes on a million — 'Maximum call stack size exceeded'. A plain loop does the same job. Why?",
   minutes: 30,
   lang: "js",
   requires: [],

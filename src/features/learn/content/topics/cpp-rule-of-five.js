@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-rule-of-five",
   title: "C++ rule of zero, three and five",
-  mystery: "A class looks perfectly normal — a constructor, some members, nothing fancy. Yet copying it leaks memory, and moving it leaves the source holding a dangling pointer. The compiler 'helpfully' generated all the copy/move code for you. What did it actually generate?",
+  mystery: "A normal-looking class — the compiler 'helpfully' generated copy/move for you. Copying leaks memory; moving leaves a dangling pointer. What did it actually generate?",
   minutes: 40,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-inheritance"],

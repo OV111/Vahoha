@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-error-handling",
   title: "C++ error handling",
-  mystery: "A function returns int — 0 for success, -1 for file error, -2 for network error. Callers check for <0 but one forgot — error propagated as a valid result, corrupting data silently. When should you throw, return a Result type, or use error codes?",
+  mystery: "A function returns int — 0 success, -1 file error, -2 network error. One caller forgot the check and -1 became valid data. Throw, Result, or error codes?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-basics", "cpp-exception-safety"],

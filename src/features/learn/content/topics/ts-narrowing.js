@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-narrowing",
   title: "How TypeScript narrows types",
-  mystery: "The function accepted `string | number` and inside `if (typeof x === \"string\")` the compiler suddenly knew every string method. Same variable, same declaration — different type. What changed it?",
+  mystery: "Inside if (typeof x === 'string') the compiler suddenly knew every string method — same variable, same declaration, different type. What changed it?",
   minutes: 40,
   lang: "ts",
   requires: ["ts-object-types", "ts-tagged-unions"],

@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-build-tools",
   title: "Maven, Gradle and CI for Java",
-  mystery: "Two developers run the same tests. One gets a green build in ten seconds; the other waits two minutes and sees a different dependency version. Neither changed the source. What differs?",
+  mystery: "Same tests: one dev gets green in ten seconds, another waits two minutes on a different dependency version. Neither changed source. What differs?",
   minutes: 30,
   lang: "java",
   requires: ["java-setup-builds", "java-junit"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "js-runtimes",
   title: "Browser, Node.js and tooling",
-  mystery: "The same code runs on a server and crashes in a browser. The language is the same. What changed?",
+  mystery: "The same code runs on a server and crashes in a browser. The language is identical. What changed?",
   minutes: 30,
   lang: "js",
   requires: [],

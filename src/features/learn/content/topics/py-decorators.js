@@ -3,7 +3,7 @@
 export default {
   topicId: "py-decorators",
   title: "Decorators: syntax, mechanics, factories, stacking",
-  mystery: "@login_required sits one line above a view and suddenly it checks auth. No call site changed, no inheritance, no metaclass. What actually ran — and in what order?",
+  mystery: "@login_required sits one line above a view and suddenly it checks auth — no call site changed, no inheritance, no metaclass. What actually ran, and in what order?",
   minutes: 35,
   lang: "python",
   requires: ["py-closures", "py-function-args"],

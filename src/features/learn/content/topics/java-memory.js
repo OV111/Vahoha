@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-memory",
   title: "Heap, stack, metaspace and object layout",
-  mystery: "A service has 1 GB of free heap and still throws OutOfMemoryError. A thread dump shows thousands of threads. Where did the memory go?",
+  mystery: "1 GB free heap, still OutOfMemoryError — a thread dump shows thousands of threads. Where did the memory go?",
   minutes: 30,
   lang: "java",
   requires: ["java-jvm-basics", "how-computers-work"],

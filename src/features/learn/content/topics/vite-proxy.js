@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "vite-proxy",
   title: "Vite proxy: same-origin API calls in development",
-  mystery: "The app worked on localhost:5173 but every fetch to localhost:5000 died with 'CORS blocked' — in production the same code worked fine because both lived behind one domain.",
+  mystery: "App worked on localhost:5173; every fetch to localhost:5000 died with CORS — in production the same code worked because both shared one domain. What did the dev server lack?",
   minutes: 25,
   lang: "js",
   requires: ["cors", "http-basics"],

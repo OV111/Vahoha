@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "github-actions",
   title: "GitHub Actions: workflows and secrets",
-  mystery: "A workflow 'worked' on the author's machine but failed for everyone else — it hardcoded node 18 while the repo needed 22, and used a secret name that only existed in one environment.",
+  mystery: "The workflow 'worked' locally but failed for everyone else — hardcoded node 18, a secret name existing in only one environment. What broke?",
   minutes: 35,
   lang: "js",
   requires: ["ci-cd-basics", "deploy-platforms"],

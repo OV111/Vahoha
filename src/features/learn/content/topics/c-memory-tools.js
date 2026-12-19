@@ -25,7 +25,7 @@ export default {
   topicId: "c-memory-tools",
   title: "C memory tools: Valgrind and AddressSanitizer",
   mystery:
-    "A program leaks 4KB per request and nobody notices for months — until memory runs out at 3 a.m. The leak was there from day one; the tool that would have caught it on the first run existed all along. Why do teams reach for sanitizers only after the outage?",
+    "A program leaks 4KB per request for months until memory runs out at 3 a.m. The tool that would've caught it existed all along. Why?",
   minutes: 25,
   lang: "c",
   requires: ["c-pointer-bugs", "c-tooling"],

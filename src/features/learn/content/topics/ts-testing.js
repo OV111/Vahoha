@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-testing",
   title: "Testing TypeScript: Vitest, Jest and type assertions",
-  mystery: "A test asserted `expect(result).toEqual({ id: 1 })` — and passed. Then someone changed the return type to `{ id: string }` and updated the mock. The test still passed because toEqual doesn't check types. The type broke silently. What test primitive catches type regressions?",
+  mystery: "expect(result).toEqual({ id: 1 }) passed — then the return type changed to { id: string } and the test still passed: toEqual doesn't check types. What primitive catches type regressions?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-tooling", "ts-runtime-validation"],

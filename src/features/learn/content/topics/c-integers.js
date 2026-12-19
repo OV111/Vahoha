@@ -23,7 +23,7 @@ export default {
   topicId: "c-integers",
   title: "C integers: types, conversions, and bitwise operators",
   mystery:
-    "A loop counts down from 0 with an unsigned int and the condition i >= 0 is always true — the program hangs forever. The same code with int exits normally. One keyword decides whether the loop can ever end. Why?",
+    "A loop counts down from 0 with unsigned int — i >= 0 is always true, so it hangs forever. Why does int exit normally?",
   minutes: 30,
   lang: "c",
   requires: ["how-computers-work"],

@@ -23,7 +23,7 @@ export default {
   topicId: "c-struct-patterns",
   title: "C struct patterns: flexible arrays, opaque pointers, designated initializers",
   mystery:
-    "A function returns 'struct Buffer*' but you can never see inside it — the header only shows the pointer. Callers can't touch the fields, yet the library updates them freely. How does hiding the struct definition give you encapsulation in a language with no classes?",
+    "A header exposes only 'struct Buffer*' — callers can't see inside, yet the library updates the fields freely. How is that encapsulation?",
   minutes: 30,
   lang: "c",
   requires: ["c-struct-layout", "c-stdlib"],

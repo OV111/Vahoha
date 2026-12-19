@@ -4,7 +4,7 @@ import { compare, jsx, question, realCase, reviewQuestion, text } from "@/featur
 export default {
   topicId: "react-reducer",
   title: "useReducer",
-  mystery: "A checkout showed \"paid\" and \"loading\" at the same time. Three setters were supposed to keep four fields in step. How did they disagree?",
+  mystery: "Checkout showed 'paid' and 'loading' simultaneously — three setters were supposed to keep four fields in sync. How did they disagree?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-state"],

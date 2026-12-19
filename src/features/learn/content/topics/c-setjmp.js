@@ -23,7 +23,7 @@ export default {
   topicId: "c-setjmp",
   title: "C non-local jumps: setjmp and longjmp",
   mystery:
-    "An error five calls deep must abort the whole operation — but C only returns one level at a time. setjmp 'remembers' a point and longjmp jumps back to it, skipping every frame between. Powerful — and it skips their cleanup. What breaks?",
+    "An error five calls deep must abort everything — C only returns one level at a time. setjmp/longjmp skips every frame between. What breaks?",
   minutes: 30,
   lang: "c",
   requires: ["c-error-handling", "c-memory-layout"],

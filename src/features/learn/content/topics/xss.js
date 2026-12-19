@@ -4,7 +4,7 @@
 export default {
   topicId: "xss",
   title: "XSS and security headers",
-  mystery: "A user wrote a profile bio. Everyone who opened their profile afterwards started following them and sharing their posts. Nobody clicked anything. How?",
+  mystery: "A user wrote a profile bio. Everyone who opened the profile afterwards started following them and sharing posts. Nobody clicked anything. How?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

@@ -5,7 +5,7 @@ export default {
   topicId: "mysql-innodb",
   title: "InnoDB: buffer pool and redo log",
   mystery:
-    "A server with sixty-four gigabytes of RAM served every read from disk. The buffer pool was still at its default size, and nobody had changed it.",
+    "Sixty-four GB of RAM, yet every read came from disk — the buffer pool was still at its default size and nobody changed it. Why does that matter?",
 
   minutes: 35,
   lang: "js",

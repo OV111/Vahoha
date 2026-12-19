@@ -23,7 +23,7 @@ export default {
   topicId: "c-pointer-types",
   title: "C pointers: pointer-to-pointer and function pointers",
   mystery:
-    "A function takes an int** and the caller passes &count where count is an int. It compiles and corrupts a random stack slot. int** and int* are both 'just pointers' to the compiler — but they point at different things. What does the extra * buy you?",
+    "The caller passed &count where int** was expected — it compiled and corrupted a stack slot. What does the extra * buy you?",
   minutes: 30,
   lang: "c",
   requires: ["c-memory-layout", "c-pointer-bugs"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-small-interfaces",
   title: "Small interfaces: io.Reader, io.Writer, and mocking",
   mystery:
-    "http.ResponseWriter, bytes.Buffer, os.File, and strings.Builder all satisfy io.Writer — a function accepting io.Writer works with ALL of them. Go's most famous interface has exactly ONE method. Why does the smallest interface win?",
+    "http.ResponseWriter, bytes.Buffer, os.File, strings.Builder all satisfy io.Writer — Go's most famous interface has ONE method. Why does the smallest win?",
   minutes: 15,
   lang: "go",
   requires: ["go-interfaces"],

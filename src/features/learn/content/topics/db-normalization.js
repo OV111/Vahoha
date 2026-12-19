@@ -4,7 +4,7 @@
 export default {
   topicId: "db-normalization",
   title: "Normalization and ER modeling",
-  mystery: "One customer moved city, and the shipping report still sent half their orders to the old address. The same city was stored on every order.",
+  mystery: "One customer moved city; the shipping report still sent half their orders to the old address. The same city was stored on every order. Why?",
 
   minutes: 40,
   lang: "js",

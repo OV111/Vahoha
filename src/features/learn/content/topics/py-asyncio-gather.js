@@ -3,7 +3,7 @@
 export default {
   topicId: "py-asyncio-gather",
   title: "Running coroutines together: gather and TaskGroup",
-  mystery: "A crawler awaited each of 500 pages one after another — 8 minutes. Wrapping the same calls in gather() cut it to 9 seconds. Same code, same awaits — what did gather actually change?",
+  mystery: "A crawler awaited 500 pages one after another — 8 minutes. Wrapping the same calls in gather() cut it to 9 seconds. Same awaits — what did gather change?",
   minutes: 30,
   lang: "python",
   requires: ["py-asyncio-basics"],

@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-algorithms",
   title: "C++ STL algorithms",
-  mystery: "Two programs sort a million integers. One takes 2 seconds, the other 200 milliseconds — same data, same result. The fast one isn't a better sort; it's feeding the algorithm iterators that let it skip work it doesn't need to do.",
+  mystery: "Two sorts of a million integers: 2 seconds vs 200 milliseconds. The fast one feeds the algorithm iterators so it can skip work. How?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-containers"],

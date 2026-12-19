@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-typed-mocks",
   title: "Typed mocks and test factories",
-  mystery: "A test mocked the UserService with `{ findById: jest.fn() }` — missing `create`, `update`, `delete`. TypeScript didn't complain because jest.fn() returns any. The test passed while the real code called userService.create() — undefined at runtime. What type makes partial mocks safe?",
+  mystery: "Mock was { findById: jest.fn() } — missing create/update/delete; jest.fn() returns any so TS stayed quiet. Real code called create() — undefined at runtime. What type makes mocks safe?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-testing", "ts-utility-types", "ts-generic-apis"],

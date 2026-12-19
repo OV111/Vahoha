@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-collections",
   title: "Collections, factory methods and sequenced views",
-  mystery: "Switching a list from ArrayList to LinkedList made a loop over its elements much slower, even though the loop did not change. What did the change affect?",
+  mystery: "Switching ArrayList to LinkedList made iterating slower — the loop didn't change. What did the switch affect?",
   minutes: 35,
   lang: "java",
   requires: ["java-oop-basics", "java-enums-records"],

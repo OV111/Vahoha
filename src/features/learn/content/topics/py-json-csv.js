@@ -3,7 +3,7 @@
 export default {
   topicId: "py-json-csv",
   title: "JSON and CSV: the two data formats everyone meets",
-  mystery: "An export wrote CSV with commas inside quoted fields, then a 'fix' split every line on ',' — and customer names with commas became phantom columns. Which stdlib reader was designed for exactly this?",
+  mystery: "CSV with commas in quoted fields; a 'fix' split every line on ',' and customer names became phantom columns. Which stdlib reader was built for this?",
   minutes: 30,
   lang: "python",
   requires: ["py-core-collections"],

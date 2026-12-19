@@ -13,7 +13,7 @@ export default {
   topicId: "go-observability",
   title: "Observability: OpenTelemetry and Prometheus",
   mystery:
-    "Your service is 'up' but slow — logs show requests completing, but users complain about latency. You can't see WHERE time goes: is it the DB, the API call, or your code? Distributed tracing answers that. How do you see inside a running system?",
+    "Your service is 'up' but slow — requests complete, users complain. You can't see WHERE time goes: DB, API call, or your code. How do you see inside?",
   minutes: 15,
   lang: "go",
   requires: ["go-slog", "go-net-http", "go-performance"],

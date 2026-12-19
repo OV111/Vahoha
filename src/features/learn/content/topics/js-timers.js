@@ -2,7 +2,7 @@
 export default {
   topicId: "js-timers",
   title: "Timers: setTimeout and setInterval",
-  mystery: "A 100 ms timer rang after 400 ms. Nothing was slow. Why?",
+  mystery: "A setTimeout(fn, 100) fired after 400 ms — the machine wasn't busy. What delayed it?",
   minutes: 30,
   lang: "js",
   requires: ["js-event-loop"],

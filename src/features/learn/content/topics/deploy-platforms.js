@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "deploy-platforms",
   title: "Deploy platforms: Vercel for frontend, Railway/Render for API",
-  mystery: "The 'deploy' was a teammate SCPing files to a VPS at 2am before a demo — no rollback, no env parity, and the API crashed on restart because nobody remembered the startup command.",
+  mystery: "'Deploy' meant SCPing files to a VPS at 2 a.m. — no rollback, no env parity, and the API crashed on restart. What did the process lack?",
   minutes: 30,
   lang: "js",
   requires: ["docker-images"],

@@ -4,7 +4,7 @@ import { compare, jsx, question, realCase, reviewQuestion, text } from "@/featur
 export default {
   topicId: "react-memoization",
   title: "useMemo and useCallback",
-  mystery: "The row was wrapped in memo, and its label prop never changed. Every keystroke still re-rendered all 200 rows. The prop did not change. What did?",
+  mystery: "The row was memo'd and its label prop never changed — every keystroke still re-rendered all 200 rows. The prop didn't change. What did?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-rendering", "react-props"],

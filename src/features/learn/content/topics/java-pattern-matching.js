@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-pattern-matching",
   title: "Pattern matching for instanceof and switch",
-  mystery: "A method starts with `if (o instanceof Circle) { Circle c = (Circle) o; ... }` four times. None of the casts can fail, but each one is a chance to mistype the variable. Can the compiler do both the check and the binding?",
+  mystery: "if (o instanceof Circle) + cast, repeated four times — none can fail, each can be mistyped. Can the compiler do the check AND the binding?",
   minutes: 30,
   lang: "java",
   requires: ["java-records-sealed", "java-types"],

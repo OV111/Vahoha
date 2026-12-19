@@ -3,7 +3,7 @@
 export default {
   topicId: "py-core-collections",
   title: "Lists, dicts, sets, tuples and unpacking",
-  mystery: "A report grouped 10,000 rows by country and ran in 40 seconds. The same job written with a dict took 0.1 seconds. What changed?",
+  mystery: "A report grouped 10,000 rows by country in 40 seconds; the same job with a dict took 0.1 seconds. What changed?",
   minutes: 30,
   lang: "python",
   requires: ["py-references-mutability"],

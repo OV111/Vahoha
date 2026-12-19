@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "sol-deploy-logs",
   title: "Building, deploying and reading program logs",
-  mystery: "You rebuilt on a new laptop and deployed. It worked, but every client broke: the program now had a different address. What did the old laptop have that the new one didn't?",
+  mystery: "Rebuilt on a new laptop and deployed — it worked, but every client broke: the program had a different address. What did the old laptop have?",
   minutes: 35,
   lang: "rust",
   requires: ["sol-native-program", "sol-cli-setup"],

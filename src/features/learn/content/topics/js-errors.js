@@ -14,7 +14,7 @@ export default {
   topicId: "js-errors",
   title: "Errors, stack traces, and source maps",
   mystery:
-    "Your error says 'Cannot read properties of undefined' and points at a line that looks perfectly fine — in a minified file where every line is 40,000 characters long. The real bug is three files away. What went wrong?",
+    "The error points at a fine-looking line in a minified file — the real bug is three files away. What went wrong?",
   minutes: 25,
   lang: "js",
   requires: ["js-basics"],

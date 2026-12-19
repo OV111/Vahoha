@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-keyof-indexed",
   title: "keyof, indexed access, const type parameters and NoInfer",
-  mystery: "The helper accepted any key — including ones the object doesn't have. It compiled, returned undefined at run time, and the caller only found out in production. keyof existed the whole time. Why wasn't it used?",
+  mystery: "The helper accepted any key — including ones the object lacks. It compiled, returned undefined at runtime, callers found out in production. keyof existed. Why wasn't it used?",
   minutes: 40,
   lang: "ts",
   requires: ["ts-object-types", "ts-generics"],

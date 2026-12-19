@@ -3,7 +3,7 @@
 export default {
   topicId: "rest-design",
   title: "Designing REST resources",
-  mystery: "/getUsers, /createUser, /deleteUserById... The API has 40 endpoints for 5 things. What went wrong?",
+  mystery: "The API has /getUsers, /createUser, /deleteUserById — 40 endpoints for 5 resources. What went wrong?",
   minutes: 35,
   lang: "js",
   requires: ["http-methods", "http-status-codes"],

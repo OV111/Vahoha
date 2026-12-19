@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "auth-middleware",
   title: "Auth middleware: the Bearer token check",
-  mystery: "Half the routes checked the token and half forgot. A user with a valid login got 401s only on /api/admin — because that router mounted the auth check in the wrong order.",
+  mystery: "Half the routes checked the token and half forgot — valid users got 401s only on /api/admin. Why?",
   minutes: 30,
   lang: "js",
   requires: ["jwt", "rest-design"],

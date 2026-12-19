@@ -3,7 +3,7 @@
 export default {
   topicId: "py-dataclasses",
   title: "Dataclasses: records without the boilerplate",
-  mystery: "A 'simple' data class had 60 lines of __init__, __repr__, __eq__ — all hand-written, all subtly different from each other. The bug was in __eq__, which forgot a field. What was the fix?",
+  mystery: "A 'simple' data class had 60 lines of hand-written __init__, __repr__, __eq__ — all subtly different; __eq__ forgot a field. What was the fix?",
   minutes: 30,
   lang: "python",
   requires: ["py-class-internals"],

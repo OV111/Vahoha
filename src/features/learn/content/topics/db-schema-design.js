@@ -4,7 +4,7 @@
 export default {
   topicId: "db-schema-design",
   title: "Tables, keys and relationships",
-  mystery: "A customer changed their email, but half the app still shows the old one. How can one email be in two states?",
+  mystery: "A customer changed their email, but half the app still shows the old one. How can one email exist in two states?",
   minutes: 35,
   lang: "js",
   requires: [],

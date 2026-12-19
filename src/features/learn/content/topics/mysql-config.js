@@ -5,7 +5,7 @@ export default {
   topicId: "mysql-config",
   title: "my.cnf settings that matter",
   mystery:
-    "A restart wiped every tuning change. The settings had been applied with SET GLOBAL, which changes the running server and nothing on disk.",
+    "A restart wiped every tuning change — the settings were applied with SET GLOBAL, which changes the running server and nothing on disk. Why?",
 
   minutes: 35,
   lang: "js",

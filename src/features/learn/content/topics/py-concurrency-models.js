@@ -3,7 +3,7 @@
 export default {
   topicId: "py-concurrency-models",
   title: "Concurrency models: threads, the GIL, asyncio, processes",
-  mystery: "A script spawned 8 threads to fetch 8 URLs and ran at the same speed as one thread. The CPU wasn't the bottleneck — Python itself was. What single lock made parallelism impossible?",
+  mystery: "8 threads fetched 8 URLs at the speed of one — the CPU wasn't the bottleneck, Python itself was. What single lock made parallelism impossible?",
   minutes: 35,
   lang: "python",
   requires: ["py-iterators-generators"],

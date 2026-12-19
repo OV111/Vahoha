@@ -2,7 +2,7 @@
 export default {
   topicId: "js-promise-helpers",
   title: "Promise.withResolvers and Promise.try",
-  mystery: "A request waited forever. The resolve function existed, but the code that needed it never received it. Why?",
+  mystery: "A request waited forever — resolve existed, but the code that needed it never received it. Why?",
   minutes: 25,
   lang: "js",
   requires: ["js-promises"],

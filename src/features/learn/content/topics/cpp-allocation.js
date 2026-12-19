@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-allocation",
   title: "C++ memory allocation: pmr and avoiding hidden allocs",
-  mystery: "A function creates 10,000 small objects — each individually new'd. Profiling shows 40% of time in malloc. Same objects, same logic — the only difference is HOW memory is allocated. One allocator call vs ten thousand. What if you could allocate from a pool?",
+  mystery: "10,000 objects allocated one-by-one — profiling shows 40% of time in malloc. What if you could allocate from a pool instead?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-memory", "cpp-cache-layout"],

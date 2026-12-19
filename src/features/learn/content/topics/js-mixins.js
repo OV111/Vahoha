@@ -2,7 +2,7 @@
 export default {
   topicId: "js-mixins",
   title: "Mixins and composition",
-  mystery: "Two objects share behavior without sharing a parent class. Which approach should you pick?",
+  mystery: "Two objects share behavior without sharing a parent class. Which approach should you pick — and when?",
   minutes: 35,
   lang: "js",
   requires: ["js-classes"],

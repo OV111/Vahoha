@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-state",
   title: "State",
-  mystery: "The button adds 1 three times. Why does the counter go up by only 1?",
+  mystery: "The button adds 1, clicked three times — the counter goes up by only 1. Why?",
   minutes: 35,
   lang: "jsx",
   requires: ["react-props", "js-closures"],

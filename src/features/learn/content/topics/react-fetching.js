@@ -4,7 +4,7 @@ import { compare, jsx, picture, question, realCase, reviewQuestion, text } from 
 export default {
   topicId: "react-fetching",
   title: "Fetching data in React",
-  mystery: "You switch quickly between two users and see the wrong one. Why?",
+  mystery: "You switch quickly between two users and briefly see the first user's data. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-effects", "js-fetch", "js-promise-combinators"],

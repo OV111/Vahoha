@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "mongodb-queries",
   title: "MongoDB query operators and filter documents",
-  mystery: "A search box 'worked' in staging but returned zero results in production — the code passed the user's raw input straight into the filter, and a stray {$gt: ''} turned 'find everything' into 'find nothing'.",
+  mystery: "Search 'worked' in staging, returned zero in production — raw user input went straight into the filter, and {$gt: ''} turned 'find everything' into 'find nothing'.",
   minutes: 30,
   lang: "js",
   requires: ["document-modeling", "db-indexes"],

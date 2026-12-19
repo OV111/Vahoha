@@ -3,7 +3,7 @@
 export default {
   topicId: "py-itertools",
   title: "itertools: iterator algebra",
-  mystery: "A script needed 'every 10th line of a 40GB log, forever'. The naive version did `lines[::10]` and the kernel killed it. The itertools version used 12 MB. Which two functions made the difference?",
+  mystery: "Every 10th line of a 40GB log, forever — lines[::10] got the process killed; the itertools version used 12 MB. Which two functions made the difference?",
   minutes: 30,
   lang: "python",
   requires: ["py-comprehensions"],

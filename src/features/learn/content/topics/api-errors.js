@@ -5,7 +5,7 @@
 export default {
   topicId: "api-errors",
   title: "Error responses clients can act on",
-  mystery: "The API sent the database's error message to the user. What did that tell an attacker?",
+  mystery: "The API returned the database's raw error message to users. What did that tell an attacker?",
   minutes: 35,
   lang: "js",
   requires: ["http-status-codes", "api-validation"],

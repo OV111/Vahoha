@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-async-types",
   title: "Async types: promises, await and timeouts",
-  mystery: "A function declared `Promise<Promise<User>>` returned a plain `getUser()` call. Callers who awaited once got a promise where they expected a User — and the types approved it. What went wrong?",
+  mystery: "Promise<Promise<User>> returned a plain getUser() call — callers who awaited once got a promise where they expected a User. The types approved it. What went wrong?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-utility-types", "ts-guards-assertions", "ts-typed-api-data"],

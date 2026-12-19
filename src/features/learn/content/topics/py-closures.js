@@ -3,7 +3,7 @@
 export default {
   topicId: "py-closures",
   title: "Closures and the nonlocal keyword",
-  mystery: "A button factory made 10 'Delete item 1..10' buttons. Every button deleted item 10. The loop variable was right there in the closure — so why did all ten share it?",
+  mystery: "A button factory made 10 'Delete item 1..10' buttons — every button deleted item 10. The loop variable was right there in the closure. Why did they share it?",
   minutes: 30,
   lang: "python",
   requires: ["py-function-args", "py-scope"],

@@ -3,7 +3,7 @@
 export default {
   topicId: "py-unittest-doctest",
   title: "unittest and doctest: the standard library's testers",
-  mystery: "An old codebase's tests all live in classes ending in Test, methods starting with test_, and a main block calling unittest.main(). No pytest anywhere — yet CI runs them fine. What does unittest actually require?",
+  mystery: "Tests live in Test* classes, test_* methods, unittest.main() — no pytest anywhere, yet CI runs them fine. What does unittest actually require?",
   minutes: 30,
   lang: "python",
   requires: ["py-modules", "py-pytest-basics"],

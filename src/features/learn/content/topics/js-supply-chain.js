@@ -14,7 +14,7 @@ export default {
   topicId: "js-supply-chain",
   title: "npm supply-chain security",
   mystery:
-    "A package you installed last week just published version 1.0.1 — and your CI, which runs npm install fresh, now executes attacker's code on every build. Your package.json never changed. What just happened?",
+    "A package published 1.0.1 last week — CI now executes attacker code on every fresh npm install, though package.json never changed. What happened?",
   minutes: 25,
   lang: "js",
   requires: ["js-packages-semver"],

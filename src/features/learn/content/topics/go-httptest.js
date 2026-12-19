@@ -13,7 +13,7 @@ export default {
   topicId: "go-httptest",
   title: "httptest and testing/synctest",
   mystery:
-    "You can test an HTTP handler without starting a server, without ports, without network — httptest.NewRecorder captures everything. And testing/synctest (Go 1.24) makes time-dependent tests deterministic — a 5-second timeout test runs in milliseconds. How?",
+    "Test an HTTP handler with no server, no ports, no network — httptest.NewRecorder captures everything. And synctest makes a 5-second timeout test run in milliseconds. How?",
   minutes: 15,
   lang: "go",
   requires: ["go-testing", "go-net-http"],

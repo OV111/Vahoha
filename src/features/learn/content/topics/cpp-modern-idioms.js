@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-modern-idioms",
   title: "C++ modern idioms: optional, variant, bindings, if constexpr",
-  mystery: "A function needs to return 'either a value or an error' — but there's no error type to throw and null is ambiguous. std::optional wraps 'maybe a value', std::variant wraps 'one of several types', and structured bindings unpack tuples cleanly. Modern C++ has tools for every 'maybe' and 'either'.",
+  mystery: "Return 'either a value or an error' with no error type and ambiguous null. std::optional, std::variant, structured bindings — modern C++ has a tool for every 'maybe'.",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-basics", "cpp-templates"],

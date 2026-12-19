@@ -2,7 +2,7 @@
 export default {
   topicId: "js-object-properties",
   title: "Objects, descriptors and accessors",
-  mystery: "A property exists, but it never shows up in a loop and cannot be deleted. Why?",
+  mystery: "A property exists on the object but never appears in a for...in loop and can't be deleted. Why?",
   minutes: 35,
   lang: "js",
   requires: [],

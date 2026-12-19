@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-conditional-types",
   title: "Conditional types and infer",
-  mystery: "A helper needed to accept either a User or a Promise<User> and always hand back a Promise<User>. The signature looked simple — but writing it without conditional types meant two overloads that still missed edge cases. One type expression replaced all of them. What was it?",
+  mystery: "A helper must accept User or Promise<User> and always return Promise<User> — overloads missed edge cases. One type expression replaced them all. What was it?",
   minutes: 50,
   lang: "ts",
   requires: ["ts-mapped-types", "ts-generics", "ts-utility-types"],

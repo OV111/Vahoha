@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-tooling",
   title: "C++ build tooling: CMake and clangd",
-  mystery: "The same CMakeLists.txt built on a Mac, a Linux CI box and a Windows laptop — no per-platform ifdefs, no 'works on my machine'. One file described the project and every platform got the right commands. What did CMake actually generate?",
+  mystery: "The same CMakeLists.txt built on Mac, Linux CI, and Windows — no ifdefs, no 'works on my machine'. What did CMake actually generate?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-compilation"],

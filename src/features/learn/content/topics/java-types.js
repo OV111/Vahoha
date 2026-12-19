@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-types",
   title: "Primitive and reference types",
-  mystery: "Two String variables hold the same word. One comparison is true and the other is false. Nothing about the text changed — what is being compared?",
+  mystery: "Two String variables hold the same word — one comparison true, one false. Nothing about the text changed. What is being compared?",
   minutes: 35,
   lang: "java",
   requires: ["java-jvm-basics"],

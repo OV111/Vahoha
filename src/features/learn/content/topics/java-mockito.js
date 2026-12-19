@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-mockito",
   title: "Mockito mocks, stubbing and matchers",
-  mystery: "A test stubs a method, but the stub never applies. The production code calls the same method with the same-looking value. What could make two equal-looking arguments different to Mockito?",
+  mystery: "A stubbed method never applies — production calls it with a 'same-looking' value. What makes two equal-looking arguments different to Mockito?",
   minutes: 30,
   lang: "java",
   requires: ["java-junit", "java-interfaces"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-functions-loops",
   title: "Closures, variadic functions, and modern for loops",
   mystery:
-    "Before Go 1.22, this classic bug captured every goroutine's loop variable — all printed '3' instead of 0,1,2. Go 1.22 'fixed' it silently. And a function can return another function that remembers its variables forever. How do closures and the new loop semantics work?",
+    "Before Go 1.22, every goroutine captured the same loop variable — all printed '3' instead of 0,1,2. Go 1.22 'fixed' it silently. How?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics"],

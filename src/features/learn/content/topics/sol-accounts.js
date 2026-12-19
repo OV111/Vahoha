@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "sol-accounts",
   title: "Accounts: where everything on Solana lives",
-  mystery: "Your program has no variables that survive a call, yet a counter on Solana keeps its value for years. Where is it stored, and who is allowed to change it?",
+  mystery: "Your program has no variables surviving a call, yet a Solana counter keeps its value for years. Where is it stored — and who may change it?",
   minutes: 35,
   lang: "rust",
   requires: [],

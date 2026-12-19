@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "zustand-selectors",
   title: "Zustand selectors: subscribe to slices, not the store",
-  mystery: "Typing one character in the search box re-rendered all 400 rows of the table — because every component subscribed to the whole store, and the store held both the query AND the table data.",
+  mystery: "Typing one character re-rendered all 400 table rows — every component subscribed to the whole store holding both query and table data. Why?",
   minutes: 30,
   lang: "jsx",
   requires: ["react-context", "react-state"],

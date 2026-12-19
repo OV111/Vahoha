@@ -3,7 +3,7 @@
 export default {
   topicId: "py-publishing",
   title: "Publishing to PyPI: build, twine, and trusted publishing",
-  mystery: "A maintainer's PyPI API token leaked in a public GitHub Actions log. Within hours, a typosquatted release of their package was live — same name, same version number, one added dependency. PyPI now offers a way to publish with NO stored token at all. What replaced it?",
+  mystery: "A PyPI token leaked in a public Actions log; within hours a typosquatted release was live — same name, same version, one added dependency. What replaced stored tokens?",
   minutes: 30,
   lang: "python",
   requires: ["py-packaging"],

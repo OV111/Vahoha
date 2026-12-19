@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "js-modern-syntax",
   title: "Modern syntax: ?., ??, at() and friends",
-  mystery: "A settings page kept resetting the user's volume to 50 — even when they had deliberately set it to 0. The fallback looked correct. Which operator lied, and what value did it treat as missing?",
+  mystery: "A settings page reset volume to 50 even when the user set 0 — the fallback looked correct. Which operator lied about 'missing'?",
   minutes: 30,
   lang: "js",
   requires: ["js-coercion-equality", "js-array-methods"],

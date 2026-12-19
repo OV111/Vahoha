@@ -23,7 +23,7 @@ export default {
   topicId: "c-error-handling",
   title: "C error handling: return values, errno, and goto cleanup",
   mystery:
-    "A function opens three files and allocates two buffers. On the third fopen it fails — two files are open and two buffers are allocated. The 'return -1' that follows leaks all four. C has no exceptions and no finally — so how does production C clean up on every failure path?",
+    "Three files open, two buffers allocated — fopen fails, 'return -1' leaks all four. C has no finally. How does it clean up?",
   minutes: 30,
   lang: "c",
   requires: ["c-file-io", "c-malloc"],

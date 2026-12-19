@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-error-handling",
   title: "Error handling: unknown catches and the Result pattern",
-  mystery: "A catch block did `catch (e) { log(e.message) }` — and worked for months. Then an API started throwing plain strings. `e.message` was undefined, the log wrote 'undefined', and nobody noticed for a week. Why did the compiler let `e.message` through in the first place?",
+  mystery: "catch (e) { log(e.message) } worked for months — then an API threw strings, e.message was undefined, and 'undefined' was logged for a week. Why did tsc allow it?",
   minutes: 45,
   lang: "ts",
   requires: ["ts-guards-assertions", "ts-narrowing", "ts-async-types"],

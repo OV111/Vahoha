@@ -5,7 +5,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "express-router",
   title: "Express routers",
-  mystery: "GET /api/users returned the admin list to normal users. Both routers had a /users route, and the bug was two lines of mount order.",
+  mystery: "GET /api/users returned the admin list to normal users. Both routers had a /users route; the bug was two lines of mount order. How?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics", "express-middleware"],

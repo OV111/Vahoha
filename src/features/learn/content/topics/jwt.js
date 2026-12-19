@@ -4,7 +4,7 @@
 export default {
   topicId: "jwt",
   title: "JSON Web Tokens",
-  mystery: "A user opened their token in a JWT viewer, changed \"role\": \"user\" to \"admin\", and the API let them in. What did the server do wrong?",
+  mystery: "A user changed 'role': 'user' to 'admin' in their JWT and the API let them in. What did the server do wrong?",
   minutes: 30,
   lang: "js",
   requires: ["http-basics"],

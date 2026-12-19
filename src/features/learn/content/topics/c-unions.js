@@ -23,7 +23,7 @@ export default {
   topicId: "c-unions",
   title: "C unions: shared memory and tagged unions",
   mystery:
-    "A union holds either an int or a double — they share the same bytes. Write the double, read the int, and you get the low 4 bytes reinterpreted. C lets you do this deliberately. It's also the classic way to 'type-pun' — and the classic way to corrupt memory if you read the wrong member.",
+    "A union lets int and double share the same bytes — write one, read the other, get reinterpreted bits. Powerful, or a memory-corruption trap?",
   minutes: 30,
   lang: "c",
   requires: ["c-struct-layout", "c-memory-layout"],

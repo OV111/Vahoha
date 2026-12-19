@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-lambdas",
   title: "Lambdas and functional interfaces",
-  mystery: "The same arrow expression can be passed to two methods that expect different interfaces and behaves differently in each. The expression did not change. What supplied its type?",
+  mystery: "The same arrow expression passed to two methods expecting different interfaces behaves differently in each. The expression didn't change. What supplied its type?",
   minutes: 30,
   lang: "java",
   requires: ["java-oop-basics", "java-interfaces"],

@@ -13,7 +13,7 @@ export default {
   topicId: "go-context-advanced",
   title: "Context propagation and values",
   mystery:
-    "You pass context through 5 function calls — each takes ctx as first param. It feels tedious until a client disconnects and the entire chain aborts cleanly. And context.WithValue lets you smuggle a trace ID through without changing every signature. When is each appropriate?",
+    "Pass ctx through five calls — tedious until a client disconnect aborts the whole chain cleanly. When is context.WithValue appropriate?",
   minutes: 15,
   lang: "go",
   requires: ["go-context", "go-stdlib-design"],

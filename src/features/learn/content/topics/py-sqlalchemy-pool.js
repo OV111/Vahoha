@@ -3,7 +3,7 @@
 export default {
   topicId: "py-sqlalchemy-pool",
   title: "Connection pooling: engine, pool sizing, exhaustion",
-  mystery: "Traffic tripled overnight and the API didn't crash — it just got 50x slower. p95 latency went from 80ms to 4 seconds. CPU was idle, memory fine, no errors in logs. What resource ran out while everything looked healthy?",
+  mystery: "Traffic tripled; the API didn't crash, just got 50x slower — p95 from 80ms to 4s. CPU idle, memory fine, no errors. What resource ran out?",
   minutes: 30,
   lang: "python",
   requires: ["py-sqlalchemy-session", "db-connections"],

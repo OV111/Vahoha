@@ -6,7 +6,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "node-config-env",
   title: "Environment variables and config",
-  mystery: "A typo — DB_URL instead of DATABASE_URL — crashed nothing at boot. It crashed on the first request, three days into production. Why didn't anything catch it?",
+  mystery: "DB_URL instead of DATABASE_URL crashed nothing at boot — it crashed on the first request, three days into production. Why didn't anything catch it?",
   minutes: 25,
   lang: "js",
   requires: ["js-modules"],

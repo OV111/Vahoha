@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-setup-builds",
   title: "JDK, JAVA_HOME and build tools",
-  mystery: "The project compiles in IntelliJ but the terminal says javac is not found. The code is identical. What is different?",
+  mystery: "The project compiles in IntelliJ but the terminal says javac is not found. Same code. What differs?",
   minutes: 25,
   lang: "java",
   requires: ["java-jvm-basics"],

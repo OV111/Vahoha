@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "mocking",
   title: "What to mock — and what not to",
-  mystery: "A 'unit test' took 8 seconds because it spun up an in-memory MongoDB, hit a real payment sandbox, and waited on a 3-second sleep — testing everything except the function it claimed to test.",
+  mystery: "A 'unit test' took 8 seconds — in-memory MongoDB, real payment sandbox, a 3-second sleep. It tested everything except the function it claimed to. What?",
   minutes: 30,
   lang: "js",
   requires: ["jest-basics"],

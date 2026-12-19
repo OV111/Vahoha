@@ -23,7 +23,7 @@ export default {
   topicId: "c-strings",
   title: "C strings: null-terminated, literals, and safe functions",
   mystery:
-    "In C there is no string type — only arrays of char ending in a zero byte. 'hello' is really six bytes: h-e-l-l-o-\\0. Every string function exists to find that invisible terminator. What happens when you forget it exists?",
+    "C has no string type — only char arrays ending in a zero byte. 'hello' is six bytes. What happens when you forget the terminator?",
   minutes: 30,
   lang: "c",
   requires: ["c-memory-layout", "c-pointer-bugs"],

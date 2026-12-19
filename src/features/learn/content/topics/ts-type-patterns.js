@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "ts-type-patterns",
   title: "Builder pattern and branded types",
-  mystery: "Two functions both take a number: userId and orderId. A refactor swapped them at a call site — types approved it, tests passed, and production mixed up a user with an order. The types were structurally identical. What was missing?",
+  mystery: "Two functions take a number: userId vs orderId. A refactor swapped them — types approved, tests passed, production mixed up user and order. What was missing?",
   minutes: 50,
   lang: "ts",
   requires: ["ts-generics", "ts-conditional-types", "ts-guards-assertions"],

@@ -3,7 +3,7 @@
 export default {
   topicId: "py-asyncio-basics",
   title: "asyncio: the event loop, coroutines and tasks",
-  mystery: "A script awaited asyncio.sleep(1) ten times 'in parallel' and took 10 seconds. The author swore the calls were concurrent. What was actually sequential about them?",
+  mystery: "The script awaited asyncio.sleep(1) ten times 'in parallel' and took 10 seconds. The author swore they were concurrent. What was actually sequential?",
   minutes: 35,
   lang: "python",
   requires: ["py-concurrency-models", "py-iterators-generators"],

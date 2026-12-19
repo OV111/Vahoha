@@ -5,7 +5,7 @@ export default {
   topicId: "pg-functions-triggers",
   title: "Functions, procedures and triggers",
   mystery:
-    "A bulk update of two hundred thousand rows took forty minutes. The row trigger on the table ran two hundred thousand times, and the application never mentioned it.",
+    "A bulk update of 200,000 rows took forty minutes — a row trigger ran 200,000 times and the application never mentioned it. Where was the time going?",
 
   minutes: 35,
   lang: "js",

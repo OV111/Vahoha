@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-perfect-forwarding",
   title: "C++ perfect forwarding",
-  mystery: "A logging wrapper takes `const T&` and stores a copy — fine. But a move-only type can't bind to const&, and forwarding it as `T&&` would always move even lvalues. How do you write a function that accepts ANY argument and forwards it with its original 'lvalue-ness' intact?",
+  mystery: "A logging wrapper takes const T& — but move-only types can't bind, and T&& would always move. How do you forward with original 'lvalue-ness' intact?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-value-categories", "cpp-move-constructor"],

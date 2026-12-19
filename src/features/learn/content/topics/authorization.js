@@ -4,7 +4,7 @@
 export default {
   topicId: "authorization",
   title: "Authorization: who may do what",
-  mystery: "A user changed /api/invoices/1041 to /api/invoices/1040 in the browser and downloaded a stranger's invoice. They were logged in. What was missing?",
+  mystery: "A logged-in user changed the invoice id in the URL and downloaded a stranger's invoice. What was missing?",
   minutes: 30,
   lang: "js",
   requires: ["http-status-codes"],

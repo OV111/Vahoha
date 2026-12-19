@@ -13,7 +13,7 @@ export default {
   topicId: "go-scheduler",
   title: "The Go scheduler: M:N threading and GOMAXPROCS",
   mystery:
-    "You spawn 100,000 goroutines and the program doesn't skip a beat — each would need ~2MB as an OS thread (200GB total!). Go runs them all on 8 threads. How does the scheduler juggle them without OS involvement?",
+    "100,000 goroutines on 8 threads — each would need ~2MB as an OS thread (200GB!). The scheduler juggles them all. How without OS involvement?",
   minutes: 15,
   lang: "go",
   requires: ["go-basics"],

@@ -2,7 +2,7 @@
 export default {
   topicId: "js-classes",
   title: "ES6 class syntax",
-  mystery: "A class looks like a new kind of thing, but typeof says it is a function. What is it really doing?",
+  mystery: "A class looks like a new kind of thing, but typeof says 'function'. What is it really doing?",
   minutes: 40,
   lang: "js",
   requires: ["js-constructors"],

@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "server-state",
   title: "Server state: async, shared, and stale",
-  mystery: "Two components showed different prices for the same product — one fetched on mount, one read a prop copied an hour ago, and a third had its own copy in useState. Three truths, one product.",
+  mystery: "Two components showed different prices for the same product — one fetched on mount, one read a stale prop, one had its own useState copy. Three truths, one product.",
   minutes: 30,
   lang: "jsx",
   requires: ["react-fetching", "react-state"],

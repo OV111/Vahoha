@@ -3,7 +3,7 @@
 export default {
   topicId: "js-modules",
   title: "ES modules",
-  mystery: "Two files import each other. Why does one of them crash?",
+  mystery: "Two ES modules import each other, and one crashes reading a binding that isn't initialized yet. Why?",
   minutes: 30,
   lang: "js",
   requires: ["js-closures"],

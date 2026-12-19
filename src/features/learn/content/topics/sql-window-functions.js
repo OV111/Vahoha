@@ -4,7 +4,7 @@
 export default {
   topicId: "sql-window-functions",
   title: "Window functions",
-  mystery: "Every row of the running total showed the month's full total. The window was missing its ORDER BY, so each row saw the whole partition instead of the rows before it.",
+  mystery: "Every row of the running total showed the month's full total — the window was missing ORDER BY, so each row saw the whole partition. What should each row see?",
 
   minutes: 35,
   lang: "js",

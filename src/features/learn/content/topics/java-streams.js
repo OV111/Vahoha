@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-streams",
   title: "Streams, collectors and Optional",
-  mystery: "A pipeline prints nothing until findFirst() is added. Then it prints only three lines, though the source has a thousand elements. What controls when and how much work happens?",
+  mystery: "A pipeline prints nothing until findFirst() is added — then only three lines, though the source has a thousand. What controls when and how much runs?",
   minutes: 35,
   lang: "java",
   requires: ["java-lambdas", "java-collections"],

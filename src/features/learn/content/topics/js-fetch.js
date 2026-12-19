@@ -3,7 +3,7 @@
 export default {
   topicId: "js-fetch",
   title: "fetch and error handling",
-  mystery: "The server answered 404. Why was there no error?",
+  mystery: "fetch() resolved on a 404 — no error thrown. The server clearly answered 'not found'. Why no error?",
   minutes: 35,
   lang: "js",
   requires: ["js-promises"],

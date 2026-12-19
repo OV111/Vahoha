@@ -5,7 +5,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "sol-anchor-workflow",
   title: "The Anchor workflow: IDL, build, test and Anchor.toml",
-  mystery: "anchor test passed on your laptop. On a teammate's machine the same tests fail with 'DeclaredProgramIdMismatch'. Nobody touched the program code. What differs?",
+  mystery: "anchor test passed on your laptop; on a teammate's machine the same tests fail with 'DeclaredProgramIdMismatch'. Nobody touched the program. What differs?",
   minutes: 35,
   lang: "rust",
   requires: ["sol-anchor-basics", "sol-deploy-logs"],

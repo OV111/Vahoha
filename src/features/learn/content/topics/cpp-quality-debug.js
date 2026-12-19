@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-quality-debug",
   title: "C++ quality and debugging",
-  mystery: "Code compiles, tests pass, but crashes in production on a customer's machine — works everywhere else. The bug only appears under specific conditions you can't reproduce. Static analysis would have caught it months ago. What tools find bugs before they ship?",
+  mystery: "Compiles, tests pass, crashes only on one customer's machine. Static analysis would have caught it months ago. What tools find bugs before they ship?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-memory-tools", "cpp-tooling", "cpp-undefined-behavior"],

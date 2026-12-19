@@ -3,7 +3,7 @@
 export default {
   topicId: "py-sqlalchemy-async",
   title: "Async SQLAlchemy: async engine, AsyncSession, asyncpg",
-  mystery: "A FastAPI app used the normal sync Session inside async handlers 'because it worked in tests'. Under real load, the event loop froze — every endpoint stalled whenever anyone touched the database. What did the sync Session do that async code can't tolerate?",
+  mystery: "Sync Session inside async handlers 'worked in tests' — under real load the event loop froze and every endpoint stalled on DB access. What can't sync code tolerate?",
   minutes: 30,
   lang: "python",
   requires: ["py-sqlalchemy-session", "py-asyncio-basics", "py-concurrency-models"],

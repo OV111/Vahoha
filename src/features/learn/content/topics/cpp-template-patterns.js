@@ -4,7 +4,7 @@ import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/t
 export default {
   topicId: "cpp-template-patterns",
   title: "C++ template patterns: CRTP and policy-based design",
-  mystery: "A base class calls a method that only exists in the derived class — and it works, with zero virtual calls and zero runtime overhead. The 'base' doesn't even know the derived exists at compile time. How?",
+  mystery: "A base class calls a method that only exists in derived — works with zero virtual calls and zero overhead. The base doesn't know the derived exists. How?",
   minutes: 35,
   lang: "cpp",
   requires: ["cpp-templates", "cpp-inheritance"],

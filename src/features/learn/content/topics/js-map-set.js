@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "js-map-set",
   title: "Map, Set and weak collections",
-  mystery: "Two caches look identical in code. One grows until the tab freezes; the other stays flat. The only difference is which collection holds the keys. Why does that decide whether memory is ever freed?",
+  mystery: "Two caches look identical in code — one grows until the tab freezes, the other stays flat. The only difference is which collection holds the keys. Why?",
   minutes: 35,
   lang: "js",
   requires: ["js-data-types", "js-array-methods"],

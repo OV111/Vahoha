@@ -4,7 +4,7 @@
 export default {
   topicId: "llm-structured-outputs",
   title: "Structured outputs",
-  mystery: "The ticket router worked for a month. One morning it crashed on every ticket. Nobody had changed the code, the prompt or the model.",
+  mystery: "The ticket router worked for a month, then crashed on every ticket. Nobody changed the code, the prompt, or the model. What broke?",
   minutes: 20,
   lang: "js",
   requires: [],

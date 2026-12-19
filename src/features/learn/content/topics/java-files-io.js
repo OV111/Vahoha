@@ -4,7 +4,7 @@ import { compare, question, realCase, reviewQuestion, text } from "@/features/le
 export default {
   topicId: "java-files-io",
   title: "NIO.2 and the Files utility class",
-  mystery: "A program works with FileInputStream but fails when a path contains a symbolic link. The replacement uses Path and Files. What changed in how the path is treated?",
+  mystery: "FileInputStream works until a path contains a symbolic link — then it fails. The Path/Files replacement treats the path differently. What changed?",
   minutes: 30,
   lang: "java",
   requires: ["java-exceptions"],
