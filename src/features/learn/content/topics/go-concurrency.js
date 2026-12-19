@@ -285,7 +285,7 @@ func main() {
       ],
     },
     {
-      id: "channels",
+      id: "select",
       title: "select: multiplexing channels",
       simpler:
         "select is a switch that waits on multiple channels at once — whichever is ready fires first. It's how goroutines juggle 'work arrived' vs 'time's up' vs 'shutdown signal'.",
