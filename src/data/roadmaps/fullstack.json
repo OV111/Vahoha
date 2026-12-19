@@ -3989,7 +3989,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "CRUD operations with Mongoose model methods",
@@ -4000,7 +4001,8 @@
                   "url": "https://mongoosejs.com/docs/models.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             }
           ]
         },
@@ -10226,7 +10228,8 @@
                   "url": "https://mongoosejs.com/docs/queries.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Query operators: $in, $gte, $regex, and $or for filtering",
@@ -10253,7 +10256,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Mongoose populate for resolving ObjectId references",
