@@ -7582,6 +7582,7 @@
           "children": [
             {
               "title": "Structural typing in Go",
+              "topic": "go-interfaces",
               "description": "A type implements an interface by having the right methods — no explicit implements keyword. This decouples interface definitions from implementations across packages.",
               "resources": [
                 {
@@ -7598,6 +7599,7 @@
             },
             {
               "title": "Interface internals — nil pitfall",
+              "topic": "go-interfaces",
               "description": "Interface values are (type, value) pairs — an interface holding a nil pointer is not nil itself. This is the source of the 'nil interface' bug many Go beginners hit.",
               "resources": [
                 {
@@ -7614,6 +7616,7 @@
           "children": [
             {
               "title": "Pointer vs value receivers",
+              "topic": "go-interfaces",
               "description": "Value receivers work on copies; pointer receivers modify the original. A type's method set with pointer receivers is a superset — you can call pointer methods on addressable values.",
               "resources": [
                 {
@@ -7630,6 +7633,7 @@
             },
             {
               "title": "Interface embedding",
+              "topic": "go-interfaces",
               "description": "Interfaces can embed other interfaces to compose them — io.ReadWriter embeds io.Reader and io.Writer, giving a combined contract in one type.",
               "resources": [
                 {
@@ -7653,6 +7657,7 @@
           "children": [
             {
               "title": "io.Reader and io.Writer",
+              "topic": "go-interfaces",
               "description": "Most Go I/O is built around these two interfaces — any type that reads bytes implements io.Reader, enabling composable pipelines like gzip.NewReader(file).",
               "resources": [
                 {
@@ -7669,6 +7674,7 @@
             },
             {
               "title": "fmt.Stringer",
+              "topic": "go-interfaces",
               "description": "Implementing the Stringer interface (String() string) gives your type a readable representation in fmt.Println — the Go equivalent of toString().",
               "resources": [
                 {
@@ -7690,6 +7696,7 @@
           "children": [
             {
               "title": "Small interfaces",
+              "topic": "go-interfaces",
               "description": "Prefer single-method or two-method interfaces — io.Reader, io.Writer, error. Small interfaces are easier to implement, mock, and compose.",
               "resources": [
                 {
@@ -7706,6 +7713,7 @@
             },
             {
               "title": "Mocking with interfaces",
+              "topic": "go-interfaces",
               "description": "Defining your dependencies as small interfaces lets you swap in test doubles. Hand-written fakes are often enough; when you want generated mocks, use go.uber.org/mock, the maintained fork of the archived golang/mock.",
               "resources": [
                 {
