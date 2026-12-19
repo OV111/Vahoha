@@ -4037,6 +4037,7 @@
           "children": [
             {
               "title": "Accounts as the Universal Storage Unit",
+              "topic": "sol-accounts",
               "description": "Every piece of state on Solana — wallet balances, program code, user data — lives in an account identified by a public key. Understanding that programs are stateless and only read or write accounts passed to them in each instruction is the mental model you need before writing a single line of on-chain code; without it you will misplace data and build programs that cannot scale.",
               "resources": [
                 {
@@ -4053,6 +4054,7 @@
             },
             {
               "title": "Rent and Lamports",
+              "topic": "sol-accounts",
               "description": "Accounts must maintain a minimum lamport balance proportional to their byte size to stay rent-exempt; accounts that fall below this threshold are purged by the runtime. Ignoring rent exemption when allocating accounts causes them to be deleted mid-operation, producing confusing instruction failures that are difficult to trace.",
               "resources": [
                 {
@@ -4074,6 +4076,7 @@
           "children": [
             {
               "title": "Instructions, Transactions, and Signers",
+              "topic": "sol-transactions",
               "description": "A Solana transaction bundles one or more instructions, each targeting a program with a list of accounts and instruction data, and must be signed by every account marked as a signer. Misunderstanding which accounts require signatures causes authorization failures and makes it impossible to reason about transaction fees, which are charged per signature.",
               "resources": [
                 {
@@ -4090,6 +4093,7 @@
             },
             {
               "title": "Proof of History and Throughput",
+              "topic": "sol-transactions",
               "description": "Proof of History uses a verifiable delay function to encode the passage of time directly into the ledger, allowing validators to process thousands of transactions in parallel without waiting for global clock agreement. Without grasping PoH you will misunderstand why Solana's finality model and confirmation times differ fundamentally from Ethereum.",
               "resources": [
                 {
@@ -4113,6 +4117,7 @@
           "children": [
             {
               "title": "Solana CLI Setup and Keypair Management",
+              "topic": "sol-cli-setup",
               "description": "The Solana CLI lets you generate keypairs, airdrop test SOL on devnet, deploy programs, and inspect accounts from the terminal, making it the fastest way to interact with the network before writing any client code. Skipping the CLI and jumping straight to a framework means you lack the low-level intuition to debug program deployments or diagnose account state issues.",
               "resources": [
                 {
@@ -4129,6 +4134,7 @@
             },
             {
               "title": "Devnet and Cluster Configuration",
+              "topic": "sol-cli-setup",
               "description": "Solana provides devnet, testnet, and mainnet-beta clusters; setting the CLI to the correct cluster and using airdrops to fund test wallets is the very first step in any hands-on workflow. Accidentally targeting mainnet during development has caused real funds to be spent on unintended deployments.",
               "resources": [
                 {
@@ -4150,6 +4156,7 @@
           "children": [
             {
               "title": "Executable vs Non-Executable Accounts",
+              "topic": "sol-accounts",
               "description": "Program accounts have their executable flag set and contain compiled BPF bytecode; data accounts are writable storage owned by a program that the program can freely modify. Confusing these two account types causes developers to attempt to write into program accounts or expect a data account to process instructions, both of which fail at runtime.",
               "resources": [
                 {
@@ -4166,6 +4173,7 @@
             },
             {
               "title": "Ownership and Account Authority",
+              "topic": "sol-accounts",
               "description": "Each account has an owner program that is the only entity allowed to modify its data or debit its lamports, enforcing a clear access-control boundary at the runtime level. Misunderstanding ownership means writing programs that try to mutate accounts they do not own, which fails silently or produces access-denied errors that are hard to trace without this mental model.",
               "resources": [
                 {
@@ -4227,6 +4235,7 @@
           "children": [
             {
               "title": "Ownership, Borrowing, and Lifetimes",
+              "topic": "sol-rust-ownership",
               "description": "Rust's ownership system enforces that each value has exactly one owner at a time and that references never outlive the data they point to, eliminating entire classes of memory bugs at compile time. Misunderstanding borrow rules is the number-one reason beginners cannot get Solana programs to compile; fighting the borrow checker instead of understanding it leads to excessive cloning that hurts performance.",
               "resources": [
                 {
@@ -4243,6 +4252,7 @@
             },
             {
               "title": "Error Handling with Result and the ? Operator",
+              "topic": "sol-rust-ownership",
               "description": "Solana programs return ProgramResult, which is an alias for Result, and the ? operator propagates errors up the call stack automatically, making error handling explicit without verbose match blocks. Ignoring Result values or using unwrap in on-chain code causes programs to panic and abort the entire transaction, which burns compute units and gives users no actionable error information.",
               "resources": [
                 {
@@ -4264,6 +4274,7 @@
           "children": [
             {
               "title": "Structs and Enums for On-Chain Data",
+              "topic": "sol-rust-types",
               "description": "Structs model account state and instruction payloads in Solana programs; enums distinguish between instruction variants so a single program entrypoint can dispatch to multiple handlers. Poorly structured data types lead to accounts that are larger than necessary, wasting rent-exempt lamports across every user's account.",
               "resources": [
                 {
@@ -4280,6 +4291,7 @@
             },
             {
               "title": "Traits and Generics for Reusable Code",
+              "topic": "sol-rust-types",
               "description": "Traits define shared behavior across types, and generics let you write one implementation that works for many concrete types, both of which are used extensively by the Solana SDK and Anchor macros. Without trait knowledge you cannot implement custom serialization, extend framework types, or understand the generated code produced by Anchor's derive macros.",
               "resources": [
                 {
@@ -4303,6 +4315,7 @@
           "children": [
             {
               "title": "Cargo Workspace and Dependency Management",
+              "topic": "sol-rust-types",
               "description": "Cargo manages Rust projects, resolves crate versions from crates.io, and compiles workspaces that contain multiple packages such as a program crate and a shared types crate. Mismatched crate versions between your program and your client libraries cause type mismatch errors that are confusing because both sides define what looks like the same struct.",
               "resources": [
                 {
@@ -4319,6 +4332,7 @@
             },
             {
               "title": "Rustlings for Hands-On Practice",
+              "topic": "sol-rust-types",
               "description": "Rustlings provides small, focused exercises covering each Rust concept so you can build muscle memory for ownership, pattern matching, and iterators before applying them in a Solana context. Skipping structured exercises and jumping directly to Anchor programs means you will be fighting the language and the framework simultaneously, which doubles the time to first working program.",
               "resources": [
                 {
@@ -4340,6 +4354,7 @@
           "children": [
             {
               "title": "Borsh for Deterministic Serialization",
+              "topic": "sol-borsh",
               "description": "Borsh is a binary serialization format designed for deterministic, canonical encoding, which is critical on-chain because every validator must produce identical byte representations. Using JSON or non-canonical serialization introduces non-determinism that breaks consensus and produces accounts that cannot be deserialized by other programs or clients.",
               "resources": [
                 {
@@ -4356,6 +4371,7 @@
             },
             {
               "title": "BorshSerialize and BorshDeserialize Derives",
+              "topic": "sol-borsh",
               "description": "Deriving BorshSerialize and BorshDeserialize on your account structs auto-generates the pack/unpack logic that reads from and writes to account data buffers. Writing manual serialization code instead of using derive macros introduces off-by-one bugs in byte offsets that silently corrupt account data on every write.",
               "resources": [
                 {
@@ -4417,6 +4433,7 @@
           "children": [
             {
               "title": "The process_instruction Entrypoint",
+              "topic": "sol-native-program",
               "description": "Every native Solana program exposes a single process_instruction function that receives the program ID, a slice of AccountInfo objects, and raw instruction data bytes; all routing to specific handlers must be implemented manually. Without understanding this raw entrypoint you will not comprehend what Anchor generates for you, and you will be helpless when debugging programs that misbehave at the instruction dispatch level.",
               "resources": [
                 {
@@ -4433,6 +4450,7 @@
             },
             {
               "title": "Deserializing Instruction Data",
+              "topic": "sol-native-program",
               "description": "Instruction data arrives as a raw byte slice and must be deserialized by the program into a typed enum or struct that identifies which handler to call and what arguments to use. Failing to validate instruction data length before deserializing opens the program to malformed input that crashes the deserializer and causes unexpected transaction failures.",
               "resources": [
                 {
@@ -4454,6 +4472,7 @@
           "children": [
             {
               "title": "Manual Signer and Owner Checks",
+              "topic": "sol-native-program",
               "description": "In native programs every security-sensitive account must be explicitly verified: is_signer must be checked to confirm authority and owner must match the expected program to prevent account substitution attacks. Missing these checks is the leading cause of Solana program exploits, allowing attackers to pass fake accounts that the program treats as legitimate.",
               "resources": [
                 {
@@ -4470,6 +4489,7 @@
             },
             {
               "title": "AccountInfo Fields and Mutability",
+              "topic": "sol-native-program",
               "description": "AccountInfo exposes key, lamports, data, owner, is_signer, is_writable, and executable; only accounts marked is_writable can have their data or lamports modified in a transaction. Attempting to write to an account not marked writable causes a runtime error, and neglecting to mark an account writable in the transaction prevents legitimate updates.",
               "resources": [
                 {
@@ -4493,6 +4513,7 @@
           "children": [
             {
               "title": "Deriving and Verifying PDAs",
+              "topic": "sol-pdas",
               "description": "Program derived addresses are deterministic public keys computed from a program ID and seed bytes that intentionally fall off the elliptic curve so no private key exists for them; the program itself can sign for them via invoke_signed. Using random keypairs instead of PDAs for program-owned accounts makes it impossible for the program to autonomously sign transfers or CPIs without storing a private key on-chain, which is impossible and insecure.",
               "resources": [
                 {
@@ -4509,6 +4530,7 @@
             },
             {
               "title": "invoke_signed for PDA Authority",
+              "topic": "sol-pdas",
               "description": "invoke_signed passes the seeds used to derive a PDA to the runtime, which re-derives the address and verifies the match before granting signature authority, enabling programs to act as signers for accounts they own. Passing wrong seeds to invoke_signed causes the runtime to reject the PDA signature, making the CPI fail even though the program logically owns the account.",
               "resources": [
                 {
@@ -4530,6 +4552,7 @@
           "children": [
             {
               "title": "Building and Deploying with the Solana CLI",
+              "topic": "sol-deploy-logs",
               "description": "Native programs are compiled to BPF bytecode with cargo build-bpf and deployed to a cluster using solana program deploy, which uploads the bytecode to a buffer account and then links it to the program address. Misunderstanding the two-step buffer deployment process causes partial uploads to leave dangling buffer accounts that waste rent-exempt SOL.",
               "resources": [
                 {
@@ -4546,6 +4569,7 @@
             },
             {
               "title": "Program Logs and solana logs",
+              "topic": "sol-deploy-logs",
               "description": "msg! macros in Solana programs emit log lines that can be streamed with solana logs or fetched via RPC getTransaction, providing the primary debugging mechanism for on-chain code. Without using program logs, diagnosing why an instruction fails requires guesswork because the runtime error codes are low-level integers without context.",
               "resources": [
                 {
@@ -4607,6 +4631,7 @@
           "children": [
             {
               "title": "The #[program] Macro and Instruction Handlers",
+              "topic": "sol-anchor-basics",
               "description": "Anchor's #[program] attribute macro transforms a Rust module into a fully wired Solana program, automatically generating the entrypoint, discriminator-based dispatch, and error handling so you can focus on business logic. Not understanding what the macro generates means you cannot debug panics that happen inside generated code or diagnose why a handler is never reached.",
               "resources": [
                 {
@@ -4623,6 +4648,7 @@
             },
             {
               "title": "Account Contexts and the #[derive(Accounts)] Macro",
+              "topic": "sol-anchor-basics",
               "description": "Every Anchor instruction handler receives a strongly typed context struct derived with #[derive(Accounts)] that declares every account the instruction needs, along with constraint annotations that Anchor validates before invoking your handler. Placing business logic directly in the Accounts struct instead of using proper constraint attributes produces code that is hard to audit and misses the automatic account validation Anchor provides.",
               "resources": [
                 {
@@ -4644,6 +4670,7 @@
           "children": [
             {
               "title": "seeds and bump Constraints for PDAs",
+              "topic": "sol-anchor-accounts",
               "description": "Anchor's seeds and bump constraints in the #[account] attribute automatically derive and verify a PDA at the start of an instruction, ensuring the account passed by the client matches the one the program expects. Deriving PDAs manually inside the handler body instead of using constraints means the derivation happens after the account is already in use, opening a window for account substitution attacks.",
               "resources": [
                 {
@@ -4660,6 +4687,7 @@
             },
             {
               "title": "init and init_if_needed for Account Initialization",
+              "topic": "sol-anchor-accounts",
               "description": "Anchor's init constraint allocates and initializes a new account in a single instruction, setting its owner to the program and writing the discriminator, while init_if_needed handles idempotent creation. Using init_if_needed carelessly without a reinitialization guard allows attackers to reset existing account state by calling the same instruction again.",
               "resources": [
                 {
@@ -4683,6 +4711,7 @@
           "children": [
             {
               "title": "The Interface Definition Language (IDL)",
+              "topic": "sol-anchor-workflow",
               "description": "Anchor generates a JSON IDL that describes every instruction, account, and error in your program, which the TypeScript client uses to produce type-safe function calls without any manual ABI encoding. Breaking IDL compatibility between your deployed program and your client library causes deserialization failures that surface as confusing runtime errors rather than compile-time type errors.",
               "resources": [
                 {
@@ -4699,6 +4728,7 @@
             },
             {
               "title": "Custom Errors with #[error_code]",
+              "topic": "sol-anchor-basics",
               "description": "Anchor's #[error_code] enum lets you define named error variants with human-readable messages that are embedded in the IDL and surfaced to clients as typed errors rather than raw numeric codes. Using generic error codes without custom variants makes debugging program failures extremely tedious and gives end users no actionable feedback about what went wrong.",
               "resources": [
                 {
@@ -4720,6 +4750,7 @@
           "children": [
             {
               "title": "anchor build, deploy, and test Commands",
+              "topic": "sol-anchor-workflow",
               "description": "The Anchor CLI wraps Cargo compilation, program deployment to a local validator, and the Mocha test runner into three commands, creating a reproducible develop-test-deploy loop. Setting up Anchor versions inconsistently across team members causes build failures due to feature flag and BPF toolchain mismatches that are time-consuming to diagnose.",
               "resources": [
                 {
@@ -4736,6 +4767,7 @@
             },
             {
               "title": "Anchor.toml and Workspace Configuration",
+              "topic": "sol-anchor-workflow",
               "description": "Anchor.toml declares all programs in a workspace with their program IDs per cluster, the test script location, and provider settings, serving as the single source of truth for the entire build and deployment pipeline. Hardcoding program IDs in source files instead of reading them from Anchor.toml causes deployments to different clusters to reuse stale addresses, breaking account derivation across environments.",
               "resources": [
                 {
