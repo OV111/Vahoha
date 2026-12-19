@@ -17,6 +17,7 @@ import accountRoutes from "./modules/account/index.js";
 import systemMapRoutes, { caseRoutes, commentRoutes, driftRoutes, understandingRoutes, versionRoutes } from "./modules/system-map/index.js";
 import libraryRoutes, { adminLibraryRoutes, digestRoutes } from "./modules/library/index.js";
 import mentorRoutes from "./modules/mentor/index.js";
+import aiBridgeRoutes from "./modules/ai-bridge/index.js";
 import roadmapRoutes from "./modules/roadmap/index.js";
 import examRoutes from "./modules/exams/index.js";
 import analyticsRoutes from "./modules/analytics/index.js";
@@ -95,6 +96,10 @@ export function createApp(db) {
       credentials: true,
     }),
   );
+
+  // Signed by the AI service over the exact body bytes, and every call comes from its
+  // one address: before the IP limiter and express.json(), like the webhook below.
+  app.use("/api/internal/ai", aiBridgeRoutes);
 
   // Before body parsing, so a flood is refused before any JSON is read.
   app.use(globalIpLimiter);

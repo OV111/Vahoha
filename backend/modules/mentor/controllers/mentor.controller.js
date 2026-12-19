@@ -20,6 +20,8 @@ import {
 // owns them (streamService) instead of being redefined here.
 import * as streamService from "../services/streamService.js";
 import { generateTitle } from "../services/titleService.js";
+import { aiServiceServes } from "../../../services/aiServiceClient.js";
+import { streamViaAiService } from "../services/aiMentorStream.js";
 import { liveMessages, foldConversation } from "../services/summaryService.js";
 import { getUsageSummary, recordUsageEvent } from "../services/usageService.js";
 import { setMessageFeedback } from "../services/feedbackService.js";
@@ -296,7 +298,9 @@ export const stream = async (req, res) => {
   let answered = false;
 
   try {
-    const result = await streamAgentResponse({
+    // Same contract either way; the flag only moves the model work to the AI service.
+    const runTurn = aiServiceServes("mentor") ? streamViaAiService : streamAgentResponse;
+    const result = await runTurn({
       res,
       db,
       userId,

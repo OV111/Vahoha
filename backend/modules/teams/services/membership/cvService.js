@@ -13,6 +13,7 @@ import { CV_SCHEMA, buildCvMessages, normalizeCv } from "../../lib/cvEstimate.js
 import { readCvText } from "./cvText.js";
 import { TEAM_PROFILES, ensureIndexes } from "../teamsData.js";
 import { fail } from "../../../../utils/httpErrors.js";
+import { aiServiceServes, callAiService } from "../../../../services/aiServiceClient.js";
 
 const MODEL = "openai/gpt-oss-120b";
 // A failed read (scan, not a CV, AI busy) is retried at most once an hour for the same file.
@@ -51,6 +52,35 @@ const askModel = async (text) => {
   }
 };
 
+// The AI service reads the CV text itself (getCvTextForAi below); only the file is named here.
+const askAiService = async (userId, cvUrl) => {
+  let response;
+  try {
+    response = await callAiService("/api/ai/cv-review", {
+      userId,
+      body: { input: {}, refs: [{ kind: "document", id: cvUrl }] },
+    });
+  } catch (err) {
+    console.error("cv extract: AI service unreachable:", err.message);
+    fail(503, "The AI is busy right now. Try again in a minute");
+  }
+  if (response.error) {
+    if (response.error.retryable) fail(503, "The AI is busy right now. Try again in a minute");
+    fail(502, "Reading your CV failed. Try again in a minute");
+  }
+  return response.result.output;
+};
+
+/**
+ * The text of a learner's CV, for the AI service. Only their CURRENT file: a
+ * stale or foreign URL is refused, so the service can't be pointed at other files.
+ */
+export const getCvTextForAi = async (db, userId, cvUrl) => {
+  const current = await cvUrlOf(db, new ObjectId(userId));
+  if (!current || current !== cvUrl) fail(404, "CV not found");
+  return { text: await readCvText(cvUrl) };
+};
+
 /**
  * Reads the profile CV if it hasn't been read yet. Never throws: a CV problem
  * must not break adding a member or loading the team page.
@@ -80,7 +110,7 @@ export const ensureCvEstimate = async (db, userId) => {
       { upsert: true, projection: { _id: 1 } },
     );
 
-    const raw = await askModel(await readCvText(cvUrl));
+    const raw = aiServiceServes("cv-review") ? await askAiService(userId, cvUrl) : await askModel(await readCvText(cvUrl));
     if (!raw.isCv) return false;
 
     const now = new Date();

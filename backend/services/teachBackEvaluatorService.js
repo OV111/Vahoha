@@ -1,5 +1,6 @@
 import { groqChat } from "./groqChat.js";
 import { GroqBusyError } from "./groqGate.js";
+import { callAiService } from "./aiServiceClient.js";
 
 // Same model family as the exam seeder / AI agent. Grading is scoped to the
 // rubric's own criteria/levels so the model is checking against a list, not
@@ -100,22 +101,66 @@ export const evaluateTeachBack = async (rubric, answerText) => {
     throw err;
   }
 
-  // clamp scores into each criterion's valid range — the app owns mastery
-  // math, never trust the LLM's number unchecked
+  return {
+    criteria: clampCriteria(rubric, parsed.criteria),
+    misconceptionsDetected: Array.isArray(parsed.misconceptionsDetected) ? parsed.misconceptionsDetected : [],
+  };
+};
+
+// Clamp scores into each criterion's valid range: the app owns mastery math,
+// never trust the LLM's number unchecked.
+const clampCriteria = (rubric, rawCriteria) => {
   const byId = Object.fromEntries(rubric.criteria.map((c) => [c.id, c]));
-  const criteria = parsed.criteria
+  return rawCriteria
     .filter((r) => byId[r.id])
     .map((r) => {
       const maxScore = Math.max(...byId[r.id].levels.map((l) => l.score));
       const score = Math.min(Math.max(Number(r.score) || 0, 0), maxScore);
       return { id: r.id, label: byId[r.id].label, score, maxScore, evidence: r.evidence || "", feedback: r.feedback || "" };
     });
+};
 
+/**
+ * evaluateTeachBack through the AI service (ai/capabilities/teach-back), which
+ * reads the rubric itself and suggests a follow-up in the same call. With
+ * `focusCriterionId` only that criterion is graded. Scores are clamped here as
+ * on the local path.
+ */
+export const evaluateViaAiService = async (userId, rubric, answerText, focusCriterionId = null) => {
+  let response;
+  try {
+    response = await callAiService("/api/ai/teach-back", {
+      userId,
+      body: {
+        input: { answerText, ...(focusCriterionId && { focusCriterionId }) },
+        refs: [{ kind: "rubric", id: String(rubric._id) }],
+      },
+    });
+  } catch (err) {
+    console.error("teach-back: AI service unreachable:", err.message);
+    throw Object.assign(new Error("The AI is busy right now. Try again in a minute."), { status: 503 });
+  }
+  if (response.error) {
+    if (response.error.retryable) {
+      throw Object.assign(new Error("The AI is busy right now. Try again in a minute."), { status: 503 });
+    }
+    throw Object.assign(new Error("Grading failed. Try again in a minute."), { status: 502 });
+  }
+
+  const output = response.result.output;
+  const graded = focusCriterionId ? rubric.criteria.filter((c) => c.id === focusCriterionId) : rubric.criteria;
+  const known = new Set((rubric.misconceptions || []).map((m) => m.id));
   return {
-    criteria,
-    misconceptionsDetected: Array.isArray(parsed.misconceptionsDetected) ? parsed.misconceptionsDetected : [],
+    criteria: clampCriteria({ ...rubric, criteria: graded }, output.criteria),
+    misconceptionsDetected: output.misconceptionsDetected.filter((id) => known.has(id)),
+    suggestedFollowUp: output.followUpQuestion
+      ? { criterionId: output.followUpCriterionId, question: output.followUpQuestion }
+      : null,
   };
 };
+
+export const fallbackFollowUp = (label) =>
+  `Can you go deeper on "${label}" — specifically, why does that matter in practice?`;
 
 const FOLLOW_UP_SYSTEM_PROMPT = `You are a technical interviewer asking one targeted follow-up question to test whether a developer's understanding of a specific weak point is genuine, not memorized.
 
@@ -174,5 +219,5 @@ Return JSON in exactly this shape:
     // fall through to fallback below
   }
 
-  return `Can you go deeper on "${weakCriterion.label}" — specifically, why does that matter in practice?`;
+  return fallbackFollowUp(weakCriterion.label);
 };

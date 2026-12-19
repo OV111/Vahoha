@@ -16,7 +16,8 @@ export default router;
 export { getMemberStats } from "./services/team/memberStatsService.js";
 
 // Used by the profile module: a removed or replaced CV drops its Teams estimate.
-export { clearCvEstimate } from "./services/membership/cvService.js";
+// getCvTextForAi is used by ai-bridge: the AI service reads the CV it extracts from.
+export { clearCvEstimate, getCvTextForAi } from "./services/membership/cvService.js";
 
 // Used by the recruiter scorecard.
 export { listPublicTeamEvidenceForUser } from "./services/proof/evidenceService.js";

@@ -1,4 +1,6 @@
+import { ObjectId } from "mongodb";
 import { toTopicSlug } from "../utils/topicKey.js";
+import { fail } from "../utils/httpErrors.js";
 import { getMisconceptions } from "./conceptService.js";
 
 const COLLECTION = "teach_back_rubrics";
@@ -23,6 +25,27 @@ export const getRubric = async (db, path, layer, topic) => {
   return {
     ...rubric,
     misconceptions: fromConcept.length ? fromConcept : (rubric.misconceptions ?? []),
+  };
+};
+
+/**
+ * A rubric for the AI service, by id: only what grading reads. Rubrics are
+ * authored content, so any signed request may read any of them.
+ */
+export const getRubricForAi = async (db, rubricId) => {
+  if (typeof rubricId !== "string" || !ObjectId.isValid(rubricId)) fail(400, "Invalid rubricId");
+  const rubric = await db.collection(COLLECTION).findOne({ _id: new ObjectId(rubricId) });
+  if (!rubric) fail(404, "Rubric not found");
+  const hydrated = await getRubric(db, rubric.path, rubric.layer, rubric.topic);
+  return {
+    topic: hydrated.topic,
+    criteria: hydrated.criteria.map(({ id, label, description, levels }) => ({
+      id,
+      label,
+      description,
+      levels: levels.map(({ score, description: text }) => ({ score, description: text })),
+    })),
+    misconceptions: (hydrated.misconceptions ?? []).map(({ id, description }) => ({ id, description })),
   };
 };
 

@@ -6,7 +6,13 @@ import { getUserProgress, markLayerDone } from "../../../services/userProgressSe
 import { doneLayerIds } from "../../../services/layerProgress.js";
 import { prerequisiteIds, missingPrerequisites } from "../../../services/layerUnlock.js";
 import { getRubric, listRubricsForLayer } from "../../../services/rubricService.js";
-import { evaluateTeachBack, generateFollowUp } from "../../../services/teachBackEvaluatorService.js";
+import {
+  evaluateTeachBack,
+  evaluateViaAiService,
+  fallbackFollowUp,
+  generateFollowUp,
+} from "../../../services/teachBackEvaluatorService.js";
+import { aiServiceServes } from "../../../services/aiServiceClient.js";
 import { toTopicSlug } from "../../../utils/topicKey.js";
 import { EXAM_RULES } from "#shared/exam.js";
 import { recomputeMastery } from "../../../services/learnerMasteryService.js";
@@ -480,7 +486,10 @@ export const submitTeachBack = async (db, userId, { path, layer, topic, answerTe
     throw err;
   }
 
-  const { criteria, misconceptionsDetected } = await evaluateTeachBack(rubric, answerText);
+  const viaAi = aiServiceServes("teach-back");
+  const { criteria, misconceptionsDetected, suggestedFollowUp } = viaAi
+    ? await evaluateViaAiService(userId, rubric, answerText)
+    : await evaluateTeachBack(rubric, answerText);
 
   const totalScore = criteria.reduce((sum, c) => sum + c.score, 0);
   const maxScore = criteria.reduce((sum, c) => sum + c.maxScore, 0);
@@ -493,8 +502,14 @@ export const submitTeachBack = async (db, userId, { path, layer, topic, answerTe
   let followUp = null;
   if (weakCriteria.length > 0) {
     const weakest = [...weakCriteria].sort((a, b) => a.score / a.maxScore - b.score / b.maxScore)[0];
-    const question = await generateFollowUp(rubric, weakest, misconceptionsDetected, answerText);
-    followUp = { criterionId: weakest.id, question };
+    if (viaAi) {
+      // The service already asked; its question is kept only if it probes a criterion that really is weak.
+      const suggested = weakCriteria.some((c) => c.id === suggestedFollowUp?.criterionId) ? suggestedFollowUp : null;
+      followUp = suggested ?? { criterionId: weakest.id, question: fallbackFollowUp(weakest.label) };
+    } else {
+      const question = await generateFollowUp(rubric, weakest, misconceptionsDetected, answerText);
+      followUp = { criterionId: weakest.id, question };
+    }
   }
 
   const session = {
@@ -571,10 +586,9 @@ export const submitTeachBackFollowUp = async (db, userId, { sessionId, answerTex
   // Score only the targeted criterion — build a single-criterion rubric so
   // the evaluator can't drift into re-grading everything else.
   const miniRubric = { ...rubric, criteria: [criterionDef] };
-  const { criteria: rescored, misconceptionsDetected: followUpMisconceptions } = await evaluateTeachBack(
-    miniRubric,
-    answerText,
-  );
+  const { criteria: rescored, misconceptionsDetected: followUpMisconceptions } = aiServiceServes("teach-back")
+    ? await evaluateViaAiService(userId, rubric, answerText, criterionId)
+    : await evaluateTeachBack(miniRubric, answerText);
   const updatedCriterion = rescored.find((c) => c.id === criterionId);
 
   const mergedCriteria = session.criteria.map((c) => (c.id === criterionId ? updatedCriterion ?? c : c));

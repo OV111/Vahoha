@@ -192,6 +192,25 @@ export const ENV_SPECS = [
     example: "4",
     effect: "uses the built-in default (4)",
   },
+  {
+    name: "AI_SERVICE_URL",
+    group: "ai",
+    requirement: "optional",
+    kind: "url",
+    description: "Base URL of the AI service (ai/). Only the features in AI_SERVICE_FEATURES use it.",
+    example: "http://localhost:5100",
+    effect: "the mentor calls Groq from this server, as before",
+  },
+  {
+    name: "AI_SERVICE_SECRET",
+    group: "ai",
+    requirement: "optional",
+    kind: "secret",
+    description: "Shared with the AI service (same name there). Signs every call between the two, both ways.",
+    example: "a-random-string-of-at-least-32-characters",
+    effect: "the AI service can't be called and its internal routes here answer 404",
+    check: (value) => (value.length >= 32 ? null : "must be at least 32 characters"),
+  },
 
   // ── email ───────────────────────────────────────────────────────────────
   {
@@ -394,6 +413,20 @@ export const ENV_SPECS = [
     description: "true opens the hiring sign-up API (recruiter accounts and the company trust engine).",
     example: "false",
     effect: "the hiring API answers 404",
+  },
+  {
+    name: "AI_SERVICE_FEATURES",
+    group: "flags",
+    requirement: "optional",
+    kind: "list",
+    description: "Features whose model work runs in the AI service, comma separated: mentor, cv-review, teach-back. Needs AI_SERVICE_URL and AI_SERVICE_SECRET. Data, limits and saving stay here.",
+    example: "mentor,cv-review,teach-back",
+    effect: "every AI feature calls Groq from this server, as before",
+    check: (value) => {
+      const known = ["mentor", "cv-review", "teach-back"];
+      const entries = value.split(",").map((e) => e.trim()).filter(Boolean);
+      return entries.every((e) => known.includes(e)) ? null : "may only list mentor, cv-review and teach-back";
+    },
   },
   {
     name: "MAINTENANCE_MODE",

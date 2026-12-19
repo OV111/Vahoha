@@ -413,6 +413,59 @@ const parseToolArgs = (tc) => {
 };
 
 /**
+ * What a turn's tools share: the learner context memo and one write budget per reply.
+ * The memo holds the promise, so concurrent callers share one set of queries.
+ */
+export const createToolContext = ({ db, userId, sessionId = null }) => {
+  let learnerContextPromise = null;
+  const loadLearnerContext = () => {
+    learnerContextPromise ??= getLearnerContext(db, userId).catch((err) => {
+      // A cached REJECTED promise would also fail every later get_learner_context in the turn.
+      learnerContextPromise = null;
+      throw err;
+    });
+    return learnerContextPromise;
+  };
+  return { db, userId, sessionId, loadLearnerContext, writeBudget: createWriteBudget() };
+};
+
+/** The server's decision that a chat coaches a challenge, else what the page reported. */
+export const resolveProtectedSlug = (challengeSlug, activity) => {
+  const slug = challengeSlug ?? (activity?.surface === "challenge" ? activity.challengeSlug : null) ?? null;
+  return slug && SLUG_PATTERN.test(slug) ? slug : null;
+};
+
+/**
+ * What the briefing needs before the model's first round, loaded side by side.
+ * A challenge chat gets its attempt; any other page that names a topic gets that
+ * topic's breakdown. Every part degrades to null: a mentor with no context is
+ * degraded, one that fails is broken.
+ */
+export const prefetchTurnContext = async (ctx, { protectedSlug, activity }) => {
+  const attemptPromise = protectedSlug
+    ? executeTool("get_challenge_attempt", { challengeSlug: protectedSlug }, ctx)
+        .then((r) => (r?.error ? null : r))
+        .catch(() => null)
+    : null;
+
+  const pageTopicSlug = !protectedSlug && activity?.topic ? toTopicSlug(activity.topic) : null;
+  const topicPromise = pageTopicSlug
+    ? executeTool("get_learner_context", { topicSlug: pageTopicSlug }, ctx)
+        .then((r) => (r?.error ? null : r))
+        .catch(() => null)
+    : null;
+
+  let learnerSummary = null;
+  try {
+    learnerSummary = summarizeLearnerContext(await ctx.loadLearnerContext());
+  } catch (err) {
+    console.error("learner context unavailable, continuing without it:", err);
+  }
+  const [challengeAttempt, topicDetail] = await Promise.all([attemptPromise, topicPromise]);
+  return { learnerSummary, challengeAttempt, topicDetail };
+};
+
+/**
  * Run one learner turn: build the prompt, loop model <-> tools, stream the text.
  *
  * `challengeSlug` is decided by the SERVER (the controller), not by what the
@@ -438,59 +491,13 @@ export async function streamAgentResponse({
   conversationSummary = null,
   signal = null,
 }) {
-  // Memoized per turn: the system prompt needs it, and get_learner_context may
-  // want it again in the same request. `??=` on the promise (not the resolved
-  // value) also collapses concurrent callers onto one set of queries.
-  let learnerContextPromise = null;
-  const loadLearnerContext = () => {
-    learnerContextPromise ??= getLearnerContext(db, userId).catch((err) => {
-      // Clear the memo on failure. Caching a REJECTED promise would mean one
-      // transient DB error at prompt-build time also poisons any
-      // get_learner_context call later in the same turn.
-      learnerContextPromise = null;
-      throw err;
-    });
-    return learnerContextPromise;
-  };
-
-  // One write budget per reply, shared by every tool round in it.
-  const ctx = { db, userId, sessionId, loadLearnerContext, writeBudget: createWriteBudget() };
+  const ctx = createToolContext({ db, userId, sessionId });
 
   // The slug the turn is protected under. Starts from the server's decision (or,
   // for a caller that only has the page's report, from that) and can be raised
   // mid-turn when the model opens a challenge attempt.
-  let protectedSlug =
-    challengeSlug ?? (activity?.surface === "challenge" ? activity.challengeSlug : null) ?? null;
-  if (protectedSlug && !SLUG_PATTERN.test(protectedSlug)) protectedSlug = null;
-
-  // A challenge chat needs the attempt on every message, so the server fetches it
-  // instead of the model spending a whole extra round (and request) asking for it.
-  // Started before the learner context so the two load side by side.
-  const attemptPromise = protectedSlug
-    ? executeTool("get_challenge_attempt", { challengeSlug: protectedSlug }, ctx)
-        .then((r) => (r?.error ? null : r))
-        .catch(() => null)
-    : null;
-
-  // Same idea for any other page that names a topic: "why did I fail this?" from
-  // an exam result or a lesson needs that topic's breakdown, so it is loaded here.
-  // A challenge chat skips it; the attempt is what that conversation is about.
-  const pageTopicSlug = !protectedSlug && activity?.topic ? toTopicSlug(activity.topic) : null;
-  const topicPromise = pageTopicSlug
-    ? executeTool("get_learner_context", { topicSlug: pageTopicSlug }, ctx)
-        .then((r) => (r?.error ? null : r))
-        .catch(() => null)
-    : null;
-
-  // A failure here must not cost the user their answer — a mentor with no
-  // context is degraded, one that 500s is broken. Falls back to the base prompt.
-  let learnerSummary = null;
-  try {
-    learnerSummary = summarizeLearnerContext(await loadLearnerContext());
-  } catch (err) {
-    console.error("learner context unavailable, continuing without it:", err);
-  }
-  const [challengeAttempt, topicDetail] = await Promise.all([attemptPromise, topicPromise]);
+  let protectedSlug = resolveProtectedSlug(challengeSlug, activity);
+  const { learnerSummary, challengeAttempt, topicDetail } = await prefetchTurnContext(ctx, { protectedSlug, activity });
 
   // A function, not a value: a challenge opened mid-turn raises protectedSlug,
   // and the briefing is rebuilt (dropping the page's topic focus) when it does.

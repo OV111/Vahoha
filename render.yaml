@@ -42,6 +42,12 @@ services:
         sync: false
       - key: GROQ_GATE_TPM          # tokens per minute of your Groq tier for openai/gpt-oss-120b (console.groq.com/settings/limits); unset = only the concurrency cap
         sync: false
+      - key: AI_SERVICE_URL         # the AI service (ai/); only used by the features in AI_SERVICE_FEATURES
+        sync: false
+      - key: AI_SERVICE_SECRET      # same value as on the AI service; at least 32 characters
+        sync: false
+      - key: AI_SERVICE_FEATURES    # e.g. mentor,cv-review = their model work runs in the AI service
+        sync: false
       - key: GITHUB_TOKEN           # capstone repo checks; fine-grained token, public repos read-only
         sync: false
       # ── auth providers / email / media ────────────────────────
