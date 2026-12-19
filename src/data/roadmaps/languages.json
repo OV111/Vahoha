@@ -4399,6 +4399,7 @@
           "children": [
             {
               "title": "Unit vs integration vs E2E",
+              "topic": "js-testing",
               "description": "Unit tests verify a single function in isolation; integration tests verify modules working together; E2E tests verify full user flows — a healthy project has all three.",
               "resources": [
                 {
@@ -4410,6 +4411,7 @@
             },
             {
               "title": "Test doubles",
+              "topic": "js-testing",
               "description": "Stubs return preset values, mocks verify calls were made, spies observe real behaviour without replacing it — knowing the distinction prevents misuse.",
               "resources": [
                 {
@@ -4433,6 +4435,7 @@
           "children": [
             {
               "title": "Vitest",
+              "topic": "js-testing",
               "description": "Vitest is Vite-native, uses the same config, and is dramatically faster than Jest for Vite projects — it also has a compatible Jest API so migration is simple.",
               "resources": [
                 {
@@ -4449,6 +4452,7 @@
             },
             {
               "title": "Jest",
+              "topic": "js-testing",
               "description": "Jest is the most widely used JS testing framework — it includes a test runner, assertion library, mocking, and coverage out of the box.",
               "resources": [
                 {
@@ -4465,6 +4469,7 @@
             },
             {
               "title": "Node's built-in test runner",
+              "topic": "js-testing",
               "description": "node:test and node:assert let you write and run tests with no dependencies (node --test). It is a good fit for libraries and small tools; Vitest adds watch mode, a nicer UI and browser-like environments.",
               "resources": [
                 {
@@ -4486,6 +4491,7 @@
           "children": [
             {
               "title": "Chrome DevTools breakpoints",
+              "topic": "js-testing",
               "description": "Conditional breakpoints, logpoints, and DOM mutation breakpoints let you pause execution precisely without adding console.log to your code.",
               "resources": [
                 {
@@ -4502,6 +4508,7 @@
             },
             {
               "title": "VS Code debugger",
+              "topic": "js-testing",
               "description": "VS Code's built-in debugger attaches to Node.js processes or browsers — a launch.json config gives you full IDE debugging without leaving the editor.",
               "resources": [
                 {
