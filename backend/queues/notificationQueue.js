@@ -22,8 +22,16 @@ const deliverInline = async (_name, { type, actorId, targetUserId, ref, meta }) 
   }
 };
 
-const notificationQueue = redisConnection
-  ? new Queue("notifications", { connection: redisConnection })
+const queue = redisConnection ? new Queue("notifications", { connection: redisConnection }) : null;
+
+// While Redis is down, ioredis holds every add() in process memory until it
+// reconnects, and a restart meanwhile loses them all. Deliver inline instead:
+// the notification is in Mongo at once, only without the queue's retries.
+const notificationQueue = queue
+  ? {
+      add: (name, job) => (redisConnection.status === "ready" ? queue.add(name, job) : deliverInline(name, job)),
+      close: () => queue.close(),
+    }
   : { add: deliverInline, close: () => Promise.resolve() };
 
 export default notificationQueue;
