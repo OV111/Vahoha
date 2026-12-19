@@ -30,8 +30,18 @@ export default function CorridorSignal({ corridorRef, reducedMotion, line = "70%
     if (!reducedMotion && p > reached.get()) reached.set(p);
   });
 
+  // The tip moves by transform in pixels, not by `top`: a percentage `top` lays out the page on every frame.
+  const height = useMotionValue(0);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => height.set(box.offsetHeight));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [height]);
+
   const fill = useSpring(reached, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  const tipTop = useTransform(fill, (p) => `${p * 100}%`);
+  const tipY = useTransform(() => fill.get() * height.get());
   const tipOpacity = useTransform(fill, [0, 0.01, 0.97, 1], [0, 1, 1, 0]);
 
   return (
@@ -42,9 +52,9 @@ export default function CorridorSignal({ corridorRef, reducedMotion, line = "70%
         className="absolute inset-0 origin-top rounded-full bg-linear-to-b from-purple-500/30 via-purple-400/80 to-purple-300 shadow-[0_0_10px_rgba(168,85,247,0.6)]"
       />
       {!reducedMotion && (
-        <Motion.span style={{ top: tipTop, opacity: tipOpacity }} className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <span className="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/30 blur-md" />
-          <span className="relative block size-2 rounded-full bg-purple-100 shadow-[0_0_12px_4px_rgba(192,132,252,0.8)]" />
+        <Motion.span style={{ y: tipY, opacity: tipOpacity }} className="absolute top-0 left-1/2 will-change-transform">
+          <span className="absolute left-0 top-0 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/30 blur-md" />
+          <span className="relative block size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-100 shadow-[0_0_12px_4px_rgba(192,132,252,0.8)]" />
         </Motion.span>
       )}
     </div>

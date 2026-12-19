@@ -8,12 +8,13 @@ import StepDots from "./StepDots";
 // One lab in a room or on the building page. Two ways out: into the lab, or
 // back to the roadmap lesson it practices. The whole card opens the lab (stretched
 // link: the lab link's ::after covers the card); "Read the lesson" sits above it.
-export default function LabCard({ lab, highlight = null }) {
+export default function LabCard({ lab, highlight = null, square = false }) {
   // Tasks unlock in order (TaskStepper), so N finished means the first N.
   const done = finishedTasks(lab.trackId, lab.layerId, lab.slug).size;
+  const corner = square ? "rounded-md" : "rounded-2xl";
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-5 transition-colors duration-150 hover:border-neutral-600">
+    <article className={`group relative flex flex-col ${corner} border border-neutral-800 bg-neutral-950 p-5 transition-colors duration-150 hover:border-neutral-600`}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium text-neutral-400">
           {trackTitle(lab.trackId)} · {lab.layerTitle}
@@ -37,7 +38,7 @@ export default function LabCard({ lab, highlight = null }) {
         </Link>
         <Link
           to={labHref(lab)}
-          className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-purple-600 after:absolute after:inset-0 after:rounded-2xl px-4 text-sm font-medium text-white transition-colors hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
+          className={`inline-flex min-h-9 items-center gap-2 rounded-lg bg-purple-600 after:absolute after:inset-0 ${square ? "after:rounded-md" : "after:rounded-2xl"} px-4 text-sm font-medium text-white transition-colors hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300`}
         >
           Open the lab <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none" />
         </Link>

@@ -175,7 +175,7 @@ export default function LabsPage() {
       {/* The corridor */}
       <div ref={corridorRef} className="relative mt-12">
         <CorridorSignal corridorRef={corridorRef} reducedMotion={reducedMotion} line={SIGNAL_LINE} openFromStart={OPEN_FROM_START} />
-        <p className="relative z-10 mx-auto w-fit rounded-full border border-purple-500/40 bg-black px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 max-lg:ml-0">
+        <p className="relative z-10 mx-auto w-fit rounded-lg border border-purple-500/40 bg-black px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 max-lg:ml-0">
           Entrance
         </p>
         <h2 className="sr-only">Lab rooms</h2>

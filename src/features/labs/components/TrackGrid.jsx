@@ -17,8 +17,7 @@ export default function TrackGrid({ tracks, hrefOf, accent }) {
           >
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium text-white">{track.title}</span>
-              <span className={`mt-0.5 block text-xs ${labCount ? "text-emerald-300" : "text-neutral-500"}`}>
-                {started ? "In progress · " : ""}
+              <span className={`mt-0.5 block text-xs ${labCount ? "text-emerald-500" : "text-neutral-500"}`}>
                 {labCount ? `${labCount} lab${labCount === 1 ? "" : "s"}` : "Opening soon"}
                 {cases > 0 && <span className="text-yellow-300/90"> · {cases} case{cases === 1 ? "" : "s"}</span>}
                 {liveTickets > 0 && (
@@ -27,6 +26,7 @@ export default function TrackGrid({ tracks, hrefOf, accent }) {
                     <Flame size={11} className="-mt-0.5 inline" aria-hidden="true" /> {liveTickets} live ticket{liveTickets === 1 ? "" : "s"}
                   </span>
                 )}
+                {started ? " · In progress" : ""}
               </span>
             </span>
             <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-neutral-500 transition-colors group-hover:text-neutral-300" />

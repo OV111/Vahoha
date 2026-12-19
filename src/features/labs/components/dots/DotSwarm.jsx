@@ -46,9 +46,10 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     const a = anchor.getBoundingClientRect();
     const look = LOOKS[variant];
     const icon = icons[st.current.index % icons.length];
+    const at = { cx: a.left + window.scrollX + a.width / 2, cy: a.top + window.scrollY + a.height / 2 };
+    st.current.at = at;
     return {
-      cx: a.left + window.scrollX + a.width / 2,
-      cy: a.top + window.scrollY + a.height / 2,
+      ...at,
       size: Math.min(a.width, a.height),
       points: sampleShape(icon.svg, COUNT),
       dotRadius: look.dot,
@@ -61,17 +62,41 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
   // Keep the canvas the size of the viewport; snap to the new layout on resize.
   useEffect(() => {
     const canvas = canvasRef.current;
+    const snap = () => {
+      const t = resolve();
+      if (!t || !st.current.started) return;
+      swarm.setTarget(t, performance.now(), { ...TRAVEL, instant: true });
+      st.current.dirty = true;
+      st.current.wake?.();
+    };
     const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
-      const t = resolve();
-      if (t && st.current.started) swarm.setTarget(t, performance.now(), { ...TRAVEL, instant: true });
       st.current.dirty = true;
+      st.current.wake?.();
+      snap();
+    };
+    // The anchor is measured once; content loading in above or beside it (cards,
+    // fonts) moves it without a window resize. The page height also changes on
+    // every tab switch, so snap only when the anchor really moved.
+    const follow = () => {
+      const anchor = targetRef.current.anchor;
+      const last = st.current.at;
+      if (!anchor || !last || !st.current.started) return;
+      const a = anchor.getBoundingClientRect();
+      const cx = a.left + window.scrollX + a.width / 2;
+      const cy = a.top + window.scrollY + a.height / 2;
+      if (Math.abs(cx - last.cx) > 1 || Math.abs(cy - last.cy) > 1) snap();
     };
     fit();
     window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(follow);
+    observer?.observe(document.body);
+    return () => {
+      window.removeEventListener("resize", fit);
+      observer?.disconnect();
+    };
   }, [swarm]);
 
   // Entrance: a scattered cloud converging into the first shape.
@@ -91,6 +116,7 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     }
     s.nextCycle = now + ENTRANCE.duration + ENTRANCE.spread + CYCLE_MS;
     s.dirty = true;
+    s.wake?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, target.anchor]);
 
@@ -105,6 +131,7 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     swarm.setTarget(t, now, { ...TRAVEL, instant: reducedMotion });
     s.nextCycle = now + TRAVEL.duration + TRAVEL.spread + CYCLE_MS;
     s.dirty = true;
+    s.wake?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target.id]);
 
@@ -113,13 +140,31 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const s = st.current;
+    // The loop sleeps while nothing moves; anything that changes the picture calls wake().
     let raf = 0;
-    const onScroll = () => { s.dirty = true; };
+    let timer = 0;
+    const wake = () => {
+      window.clearTimeout(timer);
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    s.wake = wake;
+    const onScroll = () => {
+      s.dirty = true;
+      wake();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Morphing an icon nobody can see only burns frames.
+    const anchorVisible = () => {
+      const a = targetRef.current.anchor?.getBoundingClientRect();
+      return Boolean(a) && a.bottom > 0 && a.top < window.innerHeight;
+    };
+
     const frame = (now) => {
+      raf = 0;
       const { icons } = targetRef.current;
-      if (s.started && !reducedMotion && icons.length > 1 && now >= s.nextCycle) {
+      const cycles = s.started && !reducedMotion && icons.length > 1;
+      if (cycles && now >= s.nextCycle && anchorVisible()) {
         s.index = otherThan(s.index, icons.length);
         const t = resolve();
         if (t) swarm.setTarget(t, now, MORPH);
@@ -137,12 +182,19 @@ export default function DotSwarm({ target, ready, reducedMotion }) {
         // One extra frame after the motion ends clears the streaks.
         s.dirty = moving;
       }
-      raf = requestAnimationFrame(frame);
+      if (moving) wake();
+      // Idle until the next morph; while the icon is off screen, scrolling wakes it.
+      else if (cycles && s.nextCycle < Infinity && anchorVisible()) timer = window.setTimeout(wake, Math.max(0, s.nextCycle - now));
     };
-    const onVisibility = () => { s.dirty = true; };
+    const onVisibility = () => {
+      s.dirty = true;
+      wake();
+    };
     document.addEventListener("visibilitychange", onVisibility);
-    raf = requestAnimationFrame(frame);
+    wake();
     return () => {
+      s.wake = null;
+      window.clearTimeout(timer);
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);

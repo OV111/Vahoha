@@ -92,28 +92,30 @@ export default function RoomPage() {
             <ArrowLeft size={16} aria-hidden="true" /> All labs
           </Link>
 
-          <div className="flex items-start gap-4">
-            <span ref={setIconSlot} className="mt-1 flex size-12 shrink-0 items-center justify-center">
-              <room.Icon size={48} className="opacity-0" aria-hidden="true" />
-            </span>
-            <div>
-              <p className={`text-[13px] ${room.accent.text}`}>Lab room · {roomTracks.length} tracks</p>
-              <h1 className="mt-1 text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-balance text-white">{room.title}</h1>
-              {/* Build Software's flow line already says what its tagline says. */}
-              {room.id !== "build-software" && <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-neutral-300">{room.tagline}</p>}
-              <p className="mt-2 text-[13px] text-neutral-400">{flowLine}</p>
+          <div className="flex  gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex items-start gap-4">
+              <span ref={setIconSlot} className="mt-1 flex size-12 shrink-0 items-center justify-center">
+                <room.Icon size={48} className="opacity-0" aria-hidden="true" />
+              </span>
+              <div>
+                <p className={`text-[13px] ${room.accent.text}`}>Lab room · {roomTracks.length} tracks</p>
+                <h1 className="mt-1 text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-balance text-white">{room.title}</h1>
+                {/* Build Software's flow line already says what its tagline says. */}
+                {room.id !== "build-software" && <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-neutral-300">{room.tagline}</p>}
+                <p className="mt-2 text-[13px] text-neutral-400">{flowLine}</p>
+              </div>
             </div>
+
+            {start && (
+              <div className="w-full shrink-0 sm:max-w-sm">
+                <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-neutral-400">
+                  {next ? "Continue" : "Start here"}
+                </h2>
+                <LabCard lab={start.lab} highlight={start.reason} square />
+              </div>
+            )}
           </div>
         </header>
-
-        {start && (
-          <div className="mt-8">
-            <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-wider text-neutral-400">
-              {next ? "Continue" : "Start here"}
-            </h2>
-            <LabCard lab={start.lab} highlight={start.reason} />
-          </div>
-        )}
 
         {/* Sections: at most 5, each one roadmap category */}
         {room.sections && (
