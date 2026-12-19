@@ -16,7 +16,7 @@ export default {
     "An unbuffered channel deadlocks instantly if the receiver isn't ready — but a buffered one with capacity 10 lets the sender run ahead. And a channel declared <-chan int can only receive. How do channels coordinate goroutines so precisely?",
   minutes: 20,
   lang: "go",
-  requires: ["go-concurrency", "go-scheduler"],
+  requires: ["go-basics","go-scheduler"],
 
   shortAnswer:
     "Channels pass values between goroutines — unbuffered channels synchronize (rendezvous), buffered queue up to capacity. Direction types (chan<-, <-chan) restrict operations. Fan-out distributes work, fan-in collects results, worker pools bound concurrency.",
@@ -209,7 +209,7 @@ func main() {
       ],
     },
     {
-      id: "patterns",
+      id: "fan-out-in",
       title: "Fan-out, fan-in, and worker pools",
       simpler:
         "Fan-out is a host seating parties across tables; fan-in is the busboy collecting every plate. Worker pools are a fixed number of tables — no more, no less.",
@@ -276,7 +276,7 @@ func main() {
         ),
         question(
           "close-q2",
-          "patterns",
+          "fan-out-in",
           "In fan-out/fan-in, who closes the jobs channel?",
           {
             producer: "The producer after all jobs sent — workers' range exits on close+drain",

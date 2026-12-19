@@ -16,7 +16,7 @@ export default {
     "You spawn 100,000 goroutines and the program doesn't skip a beat — each would need ~2MB as an OS thread (200GB total!). Go runs them all on 8 threads. How does the scheduler juggle them without OS involvement?",
   minutes: 15,
   lang: "go",
-  requires: ["go-basics", "go-concurrency"],
+  requires: ["go-basics"],
 
   shortAnswer:
     "Go uses an M:N scheduler — M goroutines multiplexed onto N OS threads (N = GOMAXPROCS). Goroutines have ~2KB stacks that grow on demand; the runtime preempts and reschedules them cheaply. Since Go 1.25, GOMAXPROCS respects container CPU limits automatically.",

@@ -16,7 +16,7 @@ export default {
     "Go resisted generics for a decade — 'we don't need them' was the official line. Then Go 1.18 shipped type parameters and the community split. Meanwhile range-over-func (Go 1.23) lets you write for x := range seq — something that looked impossible. What changed, and why were they so cautious?",
   minutes: 30,
   lang: "go",
-  requires: ["go-stdlib", "go-concurrency", "go-sync-primitives"],
+  requires: ["go-basics","go-scheduler","go-sync-basics"],
 
   shortAnswer:
     "Go 1.18 added type parameters for generic functions/types with constraints (comparable, ~int|~string). Go 1.23 added iter.Seq for range-over-func iteration. context.Context propagates cancellation; sync.Once, sync.Pool, sync.Map, and functional options solve common patterns.",

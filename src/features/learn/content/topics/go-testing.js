@@ -16,7 +16,7 @@ export default {
     "One Go test function covers 40 cases in 15 lines — no framework, no mocks library, just a slice of structs and a for loop. And go test -fuzz found a crash your unit tests missed in 30 seconds. How does the testing package do so much with so little?",
   minutes: 30,
   lang: "go",
-  requires: ["go-stdlib", "go-errors"],
+  requires: ["go-stdlib-design","go-errors"],
 
   shortAnswer:
     "Go's testing package is deliberately minimal: Test functions, t.Error/t.Fatal for assertions, table-driven tests for coverage, testing.B for benchmarks, testing.F for fuzzing, httptest for HTTP, and testdata/ for fixtures. testify adds nicer assertions but the stdlib covers most needs.",

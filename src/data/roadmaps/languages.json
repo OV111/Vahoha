@@ -8723,7 +8723,7 @@
           "children": [
             {
               "title": "GOPROXY",
-              "topic": "go-modules",
+              "topic": "go-module-proxy",
               "description": "GOPROXY (default: proxy.golang.org) caches module versions — this ensures reproducible builds even if the original source disappears from VCS.",
               "resources": [
                 {
@@ -8798,7 +8798,7 @@
             },
             {
               "title": "Tool dependencies (go get -tool)",
-              "topic": "go-modules",
+              "topic": "go-module-proxy",
               "description": "Since Go 1.24, go.mod can track developer tools (linters, code generators) with go get -tool, and you run them with go tool. This replaces the old tools.go blank-import trick and pins tool versions with the rest of the module.",
               "resources": [
                 {
@@ -8820,7 +8820,7 @@
           "children": [
             {
               "title": "GOPRIVATE and private modules",
-              "topic": "go-modules",
+              "topic": "go-module-proxy",
               "description": "Set GOPRIVATE (for example GOPRIVATE=github.com/yourorg/*) so the go command fetches those modules directly and skips the public proxy and checksum database. It is the one setting most teams need for internal repositories.",
               "resources": [
                 {
@@ -8832,7 +8832,7 @@
             },
             {
               "title": "GOFLAGS for persistent flags",
-              "topic": "go-modules",
+              "topic": "go-module-proxy",
               "description": "GOFLAGS sets default flags for all go commands — useful for consistently enabling -mod=vendor or build tags across a project.",
               "resources": [
                 {
@@ -8939,7 +8939,7 @@
             },
             {
               "title": "Iterators (iter.Seq, range-over-func)",
-              "topic": "go-generics",
+              "topic": "go-iterators",
               "description": "Since Go 1.23 a for-range loop can range over a function, and iter.Seq[T] is the standard type for such iterators. They let collections and data sources stream values lazily, and slices and maps already return them (slices.Values, maps.Keys).",
               "resources": [
                 {
@@ -8961,7 +8961,7 @@
           "children": [
             {
               "title": "Context propagation",
-              "topic": "go-generics",
+              "topic": "go-context-advanced",
               "description": "Pass context.Context as the first argument through every function that does I/O — this lets callers cancel in-flight operations across goroutine boundaries.",
               "resources": [
                 {
@@ -8978,7 +8978,7 @@
             },
             {
               "title": "Context values — use sparingly",
-              "topic": "go-generics",
+              "topic": "go-context-advanced",
               "description": "context.WithValue stores request-scoped values (trace IDs, auth tokens) — never use it for required function inputs that belong in the function signature.",
               "resources": [
                 {
@@ -9002,7 +9002,7 @@
           "children": [
             {
               "title": "sync.Once",
-              "topic": "go-generics",
+              "topic": "go-sync-advanced",
               "description": "sync.Once guarantees a function runs exactly once across all goroutines — the standard pattern for lazy initialisation of expensive resources.",
               "resources": [
                 {
@@ -9014,7 +9014,7 @@
             },
             {
               "title": "sync.Pool",
-              "topic": "go-generics",
+              "topic": "go-sync-advanced",
               "description": "sync.Pool recycles temporary objects to reduce GC pressure — used extensively in encoding/json and net/http internally for buffer reuse.",
               "resources": [
                 {
@@ -9036,7 +9036,7 @@
           "children": [
             {
               "title": "Functional options pattern",
-              "topic": "go-generics",
+              "topic": "go-functional-options",
               "description": "Accept ...Option variadic arguments to configure a struct — each Option is a function that mutates a config struct, avoiding boolean parameter proliferation.",
               "resources": [
                 {
@@ -9053,7 +9053,7 @@
             },
             {
               "title": "sync.Map for concurrent access",
-              "topic": "go-generics",
+              "topic": "go-sync-advanced",
               "description": "sync.Map is optimised for keys that are written once and read many times, or for goroutines working on disjoint keys. For everything else a plain map guarded by a mutex is clearer and often faster.",
               "resources": [
                 {
@@ -9121,7 +9121,7 @@
           "children": [
             {
               "title": "go build flags",
-              "topic": "go-production",
+              "topic": "go-builds",
               "description": "go build -ldflags='-X main.Version=1.0' injects version info at link time; -trimpath removes local paths from stack traces — both are standard for production binaries.",
               "resources": [
                 {
@@ -9138,7 +9138,7 @@
             },
             {
               "title": "CGO_ENABLED=0 for static binaries",
-              "topic": "go-production",
+              "topic": "go-builds",
               "description": "CGO_ENABLED=0 produces a fully static binary with no libc dependency — required for scratch Docker images and Alpine Linux deployments.",
               "resources": [
                 {
@@ -9160,7 +9160,7 @@
           "children": [
             {
               "title": "pprof CPU and memory profiling",
-              "topic": "go-production",
+              "topic": "go-performance",
               "description": "go tool pprof visualises CPU and memory profiles from running applications — attach to a live server with net/http/pprof for production profiling.",
               "resources": [
                 {
@@ -9177,7 +9177,7 @@
             },
             {
               "title": "Escape analysis",
-              "topic": "go-production",
+              "topic": "go-performance",
               "description": "go build -gcflags='-m' prints which variables escape to the heap — heap allocations are GC pressure; keeping hot data on the stack improves throughput.",
               "resources": [
                 {
@@ -9194,7 +9194,7 @@
             },
             {
               "title": "Execution tracing (go tool trace)",
-              "topic": "go-production",
+              "topic": "go-performance",
               "description": "Where pprof shows where time is spent, an execution trace shows when: goroutine scheduling, blocking, GC pauses and latency over time. Since Go 1.22 tracing is cheap enough to leave on in production with the flight recorder.",
               "resources": [
                 {
@@ -9218,7 +9218,7 @@
           "children": [
             {
               "title": "Multi-stage Docker builds",
-              "topic": "go-production",
+              "topic": "go-builds",
               "description": "Build in a FROM golang:1.25 stage, then copy only the binary into a scratch or distroless image. The result is a tiny image with no shell or OS utilities, which shrinks both size and attack surface.",
               "resources": [
                 {
@@ -9235,7 +9235,7 @@
             },
             {
               "title": "Cross-compilation",
-              "topic": "go-production",
+              "topic": "go-builds",
               "description": "GOOS=linux GOARCH=amd64 go build cross-compiles to any platform from any platform — no build server needed for different targets.",
               "resources": [
                 {
@@ -9257,7 +9257,7 @@
           "children": [
             {
               "title": "OpenTelemetry for Go",
-              "topic": "go-production",
+              "topic": "go-observability",
               "description": "OpenTelemetry provides standardised tracing and metrics APIs — instrument once and export to Jaeger, Prometheus, or any OTEL-compatible backend.",
               "resources": [
                 {
@@ -9269,7 +9269,7 @@
             },
             {
               "title": "Prometheus metrics",
-              "topic": "go-production",
+              "topic": "go-observability",
               "description": "github.com/prometheus/client_golang provides counters, gauges, and histograms — expose them on /metrics and Prometheus scrapes them automatically.",
               "resources": [
                 {
@@ -9291,7 +9291,7 @@
           "children": [
             {
               "title": "golangci-lint and staticcheck",
-              "topic": "go-production",
+              "topic": "go-code-quality",
               "description": "go vet only catches a small set of mistakes. staticcheck adds deeper bug and simplification checks, and golangci-lint runs it plus many other linters in one fast, configurable step that most Go teams wire into CI.",
               "resources": [
                 {
@@ -9308,7 +9308,7 @@
             },
             {
               "title": "govulncheck",
-              "topic": "go-production",
+              "topic": "go-code-quality",
               "description": "govulncheck checks your dependencies against the Go vulnerability database and only reports issues in code your program actually calls. Run it in CI so a vulnerable dependency fails the build before it ships.",
               "resources": [
                 {

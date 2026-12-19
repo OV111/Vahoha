@@ -16,7 +16,7 @@ export default {
     "Two goroutines increment the same counter 1 million times each. The result is 1,437,221 — not 2,000,000. No errors, no panics, just silently wrong. What happened, and how does one flag catch every occurrence?",
   minutes: 20,
   lang: "go",
-  requires: ["go-concurrency"],
+  requires: ["go-scheduler"],
 
   shortAnswer:
     "sync.Mutex serializes access to shared state; sync.WaitGroup coordinates 'wait for N goroutines'. The race detector (go test -race) instruments the binary to catch unsynchronized concurrent access at runtime — it found that counter bug because two goroutines read-modify-write the same memory without a lock.",

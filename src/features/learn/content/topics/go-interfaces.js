@@ -16,7 +16,7 @@ export default {
     "var r io.Reader = &buf — this line compiled even though *buf never mentions io.Reader anywhere. No 'implements' keyword, no inheritance. How does Go know buf satisfies the interface — and why did the same code panic when r was nil?",
   minutes: 25,
   lang: "go",
-  requires: ["go-structs"],
+  requires: ["go-structs-json"],
 
   shortAnswer:
     "Go interfaces are satisfied implicitly: a type implements an interface by having the required methods — no declaration needed. An interface value is a (type, value) pair; the classic nil-interface trap is a nil concrete pointer inside a non-nil interface. Keep interfaces small (io.Reader is one method) and accept them at API boundaries.",

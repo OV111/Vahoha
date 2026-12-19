@@ -16,7 +16,7 @@ export default {
     "Two developers run go build on the same commit and get different binaries — one works, one crashes. Same code, same go.mod. What file did they forget, and why does Go's dependency story feel stricter than npm's?",
   minutes: 25,
   lang: "go",
-  requires: ["go-tooling", "go-errors"],
+  requires: ["go-toolchain","go-errors"],
 
   shortAnswer:
     "Go modules (go.mod/go.sum) pin exact dependency versions with cryptographic hashes. go mod tidy cleans unused deps, go mod vendor copies deps into the repo for reproducible offline builds, GOPROXY controls where modules download from, and semantic import versioning (/v2) keeps compatibility explicit.",
