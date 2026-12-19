@@ -1,373 +1,175 @@
-// Same shape as cpp-syntax.js (learn_topics).
+// Same shape as py-references-mutability.js (learn_topics).
 import { question, realCase, reviewQuestion, text } from "@/features/learn/lib/topicBlocks.js";
 
 export default {
   topicId: "cpp-templates",
-  title: "C++ templates and generic programming",
-  mystery: "A template function compiled fine for int and string — then failed for a custom type with a cryptic error 400 lines deep inside the STL. The function was 'generic', but the error pointed nowhere near the call site. What does a template actually become at compile time?",
-  minutes: 55,
+  title: "C++ templates",
+  mystery: "A single `std::vector` implementation serves vector<int>, vector<string>, vector<Widget> — millions of programs use it, yet no one wrote three versions. And the compiler generates a completely different machine code for each. How does one source become many optimized binaries?",
+  minutes: 40,
   lang: "cpp",
-  requires: ["cpp-stl", "cpp-move-semantics"],
+  requires: ["cpp-basics"],
 
   shortAnswer:
-    "Templates generate code at compile time — each type argument produces a fresh instantiation, which is why they're header-only. Function args deduce; class args are explicit or deduced via CTAD. Specialization customizes for specific types; variadic packs + fold expressions iterate at compile time. CRTP gives static polymorphism without vtables; concepts (C++20) constrain templates with readable errors.",
+    "Templates are compile-time code generation: template<class T> class/function generates a distinct instantiation for each type used. Full specialization customizes for one type; partial specialization customizes for a pattern (e.g., T*). Variadic templates accept any number of args via parameter packs. Each instantiation is independent machine code — templates trade compile time/binary size for type-safe genericity with zero runtime cost.",
 
   ideas: [
-    { id: "instantiation", text: "Templates aren't compiled until used — each distinct type argument generates a new instantiation, like a cookie cutter per dough" },
-    { id: "deduction", text: "Function template args deduce from call sites; class template args often need explicit <T> or CTAD (C++17)" },
-    { id: "specialization", text: "Full specialization replaces the template for one exact type; partial specialization matches a pattern" },
-    { id: "variadic", text: "Parameter packs (typename... Ts) accept any number of args — combined with fold expressions for compile-time iteration" },
-    { id: "crtp", text: "CRTP passes the derived class as a template arg to the base — static polymorphism without vtables" },
-    { id: "concepts", text: "Concepts (C++20) name requirements on template params — replacing SFINAE with readable compile errors" },
+    { id: "instantiation", text: "Each template<T> use generates a separate instantiation — distinct machine code per type, zero runtime overhead" },
+    { id: "full-spec", text: "Full specialization template<> class X<int> {...} — complete custom version for one type" },
+    { id: "partial-spec", text: "Partial specialization matches patterns — template<class T> class X<T*> {...} for all pointer types" },
+    { id: "variadic", text: "Variadic templates take parameter packs (Args...) — any arity; fold expressions combine them" },
+    { id: "bloat", text: "Each instantiation is separate code — templates can cause code bloat; mitigate with type erasure or shared impl" },
   ],
 
   misconceptions: [
     {
-      id: "template-runtime",
-      belief: "Template code runs at runtime like normal functions",
-      correction: "Templates are expanded at compile time — each instantiation is a separate compiled function. There's no runtime template dispatch; it's all resolved before the program runs.",
+      id: "runtime-generic",
+      belief: "Templates work like runtime generics (Java/C#)",
+      correction: "Templates are compile-time — each type gets its own machine code. No runtime type checks, no boxing, zero overhead.",
     },
     {
-      id: "header-only",
-      belief: "Templates can be split across .h and .cpp like normal functions",
-      correction: "Template definitions must be visible at every instantiation point — that's why they're almost always header-only or explicitly instantiated.",
+      id: "header-only-needed",
+      belief: "Template definitions can go in .cpp files",
+      correction: "Templates must be in headers (or explicitly instantiated) — the compiler needs the definition at each use site.",
     },
     {
-      id: "generic-slow",
-      belief: "Templates are slower than virtual functions",
-      correction: "Usually faster — they resolve statically, often inlined, no vtable lookup. The cost is compile time and code bloat from many instantiations, not runtime speed.",
-    },
-    {
-      id: "any-type",
-      belief: "A template accepts literally any type",
-      correction: "The template body must compile for each instantiation — if the type lacks required operations, you get errors deep in the instantiation context, not at the call site.",
-    },
-    {
-      id: "specialization-common",
-      belief: "Template specialization is a common everyday technique",
-      correction: "Most code never needs it. Specialization is for optimizing specific types or handling edge cases — the primary template should handle the general case.",
+      id: "spec-slower",
+      belief: "Specializations are slower than the primary template",
+      correction: "Specializations are optimizations — they exist to be FASTER or more correct for specific types.",
     },
   ],
 
   sections: [
     {
       id: "instantiation",
-      title: "Templates generate code",
-      simpler:
-        "A template is a cookie cutter, not a cookie. For every type you use it with, the compiler cuts out a brand-new function — fully typed, fully optimized, existing only in that compilation.",
+      title: "How instantiation works",
+      simpler: "The compiler copies your template source once per type used and compiles each copy separately — like a cookie cutter stamping out identical-but-distinct shapes. vector<int> and vector<string> are completely independent machine code.",
       blocks: [
-        text(
-          "inst-1",
-          `A function template looks like a function with a type parameter:
+        text("inst-1", `**Template instantiation**: \`template<class T> class Vector {...}\` — for each \`Vector<int>\`, \`Vector<string>\` used, the compiler generates a complete separate class. No runtime polymorphism, no type erasure — each instantiation is optimized for its exact type.\n\nThis is why templates are 'zero-cost': the generic code compiles to the same machine code as hand-written per-type code.`),
+        { id: "inst-code", type: "code", lang: "cpp", runnable: false, source: `template<class T>
+T max_val(T a, T b) { return a > b ? a : b; }
 
-\`\`\`cpp
-template <typename T>
-T max_value(T a, T b) {
-  return a < b ? b : a;
-}
-\`\`\`
-
-Calling \`max_value(1, 2)\` instantiates \`max_value<int>\`; calling with strings instantiates \`max_value<std::string>\`. Each is a separate compiled function — the compiler generates code per type, like a cookie cutter stamping out cookies. That's why templates are **header-only**: the definition must be visible wherever instantiation happens.`,
-        ),
-        {
-          id: "inst-code",
-          type: "code",
-          lang: "cpp",
-          runnable: false,
-          source: `template <typename T>
-T max_value(T a, T b) {
-  return a < b ? b : a;
-}
-
-int m1 = max_value(3, 7);                    // max_value<int>
-auto m2 = max_value(std::string("a"),
-                    std::string("b"));       // max_value<std::string>
-// Two separate functions generated — no runtime dispatch`,
-        },
-        question(
-          "q-inst",
-          "instantiation",
-          "When does a template function actually get compiled?",
-          {
-            use: "At each call site that deduces a new type — the compiler instantiates it there",
-            load: "When the header is loaded",
-            runtime: "At runtime like a normal function",
-          },
-          "use",
-          "Templates are lazy — no instantiation, no code. Each unique type combo generates fresh compiled code.",
-          { difficulty: 1 },
-        ),
-      ],
-    },
-    {
-      id: "deduction",
-      title: "Deduction and class templates",
-      simpler:
-        "Function templates guess the type from arguments — 'you passed an int, so T is int'. Class templates often need you to say the type explicitly, like specifying the filing cabinet size before you use it.",
-      blocks: [
-        text(
-          "ded-1",
-          `**Function templates** deduce \`T\` from arguments automatically — \`max_value(1, 2.0)\` fails because T can't be both int and double; you need \`max_value<double>(1, 2.0)\` or matching types.
-
-**Class templates** parameterize the whole class: \`template<typename T> class Box { T value_; };\`. You instantiate with \`Box<int>\`, \`Box<std::string>\`. Since C++17, **CTAD** (class template argument deduction) lets \`Box b(42)\` deduce \`Box<int>\` from the constructor.`,
-        ),
-        {
-          id: "ded-code",
-          type: "code",
-          lang: "cpp",
-          runnable: false,
-          source: `template <typename T>
-class Box {
-public:
-  explicit Box(T v) : value_(v) {}
-  T get() const { return value_; }
-private:
-  T value_;
-};
-
-Box<int> a(42);          // explicit
-Box<std::string> b("hi");
-Box c(3.14);             // CTAD -> Box<double> (C++17)`,
-        },
-        question(
-          "q-deduce",
-          "deduction",
-          "Why does `max_value(1, 2.0)` fail to compile?",
-          {
-            conflict: "T can't deduce to both int and double from one parameter",
-            type: "double isn't supported",
-            order: "Arguments are in wrong order",
-          },
-          "conflict",
-          "Deduction requires a consistent T — mixed types need explicit <double> or a common type.",
-          { difficulty: 2 },
-        ),
+int x = max_val(1, 2);        // instantiates max_val<int>
+std::string s = max_val(std::string("a"), std::string("b"));  // max_val<string>` },
+        question("q-inst", "instantiation", "Each template use generates...", {
+          code: "Separate machine code optimized for that type",
+          shared: "One shared function",
+          runtime: "Runtime dispatch",
+        }, "code", "Compile-time generation — vector<int> and vector<string> are entirely separate code.", { difficulty: 1 }),
+        realCase("inst-case", "The header that broke linking", "A developer put a template class definition in a .cpp file — users got 'undefined reference' at link time.", "Template definitions must be visible at instantiation — .cpp hides them from other TUs.", "Template defined in .cpp instead of header.", "Moved template to header (or added explicit instantiation) — compiler needs definition at use site."),
       ],
     },
     {
       id: "specialization",
-      title: "Specialization and parameter packs",
-      simpler:
-        "Specialization is a custom version of the template for specific types — like a special recipe for one ingredient. Parameter packs are 'accept any number of ingredients' — the template version of varargs.",
+      title: "Full and partial specialization",
+      simpler: "Specialization lets you override the template for specific cases — full spec for ONE exact type, partial spec for a PATTERN (like 'all pointers' or 'all pairs of same type').",
       blocks: [
-        text(
-          "spec-1",
-          `**Full specialization** replaces the template entirely for one type: \`template<> int max_value<int>(...)\`. **Partial specialization** matches a pattern: \`template<typename T> class Vec<T*>\` specializes for all pointers.
-
-**Variadic templates** take parameter packs: \`template<typename... Ts>\` — any number of types. Combined with **fold expressions** (\`(... + args)\` folds a pack into one expression) and \`sizeof...(Ts)\`, they power compile-time iteration. This is how \`std::tuple\`, \`std::variant\`, and printf-style formatting are built.`,
-        ),
-        {
-          id: "spec-code",
-          type: "code",
-          lang: "cpp",
-          runnable: false,
-          source: `// Full specialization for const char*
-template <>
-const char* max_value<const char*>(const char* a,
-                                   const char* b) {
-  return std::strcmp(a, b) > 0 ? a : b;
-}
-
-// Variadic: sum any number of args
-template <typename... Ts>
-auto sum(Ts... args) {
-  return (args + ...);   // fold expression
-}
-int total = sum(1, 2, 3, 4);  // 10`,
-        },
-        question(
-          "q-pack",
-          "variadic",
-          "What does `(args + ...)` do in a fold expression?",
-          {
-            fold: "Folds the parameter pack — expands to args1 + args2 + ... + argsN",
-            loop: "Loops at runtime",
-            print: "Prints each arg",
-          },
-          "fold",
-          "Fold expressions expand a pack into a single expression at compile time — the basis of parameter-pack algorithms.",
-          { difficulty: 3 },
-        ),
+        text("spec-1", `**Full specialization** — exact type match:\n\`template<> class X<int> { ... };\` — replaces primary for int only.\n\n**Partial specialization** — pattern match:\n\`template<class T> class X<T*> { ... };\` — used for ALL pointer types. More specialized patterns win over less specialized.`),
+        { id: "spec-code", type: "code", lang: "cpp", runnable: false, source: `template<class T> struct Printer {
+  static void print(T v) { std::cout << v; }
+};
+// Full spec for const char*:
+template<> struct Printer<const char*> {
+  static void print(const char* s) { std::cout << "STR:" << s; }
+};
+// Partial spec for pointers:
+template<class T> struct Printer<T*> {
+  static void print(T* p) { std::cout << "PTR:" << *p; }
+};` },
+        question("q-spec", "partial-spec", "Partial specialization matches...", {
+          pattern: "A pattern of types (e.g., all T*)",
+          exact: "One exact type",
+          none: "Nothing",
+        }, "pattern", "Partial specs match families — T*, pair<T,T>, etc. Full specs match one type exactly.", { difficulty: 3 }),
       ],
     },
     {
-      id: "patterns",
-      title: "CRTP and policy-based design",
-      simpler:
-        "CRTP is 'pass yourself as a template argument' — the base class knows its derived type at compile time, so calls resolve statically without virtual overhead. Policy-based design injects behavior as template parameters — like choosing car features at purchase instead of inheriting them.",
+      id: "variadic",
+      title: "Variadic templates and parameter packs",
+      simpler: "Variadic templates accept any number of arguments — `template<class... Args>` — like a function that takes 'whatever types you give it'. Parameter packs expand with ... and fold expressions combine them.",
       blocks: [
-        text(
-          "pat-1",
-          `**CRTP** (Curiously Recurring Template Pattern): the derived class passes itself as a template arg to the base — \`class Derived : Base<Derived>\`. The base can call derived methods with **static dispatch**: no vtable, fully inlinable, zero runtime cost. It's how you get polymorphism's flexibility with templates' speed.
+        text("var-1", `**Variadic templates** accept parameter packs:\n\n\`template<class... Args> void log(Args&&... args)\` — any arity, perfect forwarding.\n\n**Fold expressions** combine packs:\n- \`(args + ...)\` — sum all\n- \`(f(args), ...)\` — call f on each\n- \`(args || ...)\` — any true\n\nUsed for printf-style logging, tuple construction, emplace arguments.`),
+        { id: "var-code", type: "code", lang: "cpp", runnable: false, source: `template<class... Args>
+void log_all(Args&&... args) {
+  (std::cout << ... << args) << "\\n";  // fold: print each
+}
 
-**Policy-based design**: make behavior a template parameter — \`template<typename T, typename Allocator> class Vector\`. Swap the policy, get different behavior, same interface. This is the foundation of STL's design.`,
-        ),
-        {
-          id: "pat-code",
-          type: "code",
-          lang: "cpp",
-          runnable: false,
-          source: `template <typename Derived>
-struct Comparable {
-  bool operator<(const Derived &o) const {
-    return static_cast<const Derived*>(this)->compare(o) < 0;
-  }
-};
-
-struct Point : Comparable<Point> {
-  int x, y;
-  int compare(const Point &o) const {
-    return x - o.x;
-  }
-};
-// p1 < p2 works — statically dispatched, no virtual`,
-        },
-        question(
-          "q-crtp",
-          "crtp",
-          "CRTP gives polymorphism without...",
-          {
-            vtable: "Runtime vtable dispatch — it's static, resolved at compile time",
-            classes: "Classes",
-            templates: "Templates",
-          },
-          "vtable",
-          "CRTP dispatches statically through the template — no virtual, no vtable, fully inlinable.",
-          { difficulty: 3 },
-        ),
+log_all(1, "x", 3.14);  // any types, any count
+// expands to: cout << 1 << "x" << 3.14` },
+        question("q-var", "variadic", "Parameter pack expansion uses...", {
+          dots: "... operator — (args + ...) folds, f(args)... expands",
+          loop: "A for loop",
+          recursion: "Recursion only",
+        }, "dots", "... expands packs element-wise; fold expressions reduce them to one value.", { difficulty: 2 }),
+        realCase("var-case", "The logger that handled any args", "A logging system needed to accept printf-style mixed arguments — strings, ints, doubles — without overloads for every combination.", "Overloads can't cover arbitrary type combinations.", "Fixed signatures can't express 'any types, any count'.", "Variadic template + fold expression — one function handles all arities."),
       ],
     },
     {
-      id: "concepts",
-      title: "Concepts constrain templates",
-      simpler:
-        "Concepts are bouncers for template parameters — they check at compile time that a type has the required operations, and give readable errors instead of 400-line template dumps.",
+      id: "bloat",
+      title: "Template bloat and mitigation",
+      simpler: "Every instantiation is separate machine code — 50 types = 50 copies. For large templates used with many types, binary size explodes. Mitigate with type erasure (virtual base) or shared non-template implementation.",
       blocks: [
-        text(
-          "con-1",
-          `Before C++20, constraining templates meant SFINAE or \`static_assert\` — cryptic errors when deduction failed. **Concepts** (C++20) name requirements directly:
+        text("bloat-1", `**Template bloat**: each instantiation generates full code — \`vector<int>\` and \`vector<string>\` are completely separate. Heavy templates × many types = binary bloat.\n\nMitigations:\n- **Type erasure**: non-template base class + virtual interface — one implementation, runtime dispatch\n- **Shared impl**: template wrapper calls non-template core\n- Reduce instantiations: fewer distinct types, explicit instantiation for common ones`),
+        { id: "bloat-code", type: "code", lang: "cpp", runnable: false, source: `// Bloat: Widget instantiated with 50 types
+template<class T> class BigWidget { /* 10KB code */ };
+// 50 types → 500KB of BigWidget code
 
-\`\`\`cpp
-template <typename T>
-concept Numeric = std::is_arithmetic_v<T>;
-
-template <Numeric T>
-T square(T x) { return x * x; }
-\`\`\`
-
-\`square("hi")\` now fails with "constraints not satisfied: 'hi' is not Numeric" — readable, at the call site. The standard library uses concepts extensively (\`std::ranges\`, \`std::invocable\`). Full coverage in the compile-time topic.`,
-        ),
-        {
-          id: "con-code",
-          type: "code",
-          lang: "cpp",
-          runnable: false,
-          source: `#include <concepts>
-
-template <std::integral T>
-T twice(T x) { return x * 2; }
-
-twice(5);        // ok — int is integral
-twice(2.5);      // error: double doesn't satisfy std::integral
-                  // clear message, not template dump`,
-        },
-        question(
-          "q-concept",
-          "concepts",
-          "What problem do concepts solve that SFINAE couldn't?",
-          {
-            readable: "Readable error messages at the call site instead of cryptic substitution failures",
-            speed: "Faster compilation",
-            runtime: "Runtime checking",
-          },
-          "readable",
-          "Concepts name requirements directly — errors say 'constraint not satisfied' instead of dumping template internals.",
-          { difficulty: 2 },
-        ),
-        realCase(
-          "template-error-case",
-          "The 400-line error message",
-          "A generic serialize() template worked for int, string, vector — then failed for a custom type. The compiler error was 400 lines of template instantiation context.",
-          "The template body required operator<< but the custom type lacked it — the error surfaced deep inside std::ostream code, not at the serialize call.",
-          "Unconstrained templates fail wherever the missing operation is first needed — often inside library code, miles from the actual mistake.",
-          "Added a concept requiring std::ostreamable — the error now points at the call site with a clear message.",
-        ),
+// Fix: type erasure — one impl, virtual dispatch
+class WidgetBase { public: virtual void run() = 0; };
+template<class T> class Widget : WidgetBase { ... };` },
+        question("q-bloat", "bloat", "Template bloat happens because...", {
+          copies: "Each instantiation is separate machine code",
+          slow: "Templates are slow",
+          mem: "They use more memory",
+        }, "copies", "N types × template size = N copies of code — mitigate with type erasure or fewer instantiations.", { difficulty: 3 }),
       ],
     },
   ],
 
   whenToUse: {
     use: [
-      "Function templates for type-generic algorithms — max, swap, find",
-      "Class templates for generic containers — Box<T>, Vec<T>",
-      "Variadic templates + fold expressions for compile-time iteration",
-      "CRTP for static polymorphism in performance-critical code",
-      "Concepts to constrain templates with readable errors",
-      "Policy-based design for swappable behavior",
+      "Templates for type-safe generic code — zero runtime cost",
+      "Full specialization for type-specific optimizations",
+      "Partial specialization for pattern-based customization",
+      "Variadic templates for any-arity functions (logging, tuples)",
+      "Fold expressions to combine parameter packs",
+      "Type erasure when binary size matters more than speed",
     ],
     avoid: [
-      "Templates in .cpp files — definitions must be visible at instantiation",
-      "Specialization unless optimizing a specific type or edge case",
-      "Unconstrained templates that accept 'any' type — they'll fail weirdly",
-      "Deep template recursion — compile times explode",
-      "Templates when runtime polymorphism is clearer and fast enough",
+      "Template definitions in .cpp — must be in headers",
+      "Uncontrolled instantiations — monitor binary size",
+      "Templates for runtime polymorphism — use virtual instead",
+      "Complex specializations without profiling need",
+      "Assuming templates are 'slow' — they're zero-cost",
     ],
   },
 
   explain: {
-    prompt:
-      "Explain C++ templates: instantiation, deduction, class templates/CTAD, specialization, variadic templates, CRTP, and concepts.",
-    modelAnswer:
-      "Templates generate code at compile time — each unique type argument produces a fresh instantiation, which is why they must be header-only. Function template args deduce from call sites; class template args are explicit or deduced via CTAD (C++17). Specialization customizes for specific types — full for one exact type, partial for patterns. Variadic templates accept parameter packs combined with fold expressions for compile-time iteration. CRTP passes the derived class to the base for static polymorphism without vtables. Concepts (C++20) constrain template parameters with readable compile errors, replacing SFINAE. Templates trade compile time and code size for zero-cost genericity — powerful but errors are verbose without constraints.",
+    prompt: "Explain C++ templates: instantiation, full vs partial specialization, variadic templates and parameter packs, and template bloat.",
+    modelAnswer: "Templates generate separate machine code per type at compile time — zero runtime overhead. Full specialization (template<>) customizes one exact type; partial specialization matches patterns (T*, pair<T,T>). Variadic templates accept parameter packs (Args...) with ... expansion and fold expressions ((args + ...)). Each instantiation is independent code — many types × heavy templates = binary bloat, mitigated by type erasure or shared implementations. Templates must live in headers since the compiler needs definitions at each use site.",
   },
 
   reviewQuestions: [
-    reviewQuestion("r-inst", "instantiation", "A template is compiled...", {
-      use: "Per type instantiation at the call site — lazy, on demand",
-      load: "When the header loads",
-      once: "Once for all types",
-    }, "use", "Each unique type combo generates separate compiled code — that's the cookie-cutter model.", { difficulty: 1 }),
-    reviewQuestion("r-header", "instantiation", "Templates must be in headers because...", {
-      visible: "The definition must be visible at every instantiation point",
-      speed: "Headers are faster",
-      link: "The linker needs them",
-    }, "visible", "Instantiation happens where the template is used — the .cpp definition isn't visible there.", { difficulty: 2 }),
-    reviewQuestion("r-deduce", "deduction", "max_value(1, 2.0) fails because...", {
-      conflict: "T can't be both int and double",
-      type: "double unsupported",
-      order: "Wrong order",
-    }, "conflict", "Deduction needs a consistent T — mixed types need explicit <double>.", { difficulty: 2 }),
-    reviewQuestion("r-variadic", "variadic", "Parameter packs + fold expressions enable...", {
-      compile: "Compile-time iteration over any number of types",
-      runtime: "Runtime varargs",
-      loop: "Runtime loops",
-    }, "compile", "Packs expand at compile time — the basis of tuple, variant, format.", { difficulty: 3 }),
-    reviewQuestion("r-crtp", "crtp", "CRTP provides...", {
-      static: "Static polymorphism — derived behavior without vtables",
-      virtual: "Runtime dispatch",
-      slow: "Slower code",
-    }, "static", "Base knows Derived at compile time — calls resolve statically, inlinable.", { difficulty: 3 }),
-    reviewQuestion("r-concept", "concepts", "Concepts improve templates by...", {
-      readable: "Readable constraint errors at the call site",
-      speed: "Faster compilation",
-      runtime: "Runtime checks",
-    }, "readable", "Named requirements replace SFINAE's cryptic failures.", { difficulty: 2 }),
+    reviewQuestion("r-inst", "instantiation", "Each template use generates...", { code: "Separate optimized machine code", shared: "Shared function", runtime: "Runtime dispatch" }, "code", "Compile-time per-type generation."),
+    reviewQuestion("r-spec", "partial-spec", "Partial specialization matches...", { pattern: "Type patterns like T*", exact: "One type", none: "Nothing" }, "pattern", "Families of types, not single types."),
+    reviewQuestion("r-var", "variadic", "Parameter packs use...", { dots: "... expansion and folds", loop: "For loop", recursion: "Recursion" }, "dots", "... expands element-wise."),
+    reviewQuestion("r-bloat", "bloat", "Template bloat = ...", { copies: "Separate code per instantiation", slow: "Slow runtime", mem: "Memory" }, "copies", "N types = N code copies."),
+    reviewQuestion("r-hdr", "instantiation", "Templates must be in...", { header: "Headers — visible at use site", cpp: "Can be .cpp", anywhere: "Anywhere" }, "header", "Compiler needs definition at instantiation."),
   ],
 
   summary: [
-    "Templates generate code per type at compile time — header-only by necessity",
-    "Function args deduce; class args explicit or CTAD (C++17)",
-    "Specialization customizes for specific types; variadic packs + folds iterate at compile time",
-    "CRTP = static polymorphism; policy-based design = swappable behavior",
-    "Concepts (C++20) constrain templates with readable errors",
-    "Cost: compile time and code bloat — benefit: zero-cost genericity",
+    "Templates = compile-time code generation, zero runtime cost",
+    "Each type gets separate optimized machine code",
+    "Full spec = one type; partial spec = pattern",
+    "Variadic templates + packs + folds = any arity",
+    "Bloat: N types = N code copies — use type erasure",
+    "Must be in headers — compiler needs definition",
   ],
 
   sources: [
     { label: "cppreference: Templates", url: "https://en.cppreference.com/w/cpp/language/templates" },
-    { label: "cppreference: Concepts", url: "https://en.cppreference.com/w/cpp/language/constraints" },
+    { label: "cppreference: Template specialization", url: "https://en.cppreference.com/w/cpp/language/class_template_specialization" },
     { label: "cppreference: Parameter packs", url: "https://en.cppreference.com/w/cpp/language/parameter_pack" },
+    { label: "C++ Core Guidelines", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" },
     { label: "LearnCpp.com", url: "https://www.learncpp.com/" },
-    { label: "C++ Templates: The Complete Guide", url: "https://www.tmplbook.com/" },
   ],
 };
