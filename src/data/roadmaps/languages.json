@@ -8905,6 +8905,7 @@
           "children": [
             {
               "title": "Type parameters in Go 1.18+",
+              "topic": "go-generics",
               "description": "Go generics use type parameters with constraints — func Map[T, U any](s []T, f func(T) U) []U replaces repetitive slice transformation functions.",
               "resources": [
                 {
@@ -8921,6 +8922,7 @@
             },
             {
               "title": "Type constraints",
+              "topic": "go-generics",
               "description": "Constraints are interfaces that restrict which types a type parameter accepts. The built-in comparable allows ==, and the standard cmp.Ordered allows < and >, so you no longer need the experimental x/exp/constraints package.",
               "resources": [
                 {
@@ -8937,6 +8939,7 @@
             },
             {
               "title": "Iterators (iter.Seq, range-over-func)",
+              "topic": "go-generics",
               "description": "Since Go 1.23 a for-range loop can range over a function, and iter.Seq[T] is the standard type for such iterators. They let collections and data sources stream values lazily, and slices and maps already return them (slices.Values, maps.Keys).",
               "resources": [
                 {
@@ -8958,6 +8961,7 @@
           "children": [
             {
               "title": "Context propagation",
+              "topic": "go-generics",
               "description": "Pass context.Context as the first argument through every function that does I/O — this lets callers cancel in-flight operations across goroutine boundaries.",
               "resources": [
                 {
@@ -8974,6 +8978,7 @@
             },
             {
               "title": "Context values — use sparingly",
+              "topic": "go-generics",
               "description": "context.WithValue stores request-scoped values (trace IDs, auth tokens) — never use it for required function inputs that belong in the function signature.",
               "resources": [
                 {
@@ -8997,6 +9002,7 @@
           "children": [
             {
               "title": "sync.Once",
+              "topic": "go-generics",
               "description": "sync.Once guarantees a function runs exactly once across all goroutines — the standard pattern for lazy initialisation of expensive resources.",
               "resources": [
                 {
@@ -9008,6 +9014,7 @@
             },
             {
               "title": "sync.Pool",
+              "topic": "go-generics",
               "description": "sync.Pool recycles temporary objects to reduce GC pressure — used extensively in encoding/json and net/http internally for buffer reuse.",
               "resources": [
                 {
@@ -9029,6 +9036,7 @@
           "children": [
             {
               "title": "Functional options pattern",
+              "topic": "go-generics",
               "description": "Accept ...Option variadic arguments to configure a struct — each Option is a function that mutates a config struct, avoiding boolean parameter proliferation.",
               "resources": [
                 {
@@ -9045,6 +9053,7 @@
             },
             {
               "title": "sync.Map for concurrent access",
+              "topic": "go-generics",
               "description": "sync.Map is optimised for keys that are written once and read many times, or for goroutines working on disjoint keys. For everything else a plain map guarded by a mutex is clearer and often faster.",
               "resources": [
                 {
