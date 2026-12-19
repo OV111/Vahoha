@@ -43,7 +43,7 @@
     "server": "nodemon --exec \"node --no-node-snapshot --import ./backend/instrument.js\" backend/server.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "redis": "docker start redis-dev || docker run -d -p 6379:6379 --name redis-dev --restart unless-stopped redis",
+    "redis": "node scripts/startRedis.js",
     "dev:full": "npm run redis && concurrently -n web,api -c cyan,magenta \"npm run dev\" \"npm run server\"",
     "eval:mentor": "node backend/scripts/evalMentor.js",
     "eval:scan": "node backend/scripts/evalScan.js",
