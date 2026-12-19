@@ -1,4 +1,4 @@
-import { text, question, compare, realCase, reviewQuestion } from "@/features/learn/lib/topicBlocks.js";
+import { text, question, realCase, reviewQuestion } from "@/features/learn/lib/topicBlocks.js";
 
 const code = (id, lang, source, caption) => ({
   id,
