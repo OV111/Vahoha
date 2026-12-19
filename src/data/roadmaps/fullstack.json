@@ -4395,7 +4395,8 @@
                   "url": "https://martinfowler.com/bliki/TestPyramid.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "test-pyramid"
             },
             {
               "title": "What to mock and what not to mock in unit tests",
@@ -4406,7 +4407,8 @@
                   "url": "https://jestjs.io/docs/mock-functions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mocking"
             }
           ]
         },
@@ -4422,7 +4424,8 @@
                   "url": "https://testing-library.com/docs/queries/about",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-testing"
             }
           ]
         }
@@ -4440,7 +4443,8 @@
                   "url": "https://jestjs.io/docs/getting-started",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jest-basics"
             },
             {
               "title": "Supertest for testing Express endpoints without a running server",
@@ -4451,7 +4455,8 @@
                   "url": "https://github.com/ladjs/supertest",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "supertest"
             }
           ]
         },
@@ -4467,7 +4472,8 @@
                   "url": "https://testing-library.com/docs/dom-testing-library/api-async",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-testing"
             },
             {
               "title": "Running jest with --coverage and integrating into GitHub Actions",
@@ -4478,7 +4484,8 @@
                   "url": "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "test-coverage"
             }
           ]
         }
@@ -9143,7 +9150,8 @@
                   "url": "https://jestjs.io/docs/mock-functions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mocking"
             }
           ]
         },
