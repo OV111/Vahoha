@@ -2589,6 +2589,7 @@
           "children": [
             {
               "title": "== vs === and coercion rules",
+              "topic": "js-coercion-equality",
               "description": "Loose equality triggers implicit type conversion — knowing the rules prevents classic gotchas like `0 == false` being true.",
               "resources": [
                 {
@@ -2605,6 +2606,7 @@
             },
             {
               "title": "Truthy and falsy values",
+              "topic": "js-coercion-equality",
               "description": "Only six values are falsy in JS — every other value coerces to true, which drives most conditional shorthand patterns.",
               "resources": [
                 {
@@ -3162,6 +3164,7 @@
           "children": [
             {
               "title": "[[Prototype]] linkage",
+              "topic": "js-prototypes",
               "description": "Every JS object has an internal [[Prototype]] link to another object — property lookups walk this chain until they hit null, enabling inheritance without classes.",
               "resources": [
                 {
@@ -3178,6 +3181,7 @@
             },
             {
               "title": "Object.create and delegation",
+              "topic": "js-prototypes",
               "description": "Object.create(proto) creates an object whose [[Prototype]] is proto — the purest form of prototypal delegation without constructor functions.",
               "resources": [
                 {
@@ -3265,6 +3269,7 @@
           "children": [
             {
               "title": "Four binding rules",
+              "topic": "js-this-binding",
               "description": "this is determined at call time by four rules in priority: new, explicit (call/apply/bind), implicit (method call), and default — arrow functions skip all four and inherit lexically.",
               "resources": [
                 {
@@ -3281,6 +3286,7 @@
             },
             {
               "title": "Arrow functions and this",
+              "topic": "js-this-binding",
               "description": "Arrow functions capture this from their enclosing lexical scope at definition time — ideal for callbacks but wrong for object methods.",
               "resources": [
                 {
@@ -4184,6 +4190,7 @@
             },
             {
               "title": "Code splitting",
+              "topic": "react-code-splitting",
               "description": "Code splitting breaks a bundle into chunks loaded on demand — dynamic import() is the trigger and bundlers handle the chunk graph automatically.",
               "resources": [
                 {
@@ -4241,6 +4248,7 @@
             },
             {
               "title": "Node, Bun, and Deno",
+              "topic": "js-runtimes",
               "description": "Node is the standard server runtime. Bun and Deno are newer runtimes that run TypeScript directly and bundle a test runner and package manager. Both are mostly Node-compatible, so the skills transfer.",
               "resources": [
                 {
@@ -4784,6 +4792,7 @@
           "children": [
             {
               "title": "XSS prevention",
+              "topic": "xss",
               "description": "Always use textContent instead of innerHTML for user-controlled content, and sanitize any HTML you must render — XSS is the most common client-side vulnerability.",
               "resources": [
                 {
@@ -4846,6 +4855,7 @@
           "children": [
             {
               "title": "Sentry error tracking",
+              "topic": "js-errors",
               "description": "Sentry captures unhandled exceptions and promise rejections in production with full stack traces and user context — the standard first step for production observability.",
               "resources": [
                 {
@@ -4862,6 +4872,7 @@
             },
             {
               "title": "Core Web Vitals",
+              "topic": "web-vitals",
               "description": "CWV (LCP, INP, CLS) are Google's metrics for user experience — measuring them with the web-vitals library exposes performance issues that matter to real users.",
               "resources": [
                 {
@@ -4883,6 +4894,7 @@
           "children": [
             {
               "title": "GitHub Actions for JS",
+              "topic": "js-packages-semver",
               "description": "A basic workflow runs lint, tests, and build on every PR — catching issues before merge without any external CI service.",
               "resources": [
                 {
@@ -4899,6 +4911,7 @@
             },
             {
               "title": "npm publish workflow",
+              "topic": "js-packages-semver",
               "description": "Using a GitHub Actions release workflow with provenance signing is the modern standard for publishing packages to npm.",
               "resources": [
                 {
