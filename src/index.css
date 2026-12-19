@@ -114,6 +114,31 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: white;
 }
 
+/* Every scrollbar on the site is thin by default. In the base layer so `.no-scrollbar`,
+   `[scrollbar-width:none]` and per-element colours still win over it. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(128 128 128 / 0.4) transparent;
+  }
+
+  /* Chrome ignores ::-webkit-scrollbar once scrollbar-color is set, so this only
+     reaches browsers without it (older Safari). */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(128 128 128 / 0.4);
+      border-radius: 9999px;
+    }
+  }
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

@@ -19,7 +19,9 @@ const Home = () => {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[calc(100svh-var(--navbar-h,56px))] md:min-h-[85dvh] flex-col items-center justify-center px-4 text-center sm:px-6">
+      {/* lvh, not svh: iPhone Safari's bottom bar floats over the page, so with svh
+          "How it works" peeks out behind it. Phones see only the hero until they scroll. */}
+      <section className="relative isolate flex min-h-[calc(100lvh-var(--navbar-h,56px))] md:min-h-[85dvh] flex-col items-center justify-center px-4 text-center sm:px-6">
         <PixelBackground topOffset={150} sideDensity={2} centerDensity={1} interactive />
         <div
           className="rt-fade mb-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
