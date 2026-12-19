@@ -8108,6 +8108,7 @@
           "children": [
             {
               "title": "sync.WaitGroup",
+              "topic": "go-sync-primitives",
               "description": "WaitGroup.Add(n) before launching goroutines and Done() in each one lets the main goroutine wait with Wait() — the standard pattern for parallel workloads.",
               "resources": [
                 {
@@ -8124,6 +8125,7 @@
             },
             {
               "title": "sync.Mutex",
+              "topic": "go-sync-primitives",
               "description": "Mutex protects shared state from concurrent access — Lock() before reading/writing and Unlock() after, ideally deferred to prevent forgetting.",
               "resources": [
                 {
@@ -8140,6 +8142,7 @@
             },
             {
               "title": "Race detector (go test -race)",
+              "topic": "go-sync-primitives",
               "description": "A data race happens when two goroutines touch the same memory and at least one writes, without synchronization. Running tests and dev builds with -race catches these at runtime; make it a default in CI for any concurrent code.",
               "resources": [
                 {
