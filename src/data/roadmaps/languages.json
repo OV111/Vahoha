@@ -7989,7 +7989,7 @@
           "children": [
             {
               "title": "M:N threading model",
-              "topic": "go-concurrency",
+              "topic": "go-scheduler",
               "description": "Go's scheduler multiplexes M goroutines over N OS threads — thousands of goroutines can run concurrently with minimal overhead compared to OS threads.",
               "resources": [
                 {
@@ -8006,7 +8006,7 @@
             },
             {
               "title": "GOMAXPROCS",
-              "topic": "go-concurrency",
+              "topic": "go-scheduler",
               "description": "GOMAXPROCS controls how many OS threads run Go code at the same time and defaults to the number of CPUs. Since Go 1.25 the default also respects container CPU limits, so you rarely need to set it by hand.",
               "resources": [
                 {
@@ -8028,7 +8028,7 @@
           "children": [
             {
               "title": "Buffered vs unbuffered",
-              "topic": "go-concurrency",
+              "topic": "go-channels",
               "description": "Unbuffered channels synchronize sender and receiver; buffered channels decouple them up to the buffer size — choosing correctly avoids deadlocks.",
               "resources": [
                 {
@@ -8045,7 +8045,7 @@
             },
             {
               "title": "Channel direction in types",
-              "topic": "go-concurrency",
+              "topic": "go-channels",
               "description": "chan<- T (send-only) and <-chan T (receive-only) in function signatures make data flow explicit and prevent misuse at compile time.",
               "resources": [
                 {
@@ -8069,7 +8069,7 @@
           "children": [
             {
               "title": "Fan-out and fan-in",
-              "topic": "go-concurrency",
+              "topic": "go-channels",
               "description": "Fan-out distributes work across multiple goroutines; fan-in merges their results through a shared channel — the foundation of Go's pipeline pattern.",
               "resources": [
                 {
@@ -8086,7 +8086,7 @@
             },
             {
               "title": "Worker pools",
-              "topic": "go-concurrency",
+              "topic": "go-channels",
               "description": "A fixed-size pool of goroutines reading from a jobs channel limits concurrency and resource usage — the standard pattern for CPU-bound parallel work.",
               "resources": [
                 {
@@ -8108,7 +8108,7 @@
           "children": [
             {
               "title": "sync.WaitGroup",
-              "topic": "go-sync-primitives",
+              "topic": "go-sync-basics",
               "description": "WaitGroup.Add(n) before launching goroutines and Done() in each one lets the main goroutine wait with Wait() — the standard pattern for parallel workloads.",
               "resources": [
                 {
@@ -8125,7 +8125,7 @@
             },
             {
               "title": "sync.Mutex",
-              "topic": "go-sync-primitives",
+              "topic": "go-sync-basics",
               "description": "Mutex protects shared state from concurrent access — Lock() before reading/writing and Unlock() after, ideally deferred to prevent forgetting.",
               "resources": [
                 {
@@ -8142,7 +8142,7 @@
             },
             {
               "title": "Race detector (go test -race)",
-              "topic": "go-sync-primitives",
+              "topic": "go-sync-basics",
               "description": "A data race happens when two goroutines touch the same memory and at least one writes, without synchronization. Running tests and dev builds with -race catches these at runtime; make it a default in CI for any concurrent code.",
               "resources": [
                 {
@@ -8209,7 +8209,7 @@
           "children": [
             {
               "title": "Batteries included design",
-              "topic": "go-stdlib",
+              "topic": "go-stdlib-design",
               "description": "Go's standard library covers HTTP, JSON, crypto, templating, and testing without external dependencies — reducing supply-chain risk and keeping binaries small.",
               "resources": [
                 {
@@ -8226,7 +8226,7 @@
             },
             {
               "title": "Interface-driven design",
-              "topic": "go-stdlib",
+              "topic": "go-stdlib-design",
               "description": "The stdlib uses small interfaces (io.Reader, http.Handler, sort.Interface) throughout — your code composes naturally with stdlib by implementing these.",
               "resources": [
                 {
@@ -8248,7 +8248,7 @@
           "children": [
             {
               "title": "Handler interface",
-              "topic": "go-stdlib",
+              "topic": "go-net-http",
               "description": "http.Handler is just ServeHTTP(ResponseWriter, *Request) — any type implementing it can be mounted on a server, making middleware trivial to compose.",
               "resources": [
                 {
@@ -8265,7 +8265,7 @@
             },
             {
               "title": "ServeMux routing",
-              "topic": "go-stdlib",
+              "topic": "go-net-http",
               "description": "Go 1.22 added method+path patterns to ServeMux — more expressive routing without external libraries like gorilla/mux.",
               "resources": [
                 {
@@ -8289,7 +8289,7 @@
           "children": [
             {
               "title": "context package",
-              "topic": "go-stdlib",
+              "topic": "go-context",
               "description": "context.Context carries deadlines, cancellations, and request-scoped values across API boundaries — pass it as the first argument to any function that does I/O.",
               "resources": [
                 {
@@ -8306,7 +8306,7 @@
             },
             {
               "title": "time package",
-              "topic": "go-stdlib",
+              "topic": "go-context",
               "description": "time.Duration, time.Now(), and time.After() are the building blocks for timeouts, rate limiting, and scheduled work — all with nanosecond precision.",
               "resources": [
                 {
@@ -8323,7 +8323,7 @@
             },
             {
               "title": "Structured logging with log/slog",
-              "topic": "go-stdlib",
+              "topic": "go-slog",
               "description": "log/slog (Go 1.21) writes logs as key-value pairs in text or JSON, with levels and per-request attributes. It is the standard choice for new services and replaces most uses of third-party loggers like zerolog or zap.",
               "resources": [
                 {
@@ -8345,7 +8345,7 @@
           "children": [
             {
               "title": "bufio for buffered I/O",
-              "topic": "go-stdlib",
+              "topic": "go-stdlib-design",
               "description": "bufio.Scanner and bufio.Writer add buffering to any io.Reader/Writer — critical for line-by-line file reading and reducing syscall overhead.",
               "resources": [
                 {
@@ -8362,7 +8362,7 @@
             },
             {
               "title": "io utilities",
-              "topic": "go-stdlib",
+              "topic": "go-stdlib-design",
               "description": "io.TeeReader, io.MultiWriter, and io.LimitReader compose readers and writers without copying data — the plumbing of Go's I/O model.",
               "resources": [
                 {
@@ -8379,7 +8379,7 @@
             },
             {
               "title": "go:embed",
-              "topic": "go-stdlib",
+              "topic": "go-stdlib-design",
               "description": "The //go:embed directive bakes files (HTML templates, SQL migrations, static assets) into the compiled binary at build time. You still ship one file, and the program reads them through an embed.FS like a normal filesystem.",
               "resources": [
                 {
@@ -8488,7 +8488,7 @@
           "children": [
             {
               "title": "testing.B and go test -bench",
-              "topic": "go-testing",
+              "topic": "go-bench-fuzz",
               "description": "Functions starting with Benchmark receive testing.B — run with go test -bench=. to measure nanoseconds per operation and allocations.",
               "resources": [
                 {
@@ -8505,7 +8505,7 @@
             },
             {
               "title": "pprof profiling",
-              "topic": "go-testing",
+              "topic": "go-bench-fuzz",
               "description": "go test -cpuprofile generates a CPU profile you visualise with go tool pprof — the standard way to identify hot spots before optimising.",
               "resources": [
                 {
@@ -8546,7 +8546,7 @@
             },
             {
               "title": "httptest package",
-              "topic": "go-testing",
+              "topic": "go-httptest",
               "description": "httptest.NewRecorder() captures HTTP responses in tests; httptest.NewServer() starts a real test HTTP server — both are in the stdlib with no setup needed.",
               "resources": [
                 {
@@ -8602,7 +8602,7 @@
             },
             {
               "title": "Fuzzing",
-              "topic": "go-testing",
+              "topic": "go-bench-fuzz",
               "description": "Fuzz tests (Go 1.18) feed generated inputs into a function to find crashes and edge cases you would not think to write by hand. They live next to normal tests as FuzzXxx functions and run with go test -fuzz.",
               "resources": [
                 {
@@ -8614,7 +8614,7 @@
             },
             {
               "title": "Testing time and concurrency with testing/synctest",
-              "topic": "go-testing",
+              "topic": "go-httptest",
               "description": "testing/synctest (stable in Go 1.25) runs a test in a bubble with a fake clock, so code that sleeps or uses timeouts finishes instantly and deterministically. It replaces flaky time.Sleep-based tests of concurrent code.",
               "resources": [
                 {
