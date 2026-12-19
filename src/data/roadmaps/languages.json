@@ -4360,6 +4360,7 @@
           "children": [
             {
               "title": "Error hierarchy",
+              "topic": "js-errors",
               "description": "JS has built-in error subclasses (TypeError, RangeError, SyntaxError) — throwing the appropriate subclass gives callers more information to handle errors correctly.",
               "resources": [
                 {
@@ -4376,6 +4377,7 @@
             },
             {
               "title": "Stack traces and source maps",
+              "topic": "js-errors",
               "description": "Source maps map minified production code back to original source — without them, error.stack points to unreadable minified code in production.",
               "resources": [
                 {
