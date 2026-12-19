@@ -3855,6 +3855,7 @@
           "children": [
             {
               "title": "The iteration protocol",
+              "topic": "js-iterators-generators",
               "description": "Any object with a Symbol.iterator method that returns { next() } works with for...of, spread and destructuring. Arrays, strings, Maps and Sets all implement it.",
               "resources": [
                 {
@@ -3866,6 +3867,7 @@
             },
             {
               "title": "Generators",
+              "topic": "js-iterators-generators",
               "description": "function* pauses at each yield and resumes on next(), producing values lazily. Generators make custom iterators, infinite sequences and paginated data easy to write.",
               "resources": [
                 {
@@ -3882,6 +3884,7 @@
             },
             {
               "title": "Iterator helpers",
+              "topic": "js-iterators-generators",
               "description": "ES2025 adds map, filter, take, drop and toArray directly on iterators. They work lazily, so you can process large or infinite sequences without building arrays first.",
               "resources": [
                 {
