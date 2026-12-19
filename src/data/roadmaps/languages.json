@@ -11930,6 +11930,7 @@
           "children": [
             {
               "title": "Bytecode and class loading",
+              "topic": "java-jvm-basics",
               "description": "Java compiles to platform-independent bytecode (.class files) that the JVM interprets or JIT-compiles — the class loader finds and loads classes on demand at runtime.",
               "resources": [
                 {
@@ -11946,6 +11947,7 @@
             },
             {
               "title": "JIT compilation",
+              "topic": "java-jvm-basics",
               "description": "The JVM profiles running code and JIT-compiles hot methods to native machine code — this is why Java warms up slowly but reaches near-native speed for long-running processes.",
               "resources": [
                 {
@@ -11967,6 +11969,7 @@
           "children": [
             {
               "title": "Primitive vs reference types",
+              "topic": "java-types",
               "description": "Java has 8 primitive types (int, long, double, boolean, etc.) stored by value, and reference types (objects) stored as heap pointers — autoboxing converts between them automatically but adds overhead.",
               "resources": [
                 {
@@ -11983,6 +11986,7 @@
             },
             {
               "title": "Strings, arrays and type casting",
+              "topic": "java-types",
               "description": "Strings are immutable objects, so build them in loops with StringBuilder and compare them with equals(), never ==. Arrays have a fixed length set at creation. Widening casts (int to long) are automatic, while narrowing casts (double to int) need an explicit cast and can silently lose data.",
               "resources": [
                 {
@@ -12011,6 +12015,7 @@
           "children": [
             {
               "title": "JDK installation and JAVA_HOME",
+              "topic": "java-setup-builds",
               "description": "Install a JDK (not just JRE) and set JAVA_HOME — use SDKMAN! to manage multiple JDK versions per project, like nvm for Java.",
               "resources": [
                 {
@@ -12027,6 +12032,7 @@
             },
             {
               "title": "IDE setup — IntelliJ IDEA",
+              "topic": "java-setup-builds",
               "description": "IntelliJ IDEA is the industry-standard Java IDE — its refactoring tools, debugger, and code analysis are unmatched. The community edition is free and sufficient for learning.",
               "resources": [
                 {
@@ -12048,6 +12054,7 @@
           "children": [
             {
               "title": "Maven project structure",
+              "topic": "java-setup-builds",
               "description": "Maven's standard layout (src/main/java, src/test/java) and pom.xml are understood by every Java tool — start with mvn archetype:generate for a working skeleton.",
               "resources": [
                 {
@@ -12064,6 +12071,7 @@
             },
             {
               "title": "Gradle as an alternative",
+              "topic": "java-setup-builds",
               "description": "Gradle uses Groovy/Kotlin DSL instead of XML — faster incremental builds than Maven and the build system of choice for Android and many modern Java projects.",
               "resources": [
                 {
@@ -12133,6 +12141,7 @@
           "children": [
             {
               "title": "Encapsulation and access modifiers",
+              "topic": "java-oop-basics",
               "description": "private, protected, package-private, and public control visibility — encapsulation hides implementation details so internal changes don't break callers.",
               "resources": [
                 {
@@ -12149,6 +12158,7 @@
             },
             {
               "title": "Inheritance vs composition",
+              "topic": "java-oop-basics",
               "description": "Java supports single class inheritance but multiple interface implementation — prefer composition (has-a) over deep inheritance (is-a) to avoid fragile base class problems.",
               "resources": [
                 {
@@ -12170,6 +12180,7 @@
           "children": [
             {
               "title": "Dynamic dispatch",
+              "topic": "java-oop-basics",
               "description": "Java uses virtual dispatch for all non-static, non-final, non-private methods — the JVM calls the method on the actual runtime type, not the declared type.",
               "resources": [
                 {
@@ -12186,6 +12197,7 @@
             },
             {
               "title": "Abstract classes vs interfaces",
+              "topic": "java-interfaces",
               "description": "Abstract classes share implementation across related classes; interfaces define contracts for unrelated classes. Since Java 8, interfaces can have default methods, blurring the line.",
               "resources": [
                 {
@@ -12209,6 +12221,7 @@
           "children": [
             {
               "title": "Enums",
+              "topic": "java-enums-records",
               "description": "An enum is a class with a fixed set of instances, so it can have fields, constructors and methods, not just names. Use one whenever a value comes from a closed set (status, direction, plan). switch over an enum is checked by the compiler, and EnumMap and EnumSet are fast built-in collections for them.",
               "resources": [
                 {
@@ -12225,6 +12238,7 @@
             },
             {
               "title": "Nested and inner classes",
+              "topic": "java-oop-basics",
               "description": "A static nested class is just a class scoped inside another, while an inner (non-static) class holds a hidden reference to its outer instance. Prefer static nested classes unless you need that reference, because the hidden pointer can keep large objects alive. Anonymous classes are mostly replaced by lambdas today.",
               "resources": [
                 {
@@ -12251,6 +12265,7 @@
           "children": [
             {
               "title": "@Data, @Builder, @Value",
+              "topic": "java-patterns",
               "description": "Lombok generates boilerplate (getters, setters, equals, hashCode, toString) at compile time — widely used in production Java to reduce noise.",
               "resources": [
                 {
@@ -12267,6 +12282,7 @@
             },
             {
               "title": "Records (Java 16+)",
+              "topic": "java-enums-records",
               "description": "Records are immutable data carriers with auto-generated constructor, accessors, equals, hashCode, and toString — the modern Java replacement for many Lombok uses.",
               "resources": [
                 {
@@ -12336,6 +12352,7 @@
           "children": [
             {
               "title": "ArrayList vs LinkedList",
+              "topic": "java-collections",
               "description": "ArrayList is backed by an array — O(1) random access, O(n) insert/delete. LinkedList is a doubly-linked list — O(1) insert at ends but poor cache locality. ArrayList wins for most use cases.",
               "resources": [
                 {
@@ -12352,6 +12369,7 @@
             },
             {
               "title": "HashMap internals",
+              "topic": "java-hashmap",
               "description": "HashMap uses an array of buckets with chaining for collisions — Java 8+ converts buckets to balanced trees when they exceed 8 entries, preventing O(n) worst-case lookups.",
               "resources": [
                 {
@@ -12373,6 +12391,7 @@
           "children": [
             {
               "title": "Type erasure",
+              "topic": "java-generics",
               "description": "Java generics are erased at runtime — List<String> and List<Integer> are both just List at the bytecode level. This preserves binary compatibility but prevents runtime type checks.",
               "resources": [
                 {
@@ -12389,6 +12408,7 @@
             },
             {
               "title": "Wildcards and bounds",
+              "topic": "java-generics",
               "description": "? extends T (upper bound, read-only) and ? super T (lower bound, write-only) enable flexible generic APIs — the PECS principle (Producer Extends, Consumer Super) guides usage.",
               "resources": [
                 {
@@ -12412,6 +12432,7 @@
           "children": [
             {
               "title": "Choosing the right collection",
+              "topic": "java-collections",
               "description": "List for ordered sequences, Set for uniqueness, Map for key-value lookups, Queue/Deque for FIFO/LIFO — knowing the interface keeps code flexible.",
               "resources": [
                 {
@@ -12428,6 +12449,7 @@
             },
             {
               "title": "Collections utility methods",
+              "topic": "java-collections",
               "description": "Collections.sort(), Collections.unmodifiableList(), Collections.synchronizedList() — the Collections class provides algorithms and wrapper factories for all collection types.",
               "resources": [
                 {
@@ -12449,6 +12471,7 @@
           "children": [
             {
               "title": "List.of() and Map.of()",
+              "topic": "java-collections",
               "description": "Java 9+ factory methods create truly unmodifiable collections — they throw UnsupportedOperationException on mutation and are more memory-efficient than wrapped mutable collections.",
               "resources": [
                 {
@@ -12465,6 +12488,7 @@
             },
             {
               "title": "Sequenced collections (Java 21)",
+              "topic": "java-collections",
               "description": "SequencedCollection, SequencedSet and SequencedMap give every ordered collection the same getFirst(), getLast(), addFirst() and reversed() methods. Before Java 21, getting the last element meant list.get(list.size() - 1) or iterating a LinkedHashSet to the end.",
               "resources": [
                 {
@@ -12534,6 +12558,7 @@
           "children": [
             {
               "title": "Checked vs unchecked exceptions",
+              "topic": "java-exceptions",
               "description": "Checked exceptions (extend Exception) must be caught or declared — they model recoverable conditions. Unchecked (extend RuntimeException) indicate programming errors and don't require handling.",
               "resources": [
                 {
@@ -12550,6 +12575,7 @@
             },
             {
               "title": "Exception chaining",
+              "topic": "java-exceptions",
               "description": "Passing the cause to a new exception (throw new ServiceException(\"msg\", e)) preserves the original stack trace — essential for debugging production errors without losing context.",
               "resources": [
                 {
@@ -12566,6 +12592,7 @@
             },
             {
               "title": "Custom exception classes",
+              "topic": "java-exceptions",
               "description": "Creating domain-specific exceptions (OrderNotFoundException extends RuntimeException) makes error handling more expressive and lets callers catch specific failure modes.",
               "resources": [
                 {
@@ -12587,6 +12614,7 @@
           "children": [
             {
               "title": "NIO.2 vs old IO",
+              "topic": "java-files-io",
               "description": "java.nio.file (NIO.2, Java 7+) replaced java.io.File — Path, Files, and StandardOpenOption are the modern API with better error messages and atomic operations.",
               "resources": [
                 {
@@ -12603,6 +12631,7 @@
             },
             {
               "title": "try-with-resources",
+              "topic": "java-exceptions",
               "description": "try(Resource r = new Resource()) automatically calls r.close() on exit — any class implementing AutoCloseable works, eliminating finally blocks for resource cleanup.",
               "resources": [
                 {
@@ -12619,6 +12648,7 @@
             },
             {
               "title": "Files utility class",
+              "topic": "java-files-io",
               "description": "Files.readAllLines(), Files.write(), Files.walk() — the static utility methods on Files cover most file operations in one or two lines without manual stream management.",
               "resources": [
                 {
@@ -12642,6 +12672,7 @@
           "children": [
             {
               "title": "Date and time with java.time",
+              "topic": "java-time-http",
               "description": "java.time (Java 8+) replaced the mutable, error-prone Date and Calendar classes. Use Instant for machine timestamps, LocalDate/LocalDateTime for calendar values without a zone, and ZonedDateTime when the time zone matters. All types are immutable and thread-safe.",
               "resources": [
                 {
@@ -12658,6 +12689,7 @@
             },
             {
               "title": "HTTP client (java.net.http)",
+              "topic": "java-time-http",
               "description": "Since Java 11 the JDK ships an HttpClient that supports HTTP/2, sync send() and async sendAsync() calls. It removes the need for HttpURLConnection or a third-party library for simple API calls, and it works well with virtual threads.",
               "resources": [
                 {
@@ -12722,6 +12754,7 @@
           "children": [
             {
               "title": "Function, Predicate, Consumer, Supplier",
+              "topic": "java-lambdas",
               "description": "java.util.function defines the standard functional interface vocabulary — Function<T,R> maps, Predicate<T> tests, Consumer<T> processes, Supplier<T> produces.",
               "resources": [
                 {
@@ -12738,6 +12771,7 @@
             },
             {
               "title": "Method references",
+              "topic": "java-lambdas",
               "description": "Method references (ClassName::method) are a shorthand for lambdas that just call a method — cleaner and more readable when the lambda body is a single method call.",
               "resources": [
                 {
@@ -12759,6 +12793,7 @@
           "children": [
             {
               "title": "Lazy evaluation",
+              "topic": "java-streams",
               "description": "Stream operations are lazy — intermediate operations (filter, map) are not executed until a terminal operation (collect, forEach) is called. This enables short-circuit optimization.",
               "resources": [
                 {
@@ -12775,6 +12810,7 @@
             },
             {
               "title": "Parallel streams",
+              "topic": "java-parallel-streams",
               "description": "stream().parallel() distributes work across the ForkJoinPool — beneficial for CPU-bound operations on large collections, but adds overhead for small or I/O-bound work.",
               "resources": [
                 {
@@ -12798,6 +12834,7 @@
           "children": [
             {
               "title": "collect() and Collectors",
+              "topic": "java-streams",
               "description": "Collectors.groupingBy(), joining() and toMap() cover most terminal aggregations. For a plain list, Stream.toList() (Java 16+) is shorter than collect(Collectors.toList()) and returns an unmodifiable list. When no built-in intermediate operation fits, Java 24 gatherers (Gatherers.windowFixed, fold) let you write your own.",
               "resources": [
                 {
@@ -12819,6 +12856,7 @@
             },
             {
               "title": "flatMap for nested collections",
+              "topic": "java-streams",
               "description": "flatMap flattens a stream of collections into a single stream — essential for processing nested data structures like lists of lists.",
               "resources": [
                 {
@@ -12840,6 +12878,7 @@
           "children": [
             {
               "title": "Stream vs for loop",
+              "topic": "java-streams",
               "description": "Streams are more declarative and composable; for loops are more performant for simple operations — prefer streams for readability unless profiling shows a bottleneck.",
               "resources": [
                 {
@@ -12856,6 +12895,7 @@
             },
             {
               "title": "Optional with streams",
+              "topic": "java-streams",
               "description": "Optional.stream() (Java 9+) converts an Optional to a 0-or-1 element stream — enables flatMapping optionals inside stream pipelines cleanly.",
               "resources": [
                 {
@@ -12919,6 +12959,7 @@
           "children": [
             {
               "title": "Structured concurrency and scoped values",
+              "topic": "java-virtual-threads",
               "description": "StructuredTaskScope treats a group of subtasks as one unit: if one fails the others are cancelled and no thread leaks past the block (still a preview in Java 25). ScopedValue, final in Java 25, shares immutable context like the current user with child threads and is the modern replacement for ThreadLocal.",
               "resources": [
                 {
@@ -12940,6 +12981,7 @@
             },
             {
               "title": "synchronized and volatile",
+              "topic": "java-threads-sync",
               "description": "synchronized provides mutual exclusion and visibility; volatile provides visibility only — using volatile for a read-modify-write (i++) is still a data race.",
               "resources": [
                 {
@@ -12961,6 +13003,7 @@
           "children": [
             {
               "title": "Virtual threads",
+              "topic": "java-virtual-threads",
               "description": "Virtual threads (Java 21) are cheap JVM-managed threads, so you can run one per request and write plain blocking code instead of async callbacks. Since Java 24 they no longer pin their carrier thread inside synchronized blocks. Use them for I/O-bound work, not to speed up CPU-bound loops, and never pool them.",
               "resources": [
                 {
@@ -12982,6 +13025,7 @@
             },
             {
               "title": "Deadlock detection",
+              "topic": "java-threads-sync",
               "description": "Deadlocks occur when two threads each hold a lock the other needs — thread dumps (kill -3 or jstack) reveal deadlocked threads with their lock acquisition chains.",
               "resources": [
                 {
@@ -13005,6 +13049,7 @@
           "children": [
             {
               "title": "ExecutorService and thread pools",
+              "topic": "java-executors-futures",
               "description": "ExecutorService manages a pool of threads for task submission — Executors.newFixedThreadPool(n) and newCachedThreadPool() cover most use cases without managing threads manually.",
               "resources": [
                 {
@@ -13021,6 +13066,7 @@
             },
             {
               "title": "CompletableFuture",
+              "topic": "java-executors-futures",
               "description": "CompletableFuture enables async pipelines with thenApply, thenCompose, and thenCombine — the modern Java replacement for raw Future that supports non-blocking composition.",
               "resources": [
                 {
@@ -13042,6 +13088,7 @@
           "children": [
             {
               "title": "AtomicInteger and AtomicReference",
+              "topic": "java-threads-sync",
               "description": "java.util.concurrent.atomic classes provide lock-free thread-safe operations using CAS (compare-and-swap) — faster than synchronized for simple counters and flags.",
               "resources": [
                 {
@@ -13058,6 +13105,7 @@
             },
             {
               "title": "ReentrantLock",
+              "topic": "java-threads-sync",
               "description": "ReentrantLock provides more flexibility than synchronized — tryLock(), lockInterruptibly(), and fairness policy give you control over lock acquisition that synchronized doesn't.",
               "resources": [
                 {
@@ -13127,6 +13175,7 @@
           "children": [
             {
               "title": "Single Responsibility and Open/Closed",
+              "topic": "java-solid",
               "description": "SRP — a class should have one reason to change. OCP — open for extension, closed for modification. These two principles drive most refactoring decisions in Java codebases.",
               "resources": [
                 {
@@ -13143,6 +13192,7 @@
             },
             {
               "title": "Dependency Inversion",
+              "topic": "java-solid",
               "description": "High-level modules should depend on abstractions (interfaces), not concrete classes — this is the foundation of testable, loosely-coupled Java architecture.",
               "resources": [
                 {
@@ -13164,6 +13214,7 @@
           "children": [
             {
               "title": "Strategy pattern",
+              "topic": "java-solid",
               "description": "Strategy encapsulates interchangeable algorithms behind an interface — swapping implementations at runtime without if/else chains is its main purpose.",
               "resources": [
                 {
@@ -13180,6 +13231,7 @@
             },
             {
               "title": "Observer pattern",
+              "topic": "java-patterns",
               "description": "Observer decouples event producers from consumers — Java's built-in PropertyChangeListener and modern reactive frameworks (RxJava, Spring Events) are both Observer implementations.",
               "resources": [
                 {
@@ -13203,6 +13255,7 @@
           "children": [
             {
               "title": "Factory Method and Abstract Factory",
+              "topic": "java-patterns",
               "description": "Factory Method delegates instantiation to subclasses; Abstract Factory creates families of related objects — both decouple callers from concrete classes.",
               "resources": [
                 {
@@ -13219,6 +13272,7 @@
             },
             {
               "title": "Annotations and dependency injection",
+              "topic": "java-di-aop",
               "description": "Annotations like @Override or @Inject are metadata that the compiler, tools or frameworks read. Dependency injection frameworks such as Spring use them to build objects and hand each one its dependencies, so classes ask for interfaces in their constructor instead of creating concrete classes themselves.",
               "resources": [
                 {
@@ -13240,6 +13294,7 @@
           "children": [
             {
               "title": "Decorator pattern",
+              "topic": "java-patterns",
               "description": "Decorator wraps an object to add behaviour dynamically — Java's I/O streams (BufferedInputStream wrapping FileInputStream) are the classic real-world example.",
               "resources": [
                 {
@@ -13256,6 +13311,7 @@
             },
             {
               "title": "Proxy and AOP",
+              "topic": "java-di-aop",
               "description": "Proxy wraps an object to control access — Spring's @Transactional and @Cacheable use dynamic proxies under the hood to add cross-cutting concerns transparently.",
               "resources": [
                 {
@@ -13326,6 +13382,7 @@
           "children": [
             {
               "title": "Records internals",
+              "topic": "java-records-sealed",
               "description": "Records are final classes with auto-generated canonical constructor, accessors (not getters), equals, hashCode, and toString — the compiler enforces immutability by making fields final.",
               "resources": [
                 {
@@ -13342,6 +13399,7 @@
             },
             {
               "title": "Sealed classes",
+              "topic": "java-records-sealed",
               "description": "Sealed classes restrict which classes can extend or implement them — combined with pattern matching, they enable exhaustive switch expressions over type hierarchies.",
               "resources": [
                 {
@@ -13363,6 +13421,7 @@
           "children": [
             {
               "title": "Pattern matching for instanceof",
+              "topic": "java-pattern-matching",
               "description": "if (obj instanceof String s) eliminates the explicit cast after an instanceof check — the pattern variable s is in scope only in the true branch.",
               "resources": [
                 {
@@ -13379,6 +13438,7 @@
             },
             {
               "title": "Switch expressions and pattern matching",
+              "topic": "java-pattern-matching",
               "description": "Java 21 switch can match on types, guarded patterns, and deconstruct records — enabling exhaustive handling of sealed type hierarchies without manual casting.",
               "resources": [
                 {
@@ -13402,6 +13462,7 @@
           "children": [
             {
               "title": "Text blocks",
+              "topic": "java-modern-syntax",
               "description": "Text blocks (Java 15+) are multi-line string literals with automatic indentation trimming — essential for embedding JSON, SQL, and HTML without escape hell.",
               "resources": [
                 {
@@ -13418,6 +13479,7 @@
             },
             {
               "title": "var — local type inference",
+              "topic": "java-modern-syntax",
               "description": "var infers the variable type from the initializer (Java 10+) — use it to reduce verbosity for long generic types, but keep it where the type is obvious from context.",
               "resources": [
                 {
@@ -13439,6 +13501,7 @@
           "children": [
             {
               "title": "Record patterns and unnamed variables",
+              "topic": "java-pattern-matching",
               "description": "Record patterns deconstruct a record right in a switch or instanceof (case Point(int x, int y)), and nest for deeper data. The unnamed variable _ (Java 22) marks a binding you do not use, so patterns and catch blocks stay readable and the compiler knows the value is ignored.",
               "resources": [
                 {
@@ -13455,6 +13518,7 @@
             },
             {
               "title": "Module imports and compact source files",
+              "topic": "java-modern-syntax",
               "description": "Java 25 lets a small program skip the class declaration and write void main() directly in a compact source file, with IO.println for console output. import module java.base; brings in every package a module exports with one line. Both lower the ceremony for scripts and learning without changing how large apps are built.",
               "resources": [
                 {
@@ -13524,6 +13588,7 @@
           "children": [
             {
               "title": "JUnit 5 architecture",
+              "topic": "java-junit",
               "description": "JUnit 5 is split into JUnit Platform (launcher), JUnit Jupiter (API), and JUnit Vintage (legacy runner) — this separation enables multiple testing frameworks on one platform.",
               "resources": [
                 {
@@ -13540,6 +13605,7 @@
             },
             {
               "title": "Test lifecycle annotations",
+              "topic": "java-junit",
               "description": "@BeforeEach, @AfterEach, @BeforeAll, @AfterAll manage test setup and teardown — @BeforeAll and @AfterAll require static methods unless the test class is @TestInstance(PER_CLASS).",
               "resources": [
                 {
@@ -13561,6 +13627,7 @@
           "children": [
             {
               "title": "How Mockito generates mocks",
+              "topic": "java-mockito",
               "description": "Mockito uses bytecode generation (via ByteBuddy or cglib) to create subclass-based mocks at runtime — this is why you can't mock final classes without the MockMaker extension.",
               "resources": [
                 {
@@ -13577,6 +13644,7 @@
             },
             {
               "title": "Argument matchers",
+              "topic": "java-mockito",
               "description": "any(), eq(), argThat() let you match method arguments flexibly in when() and verify() — mixing matchers and raw values requires wrapping all args in matchers.",
               "resources": [
                 {
@@ -13600,6 +13668,7 @@
           "children": [
             {
               "title": "Given-When-Then structure",
+              "topic": "java-junit",
               "description": "Organizing tests into Given (setup), When (action), Then (assertion) sections makes tests self-documenting and maps directly to BDD-style specifications.",
               "resources": [
                 {
@@ -13616,6 +13685,7 @@
             },
             {
               "title": "Parameterized tests",
+              "topic": "java-junit",
               "description": "@ParameterizedTest with @ValueSource, @CsvSource, or @MethodSource runs the same test logic with multiple inputs — replacing copy-pasted test methods.",
               "resources": [
                 {
@@ -13637,6 +13707,7 @@
           "children": [
             {
               "title": "Spring Boot Test slice annotations",
+              "topic": "java-spring-testing",
               "description": "@WebMvcTest, @DataJpaTest, @JsonTest load only the relevant slice of the Spring context — faster than @SpringBootTest for focused integration tests.",
               "resources": [
                 {
@@ -13653,6 +13724,7 @@
             },
             {
               "title": "Testcontainers",
+              "topic": "java-spring-testing",
               "description": "Testcontainers starts real Docker containers (Postgres, Redis, Kafka) for integration tests — eliminating in-memory database mismatch bugs.",
               "resources": [
                 {
@@ -13722,6 +13794,7 @@
           "children": [
             {
               "title": "Heap, stack and metaspace",
+              "topic": "java-memory",
               "description": "Objects live on the heap, each thread has its own stack, and class metadata lives in metaspace. Knowing which one is full tells you which error you are looking at.",
               "resources": [
                 {
@@ -13738,6 +13811,7 @@
             },
             {
               "title": "Class loading",
+              "topic": "java-memory",
               "description": "The JVM loads classes lazily through class loaders, then links and initializes them. This explains static initialization order and most ClassNotFound errors.",
               "resources": [
                 {
@@ -13759,6 +13833,7 @@
           "children": [
             {
               "title": "How the collectors differ",
+              "topic": "java-gc",
               "description": "G1 (the default) balances throughput and pause time in regions, ZGC targets very short pauses on large heaps, and Parallel favors raw throughput. ZGC is generational by default since Java 23, so it now collects short-lived objects cheaply too. Pick by latency requirement, not habit.",
               "resources": [
                 {
@@ -13780,6 +13855,7 @@
             },
             {
               "title": "Reading GC logs",
+              "topic": "java-gc",
               "description": "Unified logging with -Xlog:gc shows how often collections run and how long they pause. Learn to tell a memory leak from a simple undersized heap.",
               "resources": [
                 {
@@ -13803,6 +13879,7 @@
           "children": [
             {
               "title": "Tiered compilation",
+              "topic": "java-jit-tuning",
               "description": "The JVM starts by interpreting, then compiles hot methods with C1 and finally C2. This is why a benchmark's first runs are slower than later ones.",
               "resources": [
                 {
@@ -13819,6 +13896,7 @@
             },
             {
               "title": "Inlining and escape analysis",
+              "topic": "java-jit-tuning",
               "description": "The JIT inlines small methods and can avoid allocating objects that never escape a method. Both make clean, small methods cheaper than they look.",
               "resources": [
                 {
@@ -13840,6 +13918,7 @@
           "children": [
             {
               "title": "The Java Memory Model",
+              "topic": "java-threads-sync",
               "description": "The memory model defines when one thread's write is guaranteed to be visible to another. happens-before edges from volatile, synchronized and final fields are what make code correct.",
               "resources": [
                 {
@@ -13856,6 +13935,7 @@
             },
             {
               "title": "JMH and Flight Recorder",
+              "topic": "java-jit-tuning",
               "description": "JMH handles warm-up, forking and dead-code elimination so microbenchmarks are trustworthy, and Flight Recorder profiles a running application with low overhead.",
               "resources": [
                 {
@@ -13927,6 +14007,7 @@
           "children": [
             {
               "title": "Maven lifecycle and plugins",
+              "topic": "java-build-tools",
               "description": "Maven's build lifecycle (validate, compile, test, package, install, deploy) runs plugins in order — understanding phases lets you hook custom tasks at the right point.",
               "resources": [
                 {
@@ -13943,6 +14024,7 @@
             },
             {
               "title": "Gradle incremental builds",
+              "topic": "java-build-tools",
               "description": "Gradle tracks task inputs and outputs — if nothing changed, tasks are UP-TO-DATE and skipped. Build caching shares results across machines, making CI dramatically faster.",
               "resources": [
                 {
@@ -13964,6 +14046,7 @@
           "children": [
             {
               "title": "Logging with SLF4J and Logback",
+              "topic": "java-production-ops",
               "description": "SLF4J is the logging API your code calls and Logback (Spring Boot's default) is the implementation behind it, so libraries never force a logging backend on you. Use parameterized messages (log.info(\"id={}\", id)) instead of string concatenation, and log levels instead of System.out.",
               "resources": [
                 {
@@ -13980,6 +14063,7 @@
             },
             {
               "title": "JVM profiling with async-profiler",
+              "topic": "java-production-ops",
               "description": "async-profiler samples CPU and allocations with low overhead — the go-to tool for finding hot methods and memory pressure in production JVM applications.",
               "resources": [
                 {
@@ -14003,6 +14087,7 @@
           "children": [
             {
               "title": "Spring Boot",
+              "topic": "java-spring-boot",
               "description": "Spring Boot is the de-facto Java backend framework — auto-configuration, embedded servers, and production-ready starters let you ship REST APIs without XML configuration.",
               "resources": [
                 {
@@ -14019,6 +14104,7 @@
             },
             {
               "title": "JDBC and data access",
+              "topic": "java-spring-boot",
               "description": "JDBC is the standard API every Java database library builds on: a connection, a PreparedStatement with ? parameters (which prevents SQL injection) and a ResultSet. In Spring Boot you rarely open connections yourself; a HikariCP pool and JdbcClient or Spring Data handle it.",
               "resources": [
                 {
@@ -14040,6 +14126,7 @@
           "children": [
             {
               "title": "GitHub Actions for Java",
+              "topic": "java-build-tools",
               "description": "A Maven or Gradle workflow with actions/setup-java handles JDK installation, caching, and parallel matrix builds across multiple Java versions in CI.",
               "resources": [
                 {
@@ -14056,6 +14143,7 @@
             },
             {
               "title": "Docker for Java apps",
+              "topic": "java-production-ops",
               "description": "Multi-stage Docker builds compile with a JDK image and run with a JRE image — use distroless or Eclipse Temurin JRE images to minimize attack surface and image size.",
               "resources": [
                 {
