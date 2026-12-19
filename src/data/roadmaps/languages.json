@@ -3788,6 +3788,7 @@
           "children": [
             {
               "title": "Map and Set",
+              "topic": "js-map-set",
               "description": "Map is a key-value store whose keys can be any value and that keeps insertion order. Set stores unique values. Both beat plain objects and arrays for frequent lookups, additions and removals.",
               "resources": [
                 {
@@ -3804,6 +3805,7 @@
             },
             {
               "title": "WeakMap, WeakSet, and WeakRef",
+              "topic": "js-map-set",
               "description": "Weak collections hold their keys without preventing garbage collection, so you can attach data to objects (like DOM nodes) without leaking memory. They can't be iterated, because entries may disappear at any time.",
               "resources": [
                 {
@@ -3820,6 +3822,7 @@
             },
             {
               "title": "Set methods",
+              "topic": "js-map-set",
               "description": "Since ES2025, Set has union, intersection, difference, symmetricDifference and isSubsetOf, so set math no longer needs hand-written loops.",
               "resources": [
                 {
