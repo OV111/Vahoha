@@ -21523,7 +21523,8 @@
                   "url": "https://docs.libuv.org/en/v1.x/design.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "process.nextTick vs setImmediate",
@@ -23322,7 +23323,8 @@
                   "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "Promises & async/await",
