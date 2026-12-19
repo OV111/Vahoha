@@ -8449,6 +8449,7 @@
           "children": [
             {
               "title": "Table-driven tests",
+              "topic": "go-testing",
               "description": "Table-driven tests define input/expected pairs in a slice and loop — adding a test case is one line, and a failing case names itself via the test name.",
               "resources": [
                 {
@@ -8465,6 +8466,7 @@
             },
             {
               "title": "Tests as documentation",
+              "topic": "go-testing",
               "description": "Go test names describe behaviour — TestUserService_CreateUser_ReturnsErrOnDuplicate reads like a spec. Readable test names replace comments.",
               "resources": [
                 {
@@ -8486,6 +8488,7 @@
           "children": [
             {
               "title": "testing.B and go test -bench",
+              "topic": "go-testing",
               "description": "Functions starting with Benchmark receive testing.B — run with go test -bench=. to measure nanoseconds per operation and allocations.",
               "resources": [
                 {
@@ -8502,6 +8505,7 @@
             },
             {
               "title": "pprof profiling",
+              "topic": "go-testing",
               "description": "go test -cpuprofile generates a CPU profile you visualise with go tool pprof — the standard way to identify hot spots before optimising.",
               "resources": [
                 {
@@ -8525,6 +8529,7 @@
           "children": [
             {
               "title": "testify/assert",
+              "topic": "go-testing",
               "description": "testify/assert provides expressive assertions (assert.Equal, assert.NoError) that print clear diffs on failure — the most popular Go test helper library.",
               "resources": [
                 {
@@ -8541,6 +8546,7 @@
             },
             {
               "title": "httptest package",
+              "topic": "go-testing",
               "description": "httptest.NewRecorder() captures HTTP responses in tests; httptest.NewServer() starts a real test HTTP server — both are in the stdlib with no setup needed.",
               "resources": [
                 {
@@ -8562,6 +8568,7 @@
           "children": [
             {
               "title": "Subtests with t.Run",
+              "topic": "go-testing",
               "description": "t.Run(name, func) creates named subtests that can be run selectively with -run — table-driven tests use t.Run to give each case its own name and failure output.",
               "resources": [
                 {
@@ -8578,6 +8585,7 @@
             },
             {
               "title": "testdata/ directory",
+              "topic": "go-testing",
               "description": "The testdata/ directory is reserved for test input files and is excluded from builds — the convention for storing JSON fixtures, golden files, and test configs.",
               "resources": [
                 {
@@ -8594,6 +8602,7 @@
             },
             {
               "title": "Fuzzing",
+              "topic": "go-testing",
               "description": "Fuzz tests (Go 1.18) feed generated inputs into a function to find crashes and edge cases you would not think to write by hand. They live next to normal tests as FuzzXxx functions and run with go test -fuzz.",
               "resources": [
                 {
@@ -8605,6 +8614,7 @@
             },
             {
               "title": "Testing time and concurrency with testing/synctest",
+              "topic": "go-testing",
               "description": "testing/synctest (stable in Go 1.25) runs a test in a bubble with a fake clock, so code that sleeps or uses timeouts finishes instantly and deterministically. It replaces flaky time.Sleep-based tests of concurrent code.",
               "resources": [
                 {
