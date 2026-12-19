@@ -4208,6 +4208,7 @@
             },
             {
               "title": "npm scripts workflow",
+              "topic": "js-packages-semver",
               "description": "package.json scripts are the standard way to define dev, build, test, and lint commands — no task runner needed for most projects.",
               "resources": [
                 {
@@ -4245,6 +4246,7 @@
           "children": [
             {
               "title": "Semantic versioning",
+              "topic": "js-packages-semver",
               "description": "npm uses semver — ^ allows minor+patch updates, ~ allows patch only — understanding this prevents surprise breaking changes after npm install.",
               "resources": [
                 {
@@ -4261,6 +4263,7 @@
             },
             {
               "title": "package-lock.json",
+              "topic": "js-packages-semver",
               "description": "The lockfile pins exact dependency versions including transitive deps — committing it ensures every developer and CI environment installs identical packages.",
               "resources": [
                 {
@@ -4277,6 +4280,7 @@
             },
             {
               "title": "npm, pnpm, and other package managers",
+              "topic": "js-packages-semver",
               "description": "npm ships with Node. pnpm installs faster and saves disk space by sharing packages, and handles monorepo workspaces well. Pick one per project and commit its lockfile.",
               "resources": [
                 {
