@@ -4153,6 +4153,7 @@
           "children": [
             {
               "title": "Tree shaking",
+              "topic": "js-bundling",
               "description": "Tree shaking removes unused exports at bundle time by statically analysing ES module imports — it only works with ESM, not CommonJS.",
               "resources": [
                 {
@@ -4192,6 +4193,7 @@
           "children": [
             {
               "title": "Vite",
+              "topic": "js-bundling",
               "description": "Vite uses native ESM in dev for instant HMR and Rollup for production builds — the fastest dev server available and the recommended choice for new projects.",
               "resources": [
                 {
