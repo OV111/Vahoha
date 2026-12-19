@@ -4249,7 +4249,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "server-state"
             },
             {
               "title": "React Query cache: staleTime, cacheTime, and invalidation",
@@ -4260,7 +4261,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/guides/caching",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-query-cache"
             }
           ]
         },
@@ -4276,7 +4278,8 @@
                   "url": "https://docs.pmnd.rs/zustand/getting-started/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "zustand-selectors"
             }
           ]
         }
@@ -4294,7 +4297,8 @@
                   "url": "https://axios-http.com/docs/interceptors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "axios-client"
             },
             {
               "title": "useMutation and optimistic updates in React Query",
@@ -4305,7 +4309,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-query-mutations"
             }
           ]
         },
@@ -4321,7 +4326,8 @@
                   "url": "https://vitejs.dev/config/server-options.html#server-proxy",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "vite-proxy"
             },
             {
               "title": "Handling auth tokens: storing and refreshing on the client",
