@@ -2557,6 +2557,7 @@
           "children": [
             {
               "title": "V8 JIT compilation",
+              "topic": "js-engine",
               "description": "V8 compiles hot functions to machine code at runtime — understanding this explains why the same code can be fast or slow depending on how predictable its types are.",
               "resources": [
                 {
@@ -2568,6 +2569,7 @@
             },
             {
               "title": "Parsing and AST",
+              "topic": "js-engine",
               "description": "The engine parses your source into an Abstract Syntax Tree before execution — tools like ESLint and Babel operate directly on this tree.",
               "resources": [
                 {
@@ -2618,6 +2620,7 @@
             },
             {
               "title": "Equality algorithms: Object.is and SameValueZero",
+              "topic": "js-coercion-equality",
               "description": "=== treats NaN as unequal to itself and +0 as equal to -0. Object.is (SameValue) fixes both, and SameValueZero is what includes(), Map and Set use. Knowing the four algorithms explains why [NaN].includes(NaN) is true but indexOf returns -1.",
               "resources": [
                 {
@@ -2639,6 +2642,7 @@
           "children": [
             {
               "title": "bigint and symbol",
+              "topic": "js-data-types",
               "description": "bigint stores integers of any size (12345678901234567890n) and can't be mixed with number in arithmetic. symbol creates unique keys that never collide with other properties, used by built-ins like Symbol.iterator.",
               "resources": [
                 {
@@ -2655,6 +2659,7 @@
             },
             {
               "title": "typeof and its quirks",
+              "topic": "js-data-types",
               "description": "typeof returns a string naming a value's type. It has two famous quirks: typeof null is \"object\" and typeof a function is \"function\". Use Array.isArray for arrays and === null for null.",
               "resources": [
                 {
@@ -2678,6 +2683,7 @@
           "children": [
             {
               "title": "Node.js + nvm setup",
+              "topic": "js-runtimes",
               "description": "nvm lets you switch Node versions per project — essential when working across codebases that require different Node versions.",
               "resources": [
                 {
@@ -2694,6 +2700,7 @@
             },
             {
               "title": "ESLint + Prettier",
+              "topic": "js-runtimes",
               "description": "ESLint catches bugs and enforces patterns; Prettier handles formatting — using both together eliminates style debates and a class of runtime errors.",
               "resources": [
                 {
@@ -2715,6 +2722,7 @@
           "children": [
             {
               "title": "Chrome DevTools Console",
+              "topic": "web-devtools",
               "description": "The console is a live JS REPL attached to any page — use it to experiment with APIs and prototype solutions in real time.",
               "resources": [
                 {
@@ -2731,6 +2739,7 @@
             },
             {
               "title": "Dev servers and watch mode",
+              "topic": "js-bundling",
               "description": "Vite serves plain HTML and JS with instant reload and is the modern default for browser projects. For Node scripts, node --watch restarts on every save without installing nodemon.",
               "resources": [
                 {
@@ -2865,6 +2874,7 @@
           "children": [
             {
               "title": "Call stack and hoisting",
+              "topic": "js-variables-scope",
               "description": "Every function call creates a new execution context pushed onto the call stack — hoisting moves declarations to the top of their context before code runs.",
               "resources": [
                 {
@@ -2881,6 +2891,7 @@
             },
             {
               "title": "Lexical environment",
+              "topic": "js-variables-scope",
               "description": "Each scope has a lexical environment that stores variable bindings — closures work by retaining a reference to the environment where they were defined.",
               "resources": [
                 {
@@ -2902,6 +2913,7 @@
           "children": [
             {
               "title": "Variable capture",
+              "topic": "js-closures",
               "description": "A closure captures a reference to the variable, not its value — this is why the classic loop-with-setTimeout bug occurs.",
               "resources": [
                 {
@@ -2918,6 +2930,7 @@
             },
             {
               "title": "Memory and closures",
+              "topic": "js-closures",
               "description": "Closures keep their enclosing scope alive in memory — accidentally capturing large objects in long-lived closures is a common memory leak pattern.",
               "resources": [
                 {
@@ -2941,6 +2954,7 @@
           "children": [
             {
               "title": "IIFE pattern",
+              "topic": "js-functions",
               "description": "Immediately Invoked Function Expressions create a private scope on the spot — useful for encapsulating initialization logic without polluting the global namespace.",
               "resources": [
                 {
@@ -2952,6 +2966,7 @@
             },
             {
               "title": "Partial application",
+              "topic": "js-compose-curry",
               "description": "Partial application fixes some arguments of a function and returns a new one — useful for creating specialized helpers from generic functions.",
               "resources": [
                 {
@@ -2973,6 +2988,7 @@
           "children": [
             {
               "title": "DevTools Scope panel",
+              "topic": "web-devtools",
               "description": "The Scope panel in Chrome DevTools shows every variable in every scope at a breakpoint — essential for understanding exactly what a closure has captured.",
               "resources": [
                 {
@@ -2989,6 +3005,7 @@
             },
             {
               "title": "console.trace and groups",
+              "topic": "web-devtools",
               "description": "console.trace prints the full call stack at any point; console.group nests related log output — both reduce print-debugging noise.",
               "resources": [
                 {
@@ -3198,6 +3215,7 @@
           "children": [
             {
               "title": "enumerable, writable, configurable",
+              "topic": "js-object-properties",
               "description": "Property descriptors control whether a property shows in for...in loops, can be reassigned, or deleted — Object.freeze uses these internally.",
               "resources": [
                 {
@@ -3214,6 +3232,7 @@
             },
             {
               "title": "Getters and setters",
+              "topic": "js-object-properties",
               "description": "Accessor properties run functions when read or written — useful for computed properties and validation logic without changing the call site API.",
               "resources": [
                 {
@@ -3237,6 +3256,7 @@
           "children": [
             {
               "title": "Factory functions vs classes",
+              "topic": "js-constructors",
               "description": "Factory functions return objects without new, avoiding this binding issues — classes offer familiar syntax but introduce complexity around inheritance.",
               "resources": [
                 {
@@ -3248,6 +3268,7 @@
             },
             {
               "title": "Mixin pattern",
+              "topic": "js-mixins",
               "description": "Mixins copy methods from multiple source objects onto a target — a pragmatic way to compose behaviours without deep class hierarchies.",
               "resources": [
                 {
@@ -3845,6 +3866,7 @@
             },
             {
               "title": "Typed arrays and binary data",
+              "topic": "js-data-types",
               "description": "Typed arrays (Uint8Array, Float32Array) are fixed-length views over an ArrayBuffer of raw bytes. They are used for files, network data, WebGL, audio and WebAssembly.",
               "resources": [
                 {
@@ -3907,6 +3929,7 @@
           "children": [
             {
               "title": "Proposal stages 0–4",
+              "topic": "js-language-evolution",
               "description": "TC39 advances features through 5 stages before they land in the spec — understanding stages helps you evaluate whether syntax is stable enough to use without a transpiler.",
               "resources": [
                 {
@@ -3923,6 +3946,7 @@
             },
             {
               "title": "Reading the ECMAScript spec",
+              "topic": "js-language-evolution",
               "description": "Reading the spec for a feature reveals edge cases and design decisions that MDN summaries often omit.",
               "resources": [
                 {
@@ -4075,6 +4099,7 @@
             },
             {
               "title": "Build targets and browserslist",
+              "topic": "js-bundling",
               "description": "Modern bundlers (Vite, esbuild, SWC) lower new syntax to a target you set, usually with a browserslist query like \"baseline widely available\". Babel and core-js are now mostly needed only for legacy browsers.",
               "resources": [
                 {
@@ -4580,6 +4605,7 @@
           "children": [
             {
               "title": "Pure functions",
+              "topic": "js-pure-immutable",
               "description": "A pure function always returns the same output for the same input and has no side effects — trivially testable and safe to memoize or parallelize.",
               "resources": [
                 {
@@ -4591,6 +4617,7 @@
             },
             {
               "title": "Immutability patterns",
+              "topic": "js-pure-immutable",
               "description": "Never mutating data and always producing new objects makes state changes explicit and predictable — Immer makes immutable updates ergonomic.",
               "resources": [
                 {
@@ -4682,6 +4709,7 @@
             },
             {
               "title": "Immutable state in React and Redux",
+              "topic": "js-pure-immutable",
               "description": "React detects changes by reference, so mutating state in place causes missed renders. Redux Toolkit uses Immer, which lets you write mutating-looking code that produces new objects.",
               "resources": [
                 {
