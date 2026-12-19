@@ -35,7 +35,7 @@ const startLocal = () => {
 
 const startDocker = () =>
   run("docker", ["start", "redis-dev"]) ||
-  run("docker", ["run", "-d", "-p", `${PORT}:${PORT}`, "--name", "redis-dev", "--restart", "unless-stopped", "redis"]);
+  run("docker", ["run", "-d", "-p", `${HOST}:${PORT}:${PORT}`, "--name", "redis-dev", "--restart", "unless-stopped", "redis:7-alpine"]);
 
 if (await isUp()) {
   console.log(`Redis already running on ${HOST}:${PORT}`);

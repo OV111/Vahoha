@@ -157,15 +157,6 @@ export const ENV_SPECS = [
     effect: "speech-to-text uses GROQ_API_KEY and shares its quota",
   },
   {
-    name: "GEMINI_API_KEY",
-    group: "ai",
-    requirement: "optional",
-    kind: "secret",
-    description: "Gemini key. Nothing imports config/gemini.js today, so it is unused.",
-    example: "your-gemini-key",
-    effect: "nothing (unused today)",
-  },
-  {
     name: "CAPSTONE_REVIEW_MAX_CHARS",
     group: "ai",
     requirement: "optional",

@@ -14,5 +14,7 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.{js,jsx}'],
     environment: 'jsdom',
+    // Node's own experimental localStorage would shadow jsdom's and has no clear().
+    execArgv: ['--no-experimental-webstorage'],
   },
 })
