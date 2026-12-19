@@ -3944,7 +3944,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/bson-types/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             }
           ]
         },
@@ -10181,7 +10182,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/bson-types/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             }
           ]
         },

@@ -3150,7 +3150,8 @@
                   "url": "https://www.mongodb.com/docs/manual/core/document/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             },
             {
               "title": "Embedding vs Referencing",
