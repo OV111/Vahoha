@@ -4012,7 +4012,8 @@
                   "url": "https://www.youtube.com/watch?v=-bt_y4Loofg",
                   "type": "video"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             },
             {
               "title": "Installing MongoDB and mongosh",

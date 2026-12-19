@@ -3949,7 +3949,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/bson-types/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             }
           ]
         },
@@ -3965,7 +3966,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Mongoose pre/post middleware for cross-cutting logic",
@@ -3976,7 +3978,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
@@ -3994,7 +3997,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "CRUD operations with Mongoose model methods",
@@ -4005,7 +4009,8 @@
                   "url": "https://mongoosejs.com/docs/models.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             }
           ]
         },
@@ -4021,7 +4026,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             },
             {
               "title": "Creating indexes to avoid full collection scans",
@@ -4150,7 +4156,8 @@
                   "url": "https://www.npmjs.com/package/jsonwebtoken",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Auth middleware: extracting and verifying the Bearer token",
@@ -4161,7 +4168,8 @@
                   "url": "https://expressjs.com/en/guide/writing-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-middleware"
             }
           ]
         },
@@ -4189,7 +4197,8 @@
                   "url": "https://owasp.org/www-project-top-ten/",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "owasp-top-10"
             }
           ]
         }
@@ -4245,7 +4254,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/overview",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "server-state"
             },
             {
               "title": "React Query cache: staleTime, cacheTime, and invalidation",
@@ -4256,7 +4266,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/guides/caching",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-query-cache"
             }
           ]
         },
@@ -4272,7 +4283,8 @@
                   "url": "https://docs.pmnd.rs/zustand/getting-started/introduction",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "zustand-selectors"
             }
           ]
         }
@@ -4290,7 +4302,8 @@
                   "url": "https://axios-http.com/docs/interceptors",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "axios-client"
             },
             {
               "title": "useMutation and optimistic updates in React Query",
@@ -4301,7 +4314,8 @@
                   "url": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-query-mutations"
             }
           ]
         },
@@ -4317,7 +4331,8 @@
                   "url": "https://vitejs.dev/config/server-options.html#server-proxy",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "vite-proxy"
             },
             {
               "title": "Handling auth tokens: storing and refreshing on the client",
@@ -4385,7 +4400,8 @@
                   "url": "https://martinfowler.com/bliki/TestPyramid.html",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "test-pyramid"
             },
             {
               "title": "What to mock and what not to mock in unit tests",
@@ -4396,7 +4412,8 @@
                   "url": "https://jestjs.io/docs/mock-functions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mocking"
             }
           ]
         },
@@ -4412,7 +4429,8 @@
                   "url": "https://testing-library.com/docs/queries/about",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-testing"
             }
           ]
         }
@@ -4430,7 +4448,8 @@
                   "url": "https://jestjs.io/docs/getting-started",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jest-basics"
             },
             {
               "title": "Supertest for testing Express endpoints without a running server",
@@ -4441,7 +4460,8 @@
                   "url": "https://github.com/ladjs/supertest",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "supertest"
             }
           ]
         },
@@ -4457,7 +4477,8 @@
                   "url": "https://testing-library.com/docs/dom-testing-library/api-async",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "react-testing"
             },
             {
               "title": "Running jest with --coverage and integrating into GitHub Actions",
@@ -4468,7 +4489,8 @@
                   "url": "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "test-coverage"
             }
           ]
         }
@@ -4523,6 +4545,7 @@
           "children": [
             {
               "title": "How Docker images are built from layered filesystem snapshots",
+              "topic": "docker-images",
               "description": "Each Dockerfile instruction adds a read-only layer on top of the previous one. Layers are cached; changing a lower instruction invalidates all layers above it. Order instructions to maximize cache hits.",
               "resources": [
                 {
@@ -4534,6 +4557,7 @@
             },
             {
               "title": "Multi-stage builds for lean production images",
+              "topic": "docker-images",
               "description": "A multi-stage Dockerfile uses one stage to build (with dev dependencies) and a second stage to run (copying only the compiled output). This can reduce image size from 1GB to under 100MB.",
               "resources": [
                 {
@@ -4550,6 +4574,7 @@
           "children": [
             {
               "title": "Continuous integration versus continuous deployment distinctions",
+              "topic": "ci-cd-basics",
               "description": "CI automatically runs tests on every commit to ensure the branch is always green. CD goes further and automatically deploys passing builds. GitHub Actions can handle both in a single workflow file.",
               "resources": [
                 {
@@ -4568,6 +4593,7 @@
           "children": [
             {
               "title": "Vercel deployment: project settings, env vars, and preview URLs",
+              "topic": "deploy-platforms",
               "description": "Connect your GitHub repo to Vercel; it deploys on every push and creates preview URLs for PRs. Add environment variables in the Vercel dashboard — never in the repo.",
               "resources": [
                 {
@@ -4579,6 +4605,7 @@
             },
             {
               "title": "Railway for deploying Express APIs with managed env vars",
+              "topic": "deploy-platforms",
               "description": "Railway auto-detects Node apps, injects a PORT env variable, and provisions databases in the same project. Connect MongoDB Atlas via a DATABASE_URL variable for the data layer.",
               "resources": [
                 {
@@ -4595,6 +4622,7 @@
           "children": [
             {
               "title": "Writing a workflow that tests and deploys on merge to main",
+              "topic": "github-actions",
               "description": "A workflow YAML defines triggers (push to main), jobs (test, build, deploy), and steps. Use actions/checkout, actions/setup-node, and run: npm test before any deploy step.",
               "resources": [
                 {
@@ -4606,6 +4634,7 @@
             },
             {
               "title": "Production environment variables and secret management",
+              "topic": "github-actions",
               "description": "Store secrets in GitHub Actions Secrets (Settings → Secrets → Actions). Reference them as ${{ secrets.MY_SECRET }} in the workflow. Never echo secrets or log them.",
               "resources": [
                 {
@@ -9141,7 +9170,8 @@
                   "url": "https://jestjs.io/docs/mock-functions",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mocking"
             }
           ]
         },
@@ -10198,7 +10228,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/bson-types/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             }
           ]
         },
@@ -10214,7 +10245,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Pre/post hooks for cross-cutting concerns like password hashing",
@@ -10225,7 +10257,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
@@ -10243,7 +10276,8 @@
                   "url": "https://mongoosejs.com/docs/queries.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Query operators: $in, $gte, $regex, and $or for filtering",
@@ -10254,7 +10288,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             }
           ]
         },
@@ -10270,7 +10305,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Mongoose populate for resolving ObjectId references",
@@ -10545,7 +10581,8 @@
                   "url": "https://www.npmjs.com/package/jsonwebtoken",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "jwt"
             },
             {
               "title": "Auth middleware: extract Bearer token and attach user to req",
@@ -10556,7 +10593,8 @@
                   "url": "https://expressjs.com/en/guide/writing-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "auth-middleware"
             }
           ]
         },

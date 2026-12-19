@@ -3150,7 +3150,8 @@
                   "url": "https://www.mongodb.com/docs/manual/core/document/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-basics"
             },
             {
               "title": "Embedding vs Referencing",
@@ -6085,7 +6086,8 @@
                   "url": "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "owasp-top-10"
             },
             {
               "title": "Security Mindset & Secure Design",
