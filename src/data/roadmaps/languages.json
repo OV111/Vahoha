@@ -5013,6 +5013,7 @@
           "children": [
             {
               "title": "Structural typing",
+              "topic": "ts-type-system",
               "description": "TypeScript uses structural (duck) typing — if two types have the same shape, they're compatible, regardless of what they're called. This differs from nominal typing in Java/C#.",
               "resources": [
                 {
@@ -5024,6 +5025,7 @@
             },
             {
               "title": "Type vs value space",
+              "topic": "ts-type-system",
               "description": "TypeScript has two worlds — types (erased at runtime) and values (kept at runtime). Confusing them leads to errors like using an interface as a value.",
               "resources": [
                 {
@@ -5040,6 +5042,7 @@
             },
             {
               "title": "any, unknown, never, and void",
+              "topic": "ts-type-system",
               "description": "unknown is the safe top type: anything can go in, but you must narrow it before use. any switches type checking off and spreads silently. never is the bottom type (no value fits), used for impossible branches. void means a function's return value should be ignored.",
               "resources": [
                 {
@@ -5061,6 +5064,7 @@
           "children": [
             {
               "title": "tsc pipeline",
+              "topic": "ts-compiler-setup",
               "description": "tsc parses TS → type-checks → emits JS. Understanding each phase helps debug cryptic errors and configure the compiler correctly.",
               "resources": [
                 {
@@ -5072,6 +5076,7 @@
             },
             {
               "title": "Type erasure",
+              "topic": "ts-compiler-setup",
               "description": "All TypeScript type annotations are completely removed at compile time — at runtime, you have plain JavaScript with no type information remaining.",
               "resources": [
                 {
@@ -5090,6 +5095,7 @@
           "children": [
             {
               "title": "tsconfig.json essentials",
+              "topic": "ts-compiler-setup",
               "description": "tsconfig controls strict mode, target JS version, module format, and path aliases — getting this right from the start prevents painful migrations later.",
               "resources": [
                 {
@@ -5106,6 +5112,7 @@
             },
             {
               "title": "Running TypeScript with tsx and Node",
+              "topic": "ts-tooling",
               "description": "Node 22.18+ and 23.6+ strip types and run .ts files directly, and tsx does the same with full syntax support. Neither type-checks, so run tsc --noEmit for that. ts-node is the older, slower option you will still see in legacy projects.",
               "resources": [
                 {
@@ -5127,6 +5134,7 @@
             },
             {
               "title": "Strict mode flags",
+              "topic": "ts-compiler-setup",
               "description": "strict turns on a family of checks (strictNullChecks, noImplicitAny and more) and is the baseline for every new project. noUncheckedIndexedAccess adds undefined to index lookups, catching a common runtime crash that strict alone misses.",
               "resources": [
                 {
@@ -5148,6 +5156,7 @@
           "children": [
             {
               "title": "VS Code TypeScript integration",
+              "topic": "ts-tooling",
               "description": "VS Code uses TypeScript's language server for autocomplete, refactoring, and inline errors — enabling strict mode maximises these benefits.",
               "resources": [
                 {
@@ -5164,6 +5173,7 @@
             },
             {
               "title": "ESLint for TypeScript",
+              "topic": "ts-tooling",
               "description": "@typescript-eslint/eslint-plugin adds TS-aware lint rules that catch issues tsc doesn't — especially useful for enforcing naming conventions and banning unsafe patterns.",
               "resources": [
                 {
@@ -5227,6 +5237,7 @@
           "children": [
             {
               "title": "Declaration merging",
+              "topic": "ts-object-types",
               "description": "Interfaces can be declared multiple times and TypeScript merges them — type aliases cannot. This is why most library typings use interfaces.",
               "resources": [
                 {
@@ -5243,6 +5254,7 @@
             },
             {
               "title": "Extending types",
+              "topic": "ts-object-types",
               "description": "Interfaces use extends; type aliases use & (intersection). Both compose types, but intersection creates a new merged type while extends enforces compatibility.",
               "resources": [
                 {
@@ -5259,6 +5271,7 @@
             },
             {
               "title": "Union, intersection, and keyof",
+              "topic": "ts-object-types",
               "description": "A union (A | B) is a value that is one of several types; an intersection (A & B) has all members of both. keyof T produces the union of T's property names, the building block for type-safe property access.",
               "resources": [
                 {
@@ -5285,6 +5298,7 @@
           "children": [
             {
               "title": "Tagged unions",
+              "topic": "ts-tagged-unions",
               "description": "Adding a literal type discriminant field to each union member lets TypeScript narrow precisely — the standard pattern for modelling state machines and API responses.",
               "resources": [
                 {
@@ -5301,6 +5315,7 @@
             },
             {
               "title": "Enums vs literal unions",
+              "topic": "ts-tagged-unions",
               "description": "Enums are one of the few TypeScript features that emit runtime code, and const enums break under isolatedModules. The erasableSyntaxOnly flag (TS 5.8) bans them so code can run with Node type stripping. Most modern codebases use string literal unions or as const objects instead.",
               "resources": [
                 {
@@ -5324,6 +5339,7 @@
           "children": [
             {
               "title": "Type-safe fetch wrappers",
+              "topic": "ts-typed-api-data",
               "description": "Wrapping fetch with a generic function that accepts a return type and validates with Zod gives you end-to-end type safety from API to component.",
               "resources": [
                 {
@@ -5335,6 +5351,7 @@
             },
             {
               "title": "OpenAPI code generation",
+              "topic": "ts-typed-api-data",
               "description": "Tools like openapi-typescript generate TypeScript types directly from OpenAPI specs — eliminating manual type maintenance for REST APIs.",
               "resources": [
                 {
@@ -5356,6 +5373,7 @@
           "children": [
             {
               "title": "Type-safe config objects",
+              "topic": "ts-tagged-unions",
               "description": "Typing configuration objects with interfaces catches typos and missing fields at compile time — much better than validating at runtime.",
               "resources": [
                 {
@@ -5372,6 +5390,7 @@
             },
             {
               "title": "as const and satisfies",
+              "topic": "ts-tagged-unions",
               "description": "as const freezes a value to its narrowest literal, readonly type. satisfies checks that a value matches a type while keeping its precise inferred type, so you get validation without losing autocomplete. Together they replace most manual config typing.",
               "resources": [
                 {
@@ -5435,6 +5454,7 @@
           "children": [
             {
               "title": "TypeScript's narrowing algorithm",
+              "topic": "ts-narrowing",
               "description": "TypeScript tracks which type checks you've done (typeof, instanceof, in) and narrows the type in each branch — this is how type guards work automatically.",
               "resources": [
                 {
@@ -5451,6 +5471,7 @@
             },
             {
               "title": "never in exhaustive checks",
+              "topic": "ts-narrowing",
               "description": "Adding a default case that assigns to never ensures you handle every union member — the compiler errors if you add a new variant without updating the switch.",
               "resources": [
                 {
@@ -5472,6 +5493,7 @@
           "children": [
             {
               "title": "Overload signatures",
+              "topic": "ts-guards-assertions",
               "description": "Overload signatures let you declare multiple call signatures for a function — TypeScript picks the right one at the call site based on argument types.",
               "resources": [
                 {
@@ -5483,6 +5505,7 @@
             },
             {
               "title": "Type predicate functions",
+              "topic": "ts-guards-assertions",
               "description": "A function returning 'value is Type' acts as a user-defined type guard — TypeScript narrows the type in the if-branch when you call it.",
               "resources": [
                 {
@@ -5506,6 +5529,7 @@
           "children": [
             {
               "title": "instanceof and in operator guards",
+              "topic": "ts-narrowing",
               "description": "instanceof checks narrow class instances; the in operator narrows based on property presence — both work automatically with TypeScript's control flow analysis.",
               "resources": [
                 {
@@ -5522,6 +5546,7 @@
             },
             {
               "title": "Assertion functions",
+              "topic": "ts-guards-assertions",
               "description": "Functions that throw on invalid input can be typed as asserts — TypeScript then treats the value as the asserted type for the rest of the scope.",
               "resources": [
                 {
@@ -5538,6 +5563,7 @@
           "children": [
             {
               "title": "Equality and truthiness narrowing",
+              "topic": "ts-narrowing",
               "description": "Comparing with === or checking a value in an if statement also narrows its type. Truthiness checks are convenient but also filter out 0 and empty strings, a classic source of bugs.",
               "resources": [
                 {
@@ -5554,6 +5580,7 @@
             },
             {
               "title": "Type assertions and the non-null operator",
+              "topic": "ts-guards-assertions",
               "description": "value as T and value! tell the compiler to trust you; nothing is checked at runtime. Prefer narrowing or a type predicate, and treat each assertion as a spot that needs a comment explaining why it is safe.",
               "resources": [
                 {
@@ -5618,6 +5645,7 @@
           "children": [
             {
               "title": "Type parameters and inference",
+              "topic": "ts-generics",
               "description": "TypeScript infers generic type parameters from arguments — explicit annotation is only needed when inference produces a too-wide type or you're defining a return-only generic.",
               "resources": [
                 {
@@ -5629,6 +5657,7 @@
             },
             {
               "title": "Variance",
+              "topic": "ts-variance",
               "description": "A type is covariant if it can be substituted with a subtype — TypeScript's structural typing makes most positions covariant by default, which affects generic containers.",
               "resources": [
                 {
@@ -5650,6 +5679,7 @@
           "children": [
             {
               "title": "extends keyword in generics",
+              "topic": "ts-generics",
               "description": "T extends SomeType constrains what can be passed as T — TypeScript then knows the shape of T inside the function, enabling property access without casting.",
               "resources": [
                 {
@@ -5661,6 +5691,7 @@
             },
             {
               "title": "keyof and indexed access",
+              "topic": "ts-keyof-indexed",
               "description": "keyof T produces a union of T's property names — combined with T[K] (indexed access), you can type functions that read arbitrary properties safely.",
               "resources": [
                 {
@@ -5677,6 +5708,7 @@
             },
             {
               "title": "const type parameters and NoInfer",
+              "topic": "ts-keyof-indexed",
               "description": "A const type parameter (TS 5.0) infers literal types as if the caller wrote as const. NoInfer<T> (TS 5.4) stops a parameter from being used to infer T, so one argument decides the type and the others must match it.",
               "resources": [
                 {
@@ -5700,6 +5732,7 @@
           "children": [
             {
               "title": "Generic React components",
+              "topic": "ts-generic-apis",
               "description": "Typing React components with generic props enables reusable list/table/select components that preserve type information through the component boundary.",
               "resources": [
                 {
@@ -5711,6 +5744,7 @@
             },
             {
               "title": "Generic API wrappers",
+              "topic": "ts-generic-apis",
               "description": "Wrapping fetch or axios in a generic function that takes a return type gives you full type inference from API call to consuming component.",
               "resources": [
                 {
@@ -5727,6 +5761,7 @@
           "children": [
             {
               "title": "Array<T>, Promise<T>, Map<K,V>",
+              "topic": "ts-generics",
               "description": "All standard JS built-ins have generic TypeScript types — using them instead of any[] or Promise<any> preserves type safety throughout your codebase.",
               "resources": [
                 {
@@ -5743,6 +5778,7 @@
             },
             {
               "title": "Record<K,V>",
+              "topic": "ts-generics",
               "description": "Record<string, number> is shorthand for an object whose keys are strings and values are numbers — cleaner than { [key: string]: number } and works with keyof.",
               "resources": [
                 {
@@ -5807,6 +5843,7 @@
           "children": [
             {
               "title": "TypeScript vs JS classes",
+              "topic": "ts-classes",
               "description": "TypeScript adds access modifiers (private, protected, readonly) and parameter properties — these are erased at runtime and enforced only at compile time.",
               "resources": [
                 {
@@ -5823,6 +5860,7 @@
             },
             {
               "title": "Abstract classes",
+              "topic": "ts-classes",
               "description": "Abstract classes define a contract that subclasses must implement without being instantiable themselves — the right choice when you need shared implementation plus enforced interface.",
               "resources": [
                 {
@@ -5834,6 +5872,7 @@
             },
             {
               "title": "override and #private",
+              "topic": "ts-classes",
               "description": "The override keyword (with noImplicitOverride) makes the compiler error when a base method you meant to override is renamed. TypeScript's private is erased at runtime, while JavaScript's #private is enforced by the engine.",
               "resources": [
                 {
@@ -5855,6 +5894,7 @@
           "children": [
             {
               "title": "reflect-metadata",
+              "topic": "ts-decorators",
               "description": "reflect-metadata enables storing and retrieving type metadata at runtime — required by decorator-heavy frameworks like NestJS and TypeORM.",
               "resources": [
                 {
@@ -5871,6 +5911,7 @@
             },
             {
               "title": "Decorator factories",
+              "topic": "ts-decorators",
               "description": "A decorator factory is a function that returns a decorator — this allows decorators to accept configuration arguments like @Column({ nullable: true }).",
               "resources": [
                 {
@@ -5894,6 +5935,7 @@
           "children": [
             {
               "title": "NestJS decorators",
+              "topic": "ts-decorators",
               "description": "NestJS uses TypeScript decorators pervasively — @Injectable(), @Controller(), @Get() — understanding decorator factories helps you write custom NestJS decorators.",
               "resources": [
                 {
@@ -5910,6 +5952,7 @@
             },
             {
               "title": "Standard vs legacy decorators",
+              "topic": "ts-decorators",
               "description": "TypeScript 5.0 implements the standard ECMAScript decorators, which need no compiler flag. experimentalDecorators enables the older, incompatible version that NestJS, Angular and reflect-metadata depend on. New code should use standard decorators unless a framework requires the legacy ones.",
               "resources": [
                 {
@@ -5936,6 +5979,7 @@
           "children": [
             {
               "title": "Mixin pattern in TypeScript",
+              "topic": "ts-classes",
               "description": "TypeScript's mixin pattern uses generic base classes and type intersections to simulate multiple inheritance without the diamond problem.",
               "resources": [
                 {
@@ -5952,6 +5996,7 @@
             },
             {
               "title": "Class decorators for cross-cutting concerns",
+              "topic": "ts-decorators",
               "description": "Class decorators apply logic (logging, caching, validation) to every method of a class without modifying the class itself — the AOP pattern in TypeScript.",
               "resources": [
                 {
@@ -6017,6 +6062,7 @@
           "children": [
             {
               "title": "keyof and in operator",
+              "topic": "ts-mapped-types",
               "description": "Mapped types iterate over a union of keys with [K in keyof T] — this powers Partial<T>, Readonly<T>, and any transformation that applies uniformly to all properties.",
               "resources": [
                 {
@@ -6033,6 +6079,7 @@
             },
             {
               "title": "Homomorphic mapped types",
+              "topic": "ts-mapped-types",
               "description": "A mapped type over keyof T preserves optional/readonly modifiers from the original — non-homomorphic mapped types (over arbitrary unions) don't.",
               "resources": [
                 {
@@ -6044,6 +6091,7 @@
             },
             {
               "title": "Template literal types",
+              "topic": "ts-mapped-types",
               "description": "Template literal types build string types from other types, like `on${Capitalize<Event>}`. Combined with mapped types they generate typed event names, CSS tokens and route strings.",
               "resources": [
                 {
@@ -6060,6 +6108,7 @@
           "children": [
             {
               "title": "infer keyword",
+              "topic": "ts-conditional-types",
               "description": "infer inside conditional types extracts a type from another type — the mechanism behind ReturnType<T>, Parameters<T>, and many utility types.",
               "resources": [
                 {
@@ -6076,6 +6125,7 @@
             },
             {
               "title": "Distributive conditionals",
+              "topic": "ts-conditional-types",
               "description": "Conditional types distribute over union members automatically — T extends string ? 'yes' : 'no' applied to 'a' | 1 gives 'yes' | 'no'.",
               "resources": [
                 {
@@ -6094,6 +6144,7 @@
           "children": [
             {
               "title": "Partial, Required, and Readonly",
+              "topic": "ts-utility-types",
               "description": "Partial<T> makes every property optional, Required<T> makes every property required, and Readonly<T> blocks reassignment. They are the standard way to type update payloads and immutable data.",
               "resources": [
                 {
@@ -6110,6 +6161,7 @@
             },
             {
               "title": "Pick, Omit, and Record",
+              "topic": "ts-utility-types",
               "description": "Pick<T, K> keeps some properties, Omit<T, K> removes some, and Record<K, V> builds an object type from a key union. Use them to derive DTOs from one source type instead of copying fields.",
               "resources": [
                 {
@@ -6131,6 +6183,7 @@
             },
             {
               "title": "Exclude, Extract, and NonNullable",
+              "topic": "ts-utility-types",
               "description": "These filter union types: Exclude removes members, Extract keeps matching members, and NonNullable removes null and undefined. They are conditional types underneath.",
               "resources": [
                 {
@@ -6147,6 +6200,7 @@
             },
             {
               "title": "ReturnType, Parameters, Awaited, and InstanceType",
+              "topic": "ts-utility-types",
               "description": "These read types off existing code: a function's return or parameter types, the value a Promise resolves to, and the instance a class constructor creates. They keep types in sync when the source changes.",
               "resources": [
                 {
@@ -6173,6 +6227,7 @@
           "children": [
             {
               "title": "Builder pattern with generics",
+              "topic": "ts-type-patterns",
               "description": "A fluent builder that accumulates type information as you chain calls — TypeScript tracks what's been set so far and prevents building incomplete objects.",
               "resources": [
                 {
@@ -6184,6 +6239,7 @@
             },
             {
               "title": "Branded/nominal types",
+              "topic": "ts-type-patterns",
               "description": "Branding a primitive type (type UserId = string & { readonly __brand: 'UserId' }) prevents passing a plain string where a UserId is expected.",
               "resources": [
                 {
@@ -6249,6 +6305,7 @@
           "children": [
             {
               "title": "nodenext vs bundler resolution",
+              "topic": "ts-module-resolution",
               "description": "Use module: nodenext for code Node runs directly (it enforces file extensions and ESM/CJS rules) and moduleResolution: bundler for apps built by Vite or esbuild. The old node10 resolution is deprecated in TypeScript 6.0.",
               "resources": [
                 {
@@ -6265,6 +6322,7 @@
             },
             {
               "title": "Subpath imports instead of baseUrl",
+              "topic": "ts-module-resolution",
               "description": "baseUrl is deprecated in TypeScript 6.0. For import aliases, prefer package.json \"imports\" (#src/*), which Node, bundlers and TypeScript all understand. paths still works, but it is only a compile-time alias unless your bundler copies it.",
               "resources": [
                 {
@@ -6291,6 +6349,7 @@
           "children": [
             {
               "title": ".d.ts structure",
+              "topic": "ts-declaration-files",
               "description": "Declaration files describe the shape of JS code without implementation — used by libraries to ship type information alongside their JS output.",
               "resources": [
                 {
@@ -6307,6 +6366,7 @@
             },
             {
               "title": "Ambient modules",
+              "topic": "ts-declaration-files",
               "description": "declare module 'some-lib' lets you type a library that ships no types — the minimal version silences errors; a full version gives you autocomplete.",
               "resources": [
                 {
@@ -6323,6 +6383,7 @@
             },
             {
               "title": "Module and global augmentation",
+              "topic": "ts-declaration-files",
               "description": "Declaration merging lets you add fields to a library's types (for example Express's Request) or to the global scope. Namespaces come from before ES modules; you only need to read them in older code and .d.ts files.",
               "resources": [
                 {
@@ -6351,6 +6412,7 @@
           "children": [
             {
               "title": "strict mode flags",
+              "topic": "ts-tsconfig-advanced",
               "description": "strict enables eight checks at once — the most important are strictNullChecks (no implicit null) and noImplicitAny. Enable all of them from day one.",
               "resources": [
                 {
@@ -6367,6 +6429,7 @@
             },
             {
               "title": "target and lib",
+              "topic": "ts-tsconfig-advanced",
               "description": "target controls the emitted JS version; lib controls which built-in types are available — mismatching them causes type errors for APIs that exist at runtime.",
               "resources": [
                 {
@@ -6383,6 +6446,7 @@
             },
             {
               "title": "verbatimModuleSyntax and isolatedModules",
+              "topic": "ts-module-resolution",
               "description": "Tools like esbuild, swc and Node type stripping compile one file at a time without type information. These flags make the compiler reject code they can't handle, and force import type for type-only imports.",
               "resources": [
                 {
@@ -6404,6 +6468,7 @@
           "children": [
             {
               "title": "@types packages",
+              "topic": "ts-declaration-files",
               "description": "@types/node, @types/react etc. are community-maintained declaration files on npm — install them as devDependencies to get types for untyped packages.",
               "resources": [
                 {
@@ -6420,6 +6485,7 @@
             },
             {
               "title": "Writing your own .d.ts",
+              "topic": "ts-declaration-files",
               "description": "When a library has no @types package, writing a minimal .d.ts with only the APIs you use is faster than casting to any throughout your code.",
               "resources": [
                 {
@@ -6484,6 +6550,7 @@
           "children": [
             {
               "title": "Promise<T> inference",
+              "topic": "ts-async-types",
               "description": "async functions always return Promise<T> — TypeScript infers T from your return statement, so you rarely need to annotate the return type explicitly.",
               "resources": [
                 {
@@ -6495,6 +6562,7 @@
             },
             {
               "title": "Awaited<T> type",
+              "topic": "ts-async-types",
               "description": "Awaited<T> recursively unwraps Promise types — useful for extracting the resolved value type from deeply nested or conditional async return types.",
               "resources": [
                 {
@@ -6511,6 +6579,7 @@
           "children": [
             {
               "title": "Error vs unknown in catch",
+              "topic": "ts-error-handling",
               "description": "TypeScript 4+ types caught errors as unknown — you must narrow to Error before accessing .message, which forces proper error handling.",
               "resources": [
                 {
@@ -6527,6 +6596,7 @@
             },
             {
               "title": "Result pattern",
+              "topic": "ts-error-handling",
               "description": "A Result<T, E> type returns success or failure as a value, so callers must handle errors the compiler can see. A ten-line discriminated union is often enough; neverthrow adds helpers, and Effect is the full ecosystem that absorbed fp-ts.",
               "resources": [
                 {
@@ -6550,6 +6620,7 @@
           "children": [
             {
               "title": "Typed fetch wrappers",
+              "topic": "ts-async-types",
               "description": "A generic fetchJson<T>(url) that validates with Zod at runtime and returns T at compile time gives you the best of both worlds — type safety + runtime validation.",
               "resources": [
                 {
@@ -6561,6 +6632,7 @@
             },
             {
               "title": "Typing AbortController and timeouts",
+              "topic": "ts-async-types",
               "description": "Pass an AbortSignal through async functions so callers can cancel work. AbortSignal.timeout() and AbortSignal.any() cover deadlines and combined cancellation without hand-written timers.",
               "resources": [
                 {
@@ -6582,6 +6654,7 @@
           "children": [
             {
               "title": "Validating API data with Zod",
+              "topic": "ts-runtime-validation",
               "description": "A type annotation on fetch().json() is a guess, not a check. Parse the response with a Zod schema and infer the type from the schema, so runtime data and compile-time types can't drift apart.",
               "resources": [
                 {
@@ -6598,6 +6671,7 @@
             },
             {
               "title": "Typing environment variables",
+              "topic": "ts-runtime-validation",
               "description": "process.env values are string | undefined. Validate them once at startup with a schema and export a typed config object, so a missing variable fails fast instead of crashing later.",
               "resources": [
                 {
@@ -6662,6 +6736,7 @@
           "children": [
             {
               "title": "expectTypeOf in Vitest",
+              "topic": "ts-testing",
               "description": "Vitest's expectTypeOf asserts types (for example that a function returns string) and fails the run when they change. Type tests protect generic utilities, where a regression compiles fine but silently widens to any.",
               "resources": [
                 {
@@ -6683,6 +6758,7 @@
           "children": [
             {
               "title": "Partial mocks with Partial<T>",
+              "topic": "ts-typed-mocks",
               "description": "Using Partial<T> for mock objects lets you specify only the properties relevant to a test — avoiding brittle full-object mocks that break when types change.",
               "resources": [
                 {
@@ -6699,6 +6775,7 @@
             },
             {
               "title": "vi.mocked helper",
+              "topic": "ts-typed-mocks",
               "description": "vi.mocked(fn) tells TypeScript a function is a mock, so you get typed mockReturnValue and call assertions without casts. Jest has the same helper as jest.mocked.",
               "resources": [
                 {
@@ -6722,6 +6799,7 @@
           "children": [
             {
               "title": "Vitest + TypeScript config",
+              "topic": "ts-testing",
               "description": "Vitest works natively with TypeScript via esbuild — add a vitest.config.ts and it picks up your tsconfig paths and aliases without additional setup.",
               "resources": [
                 {
@@ -6738,6 +6816,7 @@
             },
             {
               "title": "Jest with TypeScript",
+              "topic": "ts-testing",
               "description": "Many existing projects still use Jest, transforming TypeScript with ts-jest, babel or @swc/jest. Learn to read that setup, but choose Vitest for new projects.",
               "resources": [
                 {
@@ -6754,6 +6833,7 @@
           "children": [
             {
               "title": "Typed test factories",
+              "topic": "ts-typed-mocks",
               "description": "A typed factory function that accepts Partial<T> and fills defaults creates test fixtures without duplication and stays in sync with type changes.",
               "resources": [
                 {
@@ -6765,6 +6845,7 @@
             },
             {
               "title": "Mock Service Worker",
+              "topic": "ts-typed-mocks",
               "description": "MSW intercepts real network requests at the network level — type-safe handlers replace fetch mocking and work identically in tests and the browser.",
               "resources": [
                 {
@@ -6836,6 +6917,7 @@
           "children": [
             {
               "title": "Project references",
+              "topic": "ts-monorepo-builds",
               "description": "TypeScript project references split a monorepo into sub-projects that compile independently — incremental compilation only rebuilds changed projects.",
               "resources": [
                 {
@@ -6852,6 +6934,7 @@
             },
             {
               "title": "Incremental compilation",
+              "topic": "ts-monorepo-builds",
               "description": "composite: true + incremental: true writes a .tsbuildinfo file — subsequent builds only recheck files that changed, dramatically cutting CI type-check time.",
               "resources": [
                 {
@@ -6873,6 +6956,7 @@
           "children": [
             {
               "title": "Zod schemas",
+              "topic": "ts-schema-libraries",
               "description": "Zod validates data at runtime and infers TypeScript types from schemas — the standard way to parse API responses, env variables, and form data safely.",
               "resources": [
                 {
@@ -6889,6 +6973,7 @@
             },
             {
               "title": "Valibot, ArkType, and Standard Schema",
+              "topic": "ts-schema-libraries",
               "description": "Zod is the default, but Valibot (smaller bundles) and ArkType (faster) are common alternatives. Standard Schema is a shared interface they all implement, so libraries like tRPC and form tools accept any of them.",
               "resources": [
                 {
@@ -6912,6 +6997,7 @@
           "children": [
             {
               "title": "TypeScript project references in monorepos",
+              "topic": "ts-monorepo-builds",
               "description": "Each package in a monorepo gets its own tsconfig with references to its dependencies — tsc --build then handles the correct build order automatically.",
               "resources": [
                 {
@@ -6928,6 +7014,7 @@
             },
             {
               "title": "Turborepo + TypeScript",
+              "topic": "ts-monorepo-builds",
               "description": "Turborepo caches TypeScript build outputs across the monorepo — combined with project references, type checking a large monorepo becomes fast.",
               "resources": [
                 {
@@ -6949,6 +7036,7 @@
           "children": [
             {
               "title": "tsc --noEmit in CI",
+              "topic": "ts-ci-quality",
               "description": "Running tsc --noEmit as a CI step catches type errors without producing output files — faster than a full build and the right gate before merging PRs.",
               "resources": [
                 {
@@ -6965,6 +7053,7 @@
             },
             {
               "title": "Type coverage tools",
+              "topic": "ts-ci-quality",
               "description": "type-coverage measures what percentage of your code is typed vs any — useful for tracking progress when migrating a JS codebase to TypeScript.",
               "resources": [
                 {
@@ -6981,6 +7070,7 @@
           "children": [
             {
               "title": "Publishing libraries with tsdown",
+              "topic": "ts-publishing-future",
               "description": "tsdown bundles a library to ESM (and CJS if needed) with declaration files; it replaces tsup, which is no longer actively developed. isolatedDeclarations (TS 5.5) requires explicit export types so .d.ts files can be generated fast and in parallel. Check the result with publint and arethetypeswrong before publishing.",
               "resources": [
                 {
@@ -7007,6 +7097,7 @@
             },
             {
               "title": "The native TypeScript compiler",
+              "topic": "ts-publishing-future",
               "description": "TypeScript 7 is a rewrite of the compiler in Go (typescript-go, tsgo) and type-checks about 10x faster. TypeScript 6.0 is the bridge release whose deprecations prepare projects for it.",
               "resources": [
                 {
