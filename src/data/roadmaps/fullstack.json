@@ -3960,7 +3960,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Mongoose pre/post middleware for cross-cutting logic",
@@ -3971,7 +3972,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
@@ -10197,7 +10199,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Pre/post hooks for cross-cutting concerns like password hashing",
@@ -10208,7 +10211,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
