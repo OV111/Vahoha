@@ -4745,6 +4745,7 @@
           "children": [
             {
               "title": "V8 optimization tips",
+              "topic": "js-memory-leaks",
               "description": "V8 optimizes functions with stable object shapes and predictable types — mixing types in arrays or adding properties out of order triggers de-optimization.",
               "resources": [
                 {
@@ -4761,6 +4762,7 @@
             },
             {
               "title": "Memory leak patterns",
+              "topic": "js-memory-leaks",
               "description": "Common JS leaks: forgotten event listeners, closures retaining large objects, and detached DOM nodes held in variables — Chrome Memory DevTools identifies all three.",
               "resources": [
                 {
