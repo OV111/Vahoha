@@ -20896,6 +20896,7 @@
             },
             {
               "title": "Variables, scope, and constants",
+              "topic": "php-basics",
               "description": "PHP variables start with $ and are function-scoped: a function cannot see outer variables unless they are passed in or captured. Constants (const or define) cannot be reassigned, which makes configuration values safer. Knowing these rules early avoids the classic 'undefined variable' surprises.",
               "resources": [
                 {
@@ -20917,6 +20918,7 @@
           "children": [
             {
               "title": "Types and type juggling",
+              "topic": "php-basics",
               "description": "PHP converts types implicitly in comparisons and arithmetic, so '10' == '1e1' is true. Use === for comparisons and add declare(strict_types=1) with typed parameters so mismatches throw instead of silently converting. This is the single biggest habit that separates modern PHP from legacy code.",
               "resources": [
                 {
@@ -20933,6 +20935,7 @@
             },
             {
               "title": "Strings and output",
+              "topic": "php-basics",
               "description": "Single-quoted strings are literal, double-quoted and heredoc strings interpolate variables. echo and printf send output straight into the HTTP response, and the str_* and mb_* functions cover searching, slicing and multibyte text. Use mb_ functions whenever user text may contain non-ASCII characters.",
               "resources": [
                 {
@@ -20956,6 +20959,7 @@
           "children": [
             {
               "title": "Conditionals and match",
+              "topic": "php-basics",
               "description": "if/elseif/else handles general branching. match (PHP 8.0) is an expression that compares strictly, returns a value, and throws if no arm matches, so it replaces most switch statements without the fall-through bugs.",
               "resources": [
                 {
