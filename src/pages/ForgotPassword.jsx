@@ -4,9 +4,9 @@ import { toast } from "sonner";
 import { requestPasswordReset } from "@/features/auth/authApi";
 
 const inputBase =
-  "w-full px-3.5 py-2.5 text-base sm:text-sm text-[#30313d] dark:text-white bg-white dark:bg-zinc-800 border rounded-md placeholder:text-[#a3acb9] dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-fuchsia-100 dark:focus:ring-fuchsia-900/30 transition-all duration-150";
+  "w-full px-3.5 py-2.5 text-base sm:text-sm text-[#30313d] dark:text-white bg-white dark:bg-zinc-800 border rounded-md placeholder:text-[#a3acb9] dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-purple-500/30 transition-all duration-150";
 const inputNormal =
-  "border-[#e0e0e0] dark:border-zinc-700 focus:border-fuchsia-500 dark:focus:border-fuchsia-400";
+  "border-[#e0e0e0] dark:border-zinc-700 focus:border-purple-500 dark:focus:border-purple-400";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");

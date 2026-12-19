@@ -7,9 +7,9 @@ import { newPasswordError } from "@shared/password";
 import { SIGN_IN_PATH } from "@/constants/site";
 
 const inputBase =
-  "w-full px-3.5 py-2.5 text-base sm:text-sm text-[#30313d] dark:text-white bg-white dark:bg-zinc-800 border rounded-md placeholder:text-[#a3acb9] dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-fuchsia-100 dark:focus:ring-fuchsia-900/30 transition-all duration-150";
+  "w-full px-3.5 py-2.5 text-base sm:text-sm text-[#30313d] dark:text-white bg-white dark:bg-zinc-800 border rounded-md placeholder:text-[#a3acb9] dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-purple-500/30 transition-all duration-150";
 const inputNormal =
-  "border-[#e0e0e0] dark:border-zinc-700 focus:border-fuchsia-500 dark:focus:border-fuchsia-400";
+  "border-[#e0e0e0] dark:border-zinc-700 focus:border-purple-500 dark:focus:border-purple-400";
 const labelClass =
   "block text-sm font-medium text-[#30313d] dark:text-zinc-300 mb-1.5";
 
@@ -31,7 +31,7 @@ export default function ResetPassword() {
           <p className="font-medium text-red-500">Invalid or missing reset token.</p>
           <Link
             to="/forgot-password"
-            className="text-sm text-fuchsia-600 dark:text-fuchsia-400 hover:underline"
+            className="text-sm text-purple-600 dark:text-purple-400 hover:underline"
           >
             Request a new link
           </Link>
