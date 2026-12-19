@@ -7151,7 +7151,7 @@
             },
             {
               "title": "Pointers basics",
-              "topic": "go-basics",
+              "topic": "go-pointers-strings",
               "description": "A pointer holds the address of a value, so a function can change the caller's data instead of a copy. Go has no pointer arithmetic, and the garbage collector manages lifetimes, so pointers are mainly about sharing and avoiding large copies.",
               "resources": [
                 {
@@ -7168,7 +7168,7 @@
             },
             {
               "title": "Strings, runes and bytes",
-              "topic": "go-basics",
+              "topic": "go-pointers-strings",
               "description": "A Go string is a read-only slice of bytes, usually UTF-8. Indexing gives bytes, while ranging over a string decodes runes (Unicode code points). Knowing the difference avoids broken output on non-ASCII text.",
               "resources": [
                 {
@@ -7192,7 +7192,7 @@
           "children": [
             {
               "title": "go tool commands",
-              "topic": "go-tooling",
+              "topic": "go-toolchain",
               "description": "go build, go run, go test, go fmt, and go vet are all you need for most tasks — one unified tool with no external task runner required.",
               "resources": [
                 {
@@ -7209,7 +7209,7 @@
             },
             {
               "title": "gopls language server",
-              "topic": "go-tooling",
+              "topic": "go-toolchain",
               "description": "gopls provides autocomplete, go-to-definition, and refactoring in any LSP-compatible editor — install it once and it works everywhere.",
               "resources": [
                 {
@@ -7231,7 +7231,7 @@
           "children": [
             {
               "title": "go mod init",
-              "topic": "go-tooling",
+              "topic": "go-toolchain",
               "description": "go mod init module/path initializes a module with a go.mod file — the module path is the import path prefix for all packages in the project.",
               "resources": [
                 {
@@ -7248,7 +7248,7 @@
             },
             {
               "title": "Standard workspace layout",
-              "topic": "go-tooling",
+              "topic": "go-toolchain",
               "description": "Go projects conventionally put cmd/ for executables and internal/ for private packages — internal/ is enforced by the compiler to prevent external imports.",
               "resources": [
                 {
@@ -7270,7 +7270,7 @@
           "children": [
             {
               "title": "Closures and variadic functions",
-              "topic": "go-basics",
+              "topic": "go-functions-loops",
               "description": "Functions are values in Go: a closure captures variables from its surrounding scope, which is how you build counters, middleware and callbacks. Variadic functions (func f(xs ...int)) accept any number of arguments, like fmt.Println and append.",
               "resources": [
                 {
@@ -7287,7 +7287,7 @@
             },
             {
               "title": "Range over ints and per-iteration loop vars",
-              "topic": "go-basics",
+              "topic": "go-functions-loops",
               "description": "Since Go 1.22, for i := range 10 loops over integers, and each loop iteration gets its own copy of the loop variable. That fixed a classic bug where goroutines and closures all saw the last value.",
               "resources": [
                 {
@@ -7359,7 +7359,7 @@
           "children": [
             {
               "title": "Length vs capacity",
-              "topic": "go-slices-maps",
+              "topic": "go-slices",
               "description": "A slice has a pointer, length, and capacity — append grows within capacity without allocation; exceeding it allocates a new backing array and copies.",
               "resources": [
                 {
@@ -7376,7 +7376,7 @@
             },
             {
               "title": "Underlying array sharing",
-              "topic": "go-slices-maps",
+              "topic": "go-slices",
               "description": "Slicing a slice creates a new header pointing into the same backing array — mutations through one slice affect the other until an append triggers a copy.",
               "resources": [
                 {
@@ -7398,7 +7398,7 @@
           "children": [
             {
               "title": "Hash map implementation",
-              "topic": "go-slices-maps",
+              "topic": "go-maps",
               "description": "Go maps are hash tables with O(1) average lookup — the zero value of a map is nil (not empty), and writing to a nil map panics.",
               "resources": [
                 {
@@ -7415,7 +7415,7 @@
             },
             {
               "title": "Map concurrency",
-              "topic": "go-slices-maps",
+              "topic": "go-maps",
               "description": "Go maps are not safe for concurrent reads+writes — use sync.RWMutex or sync.Map when accessing a map from multiple goroutines.",
               "resources": [
                 {
@@ -7439,7 +7439,7 @@
           "children": [
             {
               "title": "append patterns",
-              "topic": "go-slices-maps",
+              "topic": "go-slices",
               "description": "Common patterns: append(s, x), append(s, other...), and the copy idiom for removing an element — all avoid re-allocating by pre-computing capacity.",
               "resources": [
                 {
@@ -7456,7 +7456,7 @@
             },
             {
               "title": "Struct embedding",
-              "topic": "go-structs",
+              "topic": "go-structs-json",
               "description": "Embedding a struct promotes its methods to the outer type — Go's composition mechanism that replaces inheritance without the complexity of class hierarchies.",
               "resources": [
                 {
@@ -7473,7 +7473,7 @@
             },
             {
               "title": "slices and maps packages",
-              "topic": "go-slices-maps",
+              "topic": "go-slices",
               "description": "The slices and maps standard packages (Go 1.21) provide generic helpers like slices.Sort, slices.Contains, slices.Index and maps.Keys. Prefer them over hand-written loops or the older sort package for everyday slice and map work.",
               "resources": [
                 {
@@ -7495,7 +7495,7 @@
           "children": [
             {
               "title": "encoding/json and struct tags",
-              "topic": "go-structs",
+              "topic": "go-structs-json",
               "description": "json:\"field_name\" tags control JSON key names; omitempty skips zero-value fields — no external library needed for most JSON work.",
               "resources": [
                 {
@@ -7512,7 +7512,7 @@
             },
             {
               "title": "Custom marshaling",
-              "topic": "go-structs",
+              "topic": "go-structs-json",
               "description": "Implementing json.Marshaler and json.Unmarshaler interfaces gives full control over JSON serialization for types that don't map cleanly to JSON primitives.",
               "resources": [
                 {
