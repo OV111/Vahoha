@@ -3932,6 +3932,7 @@
           "children": [
             {
               "title": "Optional chaining internals",
+              "topic": "js-modern-syntax",
               "description": "Optional chaining (?.) short-circuits and returns undefined on null/undefined — it evaluates the left side once, avoiding double evaluation.",
               "resources": [
                 {
@@ -3948,6 +3949,7 @@
             },
             {
               "title": "Nullish coalescing vs ||",
+              "topic": "js-modern-syntax",
               "description": "?? only falls through on null/undefined while || falls through on any falsy value — this prevents 0 or '' from accidentally triggering defaults.",
               "resources": [
                 {
@@ -3971,6 +3973,7 @@
           "children": [
             {
               "title": "Array.at(), Object.hasOwn(), structuredClone()",
+              "topic": "js-modern-syntax",
               "description": "These modern APIs replace older verbose patterns — at() for negative indexing, hasOwn() over hasOwnProperty, structuredClone() for deep copying.",
               "resources": [
                 {
@@ -4003,6 +4006,7 @@
             },
             {
               "title": "Non-mutating array methods and Object.groupBy",
+              "topic": "js-modern-syntax",
               "description": "toSorted, toReversed, toSpliced and with (ES2023) return a new array instead of changing the original, which is what React state and immutable code need. Object.groupBy and Map.groupBy (ES2024) group items by a key in one call.",
               "resources": [
                 {
@@ -4040,6 +4044,7 @@
           "children": [
             {
               "title": "Baseline: is this feature safe to use?",
+              "topic": "js-modern-syntax",
               "description": "Baseline labels each web feature as newly or widely available across all major browsers, shown on MDN and caniuse. Check it before using a new feature instead of guessing which polyfills you need.",
               "resources": [
                 {
