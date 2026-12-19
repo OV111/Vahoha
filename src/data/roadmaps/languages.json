@@ -8209,6 +8209,7 @@
           "children": [
             {
               "title": "Batteries included design",
+              "topic": "go-stdlib",
               "description": "Go's standard library covers HTTP, JSON, crypto, templating, and testing without external dependencies — reducing supply-chain risk and keeping binaries small.",
               "resources": [
                 {
@@ -8225,6 +8226,7 @@
             },
             {
               "title": "Interface-driven design",
+              "topic": "go-stdlib",
               "description": "The stdlib uses small interfaces (io.Reader, http.Handler, sort.Interface) throughout — your code composes naturally with stdlib by implementing these.",
               "resources": [
                 {
@@ -8246,6 +8248,7 @@
           "children": [
             {
               "title": "Handler interface",
+              "topic": "go-stdlib",
               "description": "http.Handler is just ServeHTTP(ResponseWriter, *Request) — any type implementing it can be mounted on a server, making middleware trivial to compose.",
               "resources": [
                 {
@@ -8262,6 +8265,7 @@
             },
             {
               "title": "ServeMux routing",
+              "topic": "go-stdlib",
               "description": "Go 1.22 added method+path patterns to ServeMux — more expressive routing without external libraries like gorilla/mux.",
               "resources": [
                 {
@@ -8285,6 +8289,7 @@
           "children": [
             {
               "title": "context package",
+              "topic": "go-stdlib",
               "description": "context.Context carries deadlines, cancellations, and request-scoped values across API boundaries — pass it as the first argument to any function that does I/O.",
               "resources": [
                 {
@@ -8301,6 +8306,7 @@
             },
             {
               "title": "time package",
+              "topic": "go-stdlib",
               "description": "time.Duration, time.Now(), and time.After() are the building blocks for timeouts, rate limiting, and scheduled work — all with nanosecond precision.",
               "resources": [
                 {
@@ -8317,6 +8323,7 @@
             },
             {
               "title": "Structured logging with log/slog",
+              "topic": "go-stdlib",
               "description": "log/slog (Go 1.21) writes logs as key-value pairs in text or JSON, with levels and per-request attributes. It is the standard choice for new services and replaces most uses of third-party loggers like zerolog or zap.",
               "resources": [
                 {
@@ -8338,6 +8345,7 @@
           "children": [
             {
               "title": "bufio for buffered I/O",
+              "topic": "go-stdlib",
               "description": "bufio.Scanner and bufio.Writer add buffering to any io.Reader/Writer — critical for line-by-line file reading and reducing syscall overhead.",
               "resources": [
                 {
@@ -8354,6 +8362,7 @@
             },
             {
               "title": "io utilities",
+              "topic": "go-stdlib",
               "description": "io.TeeReader, io.MultiWriter, and io.LimitReader compose readers and writers without copying data — the plumbing of Go's I/O model.",
               "resources": [
                 {
@@ -8370,6 +8379,7 @@
             },
             {
               "title": "go:embed",
+              "topic": "go-stdlib",
               "description": "The //go:embed directive bakes files (HTML templates, SQL migrations, static assets) into the compiled binary at build time. You still ship one file, and the program reads them through an embed.FS like a normal filesystem.",
               "resources": [
                 {
