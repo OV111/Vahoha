@@ -4,7 +4,7 @@
 // descriptions under 155, or search results cut them off.
 
 export const SITE_URL = "https://vahoha.com";
-export const SITE_NAME = "Vahoha";
+export const SITE_NAME = "vahoha";
 
 // One link preview image per page type, rendered from shared/ogCards.js
 // by scripts/generateOgImages.js.
@@ -12,9 +12,9 @@ export const ogImage = (card) => `${SITE_URL}/og/${card}.png`;
 export const DEFAULT_OG_IMAGE = ogImage("home");
 
 export const DEFAULT_META = {
-  title: "Vahoha",
+  title: "Vahoha: Developer roadmaps you have to earn",
   description:
-    "Developer roadmaps you unlock by passing graded exams, with an AI mentor that tracks your weak spots. Every path is free.",
+    "Code is cheap. Understanding isn't. Roadmaps you unlock with graded and voice exams, and a mentor that finds the gaps you didn't know you had.",
 };
 
 // Public, indexable pages. Key = pathname.
