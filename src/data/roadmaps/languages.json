@@ -7989,6 +7989,7 @@
           "children": [
             {
               "title": "M:N threading model",
+              "topic": "go-concurrency",
               "description": "Go's scheduler multiplexes M goroutines over N OS threads — thousands of goroutines can run concurrently with minimal overhead compared to OS threads.",
               "resources": [
                 {
@@ -8005,6 +8006,7 @@
             },
             {
               "title": "GOMAXPROCS",
+              "topic": "go-concurrency",
               "description": "GOMAXPROCS controls how many OS threads run Go code at the same time and defaults to the number of CPUs. Since Go 1.25 the default also respects container CPU limits, so you rarely need to set it by hand.",
               "resources": [
                 {
@@ -8026,6 +8028,7 @@
           "children": [
             {
               "title": "Buffered vs unbuffered",
+              "topic": "go-concurrency",
               "description": "Unbuffered channels synchronize sender and receiver; buffered channels decouple them up to the buffer size — choosing correctly avoids deadlocks.",
               "resources": [
                 {
@@ -8042,6 +8045,7 @@
             },
             {
               "title": "Channel direction in types",
+              "topic": "go-concurrency",
               "description": "chan<- T (send-only) and <-chan T (receive-only) in function signatures make data flow explicit and prevent misuse at compile time.",
               "resources": [
                 {
@@ -8065,6 +8069,7 @@
           "children": [
             {
               "title": "Fan-out and fan-in",
+              "topic": "go-concurrency",
               "description": "Fan-out distributes work across multiple goroutines; fan-in merges their results through a shared channel — the foundation of Go's pipeline pattern.",
               "resources": [
                 {
@@ -8081,6 +8086,7 @@
             },
             {
               "title": "Worker pools",
+              "topic": "go-concurrency",
               "description": "A fixed-size pool of goroutines reading from a jobs channel limits concurrency and resource usage — the standard pattern for CPU-bound parallel work.",
               "resources": [
                 {
