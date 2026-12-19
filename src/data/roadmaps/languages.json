@@ -4936,6 +4936,7 @@
           "children": [
             {
               "title": "Structural typing",
+              "topic": "ts-type-system",
               "description": "TypeScript uses structural (duck) typing — if two types have the same shape, they're compatible, regardless of what they're called. This differs from nominal typing in Java/C#.",
               "resources": [
                 {
@@ -4947,6 +4948,7 @@
             },
             {
               "title": "Type vs value space",
+              "topic": "ts-type-system",
               "description": "TypeScript has two worlds — types (erased at runtime) and values (kept at runtime). Confusing them leads to errors like using an interface as a value.",
               "resources": [
                 {
@@ -4963,6 +4965,7 @@
             },
             {
               "title": "any, unknown, never, and void",
+              "topic": "ts-type-system",
               "description": "unknown is the safe top type: anything can go in, but you must narrow it before use. any switches type checking off and spreads silently. never is the bottom type (no value fits), used for impossible branches. void means a function's return value should be ignored.",
               "resources": [
                 {
