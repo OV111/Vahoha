@@ -7359,6 +7359,7 @@
           "children": [
             {
               "title": "Length vs capacity",
+              "topic": "go-slices-maps",
               "description": "A slice has a pointer, length, and capacity — append grows within capacity without allocation; exceeding it allocates a new backing array and copies.",
               "resources": [
                 {
@@ -7375,6 +7376,7 @@
             },
             {
               "title": "Underlying array sharing",
+              "topic": "go-slices-maps",
               "description": "Slicing a slice creates a new header pointing into the same backing array — mutations through one slice affect the other until an append triggers a copy.",
               "resources": [
                 {
@@ -7396,6 +7398,7 @@
           "children": [
             {
               "title": "Hash map implementation",
+              "topic": "go-slices-maps",
               "description": "Go maps are hash tables with O(1) average lookup — the zero value of a map is nil (not empty), and writing to a nil map panics.",
               "resources": [
                 {
@@ -7412,6 +7415,7 @@
             },
             {
               "title": "Map concurrency",
+              "topic": "go-slices-maps",
               "description": "Go maps are not safe for concurrent reads+writes — use sync.RWMutex or sync.Map when accessing a map from multiple goroutines.",
               "resources": [
                 {
@@ -7435,6 +7439,7 @@
           "children": [
             {
               "title": "append patterns",
+              "topic": "go-slices-maps",
               "description": "Common patterns: append(s, x), append(s, other...), and the copy idiom for removing an element — all avoid re-allocating by pre-computing capacity.",
               "resources": [
                 {
