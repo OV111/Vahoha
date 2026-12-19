@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SOCIAL_LINKS from "@/constants/socialLinks";
 import LoadingSuspense from "@/components/feedback/LoadingSuspense";
-import SideBar from "@/features/profile/components/SideBar";
 import useProfileStore from "@/stores/useProfileStore";
 import useAuthStore from "@/stores/useAuthStore";
 import useCachedResource from "@/hooks/useCachedResource";
@@ -81,10 +80,6 @@ const MyProfile = () => {
     [exams.data, challenges.data, tracks.data, certificates.data],
   );
 
-  const [isSideBarOpened, setIsSideBarOpened] = useState(
-    window.innerWidth >= 1024,
-  );
-
   const isActive = async (userId) => {
     const now = await updateLastActive(userId);
     if (now) updateStats({ lastActive: now });
@@ -129,25 +124,11 @@ const MyProfile = () => {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const handleResize = () => {
-      window.innerWidth < 1024
-        ? setIsSideBarOpened(false)
-        : setIsSideBarOpened(true);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   if (isLoading) return <LoadingSuspense />;
 
   return (
     <div className="flex">
-      <SideBar
-        isOpen={isSideBarOpened}
-        onClose={() => setIsSideBarOpened(false)}
-      />
-
       <div className="flex-1 min-w-0">
         {/* Banner */}
         <ProfileBanner url={stats?.bannerImage} loading={!stats}>

@@ -1,10 +1,12 @@
 import {
+  Award,
   Bell,
   Bookmark,
   Highlighter,
   Inbox,
   Link2,
   MessageSquare,
+  Target,
   TrendingUp,
   User,
   UserX,
@@ -32,11 +34,6 @@ export const sidebarArr = [
         label: "Followers",
       },
       {
-        to: "/progress",
-        icon: icon(TrendingUp),
-        label: "Progress",
-      },
-      {
         to: "/my-profile/notifications",
         icon: icon(Bell),
         label: "Notifications",
@@ -45,6 +42,26 @@ export const sidebarArr = [
       ...(FEATURES.hiring
         ? [{ to: "/my-profile/intros", icon: icon(Inbox), label: "Intros", badge: "intros" }]
         : []),
+    ],
+  },
+  {
+    section: "Learning",
+    items: [
+      {
+        to: "/my-profile/progress",
+        icon: icon(TrendingUp),
+        label: "Progress",
+      },
+      {
+        to: "/my-profile/placement",
+        icon: icon(Target),
+        label: "Placement",
+      },
+      {
+        to: "/my-profile/certificates",
+        icon: icon(Award),
+        label: "Certificates",
+      },
     ],
   },
   {

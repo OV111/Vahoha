@@ -59,7 +59,7 @@ function PreviewBar({ go }) {
  * Placement (docs/product/PLACEMENT.md): finds where a learner who already knows
  * part of a track should start. UI preview with sample data; no API calls yet.
  */
-export default function PlacementPage() {
+export default function PlacementPage({ inProfile = false }) {
   const track = MOCK_TRACK;
   const [screen, setScreen] = useState("choice");
   const [explainAt, setExplainAt] = useState(0);
@@ -76,7 +76,7 @@ export default function PlacementPage() {
   const explainDone = screen === "explain" ? explainAt : MOCK_EXPLAIN.length;
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl content-start gap-6 px-4 pb-24 pt-5 lg:px-6">
+    <div className={`grid content-start gap-6 pb-24 ${inProfile ? "px-4 py-8 sm:px-6 lg:px-10" : "mx-auto w-full max-w-6xl px-4 pt-5 lg:px-6"}`}>
       <PreviewBar go={go} />
       <Link to="/roadmaps" className="inline-flex min-h-11 w-fit items-center gap-2 text-[13px] text-neutral-400 hover:text-white">
         <ArrowLeft size={16} aria-hidden="true" /> {COPY.back}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Plus, ChevronRight } from "lucide-react";
 import { DROPDOWN_ITEMS } from "@/constants/mentor";
+import { SURFACE } from "@/components/primitives/styles";
 
 /** The "+" menu next to the composer. */
 export default function AgentMenu({
@@ -44,7 +45,7 @@ export default function AgentMenu({
       {open && (
         <div
           role="menu"
-          className="absolute bottom-10 md:bottom-9 left-0 w-[min(220px,calc(100vw-3rem))] rounded-2xl overflow-hidden p-1 z-50 border border-white/10 bg-[#191918]  shadow-2xl shadow-black/60"
+          className={`absolute bottom-10 md:bottom-9 left-0 w-[min(220px,calc(100vw-3rem))] overflow-hidden p-1 z-50 ${SURFACE}`}
         >
           {DROPDOWN_ITEMS.map((group, gi) => (
             <div key={gi}>

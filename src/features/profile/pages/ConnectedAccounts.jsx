@@ -1,6 +1,5 @@
 import { BoneControl } from "@/components/feedback/Skeleton";
 import { useState, useEffect } from "react";
-import SideBar from "@/features/profile/components/SideBar";
 import useProfileStore from "@/stores/useProfileStore";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -102,8 +101,6 @@ const ConnectedAccounts = () => {
 
   return (
     <div className="flex min-h-dvh">
-      <SideBar />
-
       <div className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10">
         <div className="flex items-start justify-between">
           <div>

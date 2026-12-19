@@ -5,7 +5,6 @@ import { Save } from "lucide-react";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import { useParams, useNavigate } from "react-router-dom";
-import SideBar from "@/features/profile/components/SideBar";
 import ImageDropZone from "@/features/profile/components/ImageDropZone";
 import {
   CATEGORIES,
@@ -138,19 +137,14 @@ export default function EditBlog() {
 
   if (isFetching) {
     return (
-      <div className="flex min-h-dvh">
-        <SideBar />
-        <div className="flex flex-1 items-center justify-center">
-          <LoadingSuspense fill />
-        </div>
+      <div className="flex min-h-dvh flex-1 items-center justify-center">
+        <LoadingSuspense fill />
       </div>
     );
   }
 
   return (
     <div className="flex h-[calc(100dvh-var(--navbar-h,0px))] md:h-screen overflow-hidden">
-      <SideBar />
-
       <div className="flex-1 overflow-auto thin-scrollbar">
         {/* Header */}
         <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 bg-gray-50 px-4 py-1.5 sm:px-6 dark:border-gray-800 dark:bg-black">

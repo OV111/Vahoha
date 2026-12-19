@@ -41,6 +41,8 @@ const Settings = lazy(() => import("./features/profile/pages/Settings"));
 const BlockedUsers = lazy(() => import("./features/profile/pages/BlockedUsers"));
 const IntroInbox = lazy(() => import("./features/profile/pages/IntroInbox"));
 const ConnectedAccounts = lazy(() => import("./features/profile/pages/ConnectedAccounts"));
+import ProfileLayout from "./features/profile/components/ProfileLayout";
+const Certificates = lazy(() => import("./features/profile/pages/Certificates"));
 const Followers = lazy(() => import("./features/connections/pages/Followers"));
 const Chats = lazy(() => import("./features/chat/pages/Chats"));
 
@@ -235,9 +237,13 @@ const protectedRoutes = [
   { path: "users/:username", element: <UserProfile /> },
   {
     path: "my-profile",
+    element: <ProfileLayout />,
     children: [
       { index: true, element: <MyProfile /> },
       { path: "settings", element: <Settings /> },
+      { path: "progress", element: <ProgressPage inProfile /> },
+      { path: "placement", element: <PlacementPage inProfile /> },
+      { path: "certificates", element: <Certificates /> },
       { path: "followers", element: <Followers /> },
       { path: "following", element: <Followers /> },
       { path: "add-blog", element: <AddBlog /> },

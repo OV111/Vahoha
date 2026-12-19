@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState, useMemo } from "react";
-import Sidebar from "@/features/profile/components/SideBar";
 import { Send, SquarePen } from "lucide-react";
 import { toast } from "sonner";
 import { useLocation } from "react-router-dom";
@@ -520,7 +519,6 @@ const Chats = () => {
   }, []);
   return (
     <div className="flex min-h-dvh">
-      <Sidebar />
       {!activeConversation ? (
         <>
           <div className="border-r w-full border-white/10 bg-white dark:bg-black lg:w-70 lg:pt-4  lg:px-0 lg:text-lg">

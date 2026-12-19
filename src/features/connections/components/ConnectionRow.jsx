@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import UserAvatar from "@/components/primitives/UserAvatar";
 import { displayName, isMutual, timeAgo } from "@/features/connections/lib/connections";
 
-const CHIP = "rounded-full border px-2 py-0.5 text-xs font-medium";
+const CHIP = "rounded-md border px-1.5 py-0.5 text-[11px] font-medium";
 
 /** Follow / Following, where Following turns into Unfollow on hover or focus. */
 function FollowButton({ user, name, pending, onToggle }) {
@@ -14,10 +14,10 @@ function FollowButton({ user, name, pending, onToggle }) {
       onClick={() => onToggle(user)}
       aria-pressed={following}
       aria-label={`${following ? "Unfollow" : "Follow"} ${name}`}
-      className={`group min-w-[104px] shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 disabled:cursor-wait disabled:opacity-60 ${
+      className={`group min-w-[96px] shrink-0 cursor-pointer rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:cursor-wait disabled:opacity-60 ${
         following
-          ? "border-white/15 text-neutral-200 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300 focus-visible:border-red-500/50"
-          : "border-transparent bg-purple-600 text-white hover:bg-purple-500"
+          ? "border-white/10 text-white/80 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 focus-visible:border-red-500/40"
+          : "border-transparent bg-white text-black hover:bg-white/85"
       }`}
     >
       {following ? (
@@ -47,7 +47,7 @@ export default function ConnectionRow({ user, kind, pending, onToggle }) {
   const since = timeAgo(user.followedAt);
 
   return (
-    <li className="flex items-center gap-4 px-4 py-4 sm:px-5">
+    <li className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-white/[0.02] sm:px-5">
       {/* The name link below is the accessible one; this just widens the click target. */}
       <Link to={profile} className="shrink-0 rounded-full" tabIndex={-1} aria-hidden="true">
         <UserAvatar src={user.stats?.profileImage} name={name} size="size-12" className="text-lg" />
@@ -57,22 +57,22 @@ export default function ConnectionRow({ user, kind, pending, onToggle }) {
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <Link
             to={profile}
-            className="truncate text-[15px] font-semibold text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+            className="truncate text-[15px] font-semibold text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
           >
             {name}
           </Link>
-          <span className="truncate text-sm text-neutral-400">
+          <span className="truncate text-sm text-white/40">
             @{user.username}
           </span>
           {isMutual(user) ? (
             <span
-              className={`${CHIP} border-purple-500/30 bg-purple-500/10 text-purple-200`}
+              className={`${CHIP} border-purple-500/25 bg-purple-500/10 text-purple-300`}
             >
               Mutual
             </span>
           ) : user.followsYou ? (
             <span
-              className={`${CHIP} border-white/10 bg-white/[0.04] text-neutral-300`}
+              className={`${CHIP} border-white/10 bg-white/5 text-white/60`}
             >
               Follows you
             </span>
@@ -80,11 +80,11 @@ export default function ConnectionRow({ user, kind, pending, onToggle }) {
         </div>
 
         {bio && (
-          <p className="mt-1 line-clamp-1 text-sm text-neutral-300">{bio}</p>
+          <p className="mt-1 line-clamp-1 text-sm text-white/60">{bio}</p>
         )}
 
         {since && (
-          <p className="mt-1 text-xs text-neutral-500">
+          <p className="mt-1 text-xs text-white/35">
             {kind === "followers" ? "Followed you" : "You followed"} {since}
           </p>
         )}

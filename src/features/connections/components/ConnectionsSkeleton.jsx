@@ -3,7 +3,7 @@ import { Bone, BoneControl, SkeletonRegion } from "@/components/feedback/Skeleto
 /** Rows shaped like ConnectionRow, so the list doesn't jump when data lands. */
 export default function ConnectionsSkeleton({ rows = 5 }) {
   return (
-    <SkeletonRegion label="Loading people" className="divide-y divide-[#1a1a1a]">
+    <SkeletonRegion label="Loading people" className="divide-y divide-white/10">
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex items-center gap-4 px-4 py-4 sm:px-5">
           <Bone className="size-12 shrink-0 rounded-full" />

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 import PageShell from "@/features/profile/components/PageShell";
-import { SURFACE } from "@/components/primitives/styles";
 import useConnections from "@/features/connections/hooks/useConnections";
 import ConnectionRow from "@/features/connections/components/ConnectionRow";
 import ConnectionsSkeleton from "@/features/connections/components/ConnectionsSkeleton";
@@ -30,24 +29,24 @@ const COPY = {
 };
 
 const tabClass = ({ isActive }) =>
-  `inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+  `inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 ${
     isActive
-      ? "bg-purple-600 text-white"
-      : "text-neutral-300 hover:bg-white/[0.06] hover:text-white"
+      ? "bg-white/10 text-white"
+      : "text-white/60 hover:bg-white/5 hover:text-white"
   }`;
 
 const LINK_BUTTON =
-  "mt-1 text-sm font-medium text-purple-300 underline hover:text-purple-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400";
+  "mt-1 rounded-lg border border-white/10 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30";
 
 function Notice({ title, body, to, cta, action }) {
   return (
     <div className="flex flex-col items-start gap-2 px-5 py-10">
-      <p className="text-base font-semibold text-neutral-100">{title}</p>
-      {body && <p className="max-w-md text-sm text-neutral-400">{body}</p>}
+      <p className="text-base font-semibold text-white">{title}</p>
+      {body && <p className="max-w-md text-sm text-white/50">{body}</p>}
       {to && (
         <Link
           to={to}
-          className="mt-1 text-sm font-medium text-purple-300 hover:text-purple-200"
+          className="mt-1 text-sm font-medium text-white/80 hover:text-white"
         >
           {cta} →
         </Link>
@@ -81,7 +80,7 @@ function ConnectionsList({ kind }) {
     <PageShell title="Your network" subtitle={copy.subtitle}>
       <nav
         aria-label="Network"
-        className="mt-6 flex w-fit gap-1 rounded-xl border border-white/[0.08] bg-neutral-950 p-1"
+        className="mt-6 flex w-fit gap-1 rounded-xl border border-white/10 bg-black p-1"
       >
         <NavLink to="/my-profile/followers" className={tabClass}>
           Followers
@@ -97,22 +96,21 @@ function ConnectionsList({ kind }) {
         </NavLink>
       </nav>
 
-      <section className={`${SURFACE} mt-5 overflow-hidden`}>
-        {/* search + filters */}
-        <div className="flex flex-col gap-3 border-b border-white/[0.06] p-4 sm:p-5">
+      <section className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-black">
+        <div className="flex flex-col gap-3 border-b border-white/10 p-4 sm:p-5">
           <label className="relative block">
             <span className="sr-only">Search people</span>
             <Search
               size={16}
               aria-hidden="true"
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40"
             />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name or @username"
-              className="w-full rounded-lg border border-white/10 bg-white/[0.03] py-2.5 pl-10 pr-3 text-base md:text-sm text-neutral-100 outline-none placeholder:text-neutral-500 focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30"
+              className="w-full rounded-xl border border-white/10 bg-white/5 py-2.5 pl-10 pr-3 text-base md:text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-white/25"
             />
           </label>
 
@@ -127,10 +125,10 @@ function ConnectionsList({ kind }) {
                 type="button"
                 aria-pressed={f.id === active.id}
                 onClick={() => setFilterId(f.id)}
-                className={`rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+                className={`rounded-lg border px-3 py-1 text-[13px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 ${
                   f.id === active.id
-                    ? "border-purple-400 bg-purple-500/15 text-purple-100"
-                    : "border-white/10 text-neutral-300 hover:border-white/25 hover:text-white"
+                    ? "border-white/20 bg-white/10 text-white"
+                    : "border-white/10 text-white/60 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {f.label}
@@ -139,7 +137,6 @@ function ConnectionsList({ kind }) {
           </div>
         </div>
 
-        {/* list states */}
         {list.status === "loading" && <ConnectionsSkeleton />}
 
         {list.status === "error" && (
@@ -187,7 +184,7 @@ function ConnectionsList({ kind }) {
           )}
 
         {list.status === "ready" && visible.length > 0 && (
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="divide-y divide-white/10">
             {visible.map((user) => (
               <ConnectionRow
                 key={String(user._id)}
@@ -200,10 +197,9 @@ function ConnectionsList({ kind }) {
           </ul>
         )}
 
-        {/* footer: count + load more */}
         {list.status === "ready" && list.items.length > 0 && (
-          <div className="flex flex-col items-center gap-3 border-t border-white/[0.06] p-4 sm:flex-row sm:justify-between">
-            <p className="text-sm text-neutral-400" aria-live="polite">
+          <div className="flex flex-col items-center gap-3 border-t border-white/10 p-4 sm:flex-row sm:justify-between">
+            <p className="text-sm text-white/50" aria-live="polite">
               {narrowed
                 ? `${visible.length} of ${list.items.length} loaded`
                 : `Showing ${list.items.length}${total != null ? ` of ${total}` : ""}`}
@@ -218,7 +214,7 @@ function ConnectionsList({ kind }) {
                 type="button"
                 disabled={list.loadingMore}
                 onClick={list.loadMore}
-                className="rounded-lg border border-white/10 px-5 py-2 text-sm font-semibold text-neutral-100 transition-colors hover:border-purple-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 disabled:cursor-wait disabled:opacity-60"
+                className="rounded-lg border border-white/10 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:cursor-wait disabled:opacity-60"
               >
                 {list.loadingMore
                   ? "Loading…"

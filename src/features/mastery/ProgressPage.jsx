@@ -79,7 +79,7 @@ const NoTopics = () => (
  * judgement (statuses, the next step, what a free user may see) is the server's;
  * this page only lays it out.
  */
-const ProgressPage = () => {
+const ProgressPage = ({ inProfile = false }) => {
   const mastery = useMastery();
   const journey = useJourney();
   const readiness = useReadiness();
@@ -92,7 +92,7 @@ const ProgressPage = () => {
     // `dark` pins this page to dark styles: MainLayout's background is always
     // black, so the light variants would put light cards on it for anyone who
     // chose the light theme elsewhere.
-    <div className={`dark ${PAGE.dashboard} py-16 pt-28`}>
+    <div className={inProfile ? "dark px-4 py-8 sm:px-6 lg:px-10" : `dark ${PAGE.dashboard} py-16 pt-28`}>
       <header className="mb-10">
         <h1 className={`text-3xl font-semibold tracking-tight ${TEXT}`}>{COPY.title}</h1>
         <p className={`mt-2 max-w-xl text-sm ${MUTED}`}>{COPY.intro}</p>

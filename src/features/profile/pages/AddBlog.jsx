@@ -3,7 +3,6 @@ import { Send, Eye, Pencil, ChevronDown, Check } from "lucide-react";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
-import SideBar from "@/features/profile/components/SideBar";
 import ImageDropZone from "@/features/profile/components/ImageDropZone";
 import {
   CATEGORIES,
@@ -214,8 +213,6 @@ export default function AddBlog() {
 
   return (
     <div className="flex h-[calc(100dvh-var(--navbar-h,0px))] md:h-screen overflow-hidden">
-      <SideBar />
-
       <div className="flex-1 overflow-auto thin-scrollbar">
         {/* Header */}
         <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 bg-gray-50 px-4 py-1.5 sm:px-6 dark:border-gray-800 dark:bg-black">

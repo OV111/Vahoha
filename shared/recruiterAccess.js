@@ -25,6 +25,9 @@ export const RECRUITER_BLOCKED_PATHS = Object.freeze([
   "/my-profile/add-blog",
   "/my-profile/edit-blog",
   "/my-profile/intros",
+  "/my-profile/progress",
+  "/my-profile/placement",
+  "/my-profile/certificates",
 ]);
 
 export const isRecruiterBlockedPath = (pathname) =>

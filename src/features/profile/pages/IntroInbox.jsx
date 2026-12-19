@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { Inbox } from "lucide-react";
 import PageShell from "@/features/profile/components/PageShell";
 import InboxIntroCard from "@/features/profile/components/intros/InboxIntroCard";
-import LoadingSuspense from "@/components/feedback/LoadingSuspense";
+import IntroInboxSkeleton from "@/features/profile/components/intros/IntroInboxSkeleton";
 import useIntroStore from "@/features/profile/hooks/useIntroStore";
 import { answerIntro, fetchInbox, reportIntro } from "@/features/hiring/api/hiringApi";
 import { INBOX_COPY as COPY } from "@/constants/hiring";
@@ -62,7 +62,7 @@ export default function IntroInbox() {
   return (
     <PageShell title={COPY.title} subtitle={rows ? COPY.subtitle(pending) : null}>
       {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
-      {!rows && !error && <div className="flex min-h-[50vh]"><LoadingSuspense fill /></div>}
+      {!rows && !error && <IntroInboxSkeleton />}
       {rows && rows.length === 0 && (
         <div className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center">
           <span className="grid size-12 place-items-center rounded-full bg-white/[0.05] text-neutral-400">
