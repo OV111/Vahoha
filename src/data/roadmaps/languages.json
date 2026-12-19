@@ -4800,6 +4800,7 @@
             },
             {
               "title": "Content Security Policy",
+              "topic": "js-supply-chain",
               "description": "CSP is an HTTP header that whitelists trusted content sources — the most effective defence against XSS in production applications.",
               "resources": [
                 {
@@ -4816,6 +4817,7 @@
             },
             {
               "title": "npm supply-chain security",
+              "topic": "js-supply-chain",
               "description": "Most code you ship comes from dependencies, and compromised npm packages have spread malware to thousands of projects. Commit lockfiles, install with npm ci, run npm audit, limit install scripts, and publish with provenance.",
               "resources": [
                 {
