@@ -7657,7 +7657,7 @@
           "children": [
             {
               "title": "io.Reader and io.Writer",
-              "topic": "go-interfaces",
+              "topic": "go-small-interfaces",
               "description": "Most Go I/O is built around these two interfaces — any type that reads bytes implements io.Reader, enabling composable pipelines like gzip.NewReader(file).",
               "resources": [
                 {
@@ -7674,7 +7674,7 @@
             },
             {
               "title": "fmt.Stringer",
-              "topic": "go-interfaces",
+              "topic": "go-small-interfaces",
               "description": "Implementing the Stringer interface (String() string) gives your type a readable representation in fmt.Println — the Go equivalent of toString().",
               "resources": [
                 {
@@ -7696,7 +7696,7 @@
           "children": [
             {
               "title": "Small interfaces",
-              "topic": "go-interfaces",
+              "topic": "go-small-interfaces",
               "description": "Prefer single-method or two-method interfaces — io.Reader, io.Writer, error. Small interfaces are easier to implement, mock, and compose.",
               "resources": [
                 {
@@ -7713,7 +7713,7 @@
             },
             {
               "title": "Mocking with interfaces",
-              "topic": "go-interfaces",
+              "topic": "go-small-interfaces",
               "description": "Defining your dependencies as small interfaces lets you swap in test doubles. Hand-written fakes are often enough; when you want generated mocks, use go.uber.org/mock, the maintained fork of the archived golang/mock.",
               "resources": [
                 {
@@ -7863,7 +7863,7 @@
           "children": [
             {
               "title": "Custom error types",
-              "topic": "go-errors",
+              "topic": "go-custom-errors-panic",
               "description": "Implementing the error interface on a struct lets you attach structured data (HTTP status code, field name) that callers can extract with errors.As.",
               "resources": [
                 {
@@ -7880,7 +7880,7 @@
             },
             {
               "title": "Panic vs error",
-              "topic": "go-errors",
+              "topic": "go-custom-errors-panic",
               "description": "Use errors for expected failure cases; panic for programming errors and invariant violations — recover() catches panics in a deferred function.",
               "resources": [
                 {
@@ -7902,7 +7902,7 @@
           "children": [
             {
               "title": "Error handling in HTTP handlers",
-              "topic": "go-errors",
+              "topic": "go-custom-errors-panic",
               "description": "A common pattern wraps http.HandlerFunc to return an error, with middleware that maps errors to HTTP status codes — keeping handlers clean.",
               "resources": [
                 {
