@@ -7192,6 +7192,7 @@
           "children": [
             {
               "title": "go tool commands",
+              "topic": "go-tooling",
               "description": "go build, go run, go test, go fmt, and go vet are all you need for most tasks — one unified tool with no external task runner required.",
               "resources": [
                 {
@@ -7208,6 +7209,7 @@
             },
             {
               "title": "gopls language server",
+              "topic": "go-tooling",
               "description": "gopls provides autocomplete, go-to-definition, and refactoring in any LSP-compatible editor — install it once and it works everywhere.",
               "resources": [
                 {
@@ -7229,6 +7231,7 @@
           "children": [
             {
               "title": "go mod init",
+              "topic": "go-tooling",
               "description": "go mod init module/path initializes a module with a go.mod file — the module path is the import path prefix for all packages in the project.",
               "resources": [
                 {
@@ -7245,6 +7248,7 @@
             },
             {
               "title": "Standard workspace layout",
+              "topic": "go-tooling",
               "description": "Go projects conventionally put cmd/ for executables and internal/ for private packages — internal/ is enforced by the compiler to prevent external imports.",
               "resources": [
                 {
