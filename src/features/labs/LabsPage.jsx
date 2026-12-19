@@ -8,6 +8,8 @@ import LabCard from "./components/LabCard";
 import useNextLab from "./hooks/useNextLab";
 import DotSwarm from "./components/dots/DotSwarm";
 import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
+import { useInView } from "motion/react";
+import CorridorSignal from "./components/CorridorSignal";
 
 // /labs — the Labs building, drawn as a corridor: one line down the middle,
 // rooms on alternating sides like doors along a hallway. Any room is open to
@@ -20,27 +22,43 @@ import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
 // room's icon box while that room is hovered or focused.
 const labsIn = (roomId) => LAB_MANIFEST.filter((lab) => roomOfTrack(lab.trackId) === roomId);
 
-const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate }) => {
+// The lit tip of the corridor sits on this line of the viewport (70% down), so a
+// door lights when it crosses the same line. Both numbers must agree.
+const SIGNAL_LINE = "70%";
+const SIGNAL_MARGIN = "0px 0px -30% 0px";
+// Rooms shown lit on arrival, before any scroll.
+const OPEN_FROM_START = 0;
+
+const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate, reducedMotion }) => {
   const count = room.openCount ?? labsIn(room.id).length;
   const noun = room.openNoun ?? "lab";
   const tracks = tracksInRoom(room.id).length;
   const onLeft = index % 2 === 0;
+  const doorRef = useRef(null);
+  const reached = useInView(doorRef, { once: true, margin: SIGNAL_MARGIN });
+  const lit = reached || reducedMotion || index < OPEN_FROM_START;
 
   return (
     // The rows overlap on desktop (-mt-24), so the row itself ignores the pointer and only the
     // card takes it; otherwise the next row's empty area covers this card's bottom edge.
     <li className="pointer-events-none relative py-4 pl-12 sm:py-5 sm:pl-16 lg:-mt-24 lg:grid lg:grid-cols-2 lg:gap-28 lg:pl-0 lg:first:mt-6">
-      {/* Door marker on the corridor */}
       <span
+        ref={doorRef}
+        data-door=""
         aria-hidden="true"
-        className={`absolute left-6 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-black text-xs font-bold transition-colors duration-150 lg:left-1/2 ${room.accent.border} ${room.accent.text}`}
+        className={`absolute left-6 top-1/2 z-10 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-black font-mono text-xs font-semibold tabular-nums transition-[border-color,color,box-shadow] duration-500 lg:left-1/2 ${
+          lit
+            ? "border-purple-400/80 text-purple-200 shadow-[0_0_18px_rgba(168,85,247,0.55),inset_0_0_8px_rgba(168,85,247,0.35)]"
+            : "border-white/15 text-neutral-500"
+        }`}
       >
-        {index + 1}
+        {String(index + 1).padStart(2, "0")}
       </span>
-      {/* Connector from the corridor to the room */}
       <span
         aria-hidden="true"
-        className={`absolute top-1/2 left-6 h-px w-6 sm:w-10 ${room.accent.line} lg:w-14 ${onLeft ? "lg:left-[calc(50%-3.5rem)]" : "lg:left-1/2"}`}
+        className={`absolute top-1/2 left-6 h-px w-6 origin-left bg-linear-to-r from-purple-400 to-purple-400/30 shadow-[0_0_8px_rgba(168,85,247,0.7)] transition-transform delay-150 duration-500 ease-out sm:w-10 lg:w-14 ${
+          onLeft ? "lg:left-[calc(50%-3.5rem)] lg:origin-right lg:bg-linear-to-l" : "lg:left-1/2"
+        } ${lit ? "scale-x-100" : "scale-x-0"}`}
       />
 
       <Link
@@ -49,9 +67,9 @@ const RoomDoor = ({ room, index, active, setAnchor, onActivate, onDeactivate }) 
         onPointerLeave={onDeactivate}
         onFocus={onActivate}
         onBlur={onDeactivate}
-        className={`group pointer-events-auto relative flex flex-col overflow-hidden rounded-2xl border bg-neutral-950 p-5 transition-colors duration-150 border-neutral-800 ${room.accent.ring} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
+        className={`group pointer-events-auto relative flex flex-col overflow-hidden rounded-2xl border bg-neutral-950 p-5 [transition:border-color_150ms,opacity_700ms_ease-out_150ms,filter_700ms_ease-out_150ms] border-neutral-800 ${room.accent.ring} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 ${
           onLeft ? "lg:col-start-1" : "lg:col-start-2"
-        }`}
+        } ${lit ? "" : "opacity-75 blur-[1.5px]"}`}
       >
         <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b ${room.accent.glow} to-transparent`} />
         {/* Wraps so the badge drops under the title on narrow cards instead of being clipped. */}
@@ -102,6 +120,7 @@ export default function LabsPage() {
   const [anchors, setAnchors] = useState({});
   const [activeId, setActiveId] = useState(null);
   const leaveTimer = useRef(0);
+  const corridorRef = useRef(null);
 
   // Null is ignored: only a mounted anchor matters, and ignoring it keeps the ref callbacks from looping.
   const setAnchor = useCallback((id, el) => {
@@ -154,11 +173,8 @@ export default function LabsPage() {
       </div>
 
       {/* The corridor */}
-      <div className="relative mt-12">
-        <span
-          aria-hidden="true"
-          className="absolute top-4 bottom-0 left-6 w-0.5 rounded-full bg-linear-to-b from-purple-500/80 via-purple-500/40 to-purple-500/10 lg:left-1/2 lg:-translate-x-1/2"
-        />
+      <div ref={corridorRef} className="relative mt-12">
+        <CorridorSignal corridorRef={corridorRef} reducedMotion={reducedMotion} line={SIGNAL_LINE} openFromStart={OPEN_FROM_START} />
         <p className="relative z-10 mx-auto w-fit rounded-full border border-purple-500/40 bg-black px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-purple-300 max-lg:ml-0">
           Entrance
         </p>
@@ -173,6 +189,7 @@ export default function LabsPage() {
               setAnchor={setAnchor}
               onActivate={() => activate(room.id)}
               onDeactivate={deactivate}
+              reducedMotion={reducedMotion}
             />
           ))}
         </ol>

@@ -1,4 +1,4 @@
-import { Wrench, PenLine, ScanSearch } from "lucide-react";
+import { Wrench, PenLine, ScanSearch, ClipboardList, ListOrdered } from "lucide-react";
 
 // Each task type has its own accent so a learner always knows which mode they
 // are in. Purple stays the brand thread (stepper, primary actions); these
@@ -38,5 +38,27 @@ export const TASK_TYPES = {
     dot: "bg-rose-400",
     track: "bg-rose-400/20",
     glow: "from-rose-500/10",
+  },
+  refine: {
+    label: "Refine the ticket",
+    short: "Refine",
+    verb: "What's missing before you build?",
+    Icon: ClipboardList,
+    chip: "border-teal-500/40 bg-teal-500/10 text-teal-300",
+    ring: "ring-teal-400/60",
+    dot: "bg-teal-400",
+    track: "bg-teal-400/20",
+    glow: "from-teal-500/10",
+  },
+  triage: {
+    label: "Triage the backlog",
+    short: "Triage",
+    verb: "What goes first, and why?",
+    Icon: ListOrdered,
+    chip: "border-indigo-500/40 bg-indigo-500/10 text-indigo-300",
+    ring: "ring-indigo-400/60",
+    dot: "bg-indigo-400",
+    track: "bg-indigo-400/20",
+    glow: "from-indigo-500/10",
   },
 };

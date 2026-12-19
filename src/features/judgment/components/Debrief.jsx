@@ -10,7 +10,7 @@ const Stat = ({ label, value }) => (
 );
 
 /** The end of a run: score, calibration, and what a senior would have weighed at each step. */
-const Debrief = ({ debrief }) => {
+const Debrief = ({ debrief, footer }) => {
   const { score, summary, aiReviewed, decisions } = debrief;
   const principles = [...new Map(decisions.map((d) => [d.principle.id, d.principle])).values()];
 
@@ -78,12 +78,14 @@ const Debrief = ({ debrief }) => {
         </ul>
       </section>
 
-      <Link
-        to="/judgment"
-        className="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 px-4 py-3 text-sm font-medium text-neutral-200 hover:border-neutral-700"
-      >
-        <RotateCcw size={15} aria-hidden="true" /> Back to the simulator
-      </Link>
+      {footer ?? (
+        <Link
+          to="/judgment"
+          className="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 px-4 py-3 text-sm font-medium text-neutral-200 hover:border-neutral-700"
+        >
+          <RotateCcw size={15} aria-hidden="true" /> Back to the simulator
+        </Link>
+      )}
     </div>
   );
 };

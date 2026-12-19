@@ -12,6 +12,7 @@ import { LAB_MANIFEST, labKey } from "./content/manifest";
 import { roomById, roomOfTrack } from "./rooms";
 import { checkTask, nameItFor } from "./lib/checkTask";
 import { finishedTasks, markTaskFinished } from "./lib/labProgress";
+import { ticketFor } from "./preview/workdayPreview";
 import useCodeRunner from "@/features/coding-challenges/hooks/useCodeRunner";
 
 // /learn/:trackId/:layerId/:topicSlug/lab — one lesson's lab (docs/product/LAB_SYSTEM.md).
@@ -195,7 +196,7 @@ function LabWorkspace({ lab, trackId, layerId, slug, lessonHref }) {
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,420px)_1fr]">
         <aside ref={briefRef} className="overflow-y-auto border-b border-neutral-800 px-5 py-6 lg:border-r lg:border-b-0">
-          <TaskBrief task={task} index={current} total={tasks.length} progress={progress} />
+          <TaskBrief task={task} index={current} total={tasks.length} progress={progress} ticket={ticketFor(trackId, layerId, current, task)} />
 
           {(passing || s.done) && (
             <div className="mt-6">

@@ -78,12 +78,12 @@ export default function NameItCard({ nameIt, onDone }) {
 
 // `explanation`: the real cause or risk, shown after the learner named it in
 // their own words, so they can compare (self-explanation, then feedback).
-export function TaskComplete({ isLast, onNext, backHref, explanation }) {
+export function TaskComplete({ isLast, onNext, backHref, explanation, doneTitle = "Lab complete. You debugged, built and reviewed.", backLabel = "Back to the lesson" }) {
   return (
     <div className="rounded-2xl border border-purple-500/40 bg-purple-950/30 p-4">
       <p className="flex items-center gap-2 text-sm font-semibold text-white">
         <Sparkles size={16} className="text-purple-300" aria-hidden="true" />
-        {isLast ? "Lab complete. You debugged, built and reviewed." : "Task complete."}
+        {isLast ? doneTitle : "Task complete."}
       </p>
       {explanation && (
         <div className="mt-3 rounded-xl border border-neutral-800 bg-neutral-950 p-3">
@@ -96,7 +96,7 @@ export function TaskComplete({ isLast, onNext, backHref, explanation }) {
           to={backHref}
           className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg bg-purple-600 px-4 text-sm font-medium text-white transition-colors hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
         >
-          Back to the lesson <ArrowRight size={14} aria-hidden="true" />
+          {backLabel} <ArrowRight size={14} aria-hidden="true" />
         </Link>
       ) : (
         <button

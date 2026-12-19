@@ -11,6 +11,7 @@ import FoundationRedirect from "./features/foundations/FoundationRedirect";
 import { FEATURES } from "@/constants/features";
 
 const redirect = (to) => <Navigate to={to} replace />;
+const JUDGMENT_IN_LABS = "/labs/build-software?track=mern&practice=judgment";
 
 const NotFound = lazy(() => import("@/components/screens/NotFound"));
 
@@ -64,8 +65,6 @@ const LearnTopicPage = lazy(() => import("./features/learn/TopicPage"));
 const ProgressPage = lazy(() => import("./features/mastery/ProgressPage"));
 const FogPage = lazy(() => import("./features/fog/FogPage"));
 const VoiceExamPage = lazy(() => import("./features/voice-exam/VoiceExamPage"));
-const JudgmentHubPage = lazy(() => import("./features/judgment/JudgmentHubPage"));
-const JudgmentRunPage = lazy(() => import("./features/judgment/JudgmentRunPage"));
 const PlacementPage = lazy(() => import("./features/placement/PlacementPage"));
 
 const LibsPage = lazy(() => import("./features/coding-libs/LibsPage"));
@@ -106,6 +105,7 @@ const BillingPage = lazy(() => import("./features/billing/BillingPage"));
 const LabsPage = lazy(() => import("./features/labs/LabsPage"));
 const LabPage = lazy(() => import("./features/labs/LabPage"));
 const LabRoomPage = lazy(() => import("./features/labs/RoomPage"));
+const WorkdayPage = lazy(() => import("./features/labs/WorkdayPage"));
 const FoundationsPage = lazy(() => import("./features/foundations/FoundationsPage"));
 const FoundationTopicPage = lazy(() => import("./features/foundations/TopicPage"));
 const SystemLabPage = lazy(() => import("./features/foundations/system-lab/SystemLabPage"));
@@ -173,6 +173,7 @@ const labRoutes = [
   { path: "labs/foundations", element: <FoundationsPage /> },
   { path: "labs/foundations/lab/:stageId", element: <SystemLabPage /> },
   { path: "labs/foundations/:slug", element: <FoundationTopicPage /> },
+  { path: "labs/workday/:trackId/:layerId", element: <WorkdayPage /> },
   { path: "labs/:roomId", element: <LabRoomPage /> },
   { path: "foundations", element: redirect("/labs/foundations") },
   { path: "foundations/:slug", element: <FoundationRedirect /> },
@@ -185,8 +186,9 @@ const protectedRoutes = [
   { path: "blogs", element: <Blogs /> },
   { path: "roadmaps/exam/:layerId", element: <ExamPage /> },
   { path: "voice-exam/:layerId", element: <VoiceExamPage /> },
-  { path: "judgment", element: <JudgmentHubPage /> },
-  { path: "judgment/run/:runId", element: <JudgmentRunPage /> },
+  // The simulator lives in each layer's "Judgment case" tab in Labs.
+  { path: "judgment", element: redirect(JUDGMENT_IN_LABS) },
+  { path: "judgment/run/:runId", element: redirect(JUDGMENT_IN_LABS) },
   { path: "placement/:trackId", element: <PlacementPage /> },
   { path: "progress", element: <ProgressPage /> },
   { path: "fog", element: <FogPage /> },

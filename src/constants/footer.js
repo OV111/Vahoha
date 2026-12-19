@@ -21,7 +21,7 @@ export const PRODUCT_LINKS = [
   { title: "Pricing", to: "/pricing" },
 ];
 export const AI_LINKS = [
-  { title: "Judgment Simulator", to: "/judgment" },
+  { title: "Judgment Simulator", to: "/labs/build-software?track=mern&practice=judgment" },
   // Placement preview (sample data) on the one track it has content for so far.
   { title: "Find your level", to: "/placement/javascript" },
   { title: "Your fog", to: "/fog" },

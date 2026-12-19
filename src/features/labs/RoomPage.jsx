@@ -10,6 +10,7 @@ import useNextLab from "./hooks/useNextLab";
 import DotSwarm from "./components/dots/DotSwarm";
 import usePrefersReducedMotion from "./components/dots/usePrefersReducedMotion";
 import { trackHasProgress } from "@/features/learn/lib/lessonStatus";
+import { previewCountsFor } from "./preview/workdayPreview";
 
 // /labs/:roomId[?section=web&track=mern&layer=mern-2] — one room of the Labs building.
 // Open to everyone. A big room is split into sections (tabs). A section shows its
@@ -50,7 +51,7 @@ export default function RoomPage() {
   const labsOf = (trackId) => roomLabs.filter((l) => l.trackId === trackId);
   const gridTracks = sectionTracks.map((track) => {
     const labCount = labsOf(track.id).length;
-    return { track, labCount, started: labCount > 0 && trackHasProgress(track.id) };
+    return { track, labCount, started: labCount > 0 && trackHasProgress(track.id), ...previewCountsFor(track.id) };
   });
   // Without a layer in the URL, open where the learner is on this track.
   const layerId = params.get("layer") ?? (next && next.lab.trackId === pickedTrack?.id ? next.lab.layerId : null);

@@ -1,12 +1,13 @@
 import { Bot, CheckCircle2, Circle, User } from "lucide-react";
 import MarkdownMessage from "@/features/mentor/components/MarkdownMessage";
 import { TASK_TYPES } from "@/features/labs/taskTypes";
+import TicketHeader from "./TicketHeader";
 
 // Left column: what to do. The type chip and a soft glow in the type's color
 // tell the learner which mode they're in before they read a word.
 //
 // `progress`: 0 not run yet, 1 tests run and failing, 2 tests passing, 3 named (done).
-export default function TaskBrief({ task, index, total, progress }) {
+export default function TaskBrief({ task, index, total, progress, ticket }) {
   const type = TASK_TYPES[task.type];
 
   return (
@@ -22,6 +23,8 @@ export default function TaskBrief({ task, index, total, progress }) {
           Task {index + 1} of {total}
         </span>
       </div>
+
+      {ticket && <TicketHeader ticket={ticket} progress={progress} />}
 
       <h1 className="relative mt-4 text-xl font-semibold leading-snug text-white">{task.title}</h1>
       <p className="relative mt-1 text-sm text-neutral-400">{type.verb}</p>
