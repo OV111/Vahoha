@@ -7083,6 +7083,7 @@
           "children": [
             {
               "title": "Simplicity over features",
+              "topic": "go-basics",
               "description": "Go deliberately omits generics (until 1.18), exceptions, and inheritance — forcing explicit, readable code over clever abstractions.",
               "resources": [
                 {
@@ -7099,6 +7100,7 @@
             },
             {
               "title": "Compilation model",
+              "topic": "go-basics",
               "description": "Go compiles to a single static binary with no runtime dependencies — fast compilation and trivial deployment are first-class design goals.",
               "resources": [
                 {
@@ -7115,6 +7117,7 @@
           "children": [
             {
               "title": "Static typing and zero values",
+              "topic": "go-basics",
               "description": "Every Go variable has a zero value (0, '', false, nil) — no undefined, no null pointer on uninitialized struct fields, which eliminates a whole class of bugs.",
               "resources": [
                 {
@@ -7131,6 +7134,7 @@
             },
             {
               "title": "Type inference with :=",
+              "topic": "go-basics",
               "description": "The := short variable declaration infers the type from the right-hand side — reducing verbosity without sacrificing static typing safety.",
               "resources": [
                 {
@@ -7147,6 +7151,7 @@
             },
             {
               "title": "Pointers basics",
+              "topic": "go-pointers-strings",
               "description": "A pointer holds the address of a value, so a function can change the caller's data instead of a copy. Go has no pointer arithmetic, and the garbage collector manages lifetimes, so pointers are mainly about sharing and avoiding large copies.",
               "resources": [
                 {
@@ -7163,6 +7168,7 @@
             },
             {
               "title": "Strings, runes and bytes",
+              "topic": "go-pointers-strings",
               "description": "A Go string is a read-only slice of bytes, usually UTF-8. Indexing gives bytes, while ranging over a string decodes runes (Unicode code points). Knowing the difference avoids broken output on non-ASCII text.",
               "resources": [
                 {
@@ -7186,6 +7192,7 @@
           "children": [
             {
               "title": "go tool commands",
+              "topic": "go-toolchain",
               "description": "go build, go run, go test, go fmt, and go vet are all you need for most tasks — one unified tool with no external task runner required.",
               "resources": [
                 {
@@ -7202,6 +7209,7 @@
             },
             {
               "title": "gopls language server",
+              "topic": "go-toolchain",
               "description": "gopls provides autocomplete, go-to-definition, and refactoring in any LSP-compatible editor — install it once and it works everywhere.",
               "resources": [
                 {
@@ -7223,6 +7231,7 @@
           "children": [
             {
               "title": "go mod init",
+              "topic": "go-toolchain",
               "description": "go mod init module/path initializes a module with a go.mod file — the module path is the import path prefix for all packages in the project.",
               "resources": [
                 {
@@ -7239,6 +7248,7 @@
             },
             {
               "title": "Standard workspace layout",
+              "topic": "go-toolchain",
               "description": "Go projects conventionally put cmd/ for executables and internal/ for private packages — internal/ is enforced by the compiler to prevent external imports.",
               "resources": [
                 {
@@ -7260,6 +7270,7 @@
           "children": [
             {
               "title": "Closures and variadic functions",
+              "topic": "go-functions-loops",
               "description": "Functions are values in Go: a closure captures variables from its surrounding scope, which is how you build counters, middleware and callbacks. Variadic functions (func f(xs ...int)) accept any number of arguments, like fmt.Println and append.",
               "resources": [
                 {
@@ -7276,6 +7287,7 @@
             },
             {
               "title": "Range over ints and per-iteration loop vars",
+              "topic": "go-functions-loops",
               "description": "Since Go 1.22, for i := range 10 loops over integers, and each loop iteration gets its own copy of the loop variable. That fixed a classic bug where goroutines and closures all saw the last value.",
               "resources": [
                 {
@@ -7347,6 +7359,7 @@
           "children": [
             {
               "title": "Length vs capacity",
+              "topic": "go-slices",
               "description": "A slice has a pointer, length, and capacity — append grows within capacity without allocation; exceeding it allocates a new backing array and copies.",
               "resources": [
                 {
@@ -7363,6 +7376,7 @@
             },
             {
               "title": "Underlying array sharing",
+              "topic": "go-slices",
               "description": "Slicing a slice creates a new header pointing into the same backing array — mutations through one slice affect the other until an append triggers a copy.",
               "resources": [
                 {
@@ -7384,6 +7398,7 @@
           "children": [
             {
               "title": "Hash map implementation",
+              "topic": "go-maps",
               "description": "Go maps are hash tables with O(1) average lookup — the zero value of a map is nil (not empty), and writing to a nil map panics.",
               "resources": [
                 {
@@ -7400,6 +7415,7 @@
             },
             {
               "title": "Map concurrency",
+              "topic": "go-maps",
               "description": "Go maps are not safe for concurrent reads+writes — use sync.RWMutex or sync.Map when accessing a map from multiple goroutines.",
               "resources": [
                 {
@@ -7423,6 +7439,7 @@
           "children": [
             {
               "title": "append patterns",
+              "topic": "go-slices",
               "description": "Common patterns: append(s, x), append(s, other...), and the copy idiom for removing an element — all avoid re-allocating by pre-computing capacity.",
               "resources": [
                 {
@@ -7439,6 +7456,7 @@
             },
             {
               "title": "Struct embedding",
+              "topic": "go-structs-json",
               "description": "Embedding a struct promotes its methods to the outer type — Go's composition mechanism that replaces inheritance without the complexity of class hierarchies.",
               "resources": [
                 {
@@ -7455,6 +7473,7 @@
             },
             {
               "title": "slices and maps packages",
+              "topic": "go-slices",
               "description": "The slices and maps standard packages (Go 1.21) provide generic helpers like slices.Sort, slices.Contains, slices.Index and maps.Keys. Prefer them over hand-written loops or the older sort package for everyday slice and map work.",
               "resources": [
                 {
@@ -7476,6 +7495,7 @@
           "children": [
             {
               "title": "encoding/json and struct tags",
+              "topic": "go-structs-json",
               "description": "json:\"field_name\" tags control JSON key names; omitempty skips zero-value fields — no external library needed for most JSON work.",
               "resources": [
                 {
@@ -7492,6 +7512,7 @@
             },
             {
               "title": "Custom marshaling",
+              "topic": "go-structs-json",
               "description": "Implementing json.Marshaler and json.Unmarshaler interfaces gives full control over JSON serialization for types that don't map cleanly to JSON primitives.",
               "resources": [
                 {
@@ -7561,6 +7582,7 @@
           "children": [
             {
               "title": "Structural typing in Go",
+              "topic": "go-interfaces",
               "description": "A type implements an interface by having the right methods — no explicit implements keyword. This decouples interface definitions from implementations across packages.",
               "resources": [
                 {
@@ -7577,6 +7599,7 @@
             },
             {
               "title": "Interface internals — nil pitfall",
+              "topic": "go-interfaces",
               "description": "Interface values are (type, value) pairs — an interface holding a nil pointer is not nil itself. This is the source of the 'nil interface' bug many Go beginners hit.",
               "resources": [
                 {
@@ -7593,6 +7616,7 @@
           "children": [
             {
               "title": "Pointer vs value receivers",
+              "topic": "go-interfaces",
               "description": "Value receivers work on copies; pointer receivers modify the original. A type's method set with pointer receivers is a superset — you can call pointer methods on addressable values.",
               "resources": [
                 {
@@ -7609,6 +7633,7 @@
             },
             {
               "title": "Interface embedding",
+              "topic": "go-interfaces",
               "description": "Interfaces can embed other interfaces to compose them — io.ReadWriter embeds io.Reader and io.Writer, giving a combined contract in one type.",
               "resources": [
                 {
@@ -7632,6 +7657,7 @@
           "children": [
             {
               "title": "io.Reader and io.Writer",
+              "topic": "go-small-interfaces",
               "description": "Most Go I/O is built around these two interfaces — any type that reads bytes implements io.Reader, enabling composable pipelines like gzip.NewReader(file).",
               "resources": [
                 {
@@ -7648,6 +7674,7 @@
             },
             {
               "title": "fmt.Stringer",
+              "topic": "go-small-interfaces",
               "description": "Implementing the Stringer interface (String() string) gives your type a readable representation in fmt.Println — the Go equivalent of toString().",
               "resources": [
                 {
@@ -7669,6 +7696,7 @@
           "children": [
             {
               "title": "Small interfaces",
+              "topic": "go-small-interfaces",
               "description": "Prefer single-method or two-method interfaces — io.Reader, io.Writer, error. Small interfaces are easier to implement, mock, and compose.",
               "resources": [
                 {
@@ -7685,6 +7713,7 @@
             },
             {
               "title": "Mocking with interfaces",
+              "topic": "go-small-interfaces",
               "description": "Defining your dependencies as small interfaces lets you swap in test doubles. Hand-written fakes are often enough; when you want generated mocks, use go.uber.org/mock, the maintained fork of the archived golang/mock.",
               "resources": [
                 {
@@ -7754,6 +7783,7 @@
           "children": [
             {
               "title": "Errors as values",
+              "topic": "go-errors",
               "description": "In Go, errors are just values that implement the error interface — returning them from functions makes error handling explicit at every call site.",
               "resources": [
                 {
@@ -7770,6 +7800,7 @@
             },
             {
               "title": "Sentinel errors",
+              "topic": "go-errors",
               "description": "Sentinel errors are package-level error variables (var ErrNotFound = errors.New(...)) that callers compare against — the Go equivalent of typed exception classes.",
               "resources": [
                 {
@@ -7791,6 +7822,7 @@
           "children": [
             {
               "title": "fmt.Errorf %w for wrapping",
+              "topic": "go-errors",
               "description": "fmt.Errorf(\"context: %w\", err) wraps an error with context while preserving the original — unwrap the chain with errors.Is or errors.As.",
               "resources": [
                 {
@@ -7807,6 +7839,7 @@
             },
             {
               "title": "errors.Is and errors.As",
+              "topic": "go-errors",
               "description": "errors.Is checks if any error in the chain matches a target; errors.As extracts a specific error type from the chain — both unwrap automatically.",
               "resources": [
                 {
@@ -7830,6 +7863,7 @@
           "children": [
             {
               "title": "Custom error types",
+              "topic": "go-custom-errors-panic",
               "description": "Implementing the error interface on a struct lets you attach structured data (HTTP status code, field name) that callers can extract with errors.As.",
               "resources": [
                 {
@@ -7846,6 +7880,7 @@
             },
             {
               "title": "Panic vs error",
+              "topic": "go-custom-errors-panic",
               "description": "Use errors for expected failure cases; panic for programming errors and invariant violations — recover() catches panics in a deferred function.",
               "resources": [
                 {
@@ -7867,6 +7902,7 @@
           "children": [
             {
               "title": "Error handling in HTTP handlers",
+              "topic": "go-custom-errors-panic",
               "description": "A common pattern wraps http.HandlerFunc to return an error, with middleware that maps errors to HTTP status codes — keeping handlers clean.",
               "resources": [
                 {
@@ -7883,6 +7919,7 @@
             },
             {
               "title": "errors.Join — Go 1.20",
+              "topic": "go-errors",
               "description": "errors.Join combines multiple errors into one, useful when a function hits several independent failures that should all be reported. errors.Is and errors.As still see every joined error, so callers can check for each one.",
               "resources": [
                 {
@@ -7952,6 +7989,7 @@
           "children": [
             {
               "title": "M:N threading model",
+              "topic": "go-scheduler",
               "description": "Go's scheduler multiplexes M goroutines over N OS threads — thousands of goroutines can run concurrently with minimal overhead compared to OS threads.",
               "resources": [
                 {
@@ -7968,6 +8006,7 @@
             },
             {
               "title": "GOMAXPROCS",
+              "topic": "go-scheduler",
               "description": "GOMAXPROCS controls how many OS threads run Go code at the same time and defaults to the number of CPUs. Since Go 1.25 the default also respects container CPU limits, so you rarely need to set it by hand.",
               "resources": [
                 {
@@ -7989,6 +8028,7 @@
           "children": [
             {
               "title": "Buffered vs unbuffered",
+              "topic": "go-channels",
               "description": "Unbuffered channels synchronize sender and receiver; buffered channels decouple them up to the buffer size — choosing correctly avoids deadlocks.",
               "resources": [
                 {
@@ -8005,6 +8045,7 @@
             },
             {
               "title": "Channel direction in types",
+              "topic": "go-channels",
               "description": "chan<- T (send-only) and <-chan T (receive-only) in function signatures make data flow explicit and prevent misuse at compile time.",
               "resources": [
                 {
@@ -8028,6 +8069,7 @@
           "children": [
             {
               "title": "Fan-out and fan-in",
+              "topic": "go-channels",
               "description": "Fan-out distributes work across multiple goroutines; fan-in merges their results through a shared channel — the foundation of Go's pipeline pattern.",
               "resources": [
                 {
@@ -8044,6 +8086,7 @@
             },
             {
               "title": "Worker pools",
+              "topic": "go-channels",
               "description": "A fixed-size pool of goroutines reading from a jobs channel limits concurrency and resource usage — the standard pattern for CPU-bound parallel work.",
               "resources": [
                 {
@@ -8065,6 +8108,7 @@
           "children": [
             {
               "title": "sync.WaitGroup",
+              "topic": "go-sync-basics",
               "description": "WaitGroup.Add(n) before launching goroutines and Done() in each one lets the main goroutine wait with Wait() — the standard pattern for parallel workloads.",
               "resources": [
                 {
@@ -8081,6 +8125,7 @@
             },
             {
               "title": "sync.Mutex",
+              "topic": "go-sync-basics",
               "description": "Mutex protects shared state from concurrent access — Lock() before reading/writing and Unlock() after, ideally deferred to prevent forgetting.",
               "resources": [
                 {
@@ -8097,6 +8142,7 @@
             },
             {
               "title": "Race detector (go test -race)",
+              "topic": "go-sync-basics",
               "description": "A data race happens when two goroutines touch the same memory and at least one writes, without synchronization. Running tests and dev builds with -race catches these at runtime; make it a default in CI for any concurrent code.",
               "resources": [
                 {
@@ -8163,6 +8209,7 @@
           "children": [
             {
               "title": "Batteries included design",
+              "topic": "go-stdlib-design",
               "description": "Go's standard library covers HTTP, JSON, crypto, templating, and testing without external dependencies — reducing supply-chain risk and keeping binaries small.",
               "resources": [
                 {
@@ -8179,6 +8226,7 @@
             },
             {
               "title": "Interface-driven design",
+              "topic": "go-stdlib-design",
               "description": "The stdlib uses small interfaces (io.Reader, http.Handler, sort.Interface) throughout — your code composes naturally with stdlib by implementing these.",
               "resources": [
                 {
@@ -8200,6 +8248,7 @@
           "children": [
             {
               "title": "Handler interface",
+              "topic": "go-net-http",
               "description": "http.Handler is just ServeHTTP(ResponseWriter, *Request) — any type implementing it can be mounted on a server, making middleware trivial to compose.",
               "resources": [
                 {
@@ -8216,6 +8265,7 @@
             },
             {
               "title": "ServeMux routing",
+              "topic": "go-net-http",
               "description": "Go 1.22 added method+path patterns to ServeMux — more expressive routing without external libraries like gorilla/mux.",
               "resources": [
                 {
@@ -8239,6 +8289,7 @@
           "children": [
             {
               "title": "context package",
+              "topic": "go-context",
               "description": "context.Context carries deadlines, cancellations, and request-scoped values across API boundaries — pass it as the first argument to any function that does I/O.",
               "resources": [
                 {
@@ -8255,6 +8306,7 @@
             },
             {
               "title": "time package",
+              "topic": "go-context",
               "description": "time.Duration, time.Now(), and time.After() are the building blocks for timeouts, rate limiting, and scheduled work — all with nanosecond precision.",
               "resources": [
                 {
@@ -8271,6 +8323,7 @@
             },
             {
               "title": "Structured logging with log/slog",
+              "topic": "go-slog",
               "description": "log/slog (Go 1.21) writes logs as key-value pairs in text or JSON, with levels and per-request attributes. It is the standard choice for new services and replaces most uses of third-party loggers like zerolog or zap.",
               "resources": [
                 {
@@ -8292,6 +8345,7 @@
           "children": [
             {
               "title": "bufio for buffered I/O",
+              "topic": "go-stdlib-design",
               "description": "bufio.Scanner and bufio.Writer add buffering to any io.Reader/Writer — critical for line-by-line file reading and reducing syscall overhead.",
               "resources": [
                 {
@@ -8308,6 +8362,7 @@
             },
             {
               "title": "io utilities",
+              "topic": "go-stdlib-design",
               "description": "io.TeeReader, io.MultiWriter, and io.LimitReader compose readers and writers without copying data — the plumbing of Go's I/O model.",
               "resources": [
                 {
@@ -8324,6 +8379,7 @@
             },
             {
               "title": "go:embed",
+              "topic": "go-stdlib-design",
               "description": "The //go:embed directive bakes files (HTML templates, SQL migrations, static assets) into the compiled binary at build time. You still ship one file, and the program reads them through an embed.FS like a normal filesystem.",
               "resources": [
                 {
@@ -8393,6 +8449,7 @@
           "children": [
             {
               "title": "Table-driven tests",
+              "topic": "go-testing",
               "description": "Table-driven tests define input/expected pairs in a slice and loop — adding a test case is one line, and a failing case names itself via the test name.",
               "resources": [
                 {
@@ -8409,6 +8466,7 @@
             },
             {
               "title": "Tests as documentation",
+              "topic": "go-testing",
               "description": "Go test names describe behaviour — TestUserService_CreateUser_ReturnsErrOnDuplicate reads like a spec. Readable test names replace comments.",
               "resources": [
                 {
@@ -8430,6 +8488,7 @@
           "children": [
             {
               "title": "testing.B and go test -bench",
+              "topic": "go-bench-fuzz",
               "description": "Functions starting with Benchmark receive testing.B — run with go test -bench=. to measure nanoseconds per operation and allocations.",
               "resources": [
                 {
@@ -8446,6 +8505,7 @@
             },
             {
               "title": "pprof profiling",
+              "topic": "go-bench-fuzz",
               "description": "go test -cpuprofile generates a CPU profile you visualise with go tool pprof — the standard way to identify hot spots before optimising.",
               "resources": [
                 {
@@ -8469,6 +8529,7 @@
           "children": [
             {
               "title": "testify/assert",
+              "topic": "go-testing",
               "description": "testify/assert provides expressive assertions (assert.Equal, assert.NoError) that print clear diffs on failure — the most popular Go test helper library.",
               "resources": [
                 {
@@ -8485,6 +8546,7 @@
             },
             {
               "title": "httptest package",
+              "topic": "go-httptest",
               "description": "httptest.NewRecorder() captures HTTP responses in tests; httptest.NewServer() starts a real test HTTP server — both are in the stdlib with no setup needed.",
               "resources": [
                 {
@@ -8506,6 +8568,7 @@
           "children": [
             {
               "title": "Subtests with t.Run",
+              "topic": "go-testing",
               "description": "t.Run(name, func) creates named subtests that can be run selectively with -run — table-driven tests use t.Run to give each case its own name and failure output.",
               "resources": [
                 {
@@ -8522,6 +8585,7 @@
             },
             {
               "title": "testdata/ directory",
+              "topic": "go-testing",
               "description": "The testdata/ directory is reserved for test input files and is excluded from builds — the convention for storing JSON fixtures, golden files, and test configs.",
               "resources": [
                 {
@@ -8538,6 +8602,7 @@
             },
             {
               "title": "Fuzzing",
+              "topic": "go-bench-fuzz",
               "description": "Fuzz tests (Go 1.18) feed generated inputs into a function to find crashes and edge cases you would not think to write by hand. They live next to normal tests as FuzzXxx functions and run with go test -fuzz.",
               "resources": [
                 {
@@ -8549,6 +8614,7 @@
             },
             {
               "title": "Testing time and concurrency with testing/synctest",
+              "topic": "go-httptest",
               "description": "testing/synctest (stable in Go 1.25) runs a test in a bubble with a fake clock, so code that sleeps or uses timeouts finishes instantly and deterministically. It replaces flaky time.Sleep-based tests of concurrent code.",
               "resources": [
                 {
@@ -8618,6 +8684,7 @@
           "children": [
             {
               "title": "go.mod and go.sum",
+              "topic": "go-modules",
               "description": "go.mod declares the module path and dependencies; go.sum records cryptographic hashes — both must be committed and go.sum prevents supply-chain attacks.",
               "resources": [
                 {
@@ -8634,6 +8701,7 @@
             },
             {
               "title": "Semantic import versioning",
+              "topic": "go-modules",
               "description": "Go requires major version suffixes (/v2) in import paths for v2+ modules — this makes it possible to use multiple major versions simultaneously.",
               "resources": [
                 {
@@ -8655,6 +8723,7 @@
           "children": [
             {
               "title": "GOPROXY",
+              "topic": "go-module-proxy",
               "description": "GOPROXY (default: proxy.golang.org) caches module versions — this ensures reproducible builds even if the original source disappears from VCS.",
               "resources": [
                 {
@@ -8671,6 +8740,7 @@
             },
             {
               "title": "Module cache",
+              "topic": "go-modules",
               "description": "Downloaded modules are stored in $GOPATH/pkg/mod — go clean -modcache clears it; GOFLAGS=-mod=vendor forces vendor mode.",
               "resources": [
                 {
@@ -8694,6 +8764,7 @@
           "children": [
             {
               "title": "go mod tidy",
+              "topic": "go-modules",
               "description": "go mod tidy adds missing and removes unused dependencies from go.mod and go.sum — run it before committing after adding or removing imports.",
               "resources": [
                 {
@@ -8710,6 +8781,7 @@
             },
             {
               "title": "go mod vendor",
+              "topic": "go-modules",
               "description": "go mod vendor copies all dependencies into a vendor/ directory — useful for air-gapped builds and ensuring no network access is needed in CI.",
               "resources": [
                 {
@@ -8726,6 +8798,7 @@
             },
             {
               "title": "Tool dependencies (go get -tool)",
+              "topic": "go-module-proxy",
               "description": "Since Go 1.24, go.mod can track developer tools (linters, code generators) with go get -tool, and you run them with go tool. This replaces the old tools.go blank-import trick and pins tool versions with the rest of the module.",
               "resources": [
                 {
@@ -8747,6 +8820,7 @@
           "children": [
             {
               "title": "GOPRIVATE and private modules",
+              "topic": "go-module-proxy",
               "description": "Set GOPRIVATE (for example GOPRIVATE=github.com/yourorg/*) so the go command fetches those modules directly and skips the public proxy and checksum database. It is the one setting most teams need for internal repositories.",
               "resources": [
                 {
@@ -8758,6 +8832,7 @@
             },
             {
               "title": "GOFLAGS for persistent flags",
+              "topic": "go-module-proxy",
               "description": "GOFLAGS sets default flags for all go commands — useful for consistently enabling -mod=vendor or build tags across a project.",
               "resources": [
                 {
@@ -8830,6 +8905,7 @@
           "children": [
             {
               "title": "Type parameters in Go 1.18+",
+              "topic": "go-generics",
               "description": "Go generics use type parameters with constraints — func Map[T, U any](s []T, f func(T) U) []U replaces repetitive slice transformation functions.",
               "resources": [
                 {
@@ -8846,6 +8922,7 @@
             },
             {
               "title": "Type constraints",
+              "topic": "go-generics",
               "description": "Constraints are interfaces that restrict which types a type parameter accepts. The built-in comparable allows ==, and the standard cmp.Ordered allows < and >, so you no longer need the experimental x/exp/constraints package.",
               "resources": [
                 {
@@ -8862,6 +8939,7 @@
             },
             {
               "title": "Iterators (iter.Seq, range-over-func)",
+              "topic": "go-iterators",
               "description": "Since Go 1.23 a for-range loop can range over a function, and iter.Seq[T] is the standard type for such iterators. They let collections and data sources stream values lazily, and slices and maps already return them (slices.Values, maps.Keys).",
               "resources": [
                 {
@@ -8883,6 +8961,7 @@
           "children": [
             {
               "title": "Context propagation",
+              "topic": "go-context-advanced",
               "description": "Pass context.Context as the first argument through every function that does I/O — this lets callers cancel in-flight operations across goroutine boundaries.",
               "resources": [
                 {
@@ -8899,6 +8978,7 @@
             },
             {
               "title": "Context values — use sparingly",
+              "topic": "go-context-advanced",
               "description": "context.WithValue stores request-scoped values (trace IDs, auth tokens) — never use it for required function inputs that belong in the function signature.",
               "resources": [
                 {
@@ -8922,6 +9002,7 @@
           "children": [
             {
               "title": "sync.Once",
+              "topic": "go-sync-advanced",
               "description": "sync.Once guarantees a function runs exactly once across all goroutines — the standard pattern for lazy initialisation of expensive resources.",
               "resources": [
                 {
@@ -8933,6 +9014,7 @@
             },
             {
               "title": "sync.Pool",
+              "topic": "go-sync-advanced",
               "description": "sync.Pool recycles temporary objects to reduce GC pressure — used extensively in encoding/json and net/http internally for buffer reuse.",
               "resources": [
                 {
@@ -8954,6 +9036,7 @@
           "children": [
             {
               "title": "Functional options pattern",
+              "topic": "go-functional-options",
               "description": "Accept ...Option variadic arguments to configure a struct — each Option is a function that mutates a config struct, avoiding boolean parameter proliferation.",
               "resources": [
                 {
@@ -8970,6 +9053,7 @@
             },
             {
               "title": "sync.Map for concurrent access",
+              "topic": "go-sync-advanced",
               "description": "sync.Map is optimised for keys that are written once and read many times, or for goroutines working on disjoint keys. For everything else a plain map guarded by a mutex is clearer and often faster.",
               "resources": [
                 {
@@ -9037,6 +9121,7 @@
           "children": [
             {
               "title": "go build flags",
+              "topic": "go-builds",
               "description": "go build -ldflags='-X main.Version=1.0' injects version info at link time; -trimpath removes local paths from stack traces — both are standard for production binaries.",
               "resources": [
                 {
@@ -9053,6 +9138,7 @@
             },
             {
               "title": "CGO_ENABLED=0 for static binaries",
+              "topic": "go-builds",
               "description": "CGO_ENABLED=0 produces a fully static binary with no libc dependency — required for scratch Docker images and Alpine Linux deployments.",
               "resources": [
                 {
@@ -9074,6 +9160,7 @@
           "children": [
             {
               "title": "pprof CPU and memory profiling",
+              "topic": "go-performance",
               "description": "go tool pprof visualises CPU and memory profiles from running applications — attach to a live server with net/http/pprof for production profiling.",
               "resources": [
                 {
@@ -9090,6 +9177,7 @@
             },
             {
               "title": "Escape analysis",
+              "topic": "go-performance",
               "description": "go build -gcflags='-m' prints which variables escape to the heap — heap allocations are GC pressure; keeping hot data on the stack improves throughput.",
               "resources": [
                 {
@@ -9106,6 +9194,7 @@
             },
             {
               "title": "Execution tracing (go tool trace)",
+              "topic": "go-performance",
               "description": "Where pprof shows where time is spent, an execution trace shows when: goroutine scheduling, blocking, GC pauses and latency over time. Since Go 1.22 tracing is cheap enough to leave on in production with the flight recorder.",
               "resources": [
                 {
@@ -9129,6 +9218,7 @@
           "children": [
             {
               "title": "Multi-stage Docker builds",
+              "topic": "go-builds",
               "description": "Build in a FROM golang:1.25 stage, then copy only the binary into a scratch or distroless image. The result is a tiny image with no shell or OS utilities, which shrinks both size and attack surface.",
               "resources": [
                 {
@@ -9145,6 +9235,7 @@
             },
             {
               "title": "Cross-compilation",
+              "topic": "go-builds",
               "description": "GOOS=linux GOARCH=amd64 go build cross-compiles to any platform from any platform — no build server needed for different targets.",
               "resources": [
                 {
@@ -9166,6 +9257,7 @@
           "children": [
             {
               "title": "OpenTelemetry for Go",
+              "topic": "go-observability",
               "description": "OpenTelemetry provides standardised tracing and metrics APIs — instrument once and export to Jaeger, Prometheus, or any OTEL-compatible backend.",
               "resources": [
                 {
@@ -9177,6 +9269,7 @@
             },
             {
               "title": "Prometheus metrics",
+              "topic": "go-observability",
               "description": "github.com/prometheus/client_golang provides counters, gauges, and histograms — expose them on /metrics and Prometheus scrapes them automatically.",
               "resources": [
                 {
@@ -9198,6 +9291,7 @@
           "children": [
             {
               "title": "golangci-lint and staticcheck",
+              "topic": "go-code-quality",
               "description": "go vet only catches a small set of mistakes. staticcheck adds deeper bug and simplification checks, and golangci-lint runs it plus many other linters in one fast, configurable step that most Go teams wire into CI.",
               "resources": [
                 {
@@ -9214,6 +9308,7 @@
             },
             {
               "title": "govulncheck",
+              "topic": "go-code-quality",
               "description": "govulncheck checks your dependencies against the Go vulnerability database and only reports issues in code your program actually calls. Run it in CI so a vulnerable dependency fails the build before it ships.",
               "resources": [
                 {
