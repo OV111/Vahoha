@@ -36,3 +36,6 @@ export const REVIEW_AFTER_DAYS = 7;
 
 export const MIN_EXPLANATION_CHARS = 40;
 export const MAX_EXPLANATION_CHARS = 2000;
+
+// Shared-cache name for reader topics; the seeder clears it by this name.
+export const TOPIC_CACHE = "learn-topic";

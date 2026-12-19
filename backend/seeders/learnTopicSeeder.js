@@ -23,7 +23,8 @@ import { MongoClient } from "mongodb";
 import { MONGO_OPTIONS } from "../config/db.js";
 import { topicSchema } from "../modules/learn/schemas/topic.schemas.js";
 import { ensureLearnIndexes, topics } from "../modules/learn/services/learnData.js";
-import { TOPIC_STATUS } from "../modules/learn/lib/constants.js";
+import { TOPIC_STATUS, TOPIC_CACHE } from "../modules/learn/lib/constants.js";
+import { clearCaches } from "./clearCaches.js";
 
 dotenv.config({ path: "./backend/.env" });
 
@@ -97,6 +98,7 @@ async function seed() {
   } finally {
     await client.close();
   }
+  await clearCaches([TOPIC_CACHE]);
 }
 
 seed().catch((err) => {

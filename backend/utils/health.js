@@ -1,4 +1,5 @@
 import process from "node:process";
+import { redisMemoryUse, sharedCacheStats } from "./sharedCache.js";
 
 /**
  * Readiness check for the hosting platform (Render's healthCheckPath).
@@ -67,7 +68,10 @@ export const healthHandler = (db, { redis } = {}) => {
   };
 
   return async (req, res) => {
-    const { ok, body } = await checkHealth(db, { redis: await redisOf() });
+    const client = await redisOf();
+    const { ok, body } = await checkHealth(db, { redis: client });
+    // Counts only, no keys or data: enough to see whether the cache is doing anything.
+    if (ok && client) body.cache = { redisMemoryUse: await redisMemoryUse(client), ...sharedCacheStats() };
     if (process.env.MAINTENANCE_MODE === "true") body.maintenance = true;
     res.writeHead(ok ? 200 : 503, {
       "Content-Type": "application/json",

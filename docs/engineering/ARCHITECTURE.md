@@ -189,6 +189,7 @@ Category, then track, then ordered layers. Inside a track it is a chain by defau
 3. **Server-authoritative progression.** Layer N+1 unlocks only when the exam is passed at the threshold in `shared/exam.js` (`EXAM_RULES`), stored in `userProgress`. Nothing trusts the client.
 4. **One learner model.** `learnerMastery` is the single evidence spine. Exams, teach-back and challenge results feed it, and capstone review and defense are the next sources. New features write evidence through `recomputeMastery`, not into a parallel score. Content completion and demonstrated mastery stay separate signals.
 5. **One XP ledger.** All XP goes through `awardXp` (`services/xpService.js`). Never write XP directly.
+6. **Caching.** Reads that are the same for everyone go CDN → Redis → Mongo. Roadmap files and lessons are cached on Vercel's CDN. Behind it, `utils/sharedCache.js` keeps lesson topics and roadmap layer/track titles in Redis, gzipped. Each entry is fresh for a while, then served stale while one background load refreshes it, and Redis drops it after 24 h. A missing id is cached for 60 s. The seeders clear their caches after writing (`seeders/clearCaches.js`). Mongo stays the truth, so every cache failure only costs a slower request: Redis down falls back to a per-process cache, Redis slow (>300 ms) is skipped, a broken value reloads. The same Redis holds the BullMQ queue (`noeviction`), so the cache stops writing above 70% of `maxmemory`. Never cache progress, unlocks, exams, XP or billing. Hits and misses show in `/health` under `cache`.
 
 ---
 

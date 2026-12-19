@@ -22,6 +22,8 @@ import { readFile, readdir } from "fs/promises";
 import { fileURLToPath } from "url";
 import { dirname, join, basename } from "path";
 import connectDB from "../config/db.js";
+import { ROADMAP_CACHES } from "../services/roadmapCache.js";
+import { clearCaches } from "./clearCaches.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROADMAP_DIR = join(__dirname, "../../src/data/roadmaps");
@@ -154,6 +156,7 @@ async function seed() {
     );
   }
 
+  await clearCaches(ROADMAP_CACHES);
   process.exit(0);
 }
 
