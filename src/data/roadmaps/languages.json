@@ -8684,6 +8684,7 @@
           "children": [
             {
               "title": "go.mod and go.sum",
+              "topic": "go-modules",
               "description": "go.mod declares the module path and dependencies; go.sum records cryptographic hashes — both must be committed and go.sum prevents supply-chain attacks.",
               "resources": [
                 {
@@ -8700,6 +8701,7 @@
             },
             {
               "title": "Semantic import versioning",
+              "topic": "go-modules",
               "description": "Go requires major version suffixes (/v2) in import paths for v2+ modules — this makes it possible to use multiple major versions simultaneously.",
               "resources": [
                 {
@@ -8721,6 +8723,7 @@
           "children": [
             {
               "title": "GOPROXY",
+              "topic": "go-modules",
               "description": "GOPROXY (default: proxy.golang.org) caches module versions — this ensures reproducible builds even if the original source disappears from VCS.",
               "resources": [
                 {
@@ -8737,6 +8740,7 @@
             },
             {
               "title": "Module cache",
+              "topic": "go-modules",
               "description": "Downloaded modules are stored in $GOPATH/pkg/mod — go clean -modcache clears it; GOFLAGS=-mod=vendor forces vendor mode.",
               "resources": [
                 {
@@ -8760,6 +8764,7 @@
           "children": [
             {
               "title": "go mod tidy",
+              "topic": "go-modules",
               "description": "go mod tidy adds missing and removes unused dependencies from go.mod and go.sum — run it before committing after adding or removing imports.",
               "resources": [
                 {
@@ -8776,6 +8781,7 @@
             },
             {
               "title": "go mod vendor",
+              "topic": "go-modules",
               "description": "go mod vendor copies all dependencies into a vendor/ directory — useful for air-gapped builds and ensuring no network access is needed in CI.",
               "resources": [
                 {
@@ -8792,6 +8798,7 @@
             },
             {
               "title": "Tool dependencies (go get -tool)",
+              "topic": "go-modules",
               "description": "Since Go 1.24, go.mod can track developer tools (linters, code generators) with go get -tool, and you run them with go tool. This replaces the old tools.go blank-import trick and pins tool versions with the rest of the module.",
               "resources": [
                 {
@@ -8813,6 +8820,7 @@
           "children": [
             {
               "title": "GOPRIVATE and private modules",
+              "topic": "go-modules",
               "description": "Set GOPRIVATE (for example GOPRIVATE=github.com/yourorg/*) so the go command fetches those modules directly and skips the public proxy and checksum database. It is the one setting most teams need for internal repositories.",
               "resources": [
                 {
@@ -8824,6 +8832,7 @@
             },
             {
               "title": "GOFLAGS for persistent flags",
+              "topic": "go-modules",
               "description": "GOFLAGS sets default flags for all go commands — useful for consistently enabling -mod=vendor or build tags across a project.",
               "resources": [
                 {
