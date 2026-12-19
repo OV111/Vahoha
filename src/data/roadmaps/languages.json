@@ -3987,6 +3987,7 @@
             },
             {
               "title": "Top-level await",
+              "topic": "js-cjs-vs-esm",
               "description": "Top-level await lets ES modules await at module level without wrapping in an async function — useful for dynamic imports and initialization logic.",
               "resources": [
                 {
@@ -4120,6 +4121,7 @@
           "children": [
             {
               "title": "CommonJS vs ESM",
+              "topic": "js-cjs-vs-esm",
               "description": "CommonJS (require/module.exports) is synchronous and built for Node; ESM (import/export) is the standard, supports tree shaking, and is now native in Node 12+.",
               "resources": [
                 {
@@ -4136,6 +4138,7 @@
             },
             {
               "title": "Circular dependencies",
+              "topic": "js-cjs-vs-esm",
               "description": "ESM handles circular imports with partially-evaluated bindings; CommonJS returns the incomplete cached export — circular deps are a design smell worth eliminating.",
               "resources": [
                 {
