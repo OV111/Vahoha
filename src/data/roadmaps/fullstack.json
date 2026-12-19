@@ -3806,7 +3806,8 @@
                   "url": "https://expressjs.com/en/guide/writing-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-middleware"
             },
             {
               "title": "RESTful API design: resources, verbs, and status codes",
@@ -5427,7 +5428,8 @@
                   "url": "https://expressjs.com/en/guide/using-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-middleware"
             }
           ]
         },
@@ -8212,7 +8214,8 @@
                   "url": "https://expressjs.com/en/guide/writing-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-middleware"
             }
           ]
         },
@@ -10026,7 +10029,8 @@
                   "url": "https://expressjs.com/en/guide/using-middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-middleware"
             }
           ]
         },
