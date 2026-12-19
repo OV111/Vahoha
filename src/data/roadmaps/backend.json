@@ -7999,7 +7999,8 @@
                   "url": "https://www.npmjs.com/package/dotenv",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-config-env"
             },
             {
               "title": "npm Scripts & Project Structure",
@@ -21615,7 +21616,8 @@
                   "url": "https://12factor.net/config",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "node-config-env"
             }
           ]
         },
@@ -22597,7 +22599,8 @@
                   "url": "https://12factor.net/config",
                   "type": "article"
                 }
-              ]
+              ],
+              "topic": "node-config-env"
             },
             {
               "title": "Structured Logging with Pino",
@@ -23183,7 +23186,8 @@
                   "url": "https://github.com/fastify/env-schema",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-config-env"
             }
           ]
         }
