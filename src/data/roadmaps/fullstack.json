@@ -3779,7 +3779,8 @@
                   "url": "https://nodejs.org/en/about",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "CommonJS require versus ES module import in Node",
@@ -5416,7 +5417,8 @@
                   "url": "https://nodejs.org/en/guides/event-loop-timers-and-nexttick",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "Express middleware chain: how next() passes control",
@@ -8201,7 +8203,8 @@
                   "url": "https://nodejs.org/en/about",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "Express middleware chain: execution order and next()",
@@ -10015,7 +10018,8 @@
                   "url": "https://nodejs.org/en/guides/dont-block-the-event-loop",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "node-event-loop"
             },
             {
               "title": "Express middleware execution order and error propagation with next()",
