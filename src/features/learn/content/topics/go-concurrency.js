@@ -285,7 +285,7 @@ func main() {
       ],
     },
     {
-      id: "select",
+      id: "channels",
       title: "select: multiplexing channels",
       simpler:
         "select is a switch that waits on multiple channels at once — whichever is ready fires first. It's how goroutines juggle 'work arrived' vs 'time's up' vs 'shutdown signal'.",
@@ -335,7 +335,7 @@ func main() {
         ),
         question(
           "select-q",
-          "select",
+          "channels",
           "Two select cases are both ready — which runs?",
           {
             random: "One at random — Go doesn't prioritize select cases",
@@ -347,7 +347,7 @@ func main() {
         ),
         question(
           "select-q2",
-          "select",
+          "channels",
           "A nil channel in a select case…",
           {
             block: "Blocks forever — nil channels never become ready",
@@ -450,7 +450,7 @@ func main() {
     ),
     reviewQuestion(
       "rq-select",
-      "select",
+      "channels",
       "select with multiple ready cases chooses…",
       {
         random: "At random — no priority ordering",
