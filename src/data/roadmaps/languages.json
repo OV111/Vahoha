@@ -7456,6 +7456,7 @@
             },
             {
               "title": "Struct embedding",
+              "topic": "go-structs",
               "description": "Embedding a struct promotes its methods to the outer type — Go's composition mechanism that replaces inheritance without the complexity of class hierarchies.",
               "resources": [
                 {
@@ -7472,6 +7473,7 @@
             },
             {
               "title": "slices and maps packages",
+              "topic": "go-slices-maps",
               "description": "The slices and maps standard packages (Go 1.21) provide generic helpers like slices.Sort, slices.Contains, slices.Index and maps.Keys. Prefer them over hand-written loops or the older sort package for everyday slice and map work.",
               "resources": [
                 {
@@ -7493,6 +7495,7 @@
           "children": [
             {
               "title": "encoding/json and struct tags",
+              "topic": "go-structs",
               "description": "json:\"field_name\" tags control JSON key names; omitempty skips zero-value fields — no external library needed for most JSON work.",
               "resources": [
                 {
@@ -7509,6 +7512,7 @@
             },
             {
               "title": "Custom marshaling",
+              "topic": "go-structs",
               "description": "Implementing json.Marshaler and json.Unmarshaler interfaces gives full control over JSON serialization for types that don't map cleanly to JSON primitives.",
               "resources": [
                 {
