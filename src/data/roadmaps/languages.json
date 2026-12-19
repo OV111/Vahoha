@@ -4029,6 +4029,7 @@
             },
             {
               "title": "JSON and structuredClone",
+              "topic": "js-structured-clone-json",
               "description": "JSON.stringify and JSON.parse convert data to and from text, but drop Dates, Maps and undefined. structuredClone makes a real deep copy of most built-in types, replacing the JSON.parse(JSON.stringify(x)) trick.",
               "resources": [
                 {
