@@ -3791,7 +3791,8 @@
                   "url": "https://nodejs.org/docs/latest/api/modules.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "js-modules"
             }
           ]
         },
@@ -3838,7 +3839,8 @@
                   "url": "https://expressjs.com/en/4x/api.html#router",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-router"
             },
             {
               "title": "Environment variables with dotenv and the config pattern",
@@ -5478,7 +5480,8 @@
                   "url": "https://expressjs.com/en/4x/api.html#router",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-router"
             },
             {
               "title": "Environment configuration with dotenv and config validation",
@@ -8265,7 +8268,8 @@
                   "url": "https://expressjs.com/en/guide/routing.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-router"
             },
             {
               "title": "Centralized error middleware with the four-argument signature",
@@ -10081,7 +10085,8 @@
                   "url": "https://expressjs.com/en/guide/routing.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "express-router"
             },
             {
               "title": "Environment config with dotenv and startup validation",
