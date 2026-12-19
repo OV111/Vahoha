@@ -7083,6 +7083,7 @@
           "children": [
             {
               "title": "Simplicity over features",
+              "topic": "go-basics",
               "description": "Go deliberately omits generics (until 1.18), exceptions, and inheritance — forcing explicit, readable code over clever abstractions.",
               "resources": [
                 {
@@ -7099,6 +7100,7 @@
             },
             {
               "title": "Compilation model",
+              "topic": "go-basics",
               "description": "Go compiles to a single static binary with no runtime dependencies — fast compilation and trivial deployment are first-class design goals.",
               "resources": [
                 {
@@ -7115,6 +7117,7 @@
           "children": [
             {
               "title": "Static typing and zero values",
+              "topic": "go-basics",
               "description": "Every Go variable has a zero value (0, '', false, nil) — no undefined, no null pointer on uninitialized struct fields, which eliminates a whole class of bugs.",
               "resources": [
                 {
@@ -7131,6 +7134,7 @@
             },
             {
               "title": "Type inference with :=",
+              "topic": "go-basics",
               "description": "The := short variable declaration infers the type from the right-hand side — reducing verbosity without sacrificing static typing safety.",
               "resources": [
                 {
@@ -7147,6 +7151,7 @@
             },
             {
               "title": "Pointers basics",
+              "topic": "go-basics",
               "description": "A pointer holds the address of a value, so a function can change the caller's data instead of a copy. Go has no pointer arithmetic, and the garbage collector manages lifetimes, so pointers are mainly about sharing and avoiding large copies.",
               "resources": [
                 {
@@ -7163,6 +7168,7 @@
             },
             {
               "title": "Strings, runes and bytes",
+              "topic": "go-basics",
               "description": "A Go string is a read-only slice of bytes, usually UTF-8. Indexing gives bytes, while ranging over a string decodes runes (Unicode code points). Knowing the difference avoids broken output on non-ASCII text.",
               "resources": [
                 {
@@ -7260,6 +7266,7 @@
           "children": [
             {
               "title": "Closures and variadic functions",
+              "topic": "go-basics",
               "description": "Functions are values in Go: a closure captures variables from its surrounding scope, which is how you build counters, middleware and callbacks. Variadic functions (func f(xs ...int)) accept any number of arguments, like fmt.Println and append.",
               "resources": [
                 {
@@ -7276,6 +7283,7 @@
             },
             {
               "title": "Range over ints and per-iteration loop vars",
+              "topic": "go-basics",
               "description": "Since Go 1.22, for i := range 10 loops over integers, and each loop iteration gets its own copy of the loop variable. That fixed a classic bug where goroutines and closures all saw the last value.",
               "resources": [
                 {
