@@ -81,7 +81,7 @@ const res = await request(app).post("/api/orders").send(order).expect(201);
 // E2E — real browser, real server, real user flow
 await page.goto("/checkout");
 await page.click("Place order");
-await expect(page).toHaveURL(/\/success/);
+await expect(page).toHaveURL("**/success");
 \`\`\``,
         ),
         question(

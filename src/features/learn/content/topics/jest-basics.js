@@ -290,7 +290,7 @@ describe.only("this group", () => { /* ... */ });
 
 Also useful legitimately: \`test.each([1,2,3])("case %i", ...)\` for table-driven tests, and \`it.concurrent\` for parallel-safe async tests.
 
-The discipline: \`.only\`/\`.skip\` are debugging tools — **never commit them**. Add \`jest/no-focused-tests\` to ESLint and a CI check that fails on \`\.only\` in the diff. A green suite that runs 3 of 200 tests is worse than no suite — it lies.`,
+The discipline: \`.only\`/\`.skip\` are debugging tools — **never commit them**. Add \`jest/no-focused-tests\` to ESLint and a CI check that fails on \`.only\` in the diff. A green suite that runs 3 of 200 tests is worse than no suite — it lies.`,
         ),
         question(
           "q-only",

@@ -4540,6 +4540,7 @@
           "children": [
             {
               "title": "How Docker images are built from layered filesystem snapshots",
+              "topic": "docker-images",
               "description": "Each Dockerfile instruction adds a read-only layer on top of the previous one. Layers are cached; changing a lower instruction invalidates all layers above it. Order instructions to maximize cache hits.",
               "resources": [
                 {
@@ -4551,6 +4552,7 @@
             },
             {
               "title": "Multi-stage builds for lean production images",
+              "topic": "docker-images",
               "description": "A multi-stage Dockerfile uses one stage to build (with dev dependencies) and a second stage to run (copying only the compiled output). This can reduce image size from 1GB to under 100MB.",
               "resources": [
                 {
@@ -4567,6 +4569,7 @@
           "children": [
             {
               "title": "Continuous integration versus continuous deployment distinctions",
+              "topic": "ci-cd-basics",
               "description": "CI automatically runs tests on every commit to ensure the branch is always green. CD goes further and automatically deploys passing builds. GitHub Actions can handle both in a single workflow file.",
               "resources": [
                 {
@@ -4585,6 +4588,7 @@
           "children": [
             {
               "title": "Vercel deployment: project settings, env vars, and preview URLs",
+              "topic": "deploy-platforms",
               "description": "Connect your GitHub repo to Vercel; it deploys on every push and creates preview URLs for PRs. Add environment variables in the Vercel dashboard — never in the repo.",
               "resources": [
                 {
@@ -4596,6 +4600,7 @@
             },
             {
               "title": "Railway for deploying Express APIs with managed env vars",
+              "topic": "deploy-platforms",
               "description": "Railway auto-detects Node apps, injects a PORT env variable, and provisions databases in the same project. Connect MongoDB Atlas via a DATABASE_URL variable for the data layer.",
               "resources": [
                 {
@@ -4612,6 +4617,7 @@
           "children": [
             {
               "title": "Writing a workflow that tests and deploys on merge to main",
+              "topic": "github-actions",
               "description": "A workflow YAML defines triggers (push to main), jobs (test, build, deploy), and steps. Use actions/checkout, actions/setup-node, and run: npm test before any deploy step.",
               "resources": [
                 {
@@ -4623,6 +4629,7 @@
             },
             {
               "title": "Production environment variables and secret management",
+              "topic": "github-actions",
               "description": "Store secrets in GitHub Actions Secrets (Settings → Secrets → Actions). Reference them as ${{ secrets.MY_SECRET }} in the workflow. Never echo secrets or log them.",
               "resources": [
                 {
