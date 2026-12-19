@@ -27,8 +27,9 @@ export const PUBLIC_PAGES = {
     image: ogImage("roadmaps"),
   },
   "/labs": {
-    title: `Hands-on Coding Labs | ${SITE_NAME}`,
-    description: "Build real software step by step, from programming foundations to full projects.",
+    title: `Coding Labs: Debug, Build, Review AI Code | ${SITE_NAME}`,
+    description:
+      "Ten free lab rooms, one per field. Fix broken code, build it yourself, then catch the bug in code an AI wrote. Tests grade every step.",
     image: ogImage("labs"),
   },
   "/labs/foundations": {
@@ -61,6 +62,23 @@ export const PUBLIC_PAGES = {
     description: `The terms that apply when you use ${SITE_NAME}.`,
   },
 };
+
+// Lab rooms. Must match the ids and titles in src/features/labs/rooms.js; that
+// file imports icons, which the Node SEO build can't load. Foundations is above.
+const LAB_ROOMS = {
+  "build-software": ["Build Software Labs", "Debug, build and review real code for web, backend, mobile and CS. Pass the tests, then catch the bug an AI left in its code."],
+  "data-storage": ["Database Labs", "Model data, write SQL and NoSQL queries and keep databases alive under load, in short hands-on labs graded by tests."],
+  "data-ai": ["Data & AI Labs", "Clean data, train models and check the conclusions, in hands-on labs for AI, ML and data science."],
+  "infra-cloud": ["Infrastructure & Cloud Labs", "Deploy services, read the signals and fix outages, in hands-on DevOps and cloud labs."],
+  security: ["Security Labs", "Find, exploit and defend: offensive, defensive and investigation labs for security engineers."],
+  quality: ["Quality & Testing Labs", "Hunt bugs and prove software works, with labs for test automation, SDET and specialized testing."],
+  "blockchain-web3": ["Blockchain & Web3 Labs", "Write smart contracts that survive attacks, in hands-on blockchain and Web3 labs."],
+  quantum: ["Quantum Computing Labs", "Build quantum circuits and predict their states, in labs for quantum software and hardware."],
+  "games-graphics": ["Games & Graphics Labs", "Game loops, mechanics and shaders: hands-on labs for engines, gameplay and graphics."],
+};
+for (const [id, [title, description]] of Object.entries(LAB_ROOMS)) {
+  PUBLIC_PAGES[`/labs/${id}`] = { title: `${title} | ${SITE_NAME}`, description, image: ogImage("labs") };
+}
 
 // Foundations lesson pages are public too, but their entries live in
 // lessonPages.js and TopicPage renders their tags (see RouteSeo).
@@ -106,6 +124,17 @@ export const jsonLdFor = ({ title, description, path }) => {
       url: `${SITE_URL}${path}`,
       isAccessibleForFree: true,
       provider: { "@id": `${SITE_URL}/#organization` },
+    };
+  }
+  if (path === "/labs" || path.startsWith("/labs/")) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: title.replace(/ \|.*$/, ""),
+      description,
+      url: `${SITE_URL}${path}`,
+      isAccessibleForFree: true,
+      publisher: { "@id": `${SITE_URL}/#organization` },
     };
   }
   return null;
