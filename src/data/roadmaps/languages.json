@@ -9121,6 +9121,7 @@
           "children": [
             {
               "title": "go build flags",
+              "topic": "go-production",
               "description": "go build -ldflags='-X main.Version=1.0' injects version info at link time; -trimpath removes local paths from stack traces — both are standard for production binaries.",
               "resources": [
                 {
@@ -9137,6 +9138,7 @@
             },
             {
               "title": "CGO_ENABLED=0 for static binaries",
+              "topic": "go-production",
               "description": "CGO_ENABLED=0 produces a fully static binary with no libc dependency — required for scratch Docker images and Alpine Linux deployments.",
               "resources": [
                 {
@@ -9158,6 +9160,7 @@
           "children": [
             {
               "title": "pprof CPU and memory profiling",
+              "topic": "go-production",
               "description": "go tool pprof visualises CPU and memory profiles from running applications — attach to a live server with net/http/pprof for production profiling.",
               "resources": [
                 {
@@ -9174,6 +9177,7 @@
             },
             {
               "title": "Escape analysis",
+              "topic": "go-production",
               "description": "go build -gcflags='-m' prints which variables escape to the heap — heap allocations are GC pressure; keeping hot data on the stack improves throughput.",
               "resources": [
                 {
@@ -9190,6 +9194,7 @@
             },
             {
               "title": "Execution tracing (go tool trace)",
+              "topic": "go-production",
               "description": "Where pprof shows where time is spent, an execution trace shows when: goroutine scheduling, blocking, GC pauses and latency over time. Since Go 1.22 tracing is cheap enough to leave on in production with the flight recorder.",
               "resources": [
                 {
@@ -9213,6 +9218,7 @@
           "children": [
             {
               "title": "Multi-stage Docker builds",
+              "topic": "go-production",
               "description": "Build in a FROM golang:1.25 stage, then copy only the binary into a scratch or distroless image. The result is a tiny image with no shell or OS utilities, which shrinks both size and attack surface.",
               "resources": [
                 {
@@ -9229,6 +9235,7 @@
             },
             {
               "title": "Cross-compilation",
+              "topic": "go-production",
               "description": "GOOS=linux GOARCH=amd64 go build cross-compiles to any platform from any platform — no build server needed for different targets.",
               "resources": [
                 {
@@ -9250,6 +9257,7 @@
           "children": [
             {
               "title": "OpenTelemetry for Go",
+              "topic": "go-production",
               "description": "OpenTelemetry provides standardised tracing and metrics APIs — instrument once and export to Jaeger, Prometheus, or any OTEL-compatible backend.",
               "resources": [
                 {
@@ -9261,6 +9269,7 @@
             },
             {
               "title": "Prometheus metrics",
+              "topic": "go-production",
               "description": "github.com/prometheus/client_golang provides counters, gauges, and histograms — expose them on /metrics and Prometheus scrapes them automatically.",
               "resources": [
                 {
@@ -9282,6 +9291,7 @@
           "children": [
             {
               "title": "golangci-lint and staticcheck",
+              "topic": "go-production",
               "description": "go vet only catches a small set of mistakes. staticcheck adds deeper bug and simplification checks, and golangci-lint runs it plus many other linters in one fast, configurable step that most Go teams wire into CI.",
               "resources": [
                 {
@@ -9298,6 +9308,7 @@
             },
             {
               "title": "govulncheck",
+              "topic": "go-production",
               "description": "govulncheck checks your dependencies against the Go vulnerability database and only reports issues in code your program actually calls. Run it in CI so a vulnerable dependency fails the build before it ships.",
               "resources": [
                 {
