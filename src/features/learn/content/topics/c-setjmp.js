@@ -112,13 +112,13 @@ let first = true;
 try {
   // simulate: setjmp returns 0, then code runs, then longjmp fires
   const r = setjmp(env);
-  console.log("setjmp returned", r, "— running body");
+  console.log(["setjmp returned", r, "— running body"].join(" "));
   // ... deep call that longjmps ...
   longjmp(env, 42);
 } catch (e) {
   if (e.longjmp) {
-    console.log("longjmp fired with", env.jumpVal);
-    console.log("setjmp would now return", env.jumpVal, "instead of 0");
+    console.log(["longjmp fired with", env.jumpVal].join(" "));
+    console.log(["setjmp would now return", env.jumpVal, "instead of 0"].join(" "));
   }
 }
 console.log("frames between jump and setjmp were abandoned");`,

@@ -112,11 +112,11 @@ function write(a, v) {
 const p = malloc();
 console.log("malloc -> 0x" + p.toString(16));
 free(p);
-console.log("write after free:", write(p, 42));
+console.log(["write after free:", write(p, 42)].join(" "));
 // someone else mallocs — gets the SAME address
 const q = malloc();
-console.log("new malloc -> 0x" + q.toString(16), "(reused!)");
-console.log("write via q:", write(q, 7));
+console.log(["new malloc -> 0x" + q.toString(16), "(reused!)"].join(" "));
+console.log(["write via q:", write(q, 7)].join(" "));
 console.log("stale p now sees q's data — silent corruption");`,
           [
             "malloc -> 0x1000",
@@ -263,14 +263,14 @@ function checkedAdd(a, b) {
   if (r > INT_MAX || r < -INT_MAX - 1) return "UB: signed overflow";
   return r;
 }
-console.log("100 + 200 =", checkedAdd(100, 200));
-console.log("INT_MAX + 1 =", checkedAdd(INT_MAX, 1));
+console.log(["100 + 200 =", checkedAdd(100, 200)].join(" "));
+console.log(["INT_MAX + 1 =", checkedAdd(INT_MAX, 1)].join(" "));
 // Once UB happens, downstream results are meaningless:
 function downstream(x) {
   const y = checkedAdd(x, 1);
   return typeof y === "number" ? "y < x? " + (y < x) : y;
 }
-console.log("INT_MAX downstream:", downstream(INT_MAX));`,
+console.log(["INT_MAX downstream:", downstream(INT_MAX)].join(" "));`,
           ["100 + 200 = 300", "INT_MAX + 1 = UB: signed overflow", "INT_MAX downstream: UB: signed overflow"],
         ),
         realCase(
@@ -342,10 +342,10 @@ function safeAlloc(n) {
 }
 failNext = true;
 const bad = safeAlloc(10);
-console.log("alloc with failure:", bad === null ? "null — caller checks" : "pointer");
+console.log(["alloc with failure:", bad === null ? "null — caller checks" : "pointer"].join(" "));
 failNext = false;
 const good = safeAlloc(10);
-console.log("normal alloc:", good !== null ? "ok, " + good.size + " bytes" : "null");`,
+console.log(["normal alloc:", good !== null ? "ok, " + good.size + " bytes" : "null"].join(" "));`,
           ["alloc with failure: null — caller checks", "normal alloc: ok, 40 bytes"],
         ),
         question(

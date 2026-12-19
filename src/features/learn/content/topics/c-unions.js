@@ -97,11 +97,11 @@ const f64 = new Float64Array(buf);
 const i32 = new Int32Array(buf);
 const u8 = new Uint8Array(buf);
 f64[0] = 3.14;
-console.log("as double:", f64[0]);
-console.log("as int32[0]:", i32[0], "— low 4 bytes reinterpreted");
-console.log("as bytes:", [...u8].join(","));
+console.log(["as double:", f64[0]].join(" "));
+console.log(["as int32[0]:", i32[0], "— low 4 bytes reinterpreted"].join(" "));
+console.log(["as bytes:", [...u8].join(",")].join(" "));
 u8[0] = 0xFF;
-console.log("after byte write, double:", f64[0], "— corrupted");
+console.log(["after byte write, double:", f64[0], "— corrupted"].join(" "));
 console.log("sizeof(union) = max member = 8 bytes, not the sum");`,
           [
             "as double: 3.14",
@@ -255,12 +255,12 @@ const f = new Float32Array(buf);
 const u = new Uint8Array(buf);
 const dv = new DataView(buf);
 f[0] = 1.5;
-console.log("float 1.5 bytes:", [...u].map(b => b.toString(16).padStart(2, "0")).join(" "));
-console.log("as int32:", dv.getInt32(0, true), "— reinterpreted, not converted");
+console.log(["float 1.5 bytes:", [...u].map(b => b.toString(16).padStart(2, "0")).join(" ")].join(" "));
+console.log(["as int32:", dv.getInt32(0, true), "— reinterpreted, not converted"].join(" "));
 // endianness check:
 const probe = new ArrayBuffer(4);
 new Uint32Array(probe)[0] = 1;
-console.log("little-endian?", new Uint8Array(probe)[0] === 1);`,
+console.log(["little-endian?", new Uint8Array(probe)[0] === 1].join(" "));`,
           ["float 1.5 bytes: 00 00 c0 3f", "as int32: 1069547520 — reinterpreted, not converted", "little-endian? true"],
         ),
         question(

@@ -107,9 +107,9 @@ function makePacket(type, payload) {
   return { buf, len: () => view.getUint16(2, true), payload: () => new Uint8Array(buf, headerSize) };
 }
 const p = makePacket(7, [1, 2, 3, 4]);
-console.log("packet len:", p.len());
-console.log("payload:", [...p.payload()].join(","));
-console.log("total bytes:", p.buf.byteLength, "= header", 4, "+ payload", 4);`,
+console.log(["packet len:", p.len()].join(" "));
+console.log(["payload:", [...p.payload()].join(",")].join(" "));
+console.log(["total bytes:", p.buf.byteLength, "= header", 4, "+ payload", 4].join(" "));`,
           ["packet len: 4", "payload: 1,2,3,4", "total bytes: 8 = header 4 + payload 4"],
         ),
         question(
@@ -180,9 +180,9 @@ function makeWidget(x) {
 }
 // 'struct Widget*' — you hold a handle, can't see state
 const w = makeWidget(42);
-console.log("widget_get:", w.get());
+console.log(["widget_get:", w.get()].join(" "));
 w.set(7);
-console.log("after set:", w.get());
+console.log(["after set:", w.get()].join(" "));
 console.log("state fields are not accessible — only methods");`,
           ["widget_get: 42", "after set: 7", "state fields are not accessible — only methods"],
         ),
@@ -252,11 +252,11 @@ int zeros[10] = { [0 ... 9] = 0 };`,
           `// Positional: adding a field in the middle shifts every value.
 // Designated: names pin values to fields; omissions default to 0.
 const cfg = { port: 8080, host: "localhost" };
-console.log("port:", cfg.port, "host:", cfg.host);
-console.log("timeout:", cfg.timeout ?? 0, "— omitted fields zero-init");
+console.log(["port:", cfg.port, "host:", cfg.host].join(" "));
+console.log(["timeout:", cfg.timeout ?? 0, "— omitted fields zero-init"].join(" "));
 // reorder safely:
 const cfg2 = { retries: 3, port: 8080 };
-console.log("order-independent:", cfg2.port === 8080 && cfg2.retries === 3);`,
+console.log(["order-independent:", cfg2.port === 8080 && cfg2.retries === 3].join(" "));`,
           ["port: 8080 host: localhost", "timeout: 0 — omitted fields zero-init", "order-independent: true"],
         ),
         compare(

@@ -93,10 +93,10 @@ function cstrlen(bytes) {
   return n;
 }
 const s = [104, 105, 0];        // "hi\\0"
-console.log("strlen:", cstrlen(s));          // 2 — NUL not counted
-console.log("sizeof array:", s.length);      // 3 — includes NUL
+console.log(["strlen:", cstrlen(s)].join(" "));          // 2 — NUL not counted
+console.log(["sizeof array:", s.length].join(" "));      // 3 — includes NUL
 const embedded = [65, 0, 66, 0]; // "A\\0B\\0" — embedded NUL
-console.log("embedded strlen:", cstrlen(embedded), "— sees only 'A'");
+console.log(["embedded strlen:", cstrlen(embedded), "— sees only 'A'"].join(" "));
 console.log("bytes 2-3 ('B',0) are invisible to string functions");`,
           ["strlen: 2", "sizeof array: 3", "embedded strlen: 1 — sees only 'A'", "bytes 2-3 ('B',0) are invisible to string functions"],
         ),
@@ -172,8 +172,8 @@ try {
   console.log("write to literal: blocked (frozen)");
 }
 copy[0] = 72;
-console.log("copy after write:", String.fromCharCode(copy[0]) + "i");
-console.log("literal still:", String.fromCharCode(literal[0]) + "i");`,
+console.log(["copy after write:", String.fromCharCode(copy[0]) + "i"].join(" "));
+console.log(["literal still:", String.fromCharCode(literal[0]) + "i"].join(" "));`,
           ["write to literal: blocked (frozen)", "copy after write: Hi", "literal still: hi"],
         ),
         question(
@@ -226,9 +226,9 @@ function snprintf(n, s) {
   return res;
 }
 const dst = snprintf(8, "a very long input string");
-console.log("result length incl NUL:", dst.length);
-console.log("content:", "[" + dst.slice(0, -1).join("") + "]");
-console.log("always terminated:", dst[dst.length - 1] === "\\0");`,
+console.log(["result length incl NUL:", dst.length].join(" "));
+console.log(["content:", "[" + dst.slice(0, -1).join("") + "]"].join(" "));
+console.log(["always terminated:", dst[dst.length - 1] === "\\0"].join(" "));`,
           ["result length incl NUL: 8", "content: [a very ]", "always terminated: true"],
         ),
         realCase(
@@ -295,9 +295,9 @@ function memchr(bytes, val, len) {
   for (let i = 0; i < len; i++) if (bytes[i] === val) return i;
   return -1;
 }
-console.log("strlen sees:", strlenBytes(packet), "bytes — stops at 0x00");
-console.log("memchr finds 0xBE at index:", memchr(packet, 0xBE, packet.length));
-console.log("memchr searches all", packet.length, "bytes regardless of NUL");`,
+console.log(["strlen sees:", strlenBytes(packet), "bytes — stops at 0x00"].join(" "));
+console.log(["memchr finds 0xBE at index:", memchr(packet, 0xBE, packet.length)].join(" "));
+console.log(["memchr searches all", packet.length, "bytes regardless of NUL"].join(" "));`,
           ["strlen sees: 2 bytes — stops at 0x00", "memchr finds 0xBE at index: 3", "memchr searches all 4 bytes regardless of NUL"],
         ),
         realCase(

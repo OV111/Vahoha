@@ -108,9 +108,9 @@ function readFile(f) {
   return { ok: true, value: 4096 };
 }
 const f = openFile(null);
-console.log("open:", JSON.stringify(f));
+console.log(["open:", JSON.stringify(f)].join(" "));
 const r = readFile(f);
-console.log("read after failed open:", JSON.stringify(r));`,
+console.log(["read after failed open:", JSON.stringify(r)].join(" "));`,
           ["open: {\"ok\":false,\"err\":\"ENOENT\"}", "read after failed open: {\"ok\":false,\"err\":\"EBADF\"}"],
         ),
         question(
@@ -175,11 +175,11 @@ function open(path) {
   return "fd";
 }
 let f = open(null);   // ENOENT: no such file
-console.log("open:", f === null ? "NULL — " + strerror(errno) : "ok");
+console.log(["open:", f === null ? "NULL — " + strerror(errno) : "ok"].join(" "));
 f = open("/root/x");
-console.log("open:", f === null ? "NULL — " + strerror(errno) : "ok");
+console.log(["open:", f === null ? "NULL — " + strerror(errno) : "ok"].join(" "));
 f = open("ok.txt");
-console.log("open:", f === null ? "NULL — " + strerror(errno) : "ok (errno still " + errno + ")");`,
+console.log(["open:", f === null ? "NULL — " + strerror(errno) : "ok (errno still " + errno + ")"].join(" "));`,
           ["open: NULL — No such file or directory", "open: NULL — Permission denied", "open: ok (errno still 0)"],
         ),
         question(
@@ -337,7 +337,7 @@ else { connect(r.value); }`,
 }
 for (const s of ["8080", "abc", "99999"]) {
   const r = parsePort(s);
-  console.log("'" + s + "':", r.ok ? "port " + r.value : "error " + r.err);
+  console.log(["'" + s + "':", r.ok ? "port " + r.value : "error " + r.err].join(" "));
 }`,
           ["'8080': port 8080", "'abc': error EINVAL", "'99999': error ERANGE"],
         ),

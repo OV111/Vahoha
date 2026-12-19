@@ -158,8 +158,8 @@ const missing = [];
 for (const o of objects) for (const s of o.needs) {
   if (!table.has(s)) missing.push(o.file + " needs " + s);
 }
-console.log("defined:", [...table.keys()].sort().join(", "));
-console.log("missing:", missing.length ? missing.join("; ") : "none");`,
+console.log(["defined:", [...table.keys()].sort().join(", ")].join(" "));
+console.log(["missing:", missing.length ? missing.join("; ") : "none"].join(" "));`,
           ["defined: helper, main, printf", "missing: util.o needs twice"],
         ),
         realCase(
@@ -222,9 +222,9 @@ for (const u of units) {
     table.set(s.name, u.file);
   }
 }
-console.log("table:", [...table.entries()].map(([n, f]) => n + "@" + f).sort().join(", "));
-console.log("duplicate externals:", collisions);
-console.log("hits visible outside cache.c:", table.has("hits") ? "yes" : "no");`,
+console.log(["table:", [...table.entries()].map(([n, f]) => n + "@" + f).sort().join(", ")].join(" "));
+console.log(["duplicate externals:", collisions].join(" "));
+console.log(["hits visible outside cache.c:", table.has("hits") ? "yes" : "no"].join(" "));`,
           ["table: cache_lookup@cache.c, main@main.c", "duplicate externals: 1", "hits visible outside cache.c: no"],
         ),
         compare(

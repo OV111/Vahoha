@@ -95,11 +95,11 @@ const files = { "main.c": 100, "main.h": 150, "main.o": 180, "app": 200 };
 function isStale(target, prereqs) {
   return prereqs.some((p) => files[p] > files[target]);
 }
-console.log("main.o stale?", isStale("main.o", ["main.c", "main.h"]));
-console.log("app stale?", isStale("app", ["main.o"]));
+console.log(["main.o stale?", isStale("main.o", ["main.c", "main.h"])].join(" "));
+console.log(["app stale?", isStale("app", ["main.o"])].join(" "));
 // touch main.h -> 190: main.o(180) < 190 -> rebuild, then app rebuilds
 files["main.h"] = 190;
-console.log("after touch main.h: main.o stale?", isStale("main.o", ["main.c", "main.h"]));`,
+console.log(["after touch main.h: main.o stale?", isStale("main.o", ["main.c", "main.h"])].join(" "));`,
           ["main.o stale? false", "app stale? false", "after touch main.h: main.o stale? true"],
         ),
         question(
@@ -167,7 +167,7 @@ console.log(expand("$(CC) -o $@ $^ -lm", "app", ["main.o", "util.o"]));
 console.log(expand("$(CC) -c $< -o $@", "main.o", ["main.c"]));
 // $(SRCS:.c=.o) substitution:
 const srcs = ["main.c", "util.c", "parse.c"];
-console.log("objs:", srcs.map((s) => s.replace(/\\.c$/, ".o")).join(" "));`,
+console.log(["objs:", srcs.map((s) => s.replace(/\\.c$/, ".o")).join(" ")].join(" "));`,
           ["gcc -o app main.o util.o -lm", "gcc -c main.c -o main.o", "objs: main.o util.o parse.o"],
         ),
         question(
@@ -317,8 +317,8 @@ clean:
           `const fs = ["src/main.c", "src/util.c", "src/parse.c", "src/README.md"];
 const srcs = fs.filter((f) => f.endsWith(".c"));         // $(wildcard src/*.c)
 const objs = srcs.map((s) => s.replace("src/", "build/").replace(/\\.c$/, ".o"));
-console.log("SRCS:", srcs.join(", "));
-console.log("OBJS:", objs.join(", "));
+console.log(["SRCS:", srcs.join(", ")].join(" "));
+console.log(["OBJS:", objs.join(", ")].join(" "));
 // new file appears automatically — no Makefile edit needed`,
           ["SRCS: src/main.c, src/util.c, src/parse.c", "OBJS: build/main.o, build/util.o, build/parse.o"],
         ),

@@ -101,7 +101,7 @@ const caller = { addr: null };  // char *buf = NULL
 makeBuffer(caller);            // &buf
 console.log("after call, buf points at 0x" + caller.addr.toString(16));
 caller.addr = null;            // free(buf); buf = NULL
-console.log("after free+NULL, buf.addr =", caller.addr);`,
+console.log(["after free+NULL, buf.addr =", String(caller.addr)].join(" "));`,
           ["after call, buf points at 0x2000", "after free+NULL, buf.addr = null"],
         ),
         question(
@@ -157,11 +157,11 @@ int main(void) {
           `// In JS functions are already values; the C idea maps directly.
 const ops = { add: (a, b) => a + b, sub: (a, b) => a - b };
 function apply(op, x, y) { return op(x, y); }   // like op(x,y) in C
-console.log("add:", apply(ops.add, 5, 3));
-console.log("sub:", apply(ops.sub, 5, 3));
+console.log(["add:", apply(ops.add, 5, 3)].join(" "));
+console.log(["sub:", apply(ops.sub, 5, 3)].join(" "));
 // NULL check before calling, like C:
 const maybe = null;
-console.log("call guarded:", maybe ? maybe(1, 2) : "skipped — NULL check");`,
+console.log(["call guarded:", maybe ? maybe(1, 2) : "skipped — NULL check"].join(" "));`,
           ["add: 8", "sub: 2", "call guarded: skipped — NULL check"],
         ),
         compare(
@@ -250,7 +250,7 @@ const states = {
 };
 let state = "start";
 for (const ch of "(a+b)") state = states[state](ch);
-console.log("final state:", state);`,
+console.log(["final state:", state].join(" "));`,
           ["final state: end"],
         ),
         question(

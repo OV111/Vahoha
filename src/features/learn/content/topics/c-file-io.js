@@ -105,10 +105,10 @@ function flush() { flushed.push(...buf); buf = []; }
 function fprintf(s) { for (const c of s) fwriteByte(c); }
 function fclose() { flush(); return "closed"; }
 fprintf("abcdefghij");   // 10 bytes: buffer(8) flushes, 2 remain
-console.log("flushed so far:", flushed.join(""));
-console.log("still buffered:", buf.join(""));
+console.log(["flushed so far:", flushed.join("")].join(" "));
+console.log(["still buffered:", buf.join("")].join(" "));
 fclose();
-console.log("after fclose:", flushed.join(""));
+console.log(["after fclose:", flushed.join("")].join(" "));
 // crash before fclose would lose the last 2 bytes`,
           ["flushed so far: abcdefgh", "still buffered: ij", "after fclose: abcdefghij"],
         ),
@@ -198,11 +198,11 @@ function fseek(offset, whence) {
 function ftell() { return pos; }
 function rewind() { pos = 0; }
 fseek(6, 0);
-console.log("after fseek(6):", file[pos]);            // 'w'
+console.log(["after fseek(6):", file[pos]].join(" "));            // 'w'
 fseek(-5, 1);
-console.log("after fseek(-5,CUR):", file[pos]);       // 'o' of world? pos=1 -> 'e'
+console.log(["after fseek(-5,CUR):", file[pos]].join(" "));       // 'o' of world? pos=1 -> 'e'
 rewind();
-console.log("after rewind:", file[pos]);              // 'h'`,
+console.log(["after rewind:", file[pos]].join(" "));              // 'h'`,
           ["after fseek(6): w", "after fseek(-5,CUR): e", "after rewind: h"],
         ),
       ],
@@ -317,8 +317,8 @@ function fread(file, size) {
 }
 const good = { data: [1,2,3,4,5], pos: 0 };
 const bad = { data: [1,2,3], pos: 0, error: true };
-console.log("good file:", JSON.stringify(fread(good, 10)));   // eof, not error
-console.log("bad file:", JSON.stringify(fread(bad, 10)));    // error flag set`,
+console.log(["good file:", JSON.stringify(fread(good, 10))].join(" "));   // eof, not error
+console.log(["bad file:", JSON.stringify(fread(bad, 10))].join(" "));    // error flag set`,
           ["good file: {\"got\":5,\"error\":false,\"eof\":true}", "bad file: {\"got\":7,\"error\":true}"],
         ),
         question(

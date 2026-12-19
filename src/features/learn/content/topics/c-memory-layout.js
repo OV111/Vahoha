@@ -148,17 +148,17 @@ function badMake() {
   const local = 42;
   return stack[sp - 1]; // 'address' that will be reused
 }
-console.log("during call, stack has", call(() => stack.length), "slots");
-console.log("after return, sp back to", sp, "— locals invalid");
+console.log(["during call, stack has", call(() => stack.length), "slots"].join(" "));
+console.log(["after return, sp back to", sp, "— locals invalid"].join(" "));
 // heap model
 const heap = new Map();
 let heapTop = 0x1000;
 function malloc(size) { const a = heapTop; heapTop += size; heap.set(a, new Array(size).fill(0)); return a; }
 function free(a) { heap.delete(a); }
 const p = malloc(16);
-console.log("malloc returned 0x" + p.toString(16), "— survives free of frame");
+console.log(["malloc returned 0x" + p.toString(16), "— survives free of frame"].join(" "));
 free(p);
-console.log("after free, heap entries:", heap.size);`,
+console.log(["after free, heap entries:", heap.size].join(" "));`,
           [
             "during call, stack has 0 slots",
             "after return, sp back to 0 — locals invalid",
@@ -228,11 +228,11 @@ view.setInt32(8, 333, true);   // arr[2] at byte 8
 // int* p = base; p+1 moves 4 bytes, *(p+1) reads int32
 const p = 0; // byte offset of arr[0]
 function readInt32(byteOffset) { return view.getInt32(byteOffset, true); }
-console.log("*(p+0) =", readInt32(p));
-console.log("*(p+1) =", readInt32(p + 4)); // +1 int = +4 bytes
-console.log("*(p+2) =", readInt32(p + 8));
+console.log(["*(p+0) =", readInt32(p)].join(" "));
+console.log(["*(p+1) =", readInt32(p + 4)].join(" ")); // +1 int = +4 bytes
+console.log(["*(p+2) =", readInt32(p + 8)].join(" "));
 // char* +1 would move 1 byte instead:
-console.log("char* +1 reads byte:", mem[1]); // second byte of 111`,
+console.log(["char* +1 reads byte:", mem[1]].join(" ")); // second byte of 111`,
           ["*(p+0) = 111", "*(p+1) = 222", "*(p+2) = 333", "char* +1 reads byte: 0"],
         ),
         question(

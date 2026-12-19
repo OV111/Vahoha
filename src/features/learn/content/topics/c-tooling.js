@@ -218,9 +218,9 @@ function fast(n) {
   // closed form: n(n+1)(2n+1)/6
   return (n * (n + 1) * (2 * n + 1)) / 6;
 }
-console.log("loop result for n=100:", slow(100));
-console.log("closed form for n=100:", fast(100));
-console.log("same answer:", slow(100) === fast(100));`,
+console.log(["loop result for n=100:", slow(100)].join(" "));
+console.log(["closed form for n=100:", fast(100)].join(" "));
+console.log(["same answer:", slow(100) === fast(100)].join(" "));`,
           ["loop result for n=100: 338350", "closed form for n=100: 338350", "same answer: true"],
         ),
         realCase(

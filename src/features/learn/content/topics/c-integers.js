@@ -154,12 +154,12 @@ const i = -1;
 const u = 1;
 
 // C: int i converts to unsigned int when compared with unsigned int.
-console.log("C says -1 < 1u:", (i >>> 0) < u);
-console.log("C says -1 < 1 (both signed):", i < 1);
+console.log(["C says -1 < 1u:", (i >>> 0) < u].join(" "));
+console.log(["C says -1 < 1 (both signed):", i < 1].join(" "));
 
 // Unsigned wraparound: 0u - 1u = UINT_MAX
 const wrapped = (0 - 1) >>> 0;
-console.log("0u - 1u wraps to:", wrapped);
+console.log(["0u - 1u wraps to:", wrapped].join(" "));
 
 // Signed overflow would be UB in C; JS just wraps, so we avoid it.
 console.log("INT_MAX + 1 is UB in C, not a number");`,
@@ -227,16 +227,16 @@ int lowByte = x & 0xFF;`,
           "bit-model",
           "Bitwise ops in JS mirror C for 32-bit ints",
           `const x = 0b1010; // 10
-console.log("x & 0b1100 =", (x & 0b1100).toString(2)); // 1000
-console.log("x | 0b1100 =", (x | 0b1100).toString(2)); // 1110
-console.log("x ^ 0b1100 =", (x ^ 0b1100).toString(2)); // 0110
-console.log("~x =", ~x);                              // -11
-console.log("x << 2 =", x << 2);                      // 40
-console.log("x >> 1 =", x >> 1);                      // 5
+console.log(["x & 0b1100 =", (x & 0b1100).toString(2)].join(" ")); // 1000
+console.log(["x | 0b1100 =", (x | 0b1100).toString(2)].join(" ")); // 1110
+console.log(["x ^ 0b1100 =", (x ^ 0b1100).toString(2)].join(" ")); // 0110
+console.log(["~x =", ~x].join(" "));                              // -11
+console.log(["x << 2 =", x << 2].join(" "));                      // 40
+console.log(["x >> 1 =", x >> 1].join(" "));                      // 5
 // C trap: == binds tighter than &
 const flags = 0b1010, FLAG_A = 0b0010;
-console.log("flags & FLAG_A == FLAG_A:", flags & (FLAG_A == FLAG_A));
-console.log("(flags & FLAG_A) == FLAG_A:", (flags & FLAG_A) == FLAG_A);`,
+console.log(["flags & FLAG_A == FLAG_A:", flags & (FLAG_A == FLAG_A)].join(" "));
+console.log(["(flags & FLAG_A) == FLAG_A:", (flags & FLAG_A) == FLAG_A].join(" "));`,
           [
             "x & 0b1100 = 1000",
             "x | 0b1100 = 1110",
@@ -284,12 +284,12 @@ if (mode & MODE_MASK == MODE_READ)   /* WRONG */
           "prec-model",
           "Same precedence rules in JS",
           `const x = 1;
-console.log("x << 2 + 1 =", x << 2 + 1);        // 8  (+ binds tighter)
-console.log("(x << 2) + 1 =", (x << 2) + 1);    // 5
-console.log("x & 3 | 4 =", x & 3 | 4);          // 5  (& binds tighter than |)
+console.log(["x << 2 + 1 =", x << 2 + 1].join(" "));        // 8  (+ binds tighter)
+console.log(["(x << 2) + 1 =", (x << 2) + 1].join(" "));    // 5
+console.log(["x & 3 | 4 =", x & 3 | 4].join(" "));          // 5  (& binds tighter than |)
 const flags = 0b1010, MASK = 0b0110, READ = 0b0010;
-console.log("flags & MASK == READ (bug):", flags & MASK == READ);
-console.log("(flags & MASK) == READ (fix):", (flags & MASK) == READ);`,
+console.log(["flags & MASK == READ (bug):", flags & MASK == READ].join(" "));
+console.log(["(flags & MASK) == READ (fix):", (flags & MASK) == READ].join(" "));`,
           ["x << 2 + 1 = 8", "(x << 2) + 1 = 5", "x & 3 | 4 = 5", "flags & MASK == READ (bug): 0", "(flags & MASK) == READ (fix): true"],
         ),
         realCase(

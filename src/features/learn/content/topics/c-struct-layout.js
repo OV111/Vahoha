@@ -286,8 +286,8 @@ function makeFlags() {
 }
 const f = makeFlags();
 f.on = 1; f.mode = 2; f.level = 5;
-console.log("on:", f.on, "mode:", f.mode, "level:", f.level);
-console.log("packed into", f.raw(), "— one storage unit");
+console.log(["on:", f.on, "mode:", f.mode, "level:", f.level].join(" "));
+console.log(["packed into", f.raw(), "— one storage unit"].join(" "));
 console.log("mode can only hold 0-3; level 0-7 — overflow wraps");`,
           ["on: 1 mode: 2 level: 5", "packed into 101101 — one storage unit", "mode can only hold 0-3; level 0-7 — overflow wraps"],
         ),

@@ -119,11 +119,11 @@ function realloc(p, n) {
 }
 function free(p) { allocs.delete(p); }
 let p = malloc(8);
-console.log("malloc(8) ->", p !== null ? "ok at " + p : "NULL");
+console.log(["malloc(8) ->", p !== null ? "ok at " + p : "NULL"].join(" "));
 p = realloc(p, 16);
-console.log("realloc(16) ->", p !== null ? "moved to " + p : "NULL");
+console.log(["realloc(16) ->", p !== null ? "moved to " + p : "NULL"].join(" "));
 free(p);
-console.log("live allocations:", allocs.size);`,
+console.log(["live allocations:", allocs.size].join(" "));`,
           ["malloc(8) -> ok at 0", "realloc(16) -> moved to 8", "live allocations: 0"],
         ),
         question(
@@ -182,7 +182,7 @@ let top = 0;
 function malloc(n) { if (top + n > 64) return null; const a = top; top += n; return a; }
 // block at 0, size 8
 let p = malloc(8);
-console.log("p =", p);
+console.log(["p =", p].join(" "));
 // realloc to 16: needs 16 contiguous — 'moves' to 16
 function realloc(p, n) {
   const a = malloc(n);
@@ -192,11 +192,11 @@ function realloc(p, n) {
   return a;   // caller must use returned pointer
 }
 p = realloc(p, 16);
-console.log("after realloc, p =", p, "(old address invalid)");
+console.log(["after realloc, p =", p, "(old address invalid)"].join(" "));
 // failure case: realloc to huge returns NULL, old p must be kept
 const before = p;
 const fail = realloc(before, 1000);
-console.log("huge realloc:", fail === null ? "NULL — old pointer still valid" : "moved");`,
+console.log(["huge realloc:", fail === null ? "NULL — old pointer still valid" : "moved"].join(" "));`,
           ["p = 0", "after realloc, p = 8 (old address invalid)", "huge realloc: NULL — old pointer still valid"],
         ),
         question(
@@ -259,10 +259,10 @@ function mul32(a, b) {
 }
 const n = 600000000;
 const bytes32 = mul32(n, 4);        // what int math gives
-console.log("n * 4 in 32-bit int:", bytes32, "(negative = overflow!)");
+console.log(["n * 4 in 32-bit int:", bytes32, "(negative = overflow!)"].join(" "));
 const bytes64 = n * 4;              // size_t math — no overflow
-console.log("n * 4 in 64-bit size_t:", bytes64);
-console.log("malloc would get:", bytes32 < 0 ? "a wrapped/negative->huge-or-small size" : bytes64, "bytes");`,
+console.log(["n * 4 in 64-bit size_t:", bytes64].join(" "));
+console.log(["malloc would get:", bytes32 < 0 ? "a wrapped/negative->huge-or-small size" : bytes64, "bytes"].join(" "));`,
           ["n * 4 in 32-bit int: -1894967296 (negative = overflow!)", "n * 4 in 64-bit size_t: 2400000000", "malloc would get: a wrapped/negative->huge-or-small size bytes"],
         ),
         realCase(
@@ -338,10 +338,10 @@ function buggy(flag) {
   return "clean";
 }
 console.log(buggy(false));
-console.log("live after clean path:", live.size);
+console.log(["live after clean path:", live.size].join(" "));
 live.clear();
 console.log(buggy(true));
-console.log("live after buggy path:", live.size, "— leaked");`,
+console.log(["live after buggy path:", live.size, "— leaked"].join(" "));`,
           ["clean", "live after clean path: 0", "early return — a and b leak", "live after buggy path: 2 — leaked"],
         ),
         realCase(

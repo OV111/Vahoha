@@ -145,9 +145,9 @@ function access(a) {
   return s === "ok" ? "read ok" : "ASan: access to " + (s || "unallocated");
 }
 const p = malloc(8);
-console.log("p[0..7] ok:", access(p) + ", " + access(p + 7));
-console.log("p[8]  ->", access(p + 8));   // redzone
-console.log("p[-1] ->", access(p - 1));   // redzone`,
+console.log(["p[0..7] ok:", access(p) + ", " + access(p + 7)].join(" "));
+console.log(["p[8]  ->", access(p + 8)].join(" "));   // redzone
+console.log(["p[-1] ->", access(p - 1)].join(" "));   // redzone`,
           ["p[0..7] ok: read ok, read ok", "p[8]  -> ASan: access to redzone", "p[-1] -> ASan: access to redzone"],
         ),
         question(
@@ -193,7 +193,7 @@ function free(a) { live.delete(a); }
 // program body:
 const cfg = malloc(64);       // never freed
 const tmp = malloc(32); free(tmp);  // ok
-console.log("leaked blocks:", live.size);
+console.log(["leaked blocks:", live.size].join(" "));
 for (const [a, sz] of live) console.log("  block " + a + ": " + sz + " bytes still allocated");
 console.log("still reachable? a pointer may exist — check the report kind");`,
           ["leaked blocks: 1", "  block 1: 64 bytes still allocated", "still reachable? a pointer may exist — check the report kind"],

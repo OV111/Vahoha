@@ -163,7 +163,7 @@ int main(void) {
 function cmpInt(a, b) { return a - b; }
 const arr = [5, 2, 9, 1, 7];
 arr.sort(cmpInt);   // JS sort with comparator ~ qsort's model
-console.log("sorted:", arr.join(","));
+console.log(["sorted:", arr.join(",")].join(" "));
 // bsearch model: binary search needs sorted data + same comparator
 function bsearch(key, sorted, cmp) {
   let lo = 0, hi = sorted.length - 1;
@@ -175,8 +175,8 @@ function bsearch(key, sorted, cmp) {
   }
   return -1;
 }
-console.log("bsearch 7:", bsearch(7, arr, cmpInt));
-console.log("bsearch 4:", bsearch(4, arr, cmpInt));`,
+console.log(["bsearch 7:", bsearch(7, arr, cmpInt)].join(" "));
+console.log(["bsearch 4:", bsearch(4, arr, cmpInt)].join(" "));`,
           ["sorted: 1,2,5,7,9", "bsearch 7: 3", "bsearch 4: -1"],
         ),
         realCase(
