@@ -87,6 +87,7 @@ const TeamRedirect = lazy(() => import("./features/teams/TeamRedirect"));
 const TeamPage = lazy(() => import("./features/teams/TeamPage"));
 const TeamAdminPage = lazy(() => import("./features/teams/TeamAdminPage"));
 const EvidencePage = lazy(() => import("./features/teams/EvidencePage"));
+const TicketPage = lazy(() => import("./features/teams/TicketPage"));
 
 const CandidatePage = lazy(() => import("./features/recruiter/CandidatePage"));
 const CandidatesPage = lazy(() => import("./features/recruiter/CandidatesPage"));
@@ -215,6 +216,7 @@ const protectedRoutes = [
   { path: "team", element: <TeamRedirect /> },
   { path: "team/admin", element: <TeamAdminPage /> },
   { path: "team/:teamId", element: <TeamPage /> },
+  { path: "team/:teamId/ticket/:ref", element: <TicketPage /> },
 
   // With the hiring side on, the list is for hiring accounts only (the API agrees).
   ...(FEATURES.hiring

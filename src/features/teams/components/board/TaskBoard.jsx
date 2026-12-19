@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Plus, RefreshCw } from "lucide-react";
 import {
   BOARD_OPEN_STATUSES,
@@ -12,7 +13,8 @@ import TaskCard from "./TaskCard";
 import TaskDialog from "./TaskDialog";
 
 /**
- * The team's task board. Cards move by drag and drop or from the task dialog;
+ * The team's task board. Cards move by drag and drop or from the task dialog, and
+ * open their ticket page (TicketPage);
  * the Done column only fills from merged pull requests, so dropping there is refused.
  */
 
@@ -27,6 +29,7 @@ const describeMoves = (moved) =>
   moved.map((m) => `${m.ref} → ${TASK_STATUS_LABELS[m.to]} (PR #${m.prNumber})`).join(", ");
 
 export default function TaskBoard({ team, members }) {
+  const navigate = useNavigate();
   const [tasks, setTasks] = useState(null);
   const [sprints, setSprints] = useState([]);
   const [selected, setSelected] = useState("all");
@@ -236,7 +239,8 @@ export default function TaskBoard({ team, members }) {
                   task={t}
                   assigneeLogin={loginOf(t.assigneeId)}
                   draggable={canWrite && t.status !== "done"}
-                  onOpen={() => setDialog({ key: t.key })}
+                  trackId={team.trackId}
+                  onOpen={() => navigate(`/team/${team._id}/ticket/${t.ref}`)}
                 />
               ))}
             </section>
