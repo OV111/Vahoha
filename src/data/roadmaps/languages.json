@@ -4604,7 +4604,8 @@
           "children": [
             {
               "title": "compose and pipe",
-              "description": "Compose chains functions right-to-left; pipe left-to-right — both build complex transformations from small reusable functions without intermediate variables.",
+              "topic": "js-compose-curry",
+"description": "Compose chains functions right-to-left; pipe left-to-right — both build complex transformations from small reusable functions without intermediate variables.",
               "resources": [
                 {
                   "label": "Functional-Light JS — Composition",
@@ -4615,7 +4616,8 @@
             },
             {
               "title": "Currying",
-              "description": "Currying transforms a function of N arguments into N unary functions — enables partial application and makes function composition more flexible.",
+              "topic": "js-compose-curry",
+"description": "Currying transforms a function of N arguments into N unary functions — enables partial application and makes function composition more flexible.",
               "resources": [
                 {
                   "label": "JavaScript.info — Currying",
@@ -4655,7 +4657,8 @@
           "children": [
             {
               "title": "Non-mutating array methods",
-              "description": "toSorted, toReversed, toSpliced and with return new arrays, and spread copies objects one level deep. Together with structuredClone they cover most immutable updates without a library.",
+              "topic": "js-modern-syntax",
+"description": "toSorted, toReversed, toSpliced and with return new arrays, and spread copies objects one level deep. Together with structuredClone they cover most immutable updates without a library.",
               "resources": [
                 {
                   "label": "MDN — Array.prototype.with()",
