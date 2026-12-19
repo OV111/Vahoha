@@ -4016,7 +4016,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             },
             {
               "title": "Creating indexes to avoid full collection scans",
@@ -10237,7 +10238,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             }
           ]
         },
