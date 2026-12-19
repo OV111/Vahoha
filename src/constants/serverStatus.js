@@ -17,6 +17,8 @@ export const SERVER_STATUS_COPY = Object.freeze({
   },
 });
 
+// Shown first while the server is unreachable, before the full "down" banner.
+export const SERVER_RECONNECTING = "Reconnecting…";
 export const SERVER_RETRY = "Try again";
 export const SERVER_CHECKING = "Checking…";
 export const SERVER_BACK = "You're connected again.";

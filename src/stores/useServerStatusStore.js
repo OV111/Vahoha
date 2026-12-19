@@ -27,17 +27,20 @@ const useServerStatusStore = create((set, get) => {
     clearTimeout(timer);
     set({ checking: true });
     const status = await probe();
-    set({ status, checking: false });
     if (status === "up") {
       attempts = 0;
+      set({ status, checking: false, failures: 0 });
       return;
     }
+    set({ status, checking: false, failures: attempts + 1 });
     timer = setTimeout(get().check, Math.min(RETRY_BASE_MS * 2 ** attempts, RETRY_MAX_MS));
     attempts += 1;
   };
 
   return {
     status: "up",
+    // Failed checks in a row; the banner waits for a few, so a blip never flashes on screen.
+    failures: 0,
     checking: false,
     pageBlocked: false,
     setPageBlocked: (pageBlocked) => set({ pageBlocked }),
