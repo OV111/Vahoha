@@ -3961,7 +3961,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Mongoose pre/post middleware for cross-cutting logic",
@@ -3972,7 +3973,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
@@ -3990,7 +3992,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "CRUD operations with Mongoose model methods",
@@ -4001,7 +4004,8 @@
                   "url": "https://mongoosejs.com/docs/models.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             }
           ]
         },
@@ -4017,7 +4021,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             },
             {
               "title": "Creating indexes to avoid full collection scans",
@@ -10199,7 +10204,8 @@
                   "url": "https://mongoosejs.com/docs/schematypes.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             },
             {
               "title": "Pre/post hooks for cross-cutting concerns like password hashing",
@@ -10210,7 +10216,8 @@
                   "url": "https://mongoosejs.com/docs/middleware.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-schema"
             }
           ]
         }
@@ -10228,7 +10235,8 @@
                   "url": "https://mongoosejs.com/docs/queries.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Query operators: $in, $gte, $regex, and $or for filtering",
@@ -10239,7 +10247,8 @@
                   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongodb-queries"
             }
           ]
         },
@@ -10255,7 +10264,8 @@
                   "url": "https://mongoosejs.com/docs/connections.html",
                   "type": "docs"
                 }
-              ]
+              ],
+              "topic": "mongoose-setup"
             },
             {
               "title": "Mongoose populate for resolving ObjectId references",
