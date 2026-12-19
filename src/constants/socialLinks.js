@@ -1,5 +1,5 @@
-import { Github, Linkedin, BookOpen } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
+import { Github, Linkedin } from "lucide-react";
+import { FaXTwitter, FaMedium } from "react-icons/fa6";
 
 const SOCIAL_LINKS = [
   {
@@ -7,24 +7,28 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     icon: Github,
     hover: "hover:text-gray-900 dark:hover:text-gray-100",
+    filled: "text-gray-900 dark:text-white",
   },
   {
     key: "linkedinLink",
     label: "LinkedIn",
     icon: Linkedin,
     hover: "hover:text-blue-600 dark:hover:text-blue-400",
+    filled: "text-[#0A66C2] dark:text-blue-400",
   },
   {
     key: "twitterLink",
-    label: "Twitter / X",
+    label: "X",
     icon: FaXTwitter,
     hover: "hover:text-gray-900 dark:hover:text-gray-100",
+    filled: "text-gray-900 dark:text-white",
   },
   {
     key: "mediumLink",
     label: "Medium",
-    icon: BookOpen,
+    icon: FaMedium,
     hover: "hover:text-gray-900 dark:hover:text-gray-100",
+    filled: "text-gray-900 dark:text-white",
   },
 ];
 

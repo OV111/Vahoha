@@ -18,6 +18,11 @@ export const SETTINGS_SECTIONS = Object.freeze({
     title: "Email",
     note: "Saves as soon as you change it.",
   },
+  danger: {
+    id: "danger",
+    title: "Danger Zone",
+    note: "Once your account is deleted, all its data is removed and cannot be recovered.",
+  },
 });
 
 export const SETTINGS_LINKS = Object.freeze({

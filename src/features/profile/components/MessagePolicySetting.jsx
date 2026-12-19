@@ -35,8 +35,8 @@ export default function MessagePolicySetting() {
   };
 
   return (
-    <fieldset className="grid gap-3 max-w-[880px]" disabled={policy === null}>
-      <legend className="text-sm font-medium text-gray-700 dark:text-gray-300">
+    <fieldset className="max-w-[880px]" disabled={policy === null}>
+      <legend className="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300">
         Who can send you a message request
       </legend>
       <div className="grid gap-2 sm:grid-cols-3">

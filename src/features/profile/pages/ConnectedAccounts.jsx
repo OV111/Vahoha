@@ -24,7 +24,7 @@ const SOCIAL_FIELDS = [
   },
   {
     key: "twitterLink",
-    label: "Twitter / X",
+    label: "X",
     icon: <FaXTwitter size={16} />,
     placeholder: "https://x.com/username",
   },

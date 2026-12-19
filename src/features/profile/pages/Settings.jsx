@@ -16,6 +16,7 @@ import MessagePolicySetting from "@/features/profile/components/MessagePolicySet
 import WeeklySummarySetting from "@/features/profile/components/WeeklySummarySetting";
 import { SettingsSection, SettingsLinkRow } from "@/features/profile/components/SettingsSection";
 import { SETTINGS_SECTIONS as SECTIONS, SETTINGS_LINKS as LINKS } from "@/constants/settingsPage";
+import SOCIAL_LINKS from "@/constants/socialLinks";
 
 const LABEL_CLASS = "text-sm font-medium text-gray-700 dark:text-gray-300";
 
@@ -26,6 +27,7 @@ const TextField = ({
   id,
   label,
   loading,
+  icon,
   as: Control = "input",
   className = "",
   children,
@@ -33,6 +35,11 @@ const TextField = ({
 }) => {
   const extra =
     Control === "textarea" ? { rows: 3 } : Control === "input" ? { type: "text" } : {};
+  const control = (
+    <Control id={id} name={id} className={icon ? `${INPUT_CLASS} pl-9` : INPUT_CLASS} {...extra} {...controlProps}>
+      {children}
+    </Control>
+  );
   return (
     <div className={`grid gap-2 w-full ${className}`}>
       <label htmlFor={id} className={LABEL_CLASS}>
@@ -40,10 +47,13 @@ const TextField = ({
       </label>
       {loading ? (
         <BoneControl className={Control === "textarea" ? "h-21 items-start pt-3" : "h-[38px]"} bar="w-1/3" />
+      ) : icon ? (
+        <div className="relative">
+          {icon}
+          {control}
+        </div>
       ) : (
-        <Control id={id} name={id} className={INPUT_CLASS} {...extra} {...controlProps}>
-          {children}
-        </Control>
+        control
       )}
     </div>
   );
@@ -460,49 +470,28 @@ const Settings = () => {
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 max-w-[880px]">
-                <TextField
-                  id="githubLink"
-                  label="GitHub"
-                  loading={isLoading}
-                  value={formData.githubLink}
-                  placeholder="Enter URL"
-                  inputMode="url"
-                  autoComplete="off"
-                  onChange={(e) => handleChange("githubLink", e.target.value)}
-                />
-                <TextField
-                  id="linkedinLink"
-                  label="LinkedIn"
-                  loading={isLoading}
-                  value={formData.linkedinLink}
-                  placeholder="Enter URL"
-                  inputMode="url"
-                  autoComplete="off"
-                  onChange={(e) => handleChange("linkedinLink", e.target.value)}
-                />
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2 max-w-[880px]">
-                <TextField
-                  id="twitterLink"
-                  label="Twitter"
-                  loading={isLoading}
-                  value={formData.twitterLink}
-                  placeholder="Enter URL"
-                  inputMode="url"
-                  autoComplete="off"
-                  onChange={(e) => handleChange("twitterLink", e.target.value)}
-                />
-                <TextField
-                  id="mediumLink"
-                  label="Medium"
-                  loading={isLoading}
-                  value={formData.mediumLink}
-                  placeholder="Enter URL"
-                  inputMode="url"
-                  autoComplete="off"
-                  onChange={(e) => handleChange("mediumLink", e.target.value)}
-                />
+                {SOCIAL_LINKS.map(({ key, label, icon: Icon, filled }) => (
+                  <TextField
+                    key={key}
+                    id={key}
+                    label={label}
+                    loading={isLoading}
+                    value={formData[key]}
+                    placeholder="Enter URL"
+                    inputMode="url"
+                    autoComplete="off"
+                    onChange={(e) => handleChange(key, e.target.value)}
+                    icon={
+                      <Icon
+                        size={16}
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${
+                          formData[key] ? filled : "text-gray-400 dark:text-[#8A8A93]"
+                        }`}
+                      />
+                    }
+                  />
+                ))}
               </div>
             </SettingsSection>
 
@@ -519,7 +508,9 @@ const Settings = () => {
               <WeeklySummarySetting />
             </SettingsSection>
 
-            <DeleteAccount />
+            <SettingsSection {...SECTIONS.danger}>
+              <DeleteAccount />
+            </SettingsSection>
           </div>
         </div>
       </PageShell>
