@@ -7783,6 +7783,7 @@
           "children": [
             {
               "title": "Errors as values",
+              "topic": "go-errors",
               "description": "In Go, errors are just values that implement the error interface — returning them from functions makes error handling explicit at every call site.",
               "resources": [
                 {
@@ -7799,6 +7800,7 @@
             },
             {
               "title": "Sentinel errors",
+              "topic": "go-errors",
               "description": "Sentinel errors are package-level error variables (var ErrNotFound = errors.New(...)) that callers compare against — the Go equivalent of typed exception classes.",
               "resources": [
                 {
@@ -7820,6 +7822,7 @@
           "children": [
             {
               "title": "fmt.Errorf %w for wrapping",
+              "topic": "go-errors",
               "description": "fmt.Errorf(\"context: %w\", err) wraps an error with context while preserving the original — unwrap the chain with errors.Is or errors.As.",
               "resources": [
                 {
@@ -7836,6 +7839,7 @@
             },
             {
               "title": "errors.Is and errors.As",
+              "topic": "go-errors",
               "description": "errors.Is checks if any error in the chain matches a target; errors.As extracts a specific error type from the chain — both unwrap automatically.",
               "resources": [
                 {
@@ -7859,6 +7863,7 @@
           "children": [
             {
               "title": "Custom error types",
+              "topic": "go-errors",
               "description": "Implementing the error interface on a struct lets you attach structured data (HTTP status code, field name) that callers can extract with errors.As.",
               "resources": [
                 {
@@ -7875,6 +7880,7 @@
             },
             {
               "title": "Panic vs error",
+              "topic": "go-errors",
               "description": "Use errors for expected failure cases; panic for programming errors and invariant violations — recover() catches panics in a deferred function.",
               "resources": [
                 {
@@ -7896,6 +7902,7 @@
           "children": [
             {
               "title": "Error handling in HTTP handlers",
+              "topic": "go-errors",
               "description": "A common pattern wraps http.HandlerFunc to return an error, with middleware that maps errors to HTTP status codes — keeping handlers clean.",
               "resources": [
                 {
@@ -7912,6 +7919,7 @@
             },
             {
               "title": "errors.Join — Go 1.20",
+              "topic": "go-errors",
               "description": "errors.Join combines multiple errors into one, useful when a function hits several independent failures that should all be reported. errors.Is and errors.As still see every joined error, so callers can check for each one.",
               "resources": [
                 {
