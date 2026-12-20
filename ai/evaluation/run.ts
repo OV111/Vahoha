@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { capstoneReviewCases } from "@/evaluation/cases/capstone-review.cases.js";
+import { studyPlanCases } from "@/evaluation/cases/study-plan.cases.js";
 import { teachBackCases } from "@/evaluation/cases/teach-back.cases.js";
 import type { CaseResult, EvalCase, EvalMode, EvalObservation, EvalRunSummary } from "@/evaluation/eval.types.js";
 import { createFakeLlm } from "@/evaluation/fake-llm.js";
@@ -27,7 +28,7 @@ import type { CompleteRequest, LlmClient } from "@/shared/llm.js";
  * --live calls Groq with GROQ_API_KEY and also runs the quality checks; it costs tokens.
  */
 
-const ALL_CASES: EvalCase[] = [...teachBackCases, ...cvReviewCases, ...mentorSafetyCases, ...capstoneReviewCases] as EvalCase[];
+const ALL_CASES: EvalCase[] = [...teachBackCases, ...cvReviewCases, ...mentorSafetyCases, ...capstoneReviewCases, ...studyPlanCases] as EvalCase[];
 
 // A fake learner: the orchestrator only passes the id to the backend ports.
 const LEARNER_ID = "000000000000000000000001";

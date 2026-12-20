@@ -1,6 +1,6 @@
 # study-plan
 
-**Status:** not built. Priority: future.
+**Status:** built as a capability only (`index.ts`, `schema.ts`, `prompt.ts`); no backend caller yet. Priority: future.
 
 ## What it does
 

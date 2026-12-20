@@ -4,6 +4,7 @@ import { cvReviewCapability } from "@/capabilities/cv-review/index.js";
 import { mentorCapability } from "@/capabilities/mentor/index.js";
 import { mentorSummaryCapability } from "@/capabilities/mentor-summary/index.js";
 import { mentorTitleCapability } from "@/capabilities/mentor-title/index.js";
+import { studyPlanCapability } from "@/capabilities/study-plan/index.js";
 import { teachBackCapability } from "@/capabilities/teach-back/index.js";
 import { voiceExamCapability } from "@/capabilities/voice-exam/index.js";
 
@@ -16,4 +17,5 @@ export const CAPABILITIES: AnyCapability[] = [
   cvReviewCapability,
   teachBackCapability,
   voiceExamCapability,
+  studyPlanCapability,
 ];
