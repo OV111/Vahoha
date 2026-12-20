@@ -22,18 +22,18 @@ const judge = async (subtopic, turns, now, stage, opts) => {
 };
 
 // Grades all v1 subtopics in one call and checks the quotes.
-const gradeChecklist = async (subtopics, turns, now, stage) => {
+const gradeChecklist = async (subtopics, turns, now, stage, userId) => {
   if (!subtopics.length) return { concepts: [], logs: [] };
-  const { results, raw, usage } = await gradeTurns(subtopics, turns);
+  const { results, raw, usage } = await gradeTurns(subtopics, turns, userId);
   const tokens = usage?.total_tokens ?? 0;
   return { concepts: verifyResults(results, subtopics, textOf(turns)), logs: [logEntry(stage, null, raw, tokens, now)] };
 };
 
 /** Grades the opening explanation: every v2 subtopic in its own call, all in parallel. */
-export const gradeExplanation = async (subtopics, turn, now) => {
+export const gradeExplanation = async (subtopics, turn, now, userId = null) => {
   const [judged, checklist] = await Promise.all([
     Promise.all(subtopics.filter(hasEvidence).map((s) => judge(s, [turn], now, "explanation"))),
-    gradeChecklist(subtopics.filter((s) => !hasEvidence(s)), [turn], now, "explanation"),
+    gradeChecklist(subtopics.filter((s) => !hasEvidence(s)), [turn], now, "explanation", userId),
   ]);
   const all = [...judged.map((j) => j.concept), ...checklist.concepts];
   return {
@@ -57,10 +57,10 @@ export const gradeFollowUp = async (subtopics, concepts, explanation, followUp, 
  * Final grades: v1 subtopics are regraded over every answer, then each v2 grade that is
  * uncertain and could flip pass/fail gets a second opinion.
  */
-export const finalizeConcepts = async (subtopics, concepts, turns, now, { regradeChecklist = true } = {}) => {
+export const finalizeConcepts = async (subtopics, concepts, turns, now, { regradeChecklist = true, userId = null } = {}) => {
   // Skipped when the explanation was the only answer: the checklist already graded exactly that.
   const v1 = regradeChecklist ? subtopics.filter((s) => !hasEvidence(s)) : [];
-  const checklist = await gradeChecklist(v1, turns, now, "final");
+  const checklist = await gradeChecklist(v1, turns, now, "final", userId);
   const regraded = concepts.map((c) => checklist.concepts.find((x) => x.label === c.label) ?? c);
   const final = keepBest(concepts, regraded);
   const logs = [...checklist.logs];

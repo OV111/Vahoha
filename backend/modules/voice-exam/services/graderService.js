@@ -1,4 +1,5 @@
 import { MODEL, askGroq, stripFences } from "../../../services/teachBackEvaluatorService.js";
+import { aiServiceServes, callAiService } from "../../../services/aiServiceClient.js";
 
 const SYSTEM_PROMPT = `You grade a developer's spoken explanation against a fixed checklist of subtopics.
 
@@ -36,7 +37,8 @@ Return JSON in exactly this shape, one row per checklist item:
  * @returns {Promise<{results: Array<{n?: number, title?: string, status: string, quote?: string}>, raw: string, usage: object|null}>}
  *   unverified model output, the raw text (so a disputed grade can be checked later), and token usage
  */
-export const gradeTurns = async (subtopics, turns) => {
+export const gradeTurns = async (subtopics, turns, userId = null) => {
+  if (userId && aiServiceServes("voice-exam")) return gradeViaAiService(subtopics, turns, userId);
   const completion = await askGroq(
     {
       model: MODEL,
@@ -59,4 +61,31 @@ export const gradeTurns = async (subtopics, turns) => {
   }
   // `usage` is for the eval runner's cost report; the exam itself ignores it.
   return { results: Array.isArray(parsed?.subtopics) ? parsed.subtopics : [], raw, usage: completion.usage ?? null };
+};
+
+const busy = () => Object.assign(new Error("The grader is busy right now. Try again in a minute."), { status: 503 });
+
+/** The same checklist grading in the AI service. Its rows are verified here exactly as the local ones. */
+const gradeViaAiService = async (subtopics, turns, userId) => {
+  let response;
+  try {
+    response = await callAiService("/api/ai/voice-exam", {
+      userId: String(userId),
+      body: {
+        input: {
+          subtopics: subtopics.map((s) => ({ title: s.title, description: s.description ?? "" })),
+          turns: turns.map((t) => ({ prompt: t.prompt, text: t.text })),
+        },
+      },
+    });
+  } catch (err) {
+    console.error("voice-exam: AI service unreachable:", err.message);
+    throw busy();
+  }
+  if (response.error) {
+    if (response.error.retryable) throw busy();
+    throw Object.assign(new Error("The grader returned an unreadable answer. Try again."), { status: 502 });
+  }
+  const output = response.result.output;
+  return { results: output.subtopics, raw: JSON.stringify(output), usage: null };
 };

@@ -17,6 +17,7 @@
 import { randomBytes } from "crypto";
 import { ObjectId } from "mongodb";
 import { trackEvent } from "../../../services/eventService.js";
+import { aiServiceServes, callAiService } from "../../../services/aiServiceClient.js";
 import { notify } from "../../../queues/notify.js";
 import { addWeakSpot } from "../../../services/weakSpotService.js";
 import { recomputeMastery } from "../../../services/learnerMasteryService.js";
@@ -94,15 +95,16 @@ export const reviewService = async (db, userId, trackId) => {
     const { files, omitted } = await loadSubmissionFiles(submission, overheadTokens);
     if (files.length === 0) fail(422, "None of the files in your repository could be reviewed.");
 
-    const messages = buildReviewMessages({ brief, twist, files, omitted, nonce });
     const lineCounts = new Map(files.map((f) => [f.path, f.text.split("\n").length]));
 
     const startedAt = Date.now();
-    const { criteria, summary, usage } = await callWithOneRetry(
-      () => runReviewModel(messages, schema),
-      (content) => parseReviewOutput(content, brief.rubric, lineCounts),
-      "capstone review",
-    );
+    const { criteria, summary, usage } = aiServiceServes("capstone-review")
+      ? await reviewViaAiService({ userId, brief, twist, files, omitted, lineCounts })
+      : await callWithOneRetry(
+          () => runReviewModel(buildReviewMessages({ brief, twist, files, omitted, nonce }), schema),
+          (content) => parseReviewOutput(content, brief.rubric, lineCounts),
+          "capstone review",
+        );
     const { totalScore, passed } = scoreReview(criteria, brief.rubric, brief.passThresholds.rubric);
 
     const injectionPaths = scanForInjection(files);
@@ -181,5 +183,56 @@ export const reviewService = async (db, userId, trackId) => {
   } catch (err) {
     await release({ status: "submitted" }).catch(() => {});
     throw err;
+  }
+};
+
+const AI_REVIEW_TIMEOUT_MS = 120_000;
+
+const aiReviewFail = (status, message) => {
+  const err = new Error(message);
+  err.status = status;
+  throw err;
+};
+
+/**
+ * The same rubric review in the AI service (AI_SERVICE_FEATURES=capstone-review).
+ * Its output is validated here exactly like a local reply: the service suggests
+ * scores, this file decides.
+ */
+const reviewViaAiService = async ({ userId, brief, twist, files, omitted, lineCounts }) => {
+  let response;
+  try {
+    response = await callAiService("/api/ai/capstone-review", {
+      userId: String(userId),
+      timeoutMs: AI_REVIEW_TIMEOUT_MS,
+      body: {
+        input: {
+          brief: {
+            title: brief.title,
+            summary: brief.summary,
+            requirements: brief.requirements.map((r) => ({ text: r.text })),
+            rubric: brief.rubric.map((c) => ({ id: c.id, name: c.name, description: c.description })),
+          },
+          twist: { id: twist.id, text: twist.text },
+          files: files.map((f) => ({ path: f.path, text: f.text, truncated: f.truncated, cap: f.cap })),
+          omitted,
+        },
+      },
+    });
+  } catch (err) {
+    console.error("capstone review: AI service unreachable:", err.message);
+    aiReviewFail(503, "The AI reviewer is at capacity. Try again in a minute.");
+  }
+  if (response.error) {
+    if (response.error.retryable) aiReviewFail(503, "The AI reviewer is at capacity. Try again in a minute.");
+    aiReviewFail(502, "The AI reviewer failed. Try again in a minute.");
+  }
+  try {
+    return {
+      ...parseReviewOutput(JSON.stringify(response.result.output), brief.rubric, lineCounts),
+      usage: response.result.usage ?? null,
+    };
+  } catch {
+    aiReviewFail(502, "The AI reviewer failed. Try again in a minute.");
   }
 };

@@ -419,13 +419,13 @@ export const ENV_SPECS = [
     group: "flags",
     requirement: "optional",
     kind: "list",
-    description: "Features whose model work runs in the AI service, comma separated: mentor, cv-review, teach-back. Needs AI_SERVICE_URL and AI_SERVICE_SECRET. Data, limits and saving stay here.",
-    example: "mentor,cv-review,teach-back",
+    description: "Features whose model work runs in the AI service, comma separated: mentor, cv-review, teach-back, voice-exam, capstone-review. Needs AI_SERVICE_URL and AI_SERVICE_SECRET. Data, limits and saving stay here.",
+    example: "mentor,cv-review,teach-back,voice-exam,capstone-review",
     effect: "every AI feature calls Groq from this server, as before",
     check: (value) => {
-      const known = ["mentor", "cv-review", "teach-back"];
+      const known = ["mentor", "cv-review", "teach-back", "voice-exam", "capstone-review"];
       const entries = value.split(",").map((e) => e.trim()).filter(Boolean);
-      return entries.every((e) => known.includes(e)) ? null : "may only list mentor, cv-review and teach-back";
+      return entries.every((e) => known.includes(e)) ? null : "may only list mentor, cv-review, teach-back, voice-exam and capstone-review";
     },
   },
   {

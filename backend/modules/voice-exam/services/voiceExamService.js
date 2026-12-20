@@ -183,6 +183,7 @@ const currentConcepts = (attempt) => attempt.concepts ?? attempt.explanationConc
 const finish = async (db, userId, attempt, now, { explanationOnly = false } = {}) => {
   const { concepts, logs } = await finalizeConcepts(attempt.subtopics, currentConcepts(attempt), attempt.turns, now, {
     regradeChecklist: !explanationOnly,
+    userId,
   });
   const gradings = [...(attempt.gradings ?? []), ...logs];
   const tokensUsed = tokensOf(gradings);
@@ -275,7 +276,7 @@ export const submitTurn = async (db, userId, attemptId, { text, audio, turnKey }
     let graded;
     if (isExplanation) {
       // Follow-ups only for what the explanation left weak, in checklist order.
-      const { concepts, logs } = await gradeExplanation(current.subtopics, turn, now);
+      const { concepts, logs } = await gradeExplanation(current.subtopics, turn, now, userId);
       const followUps = current.subtopics
         .filter((s) => concepts.find((c) => c.label === s.title)?.status !== "solid")
         .map((s) => ({ subtopic: s.title, question: s.followUp }));
