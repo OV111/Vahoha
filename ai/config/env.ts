@@ -30,7 +30,9 @@ const schema = z.object({
 });
 
 export const loadEnv = (source: NodeJS.ProcessEnv = process.env) => {
-  const parsed = schema.safeParse(source);
+  // "KEY=" in a .env file or a blank Render field means "not set", not an empty value.
+  const present = Object.fromEntries(Object.entries(source).filter(([, value]) => value?.trim()));
+  const parsed = schema.safeParse(present);
   if (!parsed.success) {
     throw new Error(`Invalid environment: ${parsed.error.message}`);
   }

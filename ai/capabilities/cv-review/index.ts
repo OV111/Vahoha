@@ -19,8 +19,6 @@ export const cvReviewCapability: Capability<CvReviewInput, CvReviewOutput> = {
   output: cvReviewOutputSchema,
   needs: { learner: false, cvText: true },
   model: {
-    // Extracting facts is easy enough for the small model.
-    fallback: "small",
     reasoningEffort: "low",
     jsonSchema: { name: "cv_extract", schema: CV_JSON_SCHEMA },
     temperature: 0,

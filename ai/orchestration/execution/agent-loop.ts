@@ -2,8 +2,8 @@ import type { AgentTurn, AnyCapability } from "@/capabilities/capability.types.j
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
 import { abortFailure, OrchestrationFailure } from "@/orchestration/core/errors.js";
 import type { ModelRequest } from "@/orchestration/core/middleware/middleware.types.js";
-import { streamModel } from "@/orchestration/core/steps/call-model.js";
-import { refOf } from "@/orchestration/core/steps/gather-context.js";
+import { streamModel } from "@/orchestration/execution/call-model.js";
+import { refOf } from "@/orchestration/understanding/gather-context.js";
 import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
 import type { StreamSink } from "@/orchestration/core/types/stream.types.js";
 import type { LlmMessage, LlmToolCall } from "@/shared/llm.js";

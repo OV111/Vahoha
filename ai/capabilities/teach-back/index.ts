@@ -19,7 +19,6 @@ export const teachBackCapability: Capability<TeachBackInput, TeachBackOutput> = 
   input: teachBackInputSchema,
   output: teachBackOutputSchema,
   needs: { learner: false, rubric: true },
-  // No fallback: a weaker model would grade learners by a different standard.
   model: {
     jsonSchema: { name: "teach_back_grade", schema: TEACH_BACK_JSON_SCHEMA },
     temperature: 0.1,

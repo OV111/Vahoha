@@ -5,8 +5,7 @@ import { createBackendClient, createGate, createGroqClient, createLlmGateway } f
 import { createOrchestrator, type Orchestrator } from "@/orchestration/core/orchestrator.service.js";
 import { createMonitoring, logResilienceEvent } from "@/orchestration/monitoring/index.js";
 import { createResilientLlm } from "@/orchestration/resilience/index.js";
-import { createBudgets } from "@/budgets/index.js";
-import { createSecurity } from "@/security/index.js";
+import { createPolicies } from "@/orchestration/policies/index.js";
 
 export const createApp = (orchestrator: Orchestrator, serviceSecret: string): Express => {
   const app = express();
@@ -23,8 +22,9 @@ const start = async (): Promise<void> => {
     secret: env.serviceSecret,
     timeoutMs: env.backendTimeoutMs,
   });
-  // Monitoring first: it sets up Sentry, which the resilience log reports to.
-  const middleware = [...createSecurity(), ...createBudgets(), ...createMonitoring({ sentry: env.sentry })];
+  // Built before the LLM: createMonitoring sets up Sentry, which the resilience log reports to.
+  // Runs after the policies, so a run they blocked is still logged.
+  const middleware = [...createPolicies(), ...createMonitoring({ sentry: env.sentry })];
   const gateway = createLlmGateway(
     createGroqClient({
       apiKey: env.groqApiKey,

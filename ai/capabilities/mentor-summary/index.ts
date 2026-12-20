@@ -13,7 +13,7 @@ export const mentorSummaryCapability: Capability<MentorSummaryInput, MentorSumma
   input: mentorSummaryInputSchema,
   output: mentorSummaryOutputSchema,
   needs: { learner: false },
-  model: { tier: "small", priority: "background", reasoningEffort: "low", temperature: 0.2, maxTokens: 700 },
+  model: { priority: "background", reasoningEffort: "low", temperature: 0.2, maxTokens: 700 },
   // A fold is up to 60 messages of 800 chars.
   limits: { maxIterations: 1, maxDurationMs: 20_000, maxInputTokens: 16_000 },
   buildMessages: (input) => buildSummaryMessages(input),

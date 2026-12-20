@@ -29,15 +29,8 @@ export interface CapabilityContext {
 }
 
 export interface CapabilityModelSettings {
-  /** Defaults to "default". The caller never picks the model; the capability does. */
-  tier?: ModelTier;
   /** Who waits on the answer. Defaults to "interactive"; "background" is skipped when the model is busy. */
   priority?: Exclude<LlmPriority, "continuation">;
-  /**
-   * The small model may answer when the main one is down. Leave unset where a
-   * weaker answer is worse than none, as in grading.
-   */
-  fallback?: "small";
   /** gpt-oss reasons before answering; "low" keeps a short job from spending maxTokens on thinking. */
   reasoningEffort?: ReasoningEffort;
   /** Strict JSON output. `parse` still has to read it from the response text. */

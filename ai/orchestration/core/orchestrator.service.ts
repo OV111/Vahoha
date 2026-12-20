@@ -1,14 +1,15 @@
+import { routeModel } from "@/orchestration/routing/index.js";
 import { randomUUID } from "node:crypto";
 import type { AnyCapability } from "@/capabilities/capability.types.js";
-import { getCapability } from "@/capabilities/registry.js";
+import { getCapability } from "@/orchestration/registry/capability-registry.js";
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
 import { OrchestrationFailure, toOrchestrationError } from "@/orchestration/core/errors.js";
-import { createExecutionContext } from "@/orchestration/core/execution-context.js";
+import { createExecutionContext } from "@/orchestration/state/execution-context.js";
 import { runErrorHooks, runHooks } from "@/orchestration/core/middleware/run-hooks.js";
-import { runAgent } from "@/orchestration/core/steps/agent-loop.js";
-import { callModel } from "@/orchestration/core/steps/call-model.js";
-import { finalizeOutput, repairInstruction } from "@/orchestration/core/steps/finalize-output.js";
-import { gatherContext } from "@/orchestration/core/steps/gather-context.js";
+import { runAgent } from "@/orchestration/execution/agent-loop.js";
+import { callModel } from "@/orchestration/execution/call-model.js";
+import { finalizeOutput, repairInstruction } from "@/orchestration/validation/finalize-output.js";
+import { gatherContext } from "@/orchestration/understanding/gather-context.js";
 import type { Budget } from "@/orchestration/core/types/budget.types.js";
 import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
 import type { OrchestrationRequest } from "@/orchestration/core/types/request.types.js";
@@ -99,11 +100,12 @@ async function execute(
   const context = await gatherContext(capability.needs, request, deps);
 
   run.status = "executing";
-  // The model comes from the capability and config, never from the caller.
+  // The model comes from routing, never from the caller.
+  const route = routeModel(capability.name);
   const modelRequest = {
-    tier: capability.model.tier,
+    tier: route.tier,
     priority: capability.model.priority ?? "interactive",
-    fallbackTier: capability.model.fallback,
+    fallbackTier: route.fallback,
     reasoningEffort: capability.model.reasoningEffort,
     jsonSchema: capability.model.jsonSchema,
     temperature: capability.model.temperature,
