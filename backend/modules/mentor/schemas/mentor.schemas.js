@@ -104,12 +104,20 @@ const attachmentSchema = z.object({
  * All optional — the mentor works fine without it, and the chat page itself has
  * no activity to report beyond being the chat page.
  */
+// These fields are echoed into the system prompt: one plain line each, no block markers.
+const promptLine = (max) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform((text) => text.replace(/\s+/g, " ").replace(/─+/g, "-"));
+
 export const activitySchema = z.object({
   surface: z.enum(["chat", "exam-results", "roadmap", "challenge", "library", "lesson", "progress"]),
-  path: z.string().trim().max(60).optional(),
-  layer: z.string().trim().max(60).optional(),
+  path: promptLine(60).optional(),
+  layer: promptLine(60).optional(),
   // Display spelling; the server slugifies it to join against mastery/concepts.
-  topic: z.string().trim().max(120).optional(),
+  topic: promptLine(120).optional(),
   // Slug charset only: it is echoed into the prompt, so no free text.
   challengeSlug: z.string().trim().max(80).regex(/^[a-z0-9-]+$/).optional(),
 });
