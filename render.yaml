@@ -42,7 +42,7 @@ services:
         sync: false
       - key: GROQ_GATE_TPM          # tokens per minute of your Groq tier for openai/gpt-oss-120b (console.groq.com/settings/limits); unset = only the concurrency cap
         sync: false
-      - key: AI_SERVICE_URL         # the AI service (ai/); only used by the features in AI_SERVICE_FEATURES
+      - key: AI_SERVICE_URL         # https://vahoha-ai.onrender.com; only used by the features in AI_SERVICE_FEATURES
         sync: false
       - key: AI_SERVICE_SECRET      # same value as on the AI service; at least 32 characters
         sync: false
@@ -101,3 +101,32 @@ services:
         sync: false
       - key: BILLING_ENFORCED
         value: "false"
+
+  # AI service (ai/). Public URL, but every /api/ai call must be HMAC-signed
+  # with AI_SERVICE_SECRET. Free plan sleeps like the backend: move it to a
+  # private service (type: pserv, paid) before a real pilot.
+  - type: web
+    name: vahoha-ai               # -> https://vahoha-ai.onrender.com
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./ai/Dockerfile
+    dockerContext: ./ai
+    buildFilter:
+      paths:
+        - ai/**
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_SERVICE_SECRET      # same value as on the backend; at least 32 characters
+        sync: false
+      - key: BACKEND_URL            # https://api.vahoha.com
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_GATE_TPM          # the backend uses the same Groq key, so split the tier's TPM between the two
+        sync: false
+      - key: SENTRY_DSN             # vahoha-ai project; unset = nothing sent to Sentry
+        sync: false

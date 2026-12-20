@@ -39,3 +39,23 @@ jobs:
           VITE_WS_URL: wss://api.vahoha.com
       - run: npm run test:unit
       - run: npm run test:security
+
+  # The AI service (ai/) has its own package and tsconfig. Evals use a scripted
+  # model, so this needs no Groq key and makes no network calls.
+  ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: ai/package-lock.json
+
+      - run: npm ci
+      - run: npm run check
