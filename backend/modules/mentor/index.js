@@ -6,3 +6,4 @@ export { default } from "./routes/mentor.routes.js";
 
 // Used by ai-bridge: what the AI service reads for a live mentor turn.
 export { getMentorBriefing, runMentorTool } from "./services/aiBridgeService.js";
+export { getLearnerView } from "./services/learnerViewService.js";

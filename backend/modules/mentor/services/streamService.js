@@ -374,13 +374,17 @@ const emit = (res, event) => {
  * explicitly labelled as data, and the instruction to treat it as reference
  * material only is restated after the content — last word wins with LLMs.
  */
+// Breaks FILE markers inside an attachment, so a file cannot end its own block and
+// speak as the learner. Must match neutralizeFileMarkers in ai/security/fence.ts.
+const neutralizeFileMarkers = (text) => String(text).replace(/<<<(?=\s*(?:END\s+)?FILE)/gi, "<< <");
+
 export const composeUserMessage = (message, attachments = []) => {
   if (!attachments.length) return message;
 
   const blocks = attachments
     .map(
       (a) =>
-        `<<<FILE name="${String(a.name).replace(/"/g, "'")}">>>\n${a.content}\n<<<END FILE>>>`,
+        `<<<FILE name="${String(a.name).replace(/"/g, "'")}">>>\n${neutralizeFileMarkers(a.content)}\n<<<END FILE>>>`,
     )
     .join("\n\n");
 

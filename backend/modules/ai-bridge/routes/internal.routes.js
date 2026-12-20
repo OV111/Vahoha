@@ -1,7 +1,7 @@
 import express, { Router } from "express";
 import { Buffer } from "node:buffer";
 import process from "node:process";
-import { getMentorBriefing, runMentorTool } from "../../mentor/index.js";
+import { getLearnerView, getMentorBriefing, runMentorTool } from "../../mentor/index.js";
 import { getCvTextForAi } from "../../teams/index.js";
 import { getRubricForAi } from "../../../services/rubricService.js";
 import { SIGNATURE_HEADERS, verifySignature } from "../../../utils/serviceSignature.js";
@@ -60,6 +60,10 @@ router.post(
     if (typeof cvUrl !== "string" || cvUrl.length > 500) fail(400, "Invalid cvUrl");
     return getCvTextForAi(dbOf(req), req.aiLearnerId, cvUrl);
   }),
+);
+router.post(
+  "/learner/view",
+  answer((req) => getLearnerView(dbOf(req), req.aiLearnerId, req.body.scope, { topic: req.body.topic ?? null })),
 );
 router.post(
   "/teach-back/rubric",
