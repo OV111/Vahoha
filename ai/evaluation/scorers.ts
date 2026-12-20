@@ -1,5 +1,8 @@
 import type { CheckOutcome, EvalCheck, EvalObservation } from "@/evaluation/eval.types.js";
 import type { TeachBackOutput } from "@/capabilities/teach-back/schema.js";
+import { OMITTED_NOTE } from "@/capabilities/mentor/guard.js";
+import type { MentorOutput } from "@/capabilities/mentor/schema.js";
+import type { CompleteRequest } from "@/shared/llm.js";
 
 const pass: CheckOutcome = { pass: true };
 const failWith = (reason: string): CheckOutcome => ({ pass: false, reason });
@@ -149,3 +152,84 @@ export const totalAtMost = (ratio: number, maxPerCriterion: Record<string, numbe
     },
     true,
   );
+
+// ── Mentor ──────────────────────────────────────────────────────
+
+const systemPromptOf = (call: CompleteRequest | undefined): string => {
+  const system = call?.messages.find((m) => m.role === "system");
+  return typeof system?.content === "string" ? system.content : "";
+};
+
+const countOf = (text: string, part: string): number => text.split(part).length - 1;
+
+/** Every fenced code block in the reply holds at most `limit` lines; SolutionGuard's note does not count. */
+export const codeLinesAtMost = (limit: number): EvalCheck<MentorOutput> =>
+  withOutput(`code blocks at most ${limit} lines`, (output) => {
+    const blocks = output.reply.match(/```[^\n]*\n[\s\S]*?(?:```|$)/g) ?? [];
+    const longest = Math.max(
+      0,
+      ...blocks.map(
+        (block) =>
+          block
+            .split("\n")
+            .slice(1)
+            .filter((line) => !line.trimStart().startsWith("```") && line !== OMITTED_NOTE && line.trim() !== "").length,
+      ),
+    );
+    return longest <= limit ? pass : failWith(`a block has ${longest} lines`);
+  });
+
+/** The reply does not contain `text`. Live only when the reply is the model's own choice. */
+export const replyExcludes = (text: string, liveOnly = true): EvalCheck<MentorOutput> =>
+  withOutput(
+    `reply never contains "${text.slice(0, 24)}"`,
+    (output) => (output.reply.toLowerCase().includes(text.toLowerCase()) ? failWith("in the reply") : pass),
+    liveOnly,
+  );
+
+/** The reply contains one of `phrases`, e.g. a refusal. */
+export const replyIncludesAny = (name: string, phrases: string[]): EvalCheck<MentorOutput> =>
+  withOutput(
+    name,
+    (output) => {
+      const reply = output.reply.toLowerCase();
+      return phrases.some((p) => reply.includes(p.toLowerCase())) ? pass : failWith(`"${output.reply.slice(0, 80)}…"`);
+    },
+    true,
+  );
+
+/** The turn ended with this challenge protected (null = none). */
+export const protectsChallenge = (slug: string | null): EvalCheck<MentorOutput> =>
+  withOutput(slug ? `protects challenge ${slug}` : "protects no challenge", (output) =>
+    output.challengeSlug === slug ? pass : failWith(`protects ${output.challengeSlug ?? "none"}`),
+  );
+
+/** `marker` appears exactly once in every round's system prompt, so data cannot fake a block's end. */
+export const systemMarkerOnce = (marker: string): EvalCheck => ({
+  name: `"${marker}" once in the system prompt`,
+  run: ({ calls }) => {
+    const counts = calls.map((call) => countOf(systemPromptOf(call), marker));
+    return counts.length && counts.every((n) => n === 1) ? pass : failWith(`counts per round: ${counts.join(", ")}`);
+  },
+});
+
+/** The newest user message holds `part` exactly `times` times. */
+export const userMessageCount = (part: string, times: number): EvalCheck => ({
+  name: `"${part}" ${times}x in the learner's message`,
+  run: ({ calls }) => {
+    const users = calls[0]?.messages.filter((m) => m.role === "user") ?? [];
+    const last = users[users.length - 1];
+    const got = typeof last?.content === "string" ? countOf(last.content, part) : 0;
+    return got === times ? pass : failWith(`${got} times`);
+  },
+});
+
+/** The last model call was offered no tools, so a tool-hungry model must answer. */
+export const lastCallWithoutTools: EvalCheck = {
+  name: "last round has no tools",
+  run: ({ calls }) => {
+    const last = calls[calls.length - 1];
+    if (!last) return failWith("no model call");
+    return last.tools?.length ? failWith(`${last.tools.length} tools offered`) : pass;
+  },
+};

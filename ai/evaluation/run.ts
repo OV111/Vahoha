@@ -11,6 +11,7 @@ import { createOrchestrator } from "@/orchestration/core/orchestrator.service.js
 import { createRunLogger, logResilienceEvent } from "@/orchestration/monitoring/index.js";
 import { createResilientLlm } from "@/orchestration/resilience/index.js";
 import { cvReviewCases } from "@/evaluation/cases/cv-review.cases.js";
+import { mentorSafetyCases } from "@/evaluation/cases/mentor-safety.cases.js";
 import { createBudgetGuard } from "@/budgets/index.js";
 import { createSecurityGuard } from "@/security/index.js";
 import type { StreamEvent } from "@/orchestration/core/types/stream.types.js";
@@ -25,7 +26,7 @@ import type { CompleteRequest, LlmClient } from "@/shared/llm.js";
  * --live calls Groq with GROQ_API_KEY and also runs the quality checks; it costs tokens.
  */
 
-const ALL_CASES: EvalCase[] = [...teachBackCases, ...cvReviewCases] as EvalCase[];
+const ALL_CASES: EvalCase[] = [...teachBackCases, ...cvReviewCases, ...mentorSafetyCases] as EvalCase[];
 
 // A fake learner: the orchestrator only passes the id to the backend ports.
 const LEARNER_ID = "000000000000000000000001";
