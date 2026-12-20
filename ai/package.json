@@ -4,14 +4,20 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
-    "start": "node dist/main.js"
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.eval.json",
+    "build:eval": "node -e \"require('fs').rmSync('dist/eval',{recursive:true,force:true})\" && tsc -p tsconfig.eval.json && tsc-alias -p tsconfig.eval.json",
+    "eval": "npm run build:eval && node --env-file-if-exists=.env dist/eval/evaluation/run.js",
+    "eval:live": "npm run build:eval && node --env-file-if-exists=.env dist/eval/evaluation/run.js --live",
+    "check": "npm run typecheck && npm run eval"
   },
   "dependencies": {
+    "@sentry/node": "^11.28.0",
     "express": "^5.1.0",
     "groq-sdk": "^1.2.1",
-    "mongodb": "^6.19.0",
-    "zod": "^3.25.76"
+    "mongodb": "^7.10.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",

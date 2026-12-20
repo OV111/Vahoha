@@ -1,15 +1,8 @@
 import type { Budget } from "@/orchestration/core/types/budget.types.js";
 import type { Principal } from "@/orchestration/core/types/principal.types.js";
+import type { RequestSurface } from "@/shared/surface.types.js";
 
-export type RequestSurface =
-  | "mentor"
-  | "challenge"
-  | "exam"
-  | "voice"
-  | "capstone"
-  | "roadmap"
-  | "api"
-  | "internal";
+export type { RequestSurface };
 
 export type ContextRefKind =
   | "learner"
@@ -21,14 +14,17 @@ export type ContextRefKind =
   | "challenge"
   | "capstone"
   | "resource"
-  | "document";
+  | "document"
+  /** A live backend turn (mentor stream); its id unlocks the backend's internal routes for that turn. */
+  | "turn"
+  /** A grading rubric, read from the backend by id. */
+  | "rubric"
+  /** A topic (title or slug) that narrows a learner view to one topic. */
+  | "topic";
 
+/** For in-process callers (evals) only: the HTTP API never sets it, so a caller cannot lift its own limits. */
 export interface RequestOptions {
-  model?: string;
   budget?: Partial<Budget>;
-  dryRun?: boolean;
-  stream?: boolean;
-  locale?: string;
 }
 
 export interface ContextRef {
@@ -41,6 +37,9 @@ export interface OrchestrationRequest {
   requestId: string;
   idempotencyKey?: string;
   principal: Principal;
+  /** The capability to run, by name (capabilities/registry.ts). */
+  capability: string;
+  /** Where the request came from in the product. */
   surface: RequestSurface;
   input: unknown;
   contextRefs: ContextRef[];

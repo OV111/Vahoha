@@ -6,6 +6,9 @@ import type {
   RoadmapLayerRecord,
   WeakSpotRecord,
 } from "@/shared/learner.types.js";
+import type { MentorBriefing, ToolRunContext, ToolRunResult } from "@/shared/mentor.types.js";
+import type { Rubric } from "@/shared/rubric.types.js";
+import type { LearnerScope, LearnerView } from "@/shared/learner-view.types.js";
 
 export interface ProgressPort {
   getProgress(learnerId: string): Promise<ProgressRecord | null>;
@@ -47,3 +50,30 @@ export interface LearnerContextPort
     AssessmentPort,
     WeakSpotPort,
     RoadmapPort {}
+
+/** Reads a mentor turn's briefing from the backend, which owns sessions and learner data. */
+export interface MentorBriefingPort {
+  getMentorBriefing(ctx: ToolRunContext): Promise<MentorBriefing>;
+}
+
+/** Reads documents the learner gave the platform, through the backend that owns them. */
+export interface DocumentPort {
+  /** The text of the learner's CV at `cvUrl`; fails if that is not their current CV. */
+  getCvText(ctx: { learnerId: string; cvUrl: string }): Promise<string>;
+}
+
+/** Runs a tool the model asked for. The backend executes it, writes included. */
+export interface ToolPort {
+  /** `signal` ends the call when the learner leaves, so no tool starts or keeps writing for nobody. */
+  run(ctx: ToolRunContext, name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<ToolRunResult>;
+}
+
+/** Reads authored grading rubrics from the backend. */
+export interface RubricPort {
+  getRubric(ctx: { learnerId: string; rubricId: string }): Promise<Rubric>;
+}
+
+/** The learner as one kind of job may see them, cut to size by the backend. */
+export interface LearnerViewPort {
+  getLearnerView(ctx: { learnerId: string; scope: LearnerScope; topic: string | null }): Promise<LearnerView>;
+}

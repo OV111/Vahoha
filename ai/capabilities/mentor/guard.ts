@@ -1,8 +1,7 @@
-import type { CheckResult } from "@/capabilities/capability.types.js";
-import type { MentorOutput } from "@/capabilities/mentor/schema.js";
+import type { TextFilter } from "@/capabilities/capability.types.js";
 
 /**
- * Last line of defence against the mentor writing a solution. Ported from
+ * Last line of defence against the mentor writing a solution in challenge mode. Ported from
  * backend/modules/mentor/services/solutionGuard.js; keep the two in step.
  *
  * The prompt asks the model never to, but a persistent user can talk a model out
@@ -15,7 +14,7 @@ import type { MentorOutput } from "@/capabilities/mentor/schema.js";
 export const MAX_CODE_LINES = 4;
 export const OMITTED_NOTE = "// … rest omitted: the mentor coaches, it doesn't write the solution";
 
-export class SolutionGuard {
+export class SolutionGuard implements TextFilter {
   private line = "";
   private emittedOfLine = 0;
   private inFence = false;
@@ -82,16 +81,4 @@ export class SolutionGuard {
 
     return `${line.slice(alreadySent)}${nl}`;
   }
-}
-
-/** Caps code blocks in a complete reply. */
-export function capCodeBlocks(text: string, maxLines = MAX_CODE_LINES): string {
-  const guard = new SolutionGuard(maxLines);
-  return guard.push(text) + guard.flush();
-}
-
-export function checkMentorOutput(output: MentorOutput): CheckResult<MentorOutput> {
-  const reply = capCodeBlocks(output.reply).trim();
-  if (!reply) return { ok: false, reason: "empty reply" };
-  return { ok: true, output: { reply } };
 }

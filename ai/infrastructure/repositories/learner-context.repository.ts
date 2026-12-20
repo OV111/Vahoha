@@ -22,23 +22,12 @@ import type {
   WeakSpotRecord,
 } from "@/shared/learner.types.js";
 import type { LearnerContextPort } from "@/shared/ports.js";
+import { toTopicSlug as toSlug } from "@/shared/topic-slug.js";
 
 function text(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed ? trimmed : null;
-}
-
-// Must match toTopicSlug in backend/utils/topicKey.js: slugs are the join key
-// between exams, weak spots and mastery.
-function toSlug(value: string): string {
-  return value
-    .trim()
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 function masteryPriority(status: MasteryStatus): number {

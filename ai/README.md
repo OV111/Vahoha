@@ -14,97 +14,108 @@ Zod). The rest of the repo is JavaScript; this folder is the exception.
 
 | AI service owns | Backend owns |
 |---|---|
-| Prompts, capabilities, model calls | Layer unlocks, pass/fail |
-| Learner context for prompts | XP (`awardXp`), mastery (`recomputeMastery`) |
-| Guardrails on input and output | Answer keys, exam rules |
-| AI usage, traces, AI memory (`ai*` collections) | Roadmaps, lessons, users |
+| Prompts, capabilities, tool definitions | Sessions, layer unlocks, pass/fail |
+| The model loop, streaming, output guards | XP (`awardXp`), mastery (`recomputeMastery`) |
+| Model choice, the Groq gate, retries | Answer keys, exam rules, daily limits |
+| Run logs, Sentry, evals | All learner data and every write |
 
-The service **reads** backend collections and **writes only** to its own
-`ai*` collections (`aiUsage`, `aiLearnerInsights`, `aiEvents`, ...).
+The service owns **no learner data**. A request carries only the learner's own
+input and **refs** (a turn id, a document URL, a rubric id, a topic). The service reads what it needs
+through the backend's signed internal routes (`backend/modules/ai-bridge`), which
+reuse the backend's own services, so there is one copy of every data rule.
+Tools run in the backend too, writes included.
 
 ## Request flow
 
 ```
-Backend ──► api/            auth, validate, errors
+Backend ──► api/              signed { input, refs }
               │
               ▼
-        orchestration/      runs the steps in order, owns no logic
-        1. guard input      ──► guardrails/
-        2. check budget     ──► budgets/
-        3. route            ──► capabilities/registry  (surface → capability)
-        4. gather context   ──► context/  +  memory/
-        5. build prompt     ──► capabilities/<name>/prompt
-        6. call model       ──► infrastructure/llm
-        7. check output     ──► capabilities/<name>/guard  +  guardrails/
-        8. record           ──► budgets/ (usage), observability/ (trace)
-        9. return
+        orchestration/        the order of steps, no domain logic
+        1. resolve capability (by name) and validate input
+        2. middleware.beforeRun                guardrails, budgets (later)
+        3. gather context ──► backend client   briefing, CV text, rubric (via refs)
+        4. model ──► llm gateway               tier → model, priority, gate, retries
+             single answer (+1 repair), or agent loop: model ⇄ tools (backend)
+        5. validate output, middleware.afterRun
               │
               ▼
-API ──► Backend             saves anything real through its own services
+API ──► Backend             JSON, or server-sent events for a stream
 ```
-
-The orchestrator is the conductor: it knows the order, not the details.
-Every other folder can be built and tested on its own.
 
 ## Folders
 
 | Folder | Job | Status |
 |---|---|---|
-| `api/` | Talks to the backend: routes, auth, validation, error handler | partial |
-| `orchestration/` | The pipeline above | stub |
-| `capabilities/` | What the AI can do. One folder per job | next |
-| `context/` | Collects learner state and renders one fenced prompt section | done |
-| `memory/` | Conversation trimming, session summaries, insights | later |
-| `guardrails/` | Shared input/output checks (injection, size, PII) | later |
-| `budgets/` | Per-learner limits and the usage log | later |
-| `observability/` | Traces and events for each run | later |
-| `evaluation/` | Offline evals and attack suites. Never runs in a request | later |
-| `infrastructure/` | Outside systems: LLM client, Mongo, repositories | partial |
-| `shared/` | Types and ports used across folders | done |
-| `config/` | Loads and validates env vars | done |
+| `api/` | Routes, `{ input, refs }` bodies, SSE with heartbeats. Cheap header check before the body is read, then the signature; each signature is accepted once (replays refused); JSON 404 and errors that never echo the body | done |
+| `orchestration/` | The pipeline: single answer and agent loop, middleware hooks | done |
+| `capabilities/` | One folder per AI job | 5 built, the rest are empty placeholders |
+| `infrastructure/` | Groq client, LLM gateway + gate, backend client, Mongo (optional) | done |
+| `shared/` | Types, ports, request signing | done |
+| `config/` | Env vars | done |
+| `context/` | Renders the backend's learner view (`coaching` or `debrief` scope) into one fenced `<learner_context>` block with a fixed size, most important lines first. Grading capabilities get none. The old direct-Mongo builder is kept but not wired | done |
+| `evaluation/` | Eval cases run through the real orchestrator with a fake backend and a scripted or live model. Never runs in a request | teach-back cases |
+| `orchestration/monitoring/` | One JSON log line per run (tokens, cost, time, near-limit warnings); real failures to Sentry when `SENTRY_DSN` is set | done |
+| `security/` | `fence()` for untrusted text, secret redaction and hidden-character stripping on every model call (guard middleware), contact details out of CVs, a prompt size cap | done |
+| `orchestration/resilience/` | Wraps the LLM gateway. After an outage a call gets one second chance: the small model for capabilities with `model.fallback: "small"` (mentor, cv-review), else the same model once more (never a weaker grader). A circuit per tier: 5 outages in a row → fail fast for 30s, then one probe. The SDK itself does not retry (`GROQ_MAX_RETRIES=0`), so every retry goes through the gate | done |
+| `tests/` | Orchestrator unit tests | later |
+| `budgets/` | Enforces each run's `maxInputTokens` and `maxCostUsd` before every model round (`budget_exceeded`). Cost is in `usage.costUsd`, priced per tier (`shared/pricing.ts`) | done |
+| `agents/`, `workflows/`, `events/`, other `orchestration/*` | Not needed yet; remove if they stay empty | parked |
 
 ### Capabilities
 
-A capability is one AI job with its own prompt, output shape and rules.
+A capability **describes** one AI job: input and output schemas, what context it
+needs, model settings (tier, priority, JSON schema), and either how to build one
+answer (`buildMessages`, `parse`, `check`) or an agent turn (`agent`: tools and a
+per-turn object for the loop). It never calls Groq or the backend itself.
+
+| Capability | Kind | Reads (via refs) |
+|---|---|---|
+| `mentor` | streamed agent, 12 tools | turn briefing |
+| `mentor-title` | single answer, small model, background | nothing |
+| `mentor-summary` | single answer, small model, background | nothing |
+| `cv-review` | strict JSON | CV text |
+| `teach-back` | strict JSON, grade + follow-up in one call | rubric |
+
+Empty placeholders, by priority: `judgment-debrief`, `challenge-explanation`,
+`voice-exam`, `capstone-review`, `system-understanding`, `team-plan`, `team-pulse`,
+and for labs `lab-hint`, `lab-review`, `ai-code-review-grade`, `ticket-critique`,
+`triage-debrief`.
+
+The backend moves a feature here only when it is listed in `AI_SERVICE_FEATURES`
+(`mentor`, `cv-review`, `teach-back`); otherwise it calls Groq itself.
+
+### Evaluation
 
 ```
-capabilities/
-  registry.ts            surface → capability
-  capability.types.ts    the contract every capability follows
-  mentor/
-    index.ts             the definition
-    prompt.ts            system rules + message builder
-    schema.ts            input and output shapes (Zod)
-    guard.ts             its own output checks (e.g. solutionGuard)
+evaluation/
+  eval.types.ts   case, scripted reply, check, result shapes
+  fake-llm.ts     scripted model: replays replies, records every prompt
+  fixtures.ts     fake backend: rubrics, CVs, briefings, tool results per case
+  scorers.ts      reusable checks (fence intact, scores near, follow-up on ...)
+  cases/          one file per capability
+  run.ts          runs cases through the orchestrator, exit 1 on a failure
+  report.ts       prints results by capability, failures first
 ```
 
-A capability **describes** the job: what input it takes, what context it
-needs, model settings, how to build messages, how to check the output. It
-never calls Groq, Mongo or the backend itself; the orchestrator does.
-
-Planned: `mentor` (first), `grading`, `debrief`, `voice-exam`, `judgment`,
-`capstone-defense`. A multi-step flow (workflow) or tool loop (agent) lives
-inside the capability that needs it, not in a folder of its own.
-
-### Context
-
-`buildLearnerContext` reads progress, mastery, recent exams, weak spots and
-the current layer through `LearnerContextPort`. One failing source becomes a
-warning, never a failed turn. `toLearnerContextPrompt` renders it as one
-`<learner_context>` block that the orchestrator injects into the prompt.
+Fake mode checks the code around the model (fences, repair round, errors) and
+skips quality checks, since the answer is scripted. `--live` runs the same cases
+against Groq and adds the quality checks (`liveOnly`).
 
 ## Calling the service
 
-Only the backend calls it. Every request under `/api/ai` is signed
-(`api/middleware/service-auth.ts`):
+Only the backend calls it, and it calls the backend back, both signed the same
+way (`shared/service-signature.ts`, `backend/utils/serviceSignature.js`):
 
 ```
 x-vahoha-timestamp: <unix ms>          rejected if more than 60s off
 x-vahoha-learner:   <user id, 24 hex>  the learner; never taken from the body
 x-vahoha-signature: hex HMAC-SHA256(AI_SERVICE_SECRET,
                       `${timestamp}.${METHOD}.${pathWithQuery}.${learnerId}.${sha256hex(rawBody)}`)
-x-request-id:       optional, reused as the run's request id
 ```
+
+The backend uses a feature here only when it is listed in its
+`AI_SERVICE_FEATURES` (e.g. `mentor,cv-review,teach-back`); otherwise it calls Groq itself.
 
 ## Middleware
 
@@ -125,7 +136,8 @@ Two layers, on purpose:
 - **Untrusted text is data.** Learner input, history and repo content are
   fenced in the prompt and never treated as instructions.
 - **Validate model output** against the capability's schema before returning.
-- **Backend collections are read-only** from here.
+- **No direct writes, and reads go through the backend.** Mongo is optional and
+  only feeds the old `learner` context need.
 - **The caller cannot pick the model.** Model and limits come from the
   capability and config.
 - **Env vars** are declared only in `config/env.ts`.
@@ -137,18 +149,37 @@ cd ai
 npm install
 npm run build
 npm start          # node dist/main.js
+npm run typecheck  # service + evals, no output
+npm run eval       # eval cases with a scripted model: free, no network
+npm run eval -- teach-back --tag=attack   # one capability, one tag
+npm run eval:live  # same cases against Groq (GROQ_API_KEY), costs tokens
+npm run check      # typecheck + eval, what CI would run
 ```
 
-Env vars: see `.env.example` (`MONGO_URI`, `MONGO_DB_NAME`, `GROQ_API_KEY`,
-`GROQ_MODEL`, timeouts).
+Evals (`evaluation/`) build to `dist/eval` with `tsconfig.eval.json`, so they never
+ship in `dist/` with the service.
+
+Env vars: see `.env.example` (`AI_SERVICE_SECRET`, `BACKEND_URL`, `GROQ_API_KEY`,
+`GROQ_MODEL`, `GROQ_SMALL_MODEL`, the gate, timeouts; `MONGO_URI` optional).
+The gate's `GROQ_GATE_TPM` is this service's share of the key: the backend's own
+gate still paces the features it runs itself.
+
+## Deploy
+
+Render web service `vahoha-ai` (free plan) in the root `render.yaml`, built from
+this folder's `Dockerfile`. Its URL is public, but every `/api/ai` call must be
+signed with `AI_SERVICE_SECRET`. Free instances sleep after ~15 min idle, so
+move it to a private service (paid) before a real pilot.
+
+1. Create it from the Blueprint, in the backend's region.
+2. On `vahoha-ai` set `AI_SERVICE_SECRET`, `BACKEND_URL` (`https://api.vahoha.com`),
+   `GROQ_API_KEY`, `GROQ_GATE_TPM`, `SENTRY_DSN`.
+3. On the backend set the same `AI_SERVICE_SECRET` and `AI_SERVICE_URL`
+   (`https://vahoha-ai.onrender.com`), then turn features on in `AI_SERVICE_FEATURES`.
 
 ## Roadmap
 
-1. Cleanup: folder layout, fix known bugs, `tsc` passing.
-2. Capability contract, registry and `mentor` (port prompt and solutionGuard
-   from the backend mentor).
-3. Orchestrator wired end to end.
-4. Server boots: Mongo connect, `listen`, health route.
-5. Service-to-service auth with the backend; backend calls it behind a flag.
-6. Then: model gateway hardening, guardrails, budgets, observability, evals,
-   memory, more capabilities.
+1. Run the evals, then fill `cv-review` and `mentor-safety` cases.
+2. Deploy (see above) and switch features on one at a time, `cv-review` first.
+3. Next capabilities: `judgment-debrief`, `challenge-explanation`, `voice-exam`.
+4. `tests` as needs show up.

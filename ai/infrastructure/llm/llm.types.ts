@@ -5,6 +5,7 @@ export type {
   LlmFinishReason,
   LlmMessage,
   LlmRole,
+  LlmStreamChunk,
   LlmTool,
   LlmToolCall,
   LlmToolChoice,

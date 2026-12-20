@@ -1,16 +1,8 @@
-import type { Evidence, OrchestrationError, OrchestrationStatus, Usage } from "@/orchestration/core/types/execution.types.js";
-
-export interface ValidationResult {
-  valid: boolean;
-  errors: OrchestrationError[];
-  score?: number;
-}
+import type { OrchestrationError, OrchestrationStatus, Usage } from "@/orchestration/core/types/execution.types.js";
 
 export interface OrchestrationResult<T = unknown> {
   output: T;
-  evidence: Evidence[];
   usage: Usage;
-  validation: ValidationResult;
 }
 
 export interface OrchestrationResponse<T = unknown> {

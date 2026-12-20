@@ -7,7 +7,9 @@
     "outDir": "dist",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     },
     "strict": true,
     "skipLibCheck": true
@@ -23,10 +25,13 @@
     "events/**/*.ts",
     "budgets/**/*.ts",
     "security/**/*.ts",
-    "evaluation/**/*.ts",
     "shared/**/*.ts",
     "config/**/*.ts",
     "main.ts"
   ],
-  "exclude": ["dist", "node_modules", "tests"]
+  "exclude": [
+    "dist",
+    "node_modules",
+    "tests"
+  ]
 }

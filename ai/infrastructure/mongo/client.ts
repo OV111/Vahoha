@@ -1,27 +1,28 @@
 import { MongoClient, type Db } from "mongodb";
-import { env } from "@/config/env.js";
 
 let client: MongoClient | null = null;
 let database: Db | null = null;
 let connecting: Promise<Db> | null = null;
 
-export const connectMongo = (
-  uri: string | undefined = env.mongoUri,
-  dbName: string | undefined = env.mongoDbName,
-): Promise<Db> => {
-  if (!uri) return Promise.reject(new Error("MONGO_URI is not set"));
+export interface MongoConfig {
+  uri: string;
+  dbName: string;
+  serverSelectionTimeoutMs: number;
+}
+
+export const connectMongo = ({ uri, dbName, serverSelectionTimeoutMs }: MongoConfig): Promise<Db> => {
   if (database) return Promise.resolve(database);
   if (connecting) return connecting;
 
   connecting = (async () => {
     const nextClient = new MongoClient(uri, {
-      serverSelectionTimeoutMS: env.mongoServerSelectionTimeoutMs,
+      serverSelectionTimeoutMS: serverSelectionTimeoutMs,
     });
 
     try {
       await nextClient.connect();
       client = nextClient;
-      database = dbName ? nextClient.db(dbName) : nextClient.db();
+      database = nextClient.db(dbName);
       return database;
     } catch (error) {
       await nextClient.close();

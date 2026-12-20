@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist/eval"
+  },
+  "include": [
+    "api/**/*.ts",
+    "orchestration/**/*.ts",
+    "agents/**/*.ts",
+    "capabilities/**/*.ts",
+    "workflows/**/*.ts",
+    "infrastructure/**/*.ts",
+    "context/**/*.ts",
+    "events/**/*.ts",
+    "budgets/**/*.ts",
+    "security/**/*.ts",
+    "evaluation/**/*.ts",
+    "shared/**/*.ts",
+    "config/**/*.ts",
+    "main.ts"
+  ]
+}

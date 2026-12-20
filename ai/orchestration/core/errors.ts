@@ -6,8 +6,11 @@ export type OrchestrationErrorCode =
   | "blocked"
   | "budget_exceeded"
   | "llm_failed"
+  | "busy"
   | "invalid_output"
   | "timeout"
+  | "context_failed"
+  | "cancelled"
   | "internal";
 
 /** Thrown by orchestration steps; the orchestrator turns it into a failed response. */
@@ -21,6 +24,14 @@ export class OrchestrationFailure extends Error {
     super(message);
     this.name = "OrchestrationFailure";
   }
+}
+
+/** The run's signal fired: the caller went away, or the run hit its time limit. */
+export function abortFailure(signal: AbortSignal): OrchestrationFailure {
+  const timedOut = (signal.reason as { name?: string } | undefined)?.name === "TimeoutError";
+  return timedOut
+    ? new OrchestrationFailure("timeout", "The AI took too long to answer", true)
+    : new OrchestrationFailure("cancelled", "The request was cancelled");
 }
 
 // Messages of unknown errors may carry internals (stack, driver text), so only

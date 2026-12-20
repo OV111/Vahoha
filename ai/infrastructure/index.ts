@@ -1,6 +1,9 @@
 export { closeMongo, connectMongo, pingMongo } from "@/infrastructure/mongo/client.js";
 export { createLearnerContextRepository } from "@/infrastructure/repositories/learner-context.repository.js";
-export { complete, groqClient, LlmError } from "@/infrastructure/llm/groq.client.js";
+export { createBackendClient, BackendError } from "@/infrastructure/backend/backend.client.js";
+export { createGate } from "@/infrastructure/llm/gate.js";
+export { createLlmGateway } from "@/infrastructure/llm/gateway.js";
+export { createGroqClient, LlmError } from "@/infrastructure/llm/groq.client.js";
 export type {
   CompleteRequest,
   CompleteResponse,

@@ -1,11 +1,15 @@
 import type { AnyCapability } from "@/capabilities/capability.types.js";
+import { cvReviewCapability } from "@/capabilities/cv-review/index.js";
 import { mentorCapability } from "@/capabilities/mentor/index.js";
-import type { RequestSurface } from "@/orchestration/core/types/request.types.js";
+import { mentorSummaryCapability } from "@/capabilities/mentor-summary/index.js";
+import { mentorTitleCapability } from "@/capabilities/mentor-title/index.js";
+import { teachBackCapability } from "@/capabilities/teach-back/index.js";
 
-const capabilities: Partial<Record<RequestSurface, AnyCapability>> = {
-  mentor: mentorCapability,
-};
+const capabilities = new Map<string, AnyCapability>(
+  [mentorCapability, mentorTitleCapability, mentorSummaryCapability, cvReviewCapability, teachBackCapability].map((capability) => [
+    capability.name,
+    capability,
+  ]),
+);
 
-/** The capability that serves a surface, or null when that surface has none yet. */
-export const getCapability = (surface: RequestSurface): AnyCapability | null =>
-  capabilities[surface] ?? null;
+export const getCapability = (name: string): AnyCapability | null => capabilities.get(name) ?? null;

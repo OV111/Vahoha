@@ -11,7 +11,7 @@ export function finalizeOutput(
 ): FinalizeResult {
   let candidate: unknown;
   try {
-    candidate = capability.parse(response);
+    candidate = capability.parse ? capability.parse(response) : response.text;
   } catch {
     return { ok: false, reason: "the reply could not be parsed" };
   }
@@ -22,7 +22,7 @@ export function finalizeOutput(
     return { ok: false, reason: issues.join("; ") };
   }
 
-  return capability.check(parsed.data, input);
+  return capability.check ? capability.check(parsed.data, input) : { ok: true, output: parsed.data };
 }
 
 /** Feedback for one repair round. States the problem, never repeats learner text. */

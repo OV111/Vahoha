@@ -17,7 +17,6 @@ export function createExecutionContext(input: CreateExecutionContextInput): Orch
     status: "received",
     startedAt: input.startedAt ?? new Date().toISOString(),
     request: input.request,
-    stepResults: [],
     budget: input.budget,
     usage: {
       inputTokens: 0,

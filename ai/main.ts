@@ -1,36 +1,61 @@
 import express, { type Express } from "express";
 import { createApiRouter } from "@/api/index.js";
-import { captureRawBody } from "@/api/middleware/raw-body.js";
-import { env } from "@/config/env.js";
-import { closeMongo, connectMongo, createLearnerContextRepository, groqClient } from "@/infrastructure/index.js";
+import { loadEnv } from "@/config/env.js";
+import { createBackendClient, createGate, createGroqClient, createLlmGateway } from "@/infrastructure/index.js";
 import { createOrchestrator, type Orchestrator } from "@/orchestration/core/orchestrator.service.js";
+import { createMonitoring, logResilienceEvent } from "@/orchestration/monitoring/index.js";
+import { createResilientLlm } from "@/orchestration/resilience/index.js";
+import { createBudgets } from "@/budgets/index.js";
+import { createSecurity } from "@/security/index.js";
 
 export const createApp = (orchestrator: Orchestrator, serviceSecret: string): Express => {
   const app = express();
   app.disable("x-powered-by");
-  // 50 history turns of up to 8000 chars each do not fit Express's 100kb default.
-  app.use(express.json({ limit: "1mb", verify: captureRawBody }));
-  app.get("/health", (_req, res) => {
-    res.json({ ok: true });
-  });
   app.use(createApiRouter({ orchestrator, serviceSecret }));
   return app;
 };
 
 const start = async (): Promise<void> => {
-  const db = await connectMongo();
+  const env = loadEnv();
+  // No database: every learner fact comes through the backend's signed routes.
+  const backend = createBackendClient({
+    baseUrl: env.backendUrl,
+    secret: env.serviceSecret,
+    timeoutMs: env.backendTimeoutMs,
+  });
+  // Monitoring first: it sets up Sentry, which the resilience log reports to.
+  const middleware = [...createSecurity(), ...createBudgets(), ...createMonitoring({ sentry: env.sentry })];
+  const gateway = createLlmGateway(
+    createGroqClient({
+      apiKey: env.groqApiKey,
+      model: env.groqModel,
+      smallModel: env.groqSmallModel,
+      timeoutMs: env.groqTimeoutMs,
+      maxRetries: env.groqMaxRetries,
+    }),
+    createGate({ tokensPerMinute: env.groqGateTpm, maxConcurrent: env.groqGateConcurrency }),
+  );
+  const llm = createResilientLlm(gateway, { onEvent: logResilienceEvent });
   const orchestrator = createOrchestrator({
-    llm: groqClient,
-    learnerContext: createLearnerContextRepository(db),
+    llm,
+    learnerView: backend,
+    mentorBriefing: backend,
+    documents: backend,
+    rubrics: backend,
+    tools: backend,
+    middleware,
   });
 
   const server = createApp(orchestrator, env.serviceSecret).listen(env.port, () => {
     console.log(`vahoha-ai listening on :${env.port}`);
   });
+  // Longer than the proxy's idle timeout in front (Render), so it never reuses a closed socket.
+  server.keepAliveTimeout = 65_000;
+  server.headersTimeout = 66_000;
 
   const shutdown = () => {
     server.close(() => {
-      void closeMongo().finally(() => process.exit(0));
+      process.exit(0);
     });
   };
   process.on("SIGTERM", shutdown);
