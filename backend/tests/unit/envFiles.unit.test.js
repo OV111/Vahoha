@@ -35,7 +35,9 @@ describe('ENV_SPECS', () => {
 })
 
 describe('render.yaml', () => {
-  const renderKeys = [...read('render.yaml').matchAll(/^\s+- key: ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((m) => m[1])
+  // Only the backend's service: the AI service (ai/) has its own env schema.
+  const backendService = read('render.yaml').split(/^ {2}- type: /m).find((block) => /^\s+name: devs-website\b/m.test(block))
+  const renderKeys = [...backendService.matchAll(/^\s+- key: ([A-Za-z_][A-Za-z0-9_]*)/gm)].map((m) => m[1])
 
   // Set by Render itself or for the build, not read by the app.
   const RENDER_ONLY = ['HUSKY', 'NODE_VERSION']
