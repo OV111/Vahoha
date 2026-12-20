@@ -36,6 +36,8 @@ export interface MentorBriefing {
 export interface ToolRunContext {
   learnerId: string;
   turnId: string;
+  /** Makes each tool request unique, so two identical calls in one round are not taken for a replay. */
+  callId?: string;
 }
 
 export interface ToolRunResult {

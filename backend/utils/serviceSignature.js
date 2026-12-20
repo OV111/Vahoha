@@ -7,11 +7,12 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
  *   x-vahoha-timestamp: unix ms
  *   x-vahoha-learner:   the learner's id (24 hex)
  *   x-vahoha-signature: hex HMAC-SHA256(secret, `${timestamp}.${METHOD}.${pathWithQuery}.${learnerId}.${sha256hex(rawBody)}`)
- * The learner id is trusted only because it is inside the signature; replays are
- * limited to the timestamp window.
+ * The learner id is trusted only because it is inside the signature. Each receiver
+ * accepts a signature once inside the timestamp window, so a captured request
+ * cannot be replayed.
  */
 
-const MAX_SKEW_MS = 60_000;
+export const MAX_SKEW_MS = 60_000;
 const LEARNER_ID = /^[a-f0-9]{24}$/i;
 const SIGNATURE = /^[a-f0-9]{64}$/i;
 

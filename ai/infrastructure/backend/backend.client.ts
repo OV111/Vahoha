@@ -47,7 +47,12 @@ export const createBackendClient = (
     getMentorBriefing: (ctx: ToolRunContext) =>
       post<MentorBriefing>("/api/internal/ai/mentor/briefing", ctx.learnerId, { turnId: ctx.turnId }),
     run: (ctx: ToolRunContext, name: string, args: Record<string, unknown>, signal?: AbortSignal) =>
-      post<ToolRunResult>("/api/internal/ai/mentor/tools", ctx.learnerId, { turnId: ctx.turnId, name, args }, signal),
+      post<ToolRunResult>(
+        "/api/internal/ai/mentor/tools",
+        ctx.learnerId,
+        { turnId: ctx.turnId, callId: ctx.callId, name, args },
+        signal,
+      ),
     getCvText: async (ctx: { learnerId: string; cvUrl: string }) => {
       const { text } = await post<{ text: unknown }>("/api/internal/ai/cv/text", ctx.learnerId, { cvUrl: ctx.cvUrl });
       if (typeof text !== "string" || !text) throw new BackendError("backend returned no CV text");

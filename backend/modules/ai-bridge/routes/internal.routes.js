@@ -4,7 +4,7 @@ import process from "node:process";
 import { getLearnerView, getMentorBriefing, runMentorTool } from "../../mentor/index.js";
 import { getCvTextForAi } from "../../teams/index.js";
 import { getRubricForAi } from "../../../services/rubricService.js";
-import { SIGNATURE_HEADERS, verifySignature } from "../../../utils/serviceSignature.js";
+import { MAX_SKEW_MS, SIGNATURE_HEADERS, verifySignature } from "../../../utils/serviceSignature.js";
 import { dbOf, makeErrorHandler } from "../../../utils/respond.js";
 import { fail } from "../../../utils/httpErrors.js";
 
@@ -15,6 +15,22 @@ const answer = (run) => async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+// Bounds the replay memory if valid signatures flood in; entries expire with the time window anyway.
+const MAX_REMEMBERED = 20_000;
+const seenSignatures = new Map();
+
+// The AI service signs every call afresh (tool calls carry their call id), so a
+// repeat inside the window can only be a replay. Per process: fine on one instance.
+const firstUse = (signature, now = Date.now()) => {
+  for (const [key, expiresAt] of seenSignatures) {
+    if (expiresAt > now && seenSignatures.size < MAX_REMEMBERED) break;
+    seenSignatures.delete(key);
+  }
+  if (seenSignatures.has(signature)) return false;
+  seenSignatures.set(signature, now + 2 * MAX_SKEW_MS);
+  return true;
 };
 
 const verifyAiService = (req, res, next) => {
@@ -34,7 +50,9 @@ const verifyAiService = (req, res, next) => {
     req.originalUrl,
     rawBody,
   );
-  if (!learnerId) return res.status(401).json({ message: "Unauthorized" });
+  if (!learnerId || !firstUse(req.get(SIGNATURE_HEADERS.signature).toLowerCase())) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
 
   try {
     req.body = rawBody.length ? JSON.parse(rawBody.toString("utf8")) : {};

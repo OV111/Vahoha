@@ -67,7 +67,7 @@ async function runTools(
     parsed.map(async ({ call, args }) => {
       let outcome: ToolRunResult;
       try {
-        outcome = await tools.run(ctx, call.function.name, args, signal);
+        outcome = await tools.run({ ...ctx, callId: call.id }, call.function.name, args, signal);
       } catch (error) {
         console.error(`orchestration ${run.request.requestId}: tool ${call.function.name} failed`, error);
         outcome = TOOL_FAILED;
