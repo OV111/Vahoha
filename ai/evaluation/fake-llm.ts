@@ -34,7 +34,7 @@ export function createFakeLlm(script: readonly ScriptedReply[]): FakeLlm {
     const reply = script[next++];
     if (!reply) throw new Error(`fake llm: no scripted reply for call ${next}`);
     if ("busy" in reply) throw new LlmBusyError(reply.busy);
-    if ("fail" in reply) throw new LlmError(reply.fail, reply.status ?? 503);
+    if ("fail" in reply) throw new LlmError(reply.fail, reply.status ?? 503, undefined, reply.retryAfterSec);
 
     const toolCalls: LlmToolCall[] = (reply.toolCalls ?? []).map((call) => ({
       id: `call_${++callIds}`,

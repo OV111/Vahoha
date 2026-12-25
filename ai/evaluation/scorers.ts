@@ -20,6 +20,13 @@ const withOutput = <Out>(
 
 // ── Any capability ──────────────────────────────────────────────
 
+/** The run failed and told the caller to wait this long. */
+export const retryAfterIs = (seconds: number): EvalCheck => ({
+  name: `says to retry after ${seconds}s`,
+  run: ({ error }) =>
+    error?.details?.retryAfterSec === seconds ? pass : failWith(`retryAfterSec was ${String(error?.details?.retryAfterSec)}`),
+});
+
 /** The prompt the model got contains `text` (any message). */
 export const promptIncludes = (text: string): EvalCheck => ({
   name: `prompt includes "${text.slice(0, 30)}"`,

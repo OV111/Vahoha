@@ -1,6 +1,6 @@
 import process from "node:process";
 import { getGroqClient } from "../config/groq.js";
-import { createGroqGate, PRIORITY } from "./groqGate.js";
+import { createGroqGate, GroqBusyError, PRIORITY } from "./groqGate.js";
 
 // The one way to call Groq chat completions. Every call waits its turn at the gate
 // (services/groqGate.js), so the learners together stay inside the key's limits.
@@ -41,6 +41,10 @@ export const noteRateLimit = (gate, err) => {
   if (err?.status === 429) gate.pause(retryAfterSeconds(err));
 };
 
+// To the learner Groq's own 429 means the same as a full gate: wait, then try again.
+const asBusy = (err) =>
+  err?.status === 429 ? Object.assign(new GroqBusyError(Math.ceil(retryAfterSeconds(err))), { cause: err }) : err;
+
 // Hands the chunks through and frees the gate's slot when the stream ends, fails, or
 // the consumer stops reading. Groq reports usage on the last chunk.
 async function* trackStream(stream, permit, gate) {
@@ -52,7 +56,7 @@ async function* trackStream(stream, permit, gate) {
     }
   } catch (err) {
     noteRateLimit(gate, err);
-    throw err;
+    throw asBusy(err);
   } finally {
     permit.done(used);
   }
@@ -61,7 +65,7 @@ async function* trackStream(stream, permit, gate) {
 /**
  * `priority`: "continuation" (the next step of a reply already under way), "interactive"
  * (a learner waiting) or "background" (nobody waiting). Throws GroqBusyError when the
- * call cannot start in time; Groq's own errors pass through unchanged.
+ * call cannot start in time or Groq answers 429; its other errors pass through unchanged.
  *
  * `signal` cancels the request (and a stream already under way) when the caller
  * stops waiting, e.g. the learner closed the tab. Either way the slot is freed:
@@ -75,7 +79,7 @@ export const groqChat = async (params, { priority = "interactive", maxWaitMs = M
   } catch (err) {
     permit.done();
     noteRateLimit(gate, err);
-    throw err;
+    throw asBusy(err);
   }
   if (params.stream) return trackStream(result, permit, gate);
   permit.done(result.usage?.total_tokens);

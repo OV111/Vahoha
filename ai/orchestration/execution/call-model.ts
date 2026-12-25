@@ -1,5 +1,6 @@
 import {
   LlmBusyError,
+  LlmError,
   LlmUnavailableError,
   type CompleteResponse,
   type LlmMessage,
@@ -15,6 +16,7 @@ import type { OrchestrationContext } from "@/orchestration/core/types/execution.
 import { costOf } from "@/shared/pricing.js";
 
 const CHARS_PER_TOKEN = 3.5;
+const DEFAULT_RETRY_AFTER_SEC = 5;
 
 async function startRound(deps: OrchestratorDeps, run: OrchestrationContext, request: ModelRequest, signal: AbortSignal) {
   if (run.usage.iterations >= run.budget.maxIterations) {
@@ -49,6 +51,12 @@ function modelFailure(run: OrchestrationContext, signal: AbortSignal, error: unk
   if (signal.aborted) return abortFailure(signal);
   if (error instanceof LlmBusyError) {
     return new OrchestrationFailure("busy", "The AI is busy right now", true, { retryAfterSec: error.retryAfterSec });
+  }
+  // The provider's own rate limit: the learner should wait, exactly as when our gate is full.
+  if (error instanceof LlmError && error.status === 429) {
+    const retryAfterSec = Math.ceil(error.retryAfterSec ?? DEFAULT_RETRY_AFTER_SEC);
+    console.warn(`orchestration ${run.request.requestId}: provider rate limit, retry after ${retryAfterSec}s`);
+    return new OrchestrationFailure("busy", "The AI is busy right now", true, { retryAfterSec });
   }
   // Already logged once, when the circuit opened.
   if (error instanceof LlmUnavailableError) {

@@ -23,7 +23,7 @@ export type ScriptedReply =
   /** The gate refused the call, as when Groq is rate limited. */
   | { busy: number }
   /** The provider failed: 5xx by default (an outage), or the given status. */
-  | { fail: string; status?: number };
+  | { fail: string; status?: number; retryAfterSec?: number };
 
 /** What the fake backend answers, keyed by ref id (rubric id, CV url, turn id) or tool name. */
 export interface EvalFixtures {

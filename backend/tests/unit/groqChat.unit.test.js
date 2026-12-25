@@ -57,7 +57,9 @@ describe("groqChat", () => {
     groq.impl = async () => chunks([{ n: 1 }], Object.assign(new Error("rate"), { status: 429, headers: { "retry-after": "7" } }));
 
     const stream = await groqChat({ model: "m", messages, stream: true }, { gate });
-    await expect((async () => { for await (const chunk of stream) void chunk; })()).rejects.toThrow("rate");
+    const error = await failure((async () => { for await (const chunk of stream) void chunk; })());
+    expect(error).toBeInstanceOf(GroqBusyError);
+    expect(error.retryAfterSec).toBe(7);
 
     expect(gate.snapshot().active).toBe(0);
     expect(gate.snapshot().pausedMs).toBeGreaterThan(6_000);
@@ -67,7 +69,7 @@ describe("groqChat", () => {
     const gate = createGroqGate({ maxConcurrent: 1 });
     groq.impl = () => { throw Object.assign(new Error("rate"), { status: 429 }); };
 
-    expect((await failure(groqChat({ model: "m", messages }, { gate }))).message).toBe("rate");
+    expect(await failure(groqChat({ model: "m", messages }, { gate }))).toBeInstanceOf(GroqBusyError);
 
     expect(gate.snapshot().active).toBe(0);
     expect(gate.snapshot().pausedMs).toBeGreaterThan(0); // default retry-after when Groq sends none
