@@ -4,7 +4,7 @@ import { BookOpen, Bot, Briefcase, ClipboardCheck, Library, Lock, LockOpen, Map 
 // components, not JSX elements, so Step's memo is not defeated on each render.
 
 const staticIcon = (Icon) => {
-  const StaticIcon = () => <Icon size={22} aria-hidden="true" />;
+  const StaticIcon = () => <Icon size={28} aria-hidden="true" />;
   return StaticIcon;
 };
 export const MapNode = staticIcon(MapIcon);
@@ -13,10 +13,11 @@ export const LibraryNode = staticIcon(Library);
 export const VoiceNode = staticIcon(Mic);
 export const VoiceExamNode = staticIcon(ClipboardCheck);
 export const MentorNode = staticIcon(Bot);
+export const SeenNode = staticIcon(Briefcase);
 
 const SVG_PROPS = {
-  width: 22,
-  height: 22,
+  width: 28,
+  height: 28,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
@@ -56,25 +57,10 @@ export function JoinTeam({ active }) {
 export function TrophyPop({ active }) {
   return (
     <span className={`flex ${active ? "hiw-pop" : ""}`}>
-      <Trophy size={22} aria-hidden="true" />
+      <Trophy size={28} aria-hidden="true" />
     </span>
   );
 }
 
-// "Get seen": purple rings ripple out of the circle, like a spotlight finding you.
-export function SeenPing({ active }) {
-  return (
-    <>
-      {active && (
-        <>
-          <span className="hiw-ping pointer-events-none absolute inset-0 rounded-full border border-purple-500" />
-          <span className="hiw-ping hiw-ping-late pointer-events-none absolute inset-0 rounded-full border border-purple-500" />
-        </>
-      )}
-      <Briefcase size={22} aria-hidden="true" />
-    </>
-  );
-}
-
 export const ExamLock = ({ active }) =>
-  active ? <LockOpen size={22} aria-hidden="true" /> : <Lock size={22} aria-hidden="true" />;
+  active ? <LockOpen size={28} aria-hidden="true" /> : <Lock size={28} aria-hidden="true" />;

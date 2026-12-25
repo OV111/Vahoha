@@ -14,6 +14,22 @@ const SHAPES = [
   [[0, 0], [1, 0], [0, 1], [1, 1]],
 ];
 
+// Small pixels with wide gaps, like the ones around the "How it works" icons (PixelSparks).
+const LOOSE_SHAPES = [
+  [[0, 2], [5, 0], [9, 5], [3, 8]],
+  [[2, 0], [10, 3], [0, 6], [6, 9], [9, 11]],
+  [[0, 0], [7, 2], [3, 6], [10, 8]],
+  [[4, 0], [0, 4], [9, 6]],
+  [[1, 1], [8, 0], [5, 5], [0, 10], [10, 9]],
+];
+const LOOSE_BASE = hexToRgb("#a944ff");
+const LOOSE_BLOCK = 5;
+const TWINKLE_MS = 2800;
+const TWINKLE_MIN = 0.25;
+const TWINKLE_EDGE_MS = 500;
+// Slow fades don't need every frame, and the canvas can be several screens tall.
+const TWINKLE_DRAW_MS = 50;
+
 // One hue, the purple from the hero underline (RiseText.css), so the pixels read as the
 // brand instead of a second accent. Depth comes from the shade ladder, not extra colours.
 const BASE = hexToRgb("#c86bff");
@@ -35,6 +51,12 @@ const SAFE_PAD = 80;
 const SPAWN_TRIES = 20;
 const RETRY_MS = 800;
 const ZONES_TTL_MS = 1000;
+// While scrolling, clusters pop in quickly so the sides fill as the page moves.
+const SCROLL_IDLE_MS = 180;
+const SCROLL_ZONES_TTL_MS = 100;
+const SCROLL_CLEAR_PAD = 10;
+const SCROLL_RETRY_MS = 120;
+const SCROLL_BORN_MS = 250;
 // Strength is how far a pixel's colour sits from the page background. Capped well below
 // full so the decoration never outshines the headline or the white call to action.
 const EDGE_STRENGTH = 0.62;
@@ -122,25 +144,27 @@ const orbitKey = (o) => `${o.x},${o.y}`;
 // Skewed toward 0 so most of the swarm stays near the cursor and only a few pixels form the tail.
 const rollDepth = () => Math.random() ** 1.5;
 
-function buildCluster({ x, y, shape, size, strength, now, isStatic }) {
+function buildCluster({ x, y, shape, size, strength, now, isStatic, quick, loose }) {
   const blocks = shuffle(
     shape.map(([gx, gy]) => ({
       x: gx * size,
       y: gy * size,
       shade: pick(SHADES),
       // Lone pixels stay solid; holes only read on blocks that have neighbours.
-      detail: shape.length > 2 && Math.random() < 0.25 ? pick(["dot", "hollow"]) : null,
+      detail: !loose && shape.length > 2 && Math.random() < 0.25 ? pick(["dot", "hollow"]) : null,
       pos: { x: x + gx * size, y: y + gy * size },
       pull: 0,
       held: false,
       orbit: null,
       depth: 0,
       joinedAt: -Infinity,
+      phase: Math.random(),
     })),
   );
 
   const appearEnd = blocks.length * STEP_MS;
-  const hold = rand(2000, 4000);
+  // Clusters born together while scrolling get a wider spread, so they don't all leave together.
+  const hold = quick ? rand(1500, 7000) : rand(2000, 4000);
   return {
     x,
     y,
@@ -148,7 +172,7 @@ function buildCluster({ x, y, shape, size, strength, now, isStatic }) {
     size,
     strength,
     blocks,
-    born: isStatic ? now - appearEnd : now + rand(0, 2000),
+    born: isStatic ? now - appearEnd : now + rand(0, quick ? SCROLL_BORN_MS : 2000),
     leaveAt: appearEnd + hold,
     end: appearEnd + hold + blocks.length * STEP_MS,
   };
@@ -161,19 +185,32 @@ function blockOn(cluster, i, now, isStatic) {
   return t >= i * STEP_MS && t < cluster.leaveAt + i * STEP_MS;
 }
 
+// Loose pixels breathe instead of popping, and start and end at zero so none blinks out.
+function twinkleAt(cluster, block, i, now) {
+  const since = now - cluster.born - i * STEP_MS;
+  const edge = Math.min(1, since / TWINKLE_EDGE_MS, (cluster.leaveAt - since) / TWINKLE_EDGE_MS);
+  return Math.max(0, edge) * lerp(TWINKLE_MIN, 1, 0.5 - 0.5 * Math.cos(2 * Math.PI * (since / TWINKLE_MS + block.phase)));
+}
+
 /**
  * Animated 8-bit pixel clusters on a shared grid: mostly in the left and right bands
  * of the parent, plus a few dimmer ones in the middle that keep clear of `safeZoneSelector`
  * elements. One brand purple in solid shades; side clusters sink toward
  * the background as they near the content. With `interactive`, pixels swarm
  * around the mouse, trailing behind fast moves, and step back home once it rests.
+ * `scrollDensity` adds that many clusters left, right and centre once the page scrolls, which then stay,
+ * and keeps every cluster in the visible part of a parent taller than the screen.
+ * `loose` swaps the block shapes for small scattered pixels that fade in and out.
  * The parent must be `position: relative`.
  */
 export default function PixelBackground({
-  blockSize = 8,
+  loose = false,
+  blockSize = loose ? LOOSE_BLOCK : 8,
   sideDensity = 2,
   centerDensity = 1,
+  scrollDensity = 0,
   safeZoneSelector = DEFAULT_SAFE_ZONES,
+  safePad = SAFE_PAD,
   bandWidth = 200,
   contentWidth = 640,
   topOffset = 0,
@@ -199,7 +236,9 @@ export default function PixelBackground({
     // Set by the IntersectionObserver; false until then, so a canvas hidden on phones never starts its loop.
     let visible = false;
     let lastKey = "";
+    let lastDrawAt = -Infinity;
     let lastNow = 0;
+    let scrolledAt = -Infinity;
 
     const pointer = { clientX: 0, clientY: 0, inside: false, movedAt: -Infinity };
     let sparks = [];
@@ -238,7 +277,8 @@ export default function PixelBackground({
     };
 
     const paint = (shade, strength, glint) => {
-      let c = shade >= 0 ? mix(BASE, WHITE, SHADE_LIGHT * shade) : mix(BASE, bg, SHADE_DEEP * -shade);
+      const base = loose ? LOOSE_BASE : BASE;
+      let c = shade >= 0 ? mix(base, WHITE, SHADE_LIGHT * shade) : mix(base, bg, SHADE_DEEP * -shade);
       c = mix(bg, c, strength);
       if (glint > 0) c = mix(c, WHITE, ARRIVE_GLINT * glint * (swarmStrength / SWARM_STRENGTH));
       return `rgb(${Math.round(c[0])}, ${Math.round(c[1])}, ${Math.round(c[2])})`;
@@ -253,7 +293,8 @@ export default function PixelBackground({
     };
 
     const readZones = (now) => {
-      if (now - zonesAt < ZONES_TTL_MS) return zones;
+      const ttl = scrollDensity > 0 && now - scrolledAt < SCROLL_IDLE_MS ? SCROLL_ZONES_TTL_MS : ZONES_TTL_MS;
+      if (now - zonesAt < ttl) return zones;
       const parentRect = parent.getBoundingClientRect();
       zones = [...parent.querySelectorAll(safeZoneSelector)]
         .map((el) => el.getBoundingClientRect())
@@ -265,7 +306,7 @@ export default function PixelBackground({
 
     const isFree = (box, now, checkZones) => {
       if (slots.some((s) => s.cluster && overlaps(box, s.cluster, CLUSTER_PAD))) return false;
-      return !checkZones || !readZones(now).some((z) => overlaps(box, z, SAFE_PAD));
+      return !checkZones || !readZones(now).some((z) => overlaps(box, z, safePad));
     };
 
     const strengthFor = (kind, x, w) => {
@@ -274,35 +315,50 @@ export default function PixelBackground({
       return lerp(EDGE_STRENGTH, INNER_STRENGTH, Math.min(1, fromEdge / band));
     };
 
-    const spawn = (kind, now) => {
+    // The part of the parent on screen, in parent coordinates.
+    const viewRange = () => {
+      const top = -parent.getBoundingClientRect().top;
+      return { top, bottom: top + window.innerHeight };
+    };
+
+    const spawn = (kind, now, quick) => {
       const isStatic = reduceMotion.matches;
       const size = blockSize;
-      const top = Math.max(size, topOffset);
+      let top = Math.max(size, topOffset);
+      let bottom = height;
+      if (scrollDensity > 0 && !isStatic) {
+        const view = viewRange();
+        // Off screen (the first seed, below the fold) the whole parent is fair game.
+        if (view.bottom > top && view.top < height) {
+          top = Math.max(top, view.top);
+          bottom = Math.min(height, view.bottom);
+        }
+      }
       for (let i = 0; i < SPAWN_TRIES; i += 1) {
-        const shape = pick(SHAPES);
+        const shape = pick(loose ? LOOSE_SHAPES : SHAPES);
         const { w, h } = shapeBox(shape, size);
-        const maxY = height - h - size;
+        const maxY = bottom - h - size;
         if (maxY < top) return null;
         let minX;
         let maxX;
         if (kind === "left") [minX, maxX] = [0, band - w];
         else if (kind === "right") [minX, maxX] = [width - band, width - w];
-        else [minX, maxX] = [band + SAFE_PAD, width - band - SAFE_PAD - w];
+        else [minX, maxX] = [band + safePad, width - band - safePad - w];
         if (maxX < minX) return null;
         // Everything snaps to one grid, so separate clusters still line up like pixels on a screen.
         const x = Math.min(Math.max(snap(rand(minX, maxX), size), minX), maxX);
         const y = snap(rand(top, maxY), size);
         if (isFree({ x, y, w, h }, now, kind === "center")) {
-          return buildCluster({ x, y, shape, size, strength: strengthFor(kind, x, w), now, isStatic });
+          return buildCluster({ x, y, shape, size, strength: strengthFor(kind, x, w), now, isStatic, quick, loose });
         }
       }
       return null;
     };
 
-    const fill = (slot, now) => {
+    const fill = (slot, now, quick = false) => {
       slot.cluster = null;
-      slot.cluster = spawn(slot.kind, now);
-      slot.retryAt = now + RETRY_MS;
+      slot.cluster = spawn(slot.kind, now, quick);
+      slot.retryAt = now + (quick ? SCROLL_RETRY_MS : RETRY_MS);
     };
 
     const seed = (now) => {
@@ -320,6 +376,10 @@ export default function PixelBackground({
         const slot = { kind, cluster: null, retryAt: 0 };
         slots.push(slot);
         fill(slot, now);
+      }
+      const scrollKinds = band >= MIN_BAND ? ["left", "right", "center"] : ["center"];
+      for (let i = 0; i < scrollDensity; i += 1) {
+        for (const kind of scrollKinds) slots.push({ kind, cluster: null, retryAt: 0, asleep: true });
       }
     };
 
@@ -457,11 +517,14 @@ export default function PixelBackground({
         for (let i = 0; i < c.blocks.length; i += 1) key += blockOn(c, i, now, isStatic) ? "1" : "0";
         key += "|";
       }
-      if (!force && key === lastKey) return;
+      const twinkling = loose && !isStatic && now - lastDrawAt >= TWINKLE_DRAW_MS;
+      if (!force && !twinkling && key === lastKey) return;
       lastKey = key;
+      lastDrawAt = now;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.globalAlpha = BASE_OPACITY;
+      // Small and sparse already, so loose pixels don't need the extra dimming.
+      ctx.globalAlpha = loose ? 1 : BASE_OPACITY;
       for (const { cluster: c } of slots) {
         if (!c) continue;
         c.blocks.forEach((b, i) => {
@@ -470,7 +533,8 @@ export default function PixelBackground({
           const x = b.pull > 0 ? snap(b.pos.x, c.size) : c.x + b.x;
           const y = b.pull > 0 ? snap(b.pos.y, c.size) : c.y + b.y;
           const shade = lerp(b.shade, swarmShade(b.depth), b.pull);
-          const strength = lerp(c.strength, swarmStrength * (1 - TAIL_FADE * b.depth), b.pull);
+          const rest = loose && !isStatic ? c.strength * twinkleAt(c, b, i, now) : c.strength;
+          const strength = lerp(rest, swarmStrength * (1 - TAIL_FADE * b.depth), b.pull);
           drawBlock(x, y, c.size, b, paint(shade, strength, glintAt(b.joinedAt, now)));
         });
       }
@@ -490,8 +554,12 @@ export default function PixelBackground({
       const trail = trailOffset();
       updateSwarmStrength(now, dt, point);
       let moving = updateSparks(now, dt, aim, trail);
+      const scrolling = now - scrolledAt < SCROLL_IDLE_MS;
+      const view = scrollDensity > 0 ? viewRange() : null;
 
       for (const slot of slots) {
+        if (scrolling) slot.asleep = false;
+        if (slot.asleep) continue;
         const c = slot.cluster;
         if (c) {
           let away = false;
@@ -504,9 +572,13 @@ export default function PixelBackground({
             moving = true;
           }
         }
-        const done = c && now - c.born > c.end;
+        const offScreen = c && view && (c.y + c.h < view.top || c.y > view.bottom);
+        // Pinned content moves over the canvas while scrolling, so a centre cluster can end up behind it.
+        const covered =
+          c && scrolling && slot.kind === "center" && readZones(now).some((z) => overlaps(c, z, SCROLL_CLEAR_PAD));
+        const done = c && (offScreen || covered || now - c.born > c.end);
         const retry = !c && now >= slot.retryAt;
-        if (done || retry) fill(slot, now);
+        if (done || retry) fill(slot, now, scrolling);
       }
       draw(now, moving);
       frame = requestAnimationFrame(tick);
@@ -560,6 +632,10 @@ export default function PixelBackground({
     const onPointerLeave = () => {
       pointer.inside = false;
     };
+    const onScroll = () => {
+      scrolledAt = performance.now();
+    };
+    if (scrollDensity > 0) window.addEventListener("scroll", onScroll, { passive: true });
     if (interactive) {
       parent.addEventListener("pointermove", onPointerMove, { passive: true });
       parent.addEventListener("pointerleave", onPointerLeave);
@@ -582,10 +658,11 @@ export default function PixelBackground({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       reduceMotion.removeEventListener("change", reset);
+      window.removeEventListener("scroll", onScroll);
       parent.removeEventListener("pointermove", onPointerMove);
       parent.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [blockSize, sideDensity, centerDensity, safeZoneSelector, bandWidth, contentWidth, topOffset, interactive]);
+  }, [loose, blockSize, sideDensity, centerDensity, scrollDensity, safeZoneSelector, safePad, bandWidth, contentWidth, topOffset, interactive]);
 
   return (
     <canvas

@@ -4,13 +4,13 @@
  *
  *                  Explain it back --- Voice exam     Join a Build Team
  *                 /                        |         /                 \
- *   Pick - Study ---- Practice ---- Pass the test ---                   ---- Get seen
+ *   Pick - Study ---- Practice ---- Pass the test ---                   ---- Share proof
  *                 \                        |         \                 /
  *                  Code Library ------ Mentor        Capstone
  *
  * Solid lines are the path every learner walks; dashed lines are optional help.
  * Nodes sit on a fixed 1200x560 grid and the SVG uses the same viewBox, so lines
- * and circles always line up.
+ * and icons always line up.
  */
 
 export const W = 1200;
@@ -46,8 +46,8 @@ export const TAG = {
   retry: { x: COL.centre, y: MAIN + ARM / 2 },
 };
 
-const R = 28; // circle radius in grid units, so lines stop at the edge
-const D = R * 0.7; // offset to the circle's 45-degree edge
+const R = 26; // clear space around an icon in grid units, where its lines stop
+const D = R * 0.7; // the same distance along a 45-degree line
 
 // Every path is written in the direction the beam travels, because the beam draws
 // each one from its start to its end.
@@ -78,7 +78,7 @@ export const BEATS = 8;
  *
  * Beats: 0 pick→study, 1 study→practice + help forks, 2 practice→test (fails),
  * 3 down to the mentor, 4 back up (passes), 5 up to the voice exam,
- * 6 out to team and capstone, 7 merge into "Get seen".
+ * 6 out to team and capstone, 7 merge into "Share your proof".
  */
 export const EDGES = [
   { d: curve(N.root, N.study), beat: 0 },

@@ -16,6 +16,7 @@ const RiseText = ({
   stagger = 60,
   duration = 700,
   className = "",
+  wordClassName = "",
   style = {},
 }) => {
   const fullText = lines.join(" ");
@@ -33,6 +34,9 @@ const RiseText = ({
                 wordIndex += 1;
 
                 const [core, trailing] = splitTrailingPunctuation(word);
+                // Styled on an inner span: a clipped-text gradient on the heading
+                // can't reach words that sit in their own transformed layer.
+                const label = <span className={wordClassName}>{core}</span>;
                 const isHighlight =
                   highlight && core.toLowerCase() === highlight.toLowerCase();
 
@@ -52,10 +56,10 @@ const RiseText = ({
                           "--rt-underline-delay": `calc(${delay + duration}ms - var(--intro-offset, 0ms))`,
                         }}
                       >
-                        {core}
+                        {label}
                       </span>
                     ) : (
-                      core
+                      label
                     )}
                     {trailing}
                     {wordInLine < words.length - 1 ? " " : ""}

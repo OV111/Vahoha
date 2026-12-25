@@ -9,7 +9,7 @@ import {
   LibraryNode,
   MapNode,
   MentorNode,
-  SeenPing,
+  SeenNode,
   SplitCode,
   StudyNode,
   TrophyPop,
@@ -152,7 +152,7 @@ const HowItWorksDiagram = () => {
 
   const failed = beat >= 3 && beat < 5;
   const passed = beat >= 5;
-  const [title, body] = CAPTIONS[beat];
+  const caption = CAPTIONS[beat];
 
   return (
     <div ref={wrapRef} className="relative h-[260vh] motion-reduce:h-auto">
@@ -181,11 +181,11 @@ const HowItWorksDiagram = () => {
             ))}
           </svg>
 
-          <Step at={N.root} to={TO.root} label="Pick a path" sub="Choose your track." icon={MapNode} active />
-          <Step at={N.study} to={TO.study} label="Study the layer" sub="One layer at a time, in order." icon={StudyNode} side="bottomNarrow" active={beat >= 1} />
-          <Step at={N.practice} to={TO.practice} label="Practice it" sub="Solve real coding challenges." icon={SplitCode} side="bottomNarrow" active={beat >= 2} />
-          <Step at={N.library} to={TO.library} label="Code Library" sub="Books for each layer. Your mentor reads them too." icon={LibraryNode} soon active={beat >= 2} />
-          <Step at={N.voice} to={TO.voice} label="Explain it back" sub="Say it out loud. Your mentor checks you get it." icon={VoiceNode} side="top" soon active={beat >= 2} />
+          <Step at={N.root} to={TO.root} label="Pick a path" sub="Choose your track." icon={MapNode} active current={beat === 0} />
+          <Step at={N.study} to={TO.study} label="Study the layer" sub="One layer at a time, in order." icon={StudyNode} side="bottomNarrow" active={beat >= 1} current={beat === 1} />
+          <Step at={N.practice} to={TO.practice} label="Practice it" sub="Solve real coding challenges." icon={SplitCode} side="bottomNarrow" active={beat >= 2} current={beat === 2} />
+          <Step at={N.library} to={TO.library} label="Code Library" sub="Books for each layer. Your mentor reads them too." icon={LibraryNode} soon active={beat >= 2} current={beat === 2} />
+          <Step at={N.voice} to={TO.voice} label="Explain it back" sub="Say it out loud. Your mentor checks you get it." icon={VoiceNode} side="top" soon active={beat >= 2} current={beat === 2} />
           <Step
             at={N.exam}
             to={TO.test}
@@ -193,16 +193,16 @@ const HowItWorksDiagram = () => {
             sub="Score 80% to unlock the next layer."
             icon={ExamLock}
             side="right"
-            active={passed}
+            active={passed} current={beat === 5}
             failed={failed}
             noteText={passed ? "86% · unlocked" : failed ? "72% · not yet" : undefined}
             noteTone={passed ? "good" : "bad"}
           />
-          <Step at={N.voiceExam} to={TO.exam} label="Voice exam" sub="Explain a layer out loud and get a verified result." icon={VoiceExamNode} side="top" active={beat >= 6} />
-          <Step at={N.mentor} to={TO.mentor} label="Mentor" sub="Finds your weak spots and helps you retry." icon={MentorNode} active={beat >= 4} />
-          <Step at={N.teams} to={TO.teams} label="Join a Build Team" sub="Ship real PRs with other learners." icon={JoinTeam} side="top" active={beat >= 7} />
-          <Step at={N.capstone} to={TO.capstone} label="Capstone" sub="Build and defend a real project." icon={TrophyPop} active={beat >= 7} />
-          <Step at={N.recruiters} to={TO.recruiters} label="Get seen by recruiters" sub="Every PR and project becomes public proof." icon={SeenPing} active={beat >= 8} />
+          <Step at={N.voiceExam} to={TO.exam} label="Voice exam" sub="Explain a layer out loud and get a verified result." icon={VoiceExamNode} side="top" active={beat >= 6} current={beat === 6} />
+          <Step at={N.mentor} to={TO.mentor} label="Mentor" sub="Finds your weak spots and helps you retry." icon={MentorNode} active={beat >= 4} current={beat === 4} />
+          <Step at={N.teams} to={TO.teams} label="Join a Build Team" sub="Ship real PRs with other learners." icon={JoinTeam} side="top" active={beat >= 7} current={beat === 7} />
+          <Step at={N.capstone} to={TO.capstone} label="Capstone" sub="Build and defend a real project." icon={TrophyPop} active={beat >= 7} current={beat === 7} />
+          <Step at={N.recruiters} to={TO.recruiters} label="Share your proof" sub="One page for recruiters. You pick what it shows." icon={SeenNode} active={beat >= 8} current={beat === 8} />
 
           <LineTag at={TAG.verified} icon={BadgeCheck} label="Verified" active={beat >= 6} playClass="hiw-badge" />
           <LineTag at={TAG.retry} icon={RotateCcw} label="Retry" active={beat >= 5} playClass="hiw-spin" />
@@ -211,10 +211,14 @@ const HowItWorksDiagram = () => {
         {!reduce && (
           <div className="mt-16 flex flex-col items-center text-center">
             <div key={beat} className="hiw-fade min-h-[64px]">
-              <p className="text-2xl font-[450] tracking-tight text-white">{title}</p>
-              <p className="mt-1 text-sm text-neutral-400">{body}</p>
+              {caption && (
+                <>
+                  <p className="text-2xl font-[450] tracking-tight text-white">{caption[0]}</p>
+                  <p className="mt-1 text-sm text-neutral-400">{caption[1]}</p>
+                </>
+              )}
             </div>
-            <div className="mt-5 h-0.5 w-64 overflow-hidden rounded-full bg-neutral-800">
+            <div className={`mt-5 h-0.5 w-64 overflow-hidden rounded-full bg-neutral-800 transition-opacity duration-500 ${caption ? "" : "opacity-0"}`}>
               <div ref={barRef} className="h-full origin-left bg-purple-500" style={{ transform: "scaleX(0)" }} />
             </div>
           </div>

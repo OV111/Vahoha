@@ -2,8 +2,9 @@ import { memo } from "react";
 import { Link } from "react-router-dom";
 import { SoonTag } from "@/components/home/SoonTag";
 import { pos } from "./layout";
+import { PixelSparks } from "./PixelSparks";
 
-// Where the text sits relative to the circle. The circle itself is always centred on
+// Where the text sits relative to the icon. The icon itself is always centred on
 // `at`, so lines drawn to the node's coordinates meet it exactly. Widths are kept at
 // 120px or less so neighbouring labels do not touch when the diagram shrinks to fit
 // a short screen.
@@ -15,10 +16,17 @@ const TEXT_SIDE = {
   right: "left-full top-1/2 ml-3 w-40 -translate-y-1/2 items-start text-left",
 };
 
-const RING = {
-  idle: "border-neutral-700 text-neutral-300",
-  lit: "border-purple-500 text-purple-200 shadow-[0_0_0_4px_rgba(168,85,247,0.08),0_0_30px_-2px_rgba(168,85,247,0.55)]",
-  fail: "hiw-shake border-red-500 text-red-200 shadow-[0_0_30px_-4px_rgba(239,68,68,0.6)]",
+const ICON = {
+  idle: "text-neutral-500",
+  done: "text-purple-400",
+  current: "text-purple-200",
+  fail: "hiw-shake text-red-400",
+};
+
+const SPARKS = {
+  done: "fill-purple-700 opacity-60",
+  current: "fill-purple-500",
+  fail: "fill-red-500",
 };
 
 const NOTE = {
@@ -27,21 +35,22 @@ const NOTE = {
 };
 
 /**
- * One step of the diagram. `failed` overrides `active` for the moment the first test
- * attempt fails; `note` is the score chip under the test's label.
+ * One step of the diagram. `current` marks the step the story is on right now;
+ * `failed` overrides both for the moment the first test attempt fails; `note` is the score chip under the test's label.
  */
-export const Step = memo(function Step({ at, to, label, sub, icon: Icon, side = "bottom", active = false, failed = false, soon = false, noteText, noteTone }) {
-  const ring = failed ? RING.fail : active ? RING.lit : RING.idle;
+export const Step = memo(function Step({ at, to, label, sub, icon: Icon, side = "bottom", active = false, current = false, failed = false, soon = false, noteText, noteTone }) {
+  const tone = failed ? "fail" : current ? "current" : active ? "done" : "idle";
   return (
     <div className="absolute -translate-x-1/2 -translate-y-1/2" style={pos(at)}>
       <Link
         to={to}
         aria-label={label}
-        className="group block rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500"
+        className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500"
       >
         <span
-          className={`relative flex h-14 w-14 items-center justify-center rounded-full border bg-black transition-[color,border-color,box-shadow] duration-500 group-hover:border-purple-400 group-hover:text-purple-200 ${ring}`}
+          className={`relative flex h-14 w-14 items-center justify-center transition-colors duration-500 group-hover:text-purple-200 ${ICON[tone]}`}
         >
+          {tone !== "idle" && <PixelSparks className={SPARKS[tone]} />}
           <Icon active={active} />
         </span>
         <div className={`absolute flex flex-col ${TEXT_SIDE[side]}`}>

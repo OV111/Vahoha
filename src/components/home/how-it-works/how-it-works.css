@@ -23,10 +23,12 @@
 @keyframes hiw-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
 .hiw-shake { animation: hiw-shake 0.4s; }
 
-/* "Get seen": two rings ripple out for as long as the step stays lit. */
-@keyframes hiw-ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
-.hiw-ping { animation: hiw-ping 1.4s ease-out infinite; }
-.hiw-ping-late { animation-delay: 0.5s; }
+/* The pixels around a reached step flicker, each on its own delay. */
+@keyframes hiw-twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.75; } }
+.hiw-twinkle { opacity: 0; animation: hiw-twinkle 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hiw-twinkle { opacity: 0.4; animation: none; }
+}
 
 /* The caption under the diagram fades up each time the beat changes. */
 @keyframes hiw-fade { from { opacity: 0; transform: translateY(6px); } }

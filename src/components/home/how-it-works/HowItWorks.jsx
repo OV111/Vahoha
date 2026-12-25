@@ -59,7 +59,7 @@ const MOBILE_GROUPS = [
     steps: [
       { to: TO.teams, title: "Join a Build Team", body: "Ship real PRs with other learners.", icon: Users },
       { to: TO.capstone, title: "Capstone", body: "Build and defend a real project.", icon: Trophy },
-      { to: TO.recruiters, title: "Get seen by recruiters", body: "Every PR and project becomes public proof.", icon: Briefcase },
+      { to: TO.recruiters, title: "Share your proof", body: "One page for recruiters. You pick what it shows.", icon: Briefcase },
     ],
   },
 ];
@@ -103,8 +103,8 @@ const HowItWorks = () => {
                     to={to}
                     className="group relative flex min-h-14 items-start gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.035] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500/60"
                   >
-                    <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-neutral-950 text-neutral-400 transition-colors group-hover:border-purple-400/60 group-hover:bg-purple-500/10 group-hover:text-purple-200 group-focus-visible:border-purple-400/60 group-focus-visible:text-purple-200">
-                      <Icon size={15} aria-hidden="true" />
+                    <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center text-neutral-400 transition-colors group-hover:text-purple-200 group-focus-visible:text-purple-200">
+                      <Icon size={20} aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-6 font-medium text-neutral-100">
@@ -130,7 +130,7 @@ const HowItWorks = () => {
       <div className="mt-10 flex justify-center lg:mt-6">
         <Link
           to="/roadmaps"
-          className="flex min-h-11 items-center rounded-full bg-white px-6 py-3 text-base leading-[20px] font-medium text-black sm:text-[14px] transition hover:bg-neutral-200"
+          className="flex min-h-9 items-center rounded-lg bg-white px-4 text-[13px] leading-5 font-medium text-black transition-colors hover:bg-neutral-200"
         >
           Browse the roadmaps →
         </Link>

@@ -1,7 +1,7 @@
 import { FEATURES } from "@/constants/features";
 
 // Where each step leads. The layer test and the voice exam both live inside a
-// layer, so they open the roadmaps, where the layer is picked. "Get seen" goes to the
+// layer, so they open the roadmaps, where the layer is picked. "Share your proof" goes to the
 // candidates list when that feature is on, otherwise to the user's own profile.
 export const TO = {
   root: "/roadmaps",
@@ -18,7 +18,7 @@ export const TO = {
 };
 
 // The caption under the desktop diagram, one per number of beats the scroll has
-// completed (0..8). Must stay in step with the beats in how-it-works/layout.js.
+// completed (0..7). The last beat has none: its step says it all. Must stay in step with the beats in how-it-works/layout.js.
 export const CAPTIONS = [
   ["Pick a path", "Choose your track."],
   ["Study the layer", "One layer at a time, in order."],
@@ -28,7 +28,6 @@ export const CAPTIONS = [
   ["Pass the test", "86%. The next layer opens."],
   ["Voice exam", "Explain the layer out loud and get a verified result."],
   ["Build for real", "Ship PRs with a Build Team and defend a capstone."],
-  ["Get seen by recruiters", "Every PR and project becomes public proof."],
 ];
 
 // The three acts of the story, shared by the diagram and the phone list.
