@@ -46,6 +46,7 @@
     "redis": "node scripts/startRedis.js",
     "dev:full": "npm run redis && concurrently -n web,api -c cyan,magenta \"npm run dev\" \"npm run server\"",
     "eval:mentor": "node backend/scripts/evalMentor.js",
+    "eval:search": "node backend/scripts/evalSearch.js",
     "eval:scan": "node backend/scripts/evalScan.js",
     "test": "npm run test:unit && npm run test:frontend",
     "test:unit": "vitest run --config config/vitest.unit.config.js",

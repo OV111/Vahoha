@@ -56,6 +56,11 @@ export const TOOL_STEPS = {
           : "Read the lesson",
     failed: "Couldn't read the lesson, continuing without it",
   },
+  search_lessons: {
+    running: (f) => (f.keyword ? `Searching lessons for “${f.keyword}”` : "Searching lessons"),
+    done: (f) => (f.count === 0 ? "No lesson on this yet" : f.count ? `Read ${plural(f.count, "lesson", "lessons")}` : "Searched the lessons"),
+    failed: "Couldn't search the lessons, continuing without them",
+  },
   search_library: {
     running: (f) => (f.keyword ? `Searching the library for “${f.keyword}”` : "Searching the library"),
     done: (f) => (f.count === 0 ? "No matching resources" : f.count ? `Found ${plural(f.count, "resource", "resources")}` : "Searched the library"),

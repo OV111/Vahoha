@@ -51,7 +51,7 @@ Prompts are string constants in code. There is no prompt store or admin editor.
 4. Call the model with tools. Run tool calls (up to **5 rounds**), append results, call again.
 5. Stream tokens to the client through the `SolutionGuard`, then save the turn. If the learner stops the answer or closes the tab, the model call is aborted. The partial reply that had streamed is saved, its tokens and the message still count, and nothing more is written to the closed connection.
 
-**Tools** (`agentTools.js`, all read the real database for the signed-in learner): `get_user_progress`, `get_exam_history`, `get_weak_spots`, `log_weak_spot`, `get_learner_context`, `get_concept`, `log_teaching_attempt`, `get_challenge_attempt`, `get_capstone_status`, `search_posts`, `search_library`, `get_user_profile`.
+**Tools** (`agentTools.js`, all read the real database for the signed-in learner): `get_user_progress`, `get_exam_history`, `get_weak_spots`, `log_weak_spot`, `get_learner_context`, `get_concept`, `log_teaching_attempt`, `get_challenge_attempt`, `get_capstone_status`, `search_posts`, `search_library`, `search_lessons` (keyword search over `learn_topics`), `get_user_profile`.
 
 **Challenge protection is decided on the server.** When a request names a challenge, the chat is pinned to it (`agent_sessions.challengeSlug`) and the focus prompt and `SolutionGuard` stay on for every later message in that chat, whatever the browser sends. Leaving `activity` out no longer switches them off, and nothing a client sends can clear the pin. A challenge the model itself opens during a turn pins the chat too.
 

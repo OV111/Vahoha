@@ -39,6 +39,26 @@ const TOOL_SPECS: LlmTool[] = [
     },
   },
   {
+    name: "search_lessons",
+    description:
+      "Search Vahoha's own lessons for the sections that explain a programming concept, an error message or a surprising behaviour. Call this before you explain one, and base your explanation on what it returns. Each result has the lesson title, the section text, a `simpler` version and the lessons to know first. Results are matched by words, so check that a section really answers the question before you use it.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description:
+            "What to look for, in English, using the technical terms a lesson would use, e.g. 'closure var loop setTimeout'. It must make sense without the conversation. Translate and rephrase the user's words; do not copy a vague question.",
+        },
+        language: {
+          type: "string",
+          description: "Only when the question is about a different language than their path, e.g. 'python'. Leave it out otherwise.",
+        },
+      },
+      required: ["query"],
+    },
+  },
+  {
     name: "search_library",
     description:
       'Search the Vahoha learning library for books, docs, and guides. Use when the user needs resources to study a topic, or to ground an explanation in a source. Pass `layer` to get what is curated for one roadmap layer. Some books include reviewed key ideas (`concepts`); explain in your own words and cite the book as "Source: <title>". Never cite a book you did not get from this tool.',
@@ -104,7 +124,7 @@ const TOOL_SPECS: LlmTool[] = [
   {
     name: "get_concept",
     description:
-      "Look up Vahoha's authored domain knowledge for a concept: its definition, purpose, prerequisites, and the known misconceptions WITH the authored correction for each. Call this before teaching or correcting a topic, especially when the learner's state lists a misconception — the correction here is the platform's canonical explanation and should shape your answer.",
+      "Look up Vahoha's authored domain knowledge for a concept: its definition, purpose, prerequisites, and the known misconceptions WITH the authored correction for each. Call this when the learner's state lists a misconception on the topic — the correction here is the platform's canonical explanation and should shape your answer. For any other explanation use search_lessons.",
     parameters: {
       type: "object",
       properties: {

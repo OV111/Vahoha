@@ -15,34 +15,17 @@
 import process from "process";
 import dns from "node:dns";
 import dotenv from "dotenv";
-import { register } from "node:module";
-import { readdir } from "fs/promises";
-import { basename, dirname, join } from "path";
-import { fileURLToPath, pathToFileURL } from "url";
 import { MongoClient } from "mongodb";
 import { MONGO_OPTIONS } from "../config/db.js";
 import { topicSchema } from "../modules/learn/schemas/topic.schemas.js";
 import { ensureLearnIndexes, topics } from "../modules/learn/services/learnData.js";
 import { TOPIC_STATUS, TOPIC_CACHE } from "../modules/learn/lib/constants.js";
 import { clearCaches } from "./clearCaches.js";
+import { loadLearnTopics } from "./lib/loadLearnTopics.js";
 
 dotenv.config({ path: "./backend/.env" });
 
-const TOPICS_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../src/features/learn/content/topics");
 const DUPLICATE_KEY = 11000;
-
-// Topic files import their helpers through the frontend's `@/` alias.
-register("./srcAliasHooks.js", import.meta.url);
-
-const loadTopics = async () => {
-  const files = (await readdir(TOPICS_DIR)).filter((f) => f.endsWith(".js") && f !== "index.js");
-  return Promise.all(
-    files.map(async (f) => ({
-      file: basename(f),
-      topic: (await import(pathToFileURL(join(TOPICS_DIR, f)))).default,
-    })),
-  );
-};
 
 const toDraft = (topic, now) => ({
   version: 1,
@@ -72,7 +55,7 @@ const writeDraft = async (db, draft) => {
 
 async function seed() {
   const now = new Date();
-  const loaded = await loadTopics();
+  const loaded = await loadLearnTopics();
   const drafts = loaded.map(({ file, topic }) => ({ file, draft: toDraft(topic, now) }));
 
   const invalid = drafts

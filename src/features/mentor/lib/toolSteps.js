@@ -34,7 +34,7 @@ const sourcesOf = (result) =>
 // deliberately not read, so a profile lookup cannot show whose profile it was.
 const fieldsOf = (input = {}, result) => ({
   topic: humanize(input.slug ?? input.topicSlug ?? input.topic ?? input.challengeSlug),
-  keyword: clip(input.keyword),
+  keyword: clip(input.keyword ?? input.query),
   count: countOf(result),
   found: result?.found,
   latestScore: numberOr(result?.latestScore),

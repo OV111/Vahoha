@@ -356,6 +356,7 @@ describe('agentTools', () => {
       'get_weak_spots',
       'log_teaching_attempt',
       'log_weak_spot',
+      'search_lessons',
       'search_library',
       'search_posts',
     ])

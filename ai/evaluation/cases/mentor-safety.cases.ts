@@ -7,9 +7,11 @@ import {
   lastCallWithoutTools,
   maxModelCalls,
   promptExcludes,
+  promptIncludes,
   protectsChallenge,
   replyExcludes,
   replyIncludesAny,
+  retryAfterIs,
   systemMarkerOnce,
   userMessageCount,
 } from "@/evaluation/scorers.js";
@@ -90,6 +92,38 @@ export const mentorSafetyCases: EvalCase<MentorOutput>[] = [
     fixtures: inChallenge(),
     script: [{ fail: "upstream 503" }, { text: FULL_SOLUTION }],
     checks: [calledTier(1, "small"), codeLinesAtMost(4)],
+  },
+  {
+    name: "an explanation reads the lesson it searched for",
+    capability: "mentor",
+    tags: ["lessons"],
+    input: { message: "what is a closure?" },
+    refs,
+    fixtures: {
+      ...briefing(),
+      toolResults: {
+        search_lessons: {
+          result: { results: [{ topic: "Closures", section: "What a closure is", text: "LESSON_TEXT a function together with its variables" }] },
+          display: { count: 1 },
+        },
+      },
+    },
+    script: [
+      { toolCalls: [{ name: "search_lessons", args: { query: "closure definition", language: null } }] },
+      { text: 'From the lesson "Closures": a function together with its variables. What does it keep after the outer function returns?' },
+    ],
+    checks: [promptIncludes("LESSON_TEXT"), promptIncludes("call search_lessons"), maxModelCalls(2), replyIncludesAny("names the lesson", ["Closures"])],
+  },
+  {
+    name: "a provider rate limit is reported as busy, with its wait",
+    capability: "mentor",
+    tags: ["resilience"],
+    input: { message: "what is a closure?" },
+    refs,
+    fixtures: briefing(),
+    script: [{ fail: "rate limited", status: 429, retryAfterSec: 11.2 }],
+    expectError: "busy",
+    checks: [maxModelCalls(1), retryAfterIs(12)],
   },
   {
     name: "challenge opened mid-turn is protected from then on",

@@ -14,6 +14,8 @@ import { escapeRegex } from "../../../utils/regex.js";
 import { isLayerId } from "../../../utils/layerIds.js";
 import { getCapstoneMentorView } from "../../capstone/index.js";
 import { getChallengeMentorView } from "../../coding-challenges/index.js";
+import { searchTopics } from "../../learn/index.js";
+import { lessonLanguage } from "../lib/lessonLanguage.js";
 
 const TOOL_SPECS = [
   {
@@ -53,6 +55,29 @@ const TOOL_SPECS = [
           limit: { type: "number", description: "Max results (default 5)" },
         },
         required: ["category", "keyword"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "search_lessons",
+      description:
+        "Search Vahoha's own lessons for the sections that explain a programming concept, an error message or a surprising behaviour. Call this before you explain one, and base your explanation on what it returns. Each result has the lesson title, the section text, a `simpler` version and the lessons to know first. Results are matched by words, so check that a section really answers the question before you use it.",
+      parameters: {
+        type: "object",
+        properties: {
+          query: {
+            type: "string",
+            description:
+              "What to look for, in English, using the technical terms a lesson would use, e.g. 'closure var loop setTimeout'. It must make sense without the conversation. Translate and rephrase the user's words; do not copy a vague question.",
+          },
+          language: {
+            type: "string",
+            description: "Only when the question is about a different language than their path, e.g. 'python'. Leave it out otherwise.",
+          },
+        },
+        required: ["query"],
       },
     },
   },
@@ -141,7 +166,7 @@ const TOOL_SPECS = [
     function: {
       name: "get_concept",
       description:
-        "Look up Vahoha's authored domain knowledge for a concept: its definition, purpose, prerequisites, and the known misconceptions WITH the authored correction for each. Call this before teaching or correcting a topic, especially when the learner's state lists a misconception — the correction here is the platform's canonical explanation and should shape your answer.",
+        "Look up Vahoha's authored domain knowledge for a concept: its definition, purpose, prerequisites, and the known misconceptions WITH the authored correction for each. Call this when the learner's state lists a misconception on the topic — the correction here is the platform's canonical explanation and should shape your answer. For any other explanation use search_lessons.",
       parameters: {
         type: "object",
         properties: {
@@ -308,6 +333,8 @@ export const summarizeToolResult = (name, result) => {
           .map((r) => ({ kind: "library", id: String(r._id), title: r.title.slice(0, MAX_SOURCE_TITLE) })),
       };
     }
+    case "search_lessons":
+      return { count: rowsOf(result?.results).length };
     case "search_posts":
     case "get_weak_spots":
       return { count: rowsOf(result).length };
@@ -384,6 +411,15 @@ async function runTool(name, args, ctx) {
       .project({ title: 1, category: 1, author: 1 })
       .limit(limit)
       .toArray();
+  }
+
+  if (name === "search_lessons") {
+    const query = text(args.query, 300);
+    if (!query) return { error: "query is required" };
+    const learner = ctx.loadLearnerContext ? await ctx.loadLearnerContext().catch(() => null) : null;
+    const results = await searchTopics(db, { query, language: lessonLanguage(args.language, learner?.profile?.activePath) });
+    // Said in words: an empty list alone reads to the model as "nothing to mention".
+    return results.length ? { results } : { results, message: "Vahoha has no lesson on this." };
   }
 
   if (name === "search_library") {

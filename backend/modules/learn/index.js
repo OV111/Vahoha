@@ -4,3 +4,4 @@
  * learn_topics by backend/seeders/learnTopicSeeder.js.
  */
 export { default } from "./routes/learn.routes.js";
+export { searchTopics } from "./services/topicSearchService.js";
