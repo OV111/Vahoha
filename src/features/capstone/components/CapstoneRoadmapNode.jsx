@@ -11,37 +11,37 @@ const LOOK = {
   coming_soon: {
     label: "coming soon",
     Icon: Clock,
-    card: "border-dashed border-neutral-800 bg-neutral-950/60",
-    badge: "bg-neutral-800/60 text-neutral-500 border-neutral-700/40",
+    card: "border-dashed border-neutral-800 bg-neutral-900",
+    badge: "bg-neutral-800/60 text-neutral-400 border-neutral-700/40",
   },
   locked: {
     label: "locked",
     Icon: Lock,
-    card: "border-neutral-800 bg-neutral-950/80",
+    card: "border-neutral-800 bg-neutral-900",
     badge: "bg-neutral-800/60 text-neutral-400 border-neutral-700/40",
   },
   ready: {
     label: "ready",
     Icon: Rocket,
-    card: "border-purple-500/70 bg-purple-950/20",
+    card: "border-purple-500/70 bg-neutral-900",
     badge: "bg-purple-500/20 text-purple-200 border-purple-500/50",
   },
   in_progress: {
     label: "in progress",
     Icon: Play,
-    card: "border-violet-500 bg-violet-950/30 layer-in-progress",
+    card: "border-purple-500/70 bg-neutral-900",
     badge: "bg-violet-500/20 text-violet-300 border-violet-500/50",
   },
   passed: {
     label: "approved",
     Icon: Check,
-    card: "border-green-600/60 bg-green-950/20",
+    card: "border-green-600/60 bg-neutral-900",
     badge: "bg-green-500/15 text-green-300 border-green-600/50",
   },
   failed: {
     label: "sent back",
     Icon: Lock,
-    card: "border-red-600/50 bg-red-950/20",
+    card: "border-red-600/50 bg-neutral-900",
     badge: "bg-red-500/15 text-red-300 border-red-600/50",
   },
 };
@@ -87,7 +87,7 @@ export default function CapstoneRoadmapNode({ trackId }) {
   const body = (
     <>
       <span className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-wider text-neutral-500">
+        <span className="font-mono text-[10px] tracking-wider text-neutral-400">
           final · capstone
         </span>
         <span
@@ -108,7 +108,7 @@ export default function CapstoneRoadmapNode({ trackId }) {
           >
             {state.title}
           </span>
-          <span className="line-clamp-3 text-[11px] text-neutral-500">
+          <span className="line-clamp-3 text-[11px] text-neutral-400">
             {state.hint}
           </span>
         </span>

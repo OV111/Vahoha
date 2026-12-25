@@ -7,6 +7,7 @@ import { handleTreeArrowKeys } from "@/features/roadmap/lib/treeKeyboard";
 import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore";
 import { useTrackLayers } from "@/features/roadmap/hooks/useTrackLayers";
 import { prereqsDone, layerStatus } from "@/features/roadmap/lib/layerPrereqs";
+import { trackEta } from "@/features/roadmap/lib/trackEta";
 import { useMediaQuery } from "@/features/roadmap/hooks/useMediaQuery";
 import LayerDetail from "./LayerDetail";
 import { ConnectorProvider } from "./tree/ConnectorContext";
@@ -14,10 +15,6 @@ import DesktopTreeRow from "./tree/DesktopTreeRow";
 import MobileTreeRow from "./tree/MobileTreeRow";
 import CapstoneRoadmapNode from "@/features/capstone/components/CapstoneRoadmapNode";
 import RoadmapMapNudge from "@/features/system-map/components/RoadmapMapNudge";
-
-const ETA_MAP = {
-  mern: "~6 months",
-};
 
 // Below this, the 3-column spine (left subtopics | sections | layer |
 // sections | right subtopics) has nowhere near enough room — collapse to
@@ -58,81 +55,61 @@ const RoadmapTree = () => {
   const doneCount = layers.filter(
     (l) => (layerProgress[l.id] ?? l.status) === "done",
   ).length;
-  const eta = ETA_MAP[selectedTrack?.id] ?? `~${totalLayers * 2} weeks`;
+  const eta = trackEta(layers);
 
   return (
     // reducedMotion="user": every framer animation below goes instant when the OS asks for less motion.
     <MotionConfig reducedMotion="user">
-      <style>{`
-        @keyframes in-progress-pulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(147,51,234,0.0), 0 0 12px rgba(147,51,234,0.3); }
-          50%       { box-shadow: 0 0 0 4px rgba(147,51,234,0.12), 0 0 22px rgba(147,51,234,0.5); }
-        }
-        @media (prefers-reduced-motion: no-preference) {
-          .layer-in-progress { animation: in-progress-pulse 2.5s ease-in-out infinite; }
-        }
-      `}</style>
-
       <motion.div
-        className="mt-10"
+        className="mt-20"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        {/* Header */}
-        <div className="mt-25 mb-8 w-full px-4">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-1">Selected Track</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-neutral-100 leading-tight">
-                {selectedTrack.title}
-              </h2>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {selectedTrack.techs.map((t) => (
-                  <span
-                    key={t}
-                    className="text-[11px] px-3 py-1 rounded-full bg-purple-600/20 text-purple-300 border border-purple-700/50 font-medium"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="shrink-0 text-right">
-              <p className="text-sm text-neutral-400 font-mono">
-                {eta} · {totalLayers} layers
-              </p>
-            </div>
-          </div>
+        <header className="mb-10 flex flex-col items-center text-center">
+          <p className="rm-mono text-[11px] font-medium uppercase tracking-[0.8px] text-neutral-400">Your track</p>
+          <h2 className="mt-3 bg-gradient-to-b from-white to-neutral-400 bg-clip-text text-3xl leading-tight font-normal tracking-[0.2px] text-transparent sm:text-4xl">
+            {selectedTrack.title}
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-balance text-neutral-400">
+            {selectedTrack.techs.join(" · ")}
+          </p>
 
-          {/* No status legend: the map's only mark is the ✓, explained in the hint below. */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-[12px] text-neutral-400 font-mono whitespace-nowrap">
-                {doneCount} / {totalLayers} layers
+          <div className="mt-8 w-full max-w-xs">
+            <div className="rm-mono mb-2.5 flex justify-between gap-4 text-xs text-neutral-400">
+              <span>
+                {doneCount} of {totalLayers} layers passed
               </span>
-              <div className="w-32 h-1 rounded-full bg-neutral-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-linear-to-r from-purple-600 to-violet-500 transition-all duration-500"
-                  style={{ width: `${(doneCount / totalLayers) * 100}%` }}
-                />
-              </div>
+              {eta && <span>{eta}</span>}
+            </div>
+            <div
+              role="progressbar"
+              aria-label={`${selectedTrack.title} progress`}
+              aria-valuemin={0}
+              aria-valuemax={totalLayers}
+              aria-valuenow={doneCount}
+              className="h-1 overflow-hidden rounded-full bg-neutral-800"
+            >
+              <div
+                className="h-full rounded-full bg-purple-500 transition-[width] duration-500"
+                style={{ width: `${(doneCount / totalLayers) * 100}%` }}
+              />
             </div>
           </div>
 
-          <div className="mt-4 border-t border-neutral-800" />
-
+          {/* No status legend: the map's only mark is the ✓, explained here. */}
           {isDesktop && (
-            <p className="mt-3 text-xs text-neutral-400 text-center">
-              Click a lesson to open it · hover to preview · ✓ marks finished lessons, tracked as you learn
+            <p className="mt-8 text-[13px] text-neutral-400">
+              Hover a lesson to preview it, click to open it. ✓ means finished.
             </p>
           )}
-        </div>
+        </header>
 
         {isDesktop ? (
-          // Tree fills the page width naturally (no max-content / scroll box).
-          <ConnectorProvider className="w-full pb-10">
-            <div className="flex w-full flex-col items-center gap-0 px-10" onKeyDown={handleTreeArrowKeys}>
+          // Tree fills the page width naturally (no max-content / scroll box). It is wider
+          // than the page column, so below 1440px its cards shrink to keep a side margin.
+          <ConnectorProvider className="w-full pb-10 [--tree-gap:32px] [--tree-layer:280px] [--tree-lesson:226px] [--tree-topic:180px] min-[1440px]:[--tree-gap:56px] min-[1440px]:[--tree-layer:300px] min-[1440px]:[--tree-lesson:260px] min-[1440px]:[--tree-topic:190px]">
+            <div className="flex w-full flex-col items-center gap-0" onKeyDown={handleTreeArrowKeys}>
               {layers.map((layer, index) => (
                 <DesktopTreeRow
                   key={layer.id}
@@ -149,7 +126,7 @@ const RoadmapTree = () => {
             </div>
           </ConnectorProvider>
         ) : (
-          <div className="flex flex-col gap-5 px-4 pb-10" onKeyDown={handleTreeArrowKeys}>
+          <div className="flex flex-col gap-5 pb-10" onKeyDown={handleTreeArrowKeys}>
             {layers.map((layer, index) => (
               <MobileTreeRow
                 key={layer.id}

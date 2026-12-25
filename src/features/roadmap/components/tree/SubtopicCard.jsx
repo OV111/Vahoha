@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FlaskConical } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { useConnectorNode } from "./connectorHooks";
-import { TREE_TOKENS, RESOURCE_BADGE_COLORS, summarizeResourceTypes } from "./treeTokens";
+import { TREE_SURFACES, TREE_TOKENS, RESOURCE_BADGE_COLORS, summarizeResourceTypes } from "./treeTokens";
 import { STATUS_META } from "./statusMeta";
 import StatusIcon from "./StatusIcon";
 
@@ -44,10 +44,9 @@ const SubtopicCard = ({ id, title, description, resources = [], href, status, mi
       }}
       style={{ width: TREE_TOKENS.subtopicWidth, minHeight: TREE_TOKENS.subtopicMinHeight, borderLeftColor: meta.edge }}
       className={`
-        group relative flex shrink-0 items-start gap-2.5 rounded-xl border border-l-[3px] px-3 py-2.5
+        group relative flex shrink-0 items-start gap-2.5 rounded-xl border border-l-[3px] border-neutral-800 px-3 py-2.5 ${TREE_SURFACES.lesson}
         transition-[border-color,background-color,opacity] duration-150
-        ${status === "done" ? "border-emerald-900/70 bg-emerald-950/25" : "border-neutral-800 bg-neutral-900/70"}
-        ${href ? "cursor-pointer hover:border-purple-500/60 hover:bg-neutral-800/70" : ""}
+        ${href ? "cursor-pointer hover:border-purple-500/60 hover:bg-neutral-900" : ""}
         has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-purple-400
         ${skipped ? "opacity-60" : ""}
       `}

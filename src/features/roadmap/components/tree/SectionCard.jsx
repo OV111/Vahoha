@@ -4,7 +4,7 @@ import { useConnectorNode, useConnection, useConnectorHighlight } from "./connec
 import SubtopicCard from "./SubtopicCard";
 import StatusIcon from "./StatusIcon";
 import { STATUS_META, PATH_COLORS } from "./statusMeta";
-import { TREE_TOKENS } from "./treeTokens";
+import { TREE_SURFACES, TREE_TOKENS } from "./treeTokens";
 
 // Parent node (a topic). Middle of the hierarchy: semibold, its own surface,
 // the accent bar facing the layer shows its derived status. The card is a
@@ -27,9 +27,8 @@ const SectionCard = ({ id, layerConnectorId, title, side, status, summary, lesso
         onMouseEnter={() => setHighlight([sectionPath])}
         onMouseLeave={() => setHighlight(null)}
         className={`
-          group relative shrink-0 overflow-hidden rounded-2xl border bg-black transition-colors duration-150
-          cursor-pointer hover:border-purple-500/60
-          ${status === "done" ? "border-emerald-700/70" : "border-neutral-600"}
+          group relative shrink-0 overflow-hidden rounded-2xl border border-neutral-800 transition-colors duration-150
+          cursor-pointer hover:border-purple-500/60 ${TREE_SURFACES.topic}
           ${status === "skipped" ? "opacity-60" : ""}
           has-[button[aria-expanded]:focus-visible]:outline-2 has-[button[aria-expanded]:focus-visible]:outline-offset-2 has-[button[aria-expanded]:focus-visible]:outline-purple-400
         `}
@@ -58,19 +57,15 @@ const SectionCard = ({ id, layerConnectorId, title, side, status, summary, lesso
                 {title}
               </span>
               <span className="flex items-center gap-2 text-xs text-neutral-400">
-                {/* "Started" means opened, not finished. Shown next to the
-                    done count so "0/3" beside "In progress" topics reads as
-                    consistent rather than contradictory. */}
-                <span className="tabular-nums">
-                  {summary.completed}/{summary.total} done
-                  {summary.inProgress > 0 && ` · ${summary.inProgress} started`}
-                </span>
-                <span className="h-1 flex-1 overflow-hidden rounded-full bg-neutral-800" aria-hidden="true">
-                  <span
-                    className="block h-full rounded-full bg-emerald-500 transition-[width] duration-200"
-                    style={{ width: `${summary.percent}%` }}
-                  />
-                </span>
+                {status === "not_started" ? (
+                  `${summary.total} ${summary.total === 1 ? "lesson" : "lessons"}`
+                ) : (
+                  // "Started" means opened, not finished, so "0/3" on a started topic isn't a contradiction.
+                  <span className="tabular-nums">
+                    {summary.completed}/{summary.total} done
+                    {summary.inProgress > 0 && ` · ${summary.inProgress} started`}
+                  </span>
+                )}
               </span>
             </span>
             <StatusIcon status={status} />

@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import LayerNode from "@/features/roadmap/components/LayerNode";
 import StatusIcon from "./StatusIcon";
 import { STATUS_META } from "./statusMeta";
+import { TREE_SURFACES } from "./treeTokens";
 import { useLayerTree } from "@/features/roadmap/hooks/useLayerTree";
 
 // Narrow screens: no mind-map. The layer card on top, then each topic as a
@@ -17,9 +18,7 @@ const MobileLesson = ({ lesson }) => {
   return (
     <li
       style={{ borderLeftColor: meta.edge }}
-      className={`flex items-start gap-3 rounded-xl border border-l-[3px] px-3 transition-colors duration-150 ${
-        lesson.status === "done" ? "border-emerald-900/70 bg-emerald-950/25" : "border-neutral-800 bg-neutral-900/70"
-      } ${lesson.status === "skipped" ? "opacity-60" : ""}`}
+      className={`flex items-start gap-3 rounded-xl border border-l-[3px] border-neutral-800 px-3 transition-colors duration-150 ${TREE_SURFACES.lesson} ${lesson.status === "skipped" ? "opacity-60" : ""}`}
     >
       <Link
         to={lesson.href ?? "#"}
@@ -48,9 +47,7 @@ const MobileSection = ({ section, defaultOpen }) => {
 
   return (
     <section
-      className={`rounded-2xl border bg-black transition-colors duration-150 ${
-        section.status === "done" ? "border-emerald-800/70" : "border-neutral-700"
-      }`}
+      className={`rounded-2xl border border-neutral-800 ${TREE_SURFACES.topic}`}
     >
       <div className="flex items-center gap-3 px-3">
         <button

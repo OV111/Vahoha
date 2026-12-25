@@ -12,7 +12,7 @@ import { useLayerTree } from "@/features/roadmap/hooks/useLayerTree";
 // center layer-node spine's alignment for just that one row. Pin a min-width
 // derived from the actual card tokens (not a guessed constant) so every
 // row's panel reserves the same footprint even when empty.
-const SIDE_PANEL_MIN_WIDTH = TREE_TOKENS.sectionWidth + 24 /* gap-6 */ + TREE_TOKENS.subtopicWidth;
+const SIDE_PANEL_MIN_WIDTH = `calc(${TREE_TOKENS.sectionWidth} + 24px + ${TREE_TOKENS.subtopicWidth})`;
 
 // Layer -> topic connector. A finished topic gets the accent color.
 const LayerToSectionLink = ({ layerId, sectionId, done }) => {
@@ -61,7 +61,7 @@ const DesktopTreeRow = ({ layer, index, isDone, isPrevDone, status }) => {
 
   return (
     <motion.div
-      className="flex items-stretch justify-center gap-10 xl:gap-14"
+      className="flex items-stretch justify-center gap-(--tree-gap)"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.05, 0.3), ease: "easeOut" }}
@@ -69,7 +69,7 @@ const DesktopTreeRow = ({ layer, index, isDone, isPrevDone, status }) => {
       <SidePanel side="left" sections={left} layerId={layerId} />
 
       {/* Center */}
-      <div style={{ width: 300 }} className="flex shrink-0 flex-col items-center">
+      <div style={{ width: "var(--tree-layer)" }} className="flex shrink-0 flex-col items-center">
         <div className="flex flex-1 justify-center" style={{ minHeight: 18 }}>
           {index > 0 && (
             <div

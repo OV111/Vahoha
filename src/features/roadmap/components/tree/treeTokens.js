@@ -1,13 +1,22 @@
 // Single source of spacing/sizing for every card type in the roadmap tree,
 // so padding/gap/radius/width can't drift between LayerNode, SectionCard and
 // SubtopicCard the way they had (bug: "card widths/heights inconsistent").
+// One neutral family, darker at each level down. A card's state shows in its border and
+// mark, never in its fill, so the map reads as one set.
+export const TREE_SURFACES = {
+  layer: "bg-neutral-900",
+  topic: "bg-neutral-950",
+  lesson: "bg-black",
+};
+
 export const TREE_TOKENS = {
-  subtopicWidth: 260,
+  // Widths are CSS variables set by RoadmapTree, so they can follow the screen size.
+  subtopicWidth: "var(--tree-lesson)",
   subtopicMinHeight: 52, // title-only at rest; the description and badges reveal on hover
   cardGap: 12, // flow-layout gap between stacked cards — replaces the fixed CHILD_H slot
   cardRadius: "rounded-xl",
   cardPadding: "px-3.5 py-3",
-  sectionWidth: 190,
+  sectionWidth: "var(--tree-topic)",
   // "Completed" color: purple accents only (border/text/lines) on the same
   // neutral card background as every other state — no purple background fill.
   doneColor: "#7c3aed", // violet-600
