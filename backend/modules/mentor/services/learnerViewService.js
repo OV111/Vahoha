@@ -5,7 +5,7 @@ import { getLearnerContext } from "./learnerContextService.js";
 
 /**
  * The learner, as the AI service may see them: a projection of getLearnerContext
- * cut to what one kind of job needs. Must match ai/shared/learner-view.types.ts.
+ * cut to what one kind of job needs. Must match ai/shared/types/learner-view.types.ts.
  *
  * Data minimisation happens here, at the source: the id, XP, streak, activity
  * times and team stats never leave, and a scope gets only its own fields.

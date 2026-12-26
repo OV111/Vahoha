@@ -19,7 +19,7 @@ import { searchTopics } from "../modules/learn/services/topicSearchService.js";
 import { loadLearnTopics } from "../seeders/lib/loadLearnTopics.js";
 
 const MIN_FOUND = 0.8;
-const MAX_RESULT_CHARS = 6000; // MAX_TOOL_RESULT_CHARS in ai/orchestration/execution/agent-loop.ts
+const MAX_RESULT_CHARS = 6000; // MAX_TOOL_RESULT_CHARS in ai/budgets/tool-guard.ts
 
 const verbose = process.argv.includes("--verbose");
 const { covered, notCovered } = JSON.parse(await readFile(new URL("../evals/search/cases.json", import.meta.url), "utf8"));

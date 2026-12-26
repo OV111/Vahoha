@@ -16,7 +16,7 @@ const liveTurn = (userId, turnId) => {
   return turn;
 };
 
-/** Everything the mentor knows before the model's first round. Shape: MentorBriefing in ai/shared/mentor.types.ts. */
+/** Everything the mentor knows before the model's first round. Shape: MentorBriefing in ai/shared/types/mentor.types.ts. */
 export const getMentorBriefing = async (userId, turnId) => {
   const turn = liveTurn(userId, turnId);
   const protectedSlug = resolveProtectedSlug(turn.challengeSlug, turn.activity);
