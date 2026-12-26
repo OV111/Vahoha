@@ -1,3 +1,4 @@
+import { MAX_TOOL_ROUNDS as REPO_EXPLORER_ROUNDS } from "@/agents/repo-explorer/constants.js";
 import { MAX_TOOL_ROUNDS } from "@/capabilities/mentor/tools.js";
 import type { Budget } from "@/orchestration/core/types/index.js";
 
@@ -27,6 +28,13 @@ const LIMITS: Record<string, Partial<Budget>> = {
     maxInputTokens: 40_000,
     // A usual turn costs under $0.01. Six full rounds would cost about $0.05.
     maxCostUsd: 0.03,
+  },
+  "repo-explorer": {
+    maxIterations: REPO_EXPLORER_ROUNDS + 1,
+    maxDurationMs: 90_000,
+    maxOutputTokens: 3000,
+    // Room for 12 files of 5000 characters and the file list.
+    maxInputTokens: 30_000,
   },
   "mentor-title": { maxIterations: 1, maxDurationMs: 10_000 },
   // A fold is up to 60 messages of 800 chars.

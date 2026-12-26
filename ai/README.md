@@ -60,6 +60,7 @@ API ──► Backend             JSON, or server-sent events for a stream
 | `orchestration/resilience/` | Wraps the LLM gateway. After an outage a call gets one second chance: the small model for capabilities with `model.fallback: "small"` (mentor, cv-review), else the same model once more (never a weaker grader). A circuit per tier: 5 outages in a row → fail fast for 30s, then one probe. The SDK itself does not retry (`GROQ_MAX_RETRIES=0`), so every retry goes through the gate | done |
 | `tests/` | Orchestrator unit tests | later |
 | `budgets/` | Every capability's limits (`limits.ts`). Enforces each run's `maxInputTokens` and `maxCostUsd` before every model round (`budget_exceeded`), and cuts tool results that would not fit the next one (`tool-guard.ts`). Cost is in `usage.costUsd`, priced per tier (`shared/pricing.ts`) | done |
+| `agents/` | Agents that bring their own tools, one folder each: `constants`, `schema`, `prompt`, `helpers`, `tools`, `index`. Listed in `agents/registry.ts`. The mentor's tools run in the backend, so it stays in `capabilities/` | `repo-explorer` |
 | `workflows/`, `events/`, other `orchestration/*` | Not needed yet; remove if they stay empty | parked |
 
 ### Capabilities
@@ -76,6 +77,7 @@ per-turn object for the loop). It never calls Groq or the backend itself.
 | `mentor-summary` | single answer, small model, background | nothing |
 | `cv-review` | strict JSON | CV text |
 | `teach-back` | strict JSON, grade + follow-up in one call | rubric |
+| `repo-explorer` | streamed agent, 1 tool that runs here (`read_file`) | public GitHub repository, read directly from GitHub; no caller in the backend yet |
 
 Empty placeholders, by priority: `judgment-debrief`, `challenge-explanation`,
 `voice-exam`, `capstone-review`, `system-understanding`, `team-plan`, `team-pulse`,

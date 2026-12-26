@@ -14,5 +14,6 @@ export const createCapabilitiesRouter = (orchestrator: Orchestrator): Router => 
   router.post("/voice-exam", createCapabilityController(orchestrator, "voice-exam", "exam"));
   router.post("/capstone-review", createCapabilityController(orchestrator, "capstone-review", "exam"));
   router.post("/study-plan", createCapabilityController(orchestrator, "study-plan", "roadmap"));
+  router.post("/repo-explorer/stream", createStreamController(orchestrator, "repo-explorer", "api"));
   return router;
 };
