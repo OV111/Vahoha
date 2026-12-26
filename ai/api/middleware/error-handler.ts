@@ -1,13 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
+import { CLIENT_ERRORS } from "@/api/constants/index.js";
 import { requestIdOf } from "@/api/middleware/request-id.js";
-
-// body-parser errors by type. Their own messages can quote the body, which may be learner text.
-const CLIENT_ERRORS: Record<string, [number, string]> = {
-  "entity.parse.failed": [400, "Invalid JSON"],
-  "entity.too.large": [413, "Request too large"],
-  "encoding.unsupported": [415, "Unsupported encoding"],
-  "charset.unsupported": [415, "Unsupported charset"],
-};
 
 export const notFound: RequestHandler = (_req, res) => {
   res.status(404).json({ error: "Not found" });

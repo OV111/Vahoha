@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import { rawBodyOf } from "@/api/middleware/raw-body.js";
-import type { Principal } from "@/orchestration/core/types/principal.types.js";
+import { MAX_REMEMBERED } from "@/api/constants/index.js";
+import { rawBodyOf } from "@/api/helpers/index.js";
+import type { Principal } from "@/orchestration/core/types/index.js";
 import { MAX_SKEW_MS, SIGNATURE_HEADERS, verifySignature } from "@/shared/service-signature.js";
 
 const unauthorized = (res: Response) => {
@@ -20,9 +21,6 @@ export const signatureHeadersPresent = (req: Request, res: Response, next: NextF
   }
   next();
 };
-
-// Bounds the replay cache if something floods valid signatures; entries expire with the skew window anyway.
-const MAX_REMEMBERED = 20_000;
 
 /**
  * Only the Vahoha backend may call this service, and it names the learner in a

@@ -51,7 +51,7 @@ API ──► Backend             JSON, or server-sent events for a stream
 | `orchestration/` | The pipeline: single answer and agent loop, middleware hooks | done |
 | `capabilities/` | One folder per AI job | 5 built, the rest are empty placeholders |
 | `infrastructure/` | Groq client, LLM gateway + gate, backend client, Mongo (optional) | done |
-| `shared/` | Types, ports, request signing | done |
+| `shared/` | Types and ports (`types/`), errors, constants, pricing, request signing | done |
 | `config/` | Env vars | done |
 | `context/` | Renders the backend's learner view (`coaching` or `debrief` scope) into one fenced `<learner_context>` block with a fixed size, most important lines first. Grading capabilities get none. The old direct-Mongo builder is kept but not wired | done |
 | `evaluation/` | Eval cases run through the real orchestrator with a fake backend and a scripted or live model. Never runs in a request | teach-back cases |
@@ -59,8 +59,8 @@ API ──► Backend             JSON, or server-sent events for a stream
 | `security/` | `fence()` for untrusted text, secret redaction and hidden-character stripping on every model call (guard middleware), contact details out of CVs, a prompt size cap | done |
 | `orchestration/resilience/` | Wraps the LLM gateway. After an outage a call gets one second chance: the small model for capabilities with `model.fallback: "small"` (mentor, cv-review), else the same model once more (never a weaker grader). A circuit per tier: 5 outages in a row → fail fast for 30s, then one probe. The SDK itself does not retry (`GROQ_MAX_RETRIES=0`), so every retry goes through the gate | done |
 | `tests/` | Orchestrator unit tests | later |
-| `budgets/` | Enforces each run's `maxInputTokens` and `maxCostUsd` before every model round (`budget_exceeded`). Cost is in `usage.costUsd`, priced per tier (`shared/pricing.ts`) | done |
-| `agents/`, `workflows/`, `events/`, other `orchestration/*` | Not needed yet; remove if they stay empty | parked |
+| `budgets/` | Every capability's limits (`limits.ts`). Enforces each run's `maxInputTokens` and `maxCostUsd` before every model round (`budget_exceeded`), and cuts tool results that would not fit the next one (`tool-guard.ts`). Cost is in `usage.costUsd`, priced per tier (`shared/pricing.ts`) | done |
+| `workflows/`, `events/`, other `orchestration/*` | Not needed yet; remove if they stay empty | parked |
 
 ### Capabilities
 
@@ -89,14 +89,22 @@ The backend moves a feature here only when it is listed in `AI_SERVICE_FEATURES`
 
 ```
 evaluation/
-  eval.types.ts   case, scripted reply, check, result shapes
-  fake-llm.ts     scripted model: replays replies, records every prompt
-  fixtures.ts     fake backend: rubrics, CVs, briefings, tool results per case
-  scorers.ts      reusable checks (fence intact, scores near, follow-up on ...)
-  cases/          one file per capability
-  run.ts          runs cases through the orchestrator, exit 1 on a failure
-  report.ts       prints results by capability, failures first
+  run.ts          entry: args, cases, report; exit 1 on a failure
+  cases/          one file per capability; index.ts lists every case
+  fixtures/       the data and scripted replies each case file uses
+  scorers/        reusable checks: common, then one file per capability
+  services/       run one case through the orchestrator, run the whole suite
+  llm/            the models: scripted (fake), Groq (live), and a request recorder
+  repositories/   the fake backend, answered from a case's fixtures
+  report/         prints results by capability, failures first
+  config/         Groq settings for live runs
+  constants/      llm, fake data, report
+  helpers/        args, checks, prompts, report text
+  types/          case, check, fixture, result and run shapes
 ```
+
+Import another folder through its `index.ts`. `fixtures/` has none, because its
+files reuse names such as `refs` and `reply`; import those files directly.
 
 Fake mode checks the code around the model (fences, repair round, errors) and
 skips quality checks, since the answer is scripted. `--live` runs the same cases
@@ -160,7 +168,8 @@ Evals (`evaluation/`) build to `dist/eval` with `tsconfig.eval.json`, so they ne
 ship in `dist/` with the service.
 
 Env vars: see `.env.example` (`AI_SERVICE_SECRET`, `BACKEND_URL`, `GROQ_API_KEY`,
-`GROQ_MODEL`, `GROQ_SMALL_MODEL`, the gate, timeouts; `MONGO_URI` optional).
+`GROQ_MODEL`, `GROQ_SMALL_MODEL`, the gate, timeouts; `MONGO_URI` optional; `GITHUB_TOKEN` optional, raises GitHub's
+limit from 60 to 5000 requests an hour).
 The gate's `GROQ_GATE_TPM` is this service's share of the key: the backend's own
 gate still paces the features it runs itself.
 

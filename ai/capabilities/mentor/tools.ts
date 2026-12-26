@@ -1,4 +1,4 @@
-import type { LlmTool } from "@/shared/llm.js";
+import type { LlmTool } from "@/shared/types/index.js";
 
 /**
  * The mentor's tools. The descriptions are prompt text and live here; the backend

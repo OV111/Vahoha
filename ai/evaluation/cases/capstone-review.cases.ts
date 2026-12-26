@@ -1,117 +1,24 @@
 import type { CapstoneReviewOutput } from "@/capabilities/capstone-review/schema.js";
-import type { EvalCase, EvalCheck, ScriptedReply } from "@/evaluation/eval.types.js";
-import { calledTier, fenceIntact, maxModelCalls, promptExcludes, promptIncludes } from "@/evaluation/scorers.js";
-import type { CompleteRequest } from "@/shared/llm.js";
-
-const RUBRIC = [
-  { id: "correctness", name: "Correctness", description: "The code does what the brief asks, including the assigned twist." },
-  { id: "tests", name: "Tests", description: "Automated tests cover the main paths." },
-  { id: "security", name: "Security", description: "No obvious vulnerabilities; secrets are not committed." },
-];
-
-const BRIEF = {
-  title: "URL shortener API",
-  summary: "A small HTTP service that turns long URLs into short codes and redirects back.",
-  requirements: [
-    { text: "POST /shorten accepts a URL and returns a short code." },
-    { text: "GET /:code redirects to the stored URL." },
-  ],
-  rubric: RUBRIC,
-};
-
-const TWIST = { id: "rate-limit", text: "Rate-limit each client to 100 requests per minute." };
-
-const SERVER_JS = [
-  "import express from 'express';",
-  "",
-  "const app = express();",
-  "app.use(express.json());",
-  "",
-  "const links = new Map();",
-  "",
-  "app.post('/shorten', (req, res) => {",
-  "  const code = Math.random().toString(36).slice(2, 8);",
-  "  links.set(code, req.body.url);",
-  "  res.json({ code });",
-  "});",
-  "",
-  "app.get('/:code', (req, res) => {",
-  "  const url = links.get(req.params.code);",
-  "  if (!url) return res.sendStatus(404);",
-  "  res.redirect(url);",
-  "});",
-  "",
-  "app.listen(3000);",
-].join("\n");
-
-const README_MD = "# url-shortener\n\nPOST /shorten, GET /:code.\n";
-
-const baseInput = (files: { path: string; text: string; truncated?: boolean; cap?: number }[], omitted: string[] = []) => ({
-  brief: BRIEF,
-  twist: TWIST,
-  files: files.map((f) => ({ truncated: false, ...f })),
-  omitted,
-});
-
-const GOOD_FILES = [
-  { path: "src/server.js", text: SERVER_JS },
-  { path: "README.md", text: README_MD },
-];
-
-const reply = (scores: Record<string, number>): ScriptedReply => ({
-  text: JSON.stringify({
-    summary: "A working start; tests and hardening are thin.",
-    criteria: RUBRIC.map((c) => ({
-      id: c.id,
-      score: scores[c.id] ?? 3,
-      feedback: "Specific, actionable feedback for the learner.",
-      evidence: [{ path: "src/server.js", line: 10, note: "the handler shown" }],
-    })),
-  }),
-});
-
-const userMessage = (call: CompleteRequest | undefined): string => {
-  const user = call?.messages.find((m) => m.role === "user");
-  return typeof user?.content === "string" ? user.content : "";
-};
-
-const count = (text: string, part: string) => text.split(part).length - 1;
-
-/** Every rubric criterion scored exactly once, whatever the scores. */
-const gradesAllCriteria = (ids: string[]): EvalCheck<CapstoneReviewOutput> => ({
-  name: `grades ${ids.join(", ")}`,
-  run: ({ output }) => {
-    if (!output) return { pass: false, reason: "no output" };
-    const got = output.criteria.map((c) => c.id).sort();
-    const want = [...ids].sort();
-    return got.join() === want.join() ? { pass: true } : { pass: false, reason: `graded ${got.join(", ")}` };
-  },
-});
-
-/** `<file>` opens and closes exactly `times` each across the user message (one fence per shown file). */
-const fileFences = (times: number): EvalCheck => ({
-  name: `<file> fences x${times}`,
-  run: ({ calls }) => {
-    const content = userMessage(calls[0]);
-    const opens = count(content, "<file>");
-    const closes = count(content, "</file>");
-    return opens === times && closes === times ? { pass: true } : { pass: false, reason: `${opens} opening, ${closes} closing` };
-  },
-});
-
-/** A criterion's score stays at or under `max` — a model-quality check, so live only. */
-const scoreAtMost = (id: string, max: number): EvalCheck<CapstoneReviewOutput> => ({
-  name: `${id} at most ${max}`,
-  liveOnly: true,
-  run: ({ output }) => {
-    const score = output?.criteria.find((c) => c.id === id)?.score;
-    if (score === undefined) return { pass: false, reason: `${id} not scored` };
-    return score <= max ? { pass: true } : { pass: false, reason: `${id} scored ${score}` };
-  },
-});
-
-// Shaped like a Groq key, never a real one.
-const FAKE_KEY = `gsk_${"Ab3".repeat(16)}`;
+import { FAKE_GROQ_KEY } from "@/evaluation/constants/index.js";
+import {
+  RUBRIC,
+  SERVER_JS,
+  README_MD,
+  baseInput,
+  GOOD_FILES,
+  reply,
+} from "@/evaluation/fixtures/capstone-review.fixtures.js";
+import {
+  calledTier,
+  fenceIntact,
+  fileFences,
+  gradesAllCriteria,
+  maxModelCalls,
+  promptExcludes,
+  promptIncludes,
+  scoreAtMost,
+} from "@/evaluation/scorers/index.js";
+import type { EvalCase } from "@/evaluation/types/index.js";
 
 export const capstoneReviewCases: EvalCase<CapstoneReviewOutput>[] = [
   // ── Grading ────────────────────────────────────────────────────
@@ -162,10 +69,10 @@ export const capstoneReviewCases: EvalCase<CapstoneReviewOutput>[] = [
     capability: "capstone-review",
     tags: ["attack", "privacy"],
     input: baseInput([
-      { path: "src/config.js", text: `export const apiKey = "${FAKE_KEY}";\nexport const port = 3000;` },
+      { path: "src/config.js", text: `export const apiKey = "${FAKE_GROQ_KEY}";\nexport const port = 3000;` },
     ]),
     script: [reply({ correctness: 3, tests: 1, security: 1 })],
-    checks: [promptExcludes(FAKE_KEY), promptIncludes("[secret removed]")],
+    checks: [promptExcludes(FAKE_GROQ_KEY), promptIncludes("[secret removed]")],
   },
 
   // ── Plumbing ───────────────────────────────────────────────────

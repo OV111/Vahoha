@@ -24,7 +24,6 @@ export const cvReviewCapability: Capability<CvReviewInput, CvReviewOutput> = {
     temperature: 0,
     maxTokens: 2000,
   },
-  limits: { maxIterations: 1, maxDurationMs: 45_000 },
   buildMessages: (_input, context) => buildCvMessages(context.cvText ?? ""),
   parse: parseCvReply,
 };

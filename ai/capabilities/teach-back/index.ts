@@ -25,7 +25,6 @@ export const teachBackCapability: Capability<TeachBackInput, TeachBackOutput> = 
     // Reasoning counts here too; a full rubric with evidence runs near 1500 visible tokens.
     maxTokens: 4096,
   },
-  limits: { maxIterations: 2, maxDurationMs: 45_000, maxOutputTokens: 4096 },
   buildMessages: (input, context) => {
     const messages = context.rubric ? buildTeachBackMessages(input, context.rubric) : null;
     if (!messages) throw new OrchestrationFailure("invalid_input", "That criterion is not in this rubric");

@@ -1,7 +1,13 @@
 import express, { type Express } from "express";
 import { createApiRouter } from "@/api/index.js";
 import { loadEnv } from "@/config/env.js";
-import { createBackendClient, createGate, createGroqClient, createLlmGateway } from "@/infrastructure/index.js";
+import {
+  createBackendClient,
+  createGate,
+  createGithubRepository,
+  createGroqClient,
+  createLlmGateway,
+} from "@/infrastructure/index.js";
 import { createOrchestrator, type Orchestrator } from "@/orchestration/core/orchestrator.service.js";
 import { createMonitoring, logResilienceEvent } from "@/orchestration/monitoring/index.js";
 import { createResilientLlm } from "@/orchestration/resilience/index.js";
@@ -42,6 +48,7 @@ const start = async (): Promise<void> => {
     mentorBriefing: backend,
     documents: backend,
     rubrics: backend,
+    repositories: createGithubRepository({ token: env.githubToken }),
     tools: backend,
     middleware,
   });

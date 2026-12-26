@@ -3,7 +3,7 @@ import { createCapabilityController } from "@/api/controllers/capability.control
 import { createStreamController } from "@/api/controllers/stream.controller.js";
 import type { Orchestrator } from "@/orchestration/core/orchestrator.service.js";
 
-// Every body is { input, refs } (api/request-body.ts); each capability validates its own input.
+// Every body is { input, refs } (api/schemas/request-body.schema.ts); each capability validates its own input.
 export const createCapabilitiesRouter = (orchestrator: Orchestrator): Router => {
   const router = Router();
   router.post("/mentor/stream", createStreamController(orchestrator, "mentor", "mentor"));

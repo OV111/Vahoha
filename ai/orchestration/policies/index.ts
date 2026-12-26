@@ -1,5 +1,5 @@
 import { createBudgets } from "@/budgets/index.js";
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
+import type { OrchestrationMiddleware } from "@/orchestration/core/types/index.js";
 import { createSecurity } from "@/security/index.js";
 
 /**

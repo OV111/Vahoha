@@ -1,4 +1,4 @@
-import type { MentorActivity } from "@/shared/mentor.types.js";
+import type { MentorActivity } from "@/shared/types/index.js";
 import { neutralizeBlockMarkers } from "@/security/index.js";
 import { toTopicSlug } from "@/shared/topic-slug.js";
 

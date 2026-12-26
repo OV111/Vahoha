@@ -23,7 +23,6 @@ export const voiceExamCapability: Capability<VoiceExamInput, VoiceExamOutput> = 
     temperature: 0.1,
     maxTokens: 4096,
   },
-  limits: { maxIterations: 2, maxDurationMs: 45_000, maxOutputTokens: 4096 },
   buildMessages: (input) => buildVoiceExamMessages(input),
   parse: parseVoiceExamReply,
 };

@@ -21,6 +21,8 @@ const schema = z.object({
   // The key's tokens per minute for this service's share; unset = no token bucket.
   GROQ_GATE_TPM: z.coerce.number().int().positive().optional(),
   GROQ_GATE_CONCURRENCY: z.coerce.number().int().positive().default(8),
+  // Optional: raises GitHub's limit from 60 to 5000 requests an hour. A token with no scopes is enough.
+  GITHUB_TOKEN: z.string().trim().min(1).optional(),
   NODE_ENV: z.string().trim().min(1).default("development"),
   // Optional: without it, runs are only logged to stdout.
   SENTRY_DSN: z.string().trim().url().optional(),
@@ -52,6 +54,7 @@ export const loadEnv = (source: NodeJS.ProcessEnv = process.env) => {
     groqMaxRetries: e.GROQ_MAX_RETRIES,
     groqGateTpm: e.GROQ_GATE_TPM ?? null,
     groqGateConcurrency: e.GROQ_GATE_CONCURRENCY,
+    githubToken: e.GITHUB_TOKEN ?? null,
     sentry: e.SENTRY_DSN
       ? { dsn: e.SENTRY_DSN, environment: e.NODE_ENV, release: e.SENTRY_RELEASE ?? e.RENDER_GIT_COMMIT }
       : null,

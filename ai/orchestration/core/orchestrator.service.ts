@@ -1,5 +1,6 @@
 import { routeModel } from "@/orchestration/routing/index.js";
 import { randomUUID } from "node:crypto";
+import { limitsFor } from "@/budgets/index.js";
 import type { AnyCapability } from "@/capabilities/capability.types.js";
 import { getCapability } from "@/orchestration/registry/capability-registry.js";
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
@@ -7,65 +8,20 @@ import { OrchestrationFailure, toOrchestrationError } from "@/orchestration/core
 import { createExecutionContext } from "@/orchestration/state/execution-context.js";
 import { runErrorHooks, runHooks } from "@/orchestration/core/middleware/run-hooks.js";
 import { runAgent } from "@/orchestration/execution/agent-loop.js";
-import { callModel } from "@/orchestration/execution/call-model.js";
-import { finalizeOutput, repairInstruction } from "@/orchestration/validation/finalize-output.js";
+import { completeOnce } from "@/orchestration/execution/single-answer.js";
 import { gatherContext } from "@/orchestration/understanding/gather-context.js";
-import type { Budget } from "@/orchestration/core/types/budget.types.js";
-import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
-import type { OrchestrationRequest } from "@/orchestration/core/types/request.types.js";
-import type { OrchestrationResponse } from "@/orchestration/core/types/result.types.js";
-import type { StreamSink } from "@/orchestration/core/types/stream.types.js";
-import type { LlmMessage } from "@/shared/llm.js";
-import type { ModelRequest } from "@/orchestration/core/middleware/middleware.types.js";
-
-const DEFAULT_BUDGET: Budget = {
-  maxInputTokens: 8000,
-  maxOutputTokens: 2048,
-  maxCostUsd: 0.1,
-  // Room for one 20s model call (GROQ_TIMEOUT_MS) plus its retry or fallback.
-  maxDurationMs: 45_000,
-  maxIterations: 2,
-};
+import type {
+  OrchestrationContext,
+  OrchestrationRequest,
+  OrchestrationResponse,
+  StreamSink,
+} from "@/orchestration/core/types/index.js";
 
 export interface Orchestrator {
   /** Runs to the end and returns the result. */
   run(request: OrchestrationRequest): Promise<OrchestrationResponse>;
   /** Same run, with progress (text deltas, tool calls) sent to `sink`. `signal` cancels it. */
   stream(request: OrchestrationRequest, sink: StreamSink, signal?: AbortSignal): Promise<OrchestrationResponse>;
-}
-
-/** Single answer: one model round, plus one repair round if the output is rejected. */
-async function completeOnce(
-  deps: OrchestratorDeps,
-  run: OrchestrationContext,
-  capability: AnyCapability,
-  input: unknown,
-  messages: LlmMessage[],
-  modelRequest: Omit<ModelRequest, "messages">,
-  signal: AbortSignal,
-): Promise<unknown> {
-  let response = await callModel(deps, run, { ...modelRequest, messages }, signal);
-
-  run.status = "validating";
-  let result = finalizeOutput(capability, response, input);
-
-  if (!result.ok && run.usage.iterations < run.budget.maxIterations) {
-    run.status = "executing";
-    const repairMessages: LlmMessage[] = [
-      ...messages,
-      { role: "assistant", content: response.text },
-      { role: "user", content: repairInstruction(result.reason) },
-    ];
-    response = await callModel(deps, run, { ...modelRequest, messages: repairMessages }, signal);
-    run.status = "validating";
-    result = finalizeOutput(capability, response, input);
-  }
-
-  if (!result.ok) {
-    console.error(`orchestration ${run.request.requestId}: invalid output: ${result.reason}`);
-    throw new OrchestrationFailure("invalid_output", "The AI could not produce a valid answer", true);
-  }
-  return result.output;
 }
 
 /**
@@ -140,7 +96,7 @@ export function createOrchestrator(deps: OrchestratorDeps): Orchestrator {
       runId: randomUUID(),
       traceId: randomUUID(),
       request,
-      budget: { ...DEFAULT_BUDGET, ...capability?.limits, ...request.options?.budget },
+      budget: { ...limitsFor(request.capability), ...request.options?.budget },
     });
     const timeout = AbortSignal.timeout(run.budget.maxDurationMs);
     const signal = callerSignal ? AbortSignal.any([timeout, callerSignal]) : timeout;

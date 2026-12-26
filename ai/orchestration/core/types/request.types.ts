@@ -1,6 +1,6 @@
 import type { Budget } from "@/orchestration/core/types/budget.types.js";
 import type { Principal } from "@/orchestration/core/types/principal.types.js";
-import type { RequestSurface } from "@/shared/surface.types.js";
+import type { RequestSurface } from "@/shared/types/index.js";
 
 export type { RequestSurface };
 
@@ -19,6 +19,8 @@ export type ContextRefKind =
   | "turn"
   /** A grading rubric, read from the backend by id. */
   | "rubric"
+  /** A public GitHub repository, by its URL. */
+  | "repository"
   /** A topic (title or slug) that narrows a learner view to one topic. */
   | "topic";
 
@@ -37,7 +39,7 @@ export interface OrchestrationRequest {
   requestId: string;
   idempotencyKey?: string;
   principal: Principal;
-  /** The capability to run, by name (capabilities/registry.ts). */
+  /** The capability to run, by name (capabilities/registry.ts or agents/registry.ts). */
   capability: string;
   /** Where the request came from in the product. */
   surface: RequestSurface;

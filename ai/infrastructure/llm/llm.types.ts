@@ -10,4 +10,4 @@ export type {
   LlmToolCall,
   LlmToolChoice,
   LlmUsage,
-} from "@/shared/llm.js";
+} from "@/shared/types/index.js";

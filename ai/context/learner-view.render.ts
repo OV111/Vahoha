@@ -1,5 +1,5 @@
 import { unfence } from "@/security/index.js";
-import type { CoachingView, DebriefView, LearnerScope, LearnerView } from "@/shared/learner-view.types.js";
+import type { CoachingView, DebriefView, LearnerScope, LearnerView } from "@/shared/types/index.js";
 
 /**
  * Turns a learner view into one fenced prompt block. The block has a fixed size

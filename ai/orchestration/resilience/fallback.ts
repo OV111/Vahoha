@@ -1,14 +1,6 @@
 import { createCircuit, type Circuit, type CircuitOptions, type CircuitState } from "@/orchestration/resilience/circuit.js";
-import {
-  isProviderOutage,
-  LlmBusyError,
-  LlmUnavailableError,
-  type CompleteRequest,
-  type CompleteResponse,
-  type LlmClient,
-  type LlmStreamChunk,
-  type ModelTier,
-} from "@/shared/llm.js";
+import { isProviderOutage, LlmBusyError, LlmUnavailableError } from "@/shared/errors.js";
+import type { CompleteRequest, CompleteResponse, LlmClient, LlmStreamChunk, ModelTier } from "@/shared/types/index.js";
 
 export type ResilienceEvent =
   | { type: "circuit"; tier: ModelTier; state: CircuitState }

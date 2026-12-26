@@ -2,22 +2,23 @@ import type { CapabilityContext, CapabilityNeeds } from "@/capabilities/capabili
 import { renderLearnerView } from "@/context/index.js";
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
 import { OrchestrationFailure } from "@/orchestration/core/errors.js";
-import type { ContextRefKind, OrchestrationRequest } from "@/orchestration/core/types/request.types.js";
+import type { ContextRefKind, OrchestrationRequest } from "@/orchestration/core/types/index.js";
+import { RepositoryError } from "@/shared/errors.js";
 
 export const refOf = (request: OrchestrationRequest, kind: ContextRefKind): string | null =>
   request.contextRefs.find((ref) => ref.kind === kind)?.id ?? null;
 
 /**
- * Turns a capability's `needs` into context, all read from the backend.
- * A missing learner view only weakens the answer; the briefing, CV and rubric are
- * the job itself, so without them the run fails.
+ * Turns a capability's `needs` into context: a repository from GitHub, the rest from the backend.
+ * A missing learner view only weakens the answer; the others are the job itself, so
+ * without them the run fails.
  */
 export async function gatherContext(
   needs: CapabilityNeeds,
   request: OrchestrationRequest,
   deps: OrchestratorDeps,
 ): Promise<CapabilityContext> {
-  const context: CapabilityContext = { learner: null, mentorBriefing: null, cvText: null, rubric: null };
+  const context: CapabilityContext = { learner: null, mentorBriefing: null, cvText: null, rubric: null, repository: null };
 
   if (needs.learner && deps.learnerView) {
     try {
@@ -67,6 +68,24 @@ export async function gatherContext(
     } catch (error) {
       console.error(`orchestration ${request.requestId}: rubric failed`, error);
       throw new OrchestrationFailure("context_failed", "The rubric could not be loaded", true);
+    }
+  }
+
+  if (needs.repository) {
+    const url = refOf(request, "repository");
+    if (!url || !deps.repositories) throw new OrchestrationFailure("context_failed", "This request names no repository");
+    try {
+      context.repository = await deps.repositories.openRepository(url);
+    } catch (error) {
+      // The learner can fix this one, so they get its message.
+      if (error instanceof RepositoryError && error.kind === "not_found") {
+        throw new OrchestrationFailure("context_failed", error.message);
+      }
+      console.error(`orchestration ${request.requestId}: repository failed`, error);
+      throw new OrchestrationFailure("context_failed", "GitHub could not be read right now", true);
+    }
+    if (context.repository.files.length === 0) {
+      throw new OrchestrationFailure("context_failed", "This repository has no code to read");
     }
   }
 

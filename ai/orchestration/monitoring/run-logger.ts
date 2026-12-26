@@ -1,5 +1,8 @@
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
-import type { OrchestrationContext, OrchestrationError } from "@/orchestration/core/types/execution.types.js";
+import type {
+  OrchestrationContext,
+  OrchestrationError,
+  OrchestrationMiddleware,
+} from "@/orchestration/core/types/index.js";
 
 // A run past this share of a limit is logged as a warning, before it starts failing.
 const NEAR_LIMIT = 0.8;

@@ -14,7 +14,8 @@
  * The clock is a parameter so the rules can be tested without timers.
  */
 
-import { LlmBusyError, type LlmPriority } from "@/shared/llm.js";
+import { LlmBusyError } from "@/shared/errors.js";
+import type { LlmPriority } from "@/shared/types/index.js";
 
 const PRIORITY_ORDER: Record<LlmPriority, number> = { continuation: 0, interactive: 1, background: 2 };
 

@@ -1,5 +1,5 @@
 import { fence, redactContactDetails } from "@/security/index.js";
-import type { CompleteResponse, LlmMessage } from "@/shared/llm.js";
+import type { CompleteResponse, LlmMessage } from "@/shared/types/index.js";
 
 // Ported from buildCvMessages in backend/modules/teams/lib/cvEstimate.js; keep the two in step.
 

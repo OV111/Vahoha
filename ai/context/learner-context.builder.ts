@@ -1,4 +1,4 @@
-import type { LearnerContextPort } from "@/shared/ports.js";
+import type { LearnerContextPort } from "@/shared/types/index.js";
 import {
   DEFAULT_LEARNER_CONTEXT_OPTIONS,
   type LearnerContextOptions,

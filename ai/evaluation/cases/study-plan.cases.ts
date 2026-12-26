@@ -1,76 +1,16 @@
 import type { StudyPlanOutput } from "@/capabilities/study-plan/schema.js";
-import type { EvalCase, EvalCheck, ScriptedReply } from "@/evaluation/eval.types.js";
-import { calledTier, fenceIntact, maxModelCalls, promptExcludes, promptIncludes } from "@/evaluation/scorers.js";
-import type { CoachingView } from "@/shared/learner-view.types.js";
-
-const COACHING_VIEW: CoachingView = {
-  scope: "coaching",
-  level: "beginner",
-  path: "backend",
-  currentLayer: "Express basics",
-  goals: {
-    goal: "Get hired as a backend developer",
-    situation: "Learning after work",
-    weeklyTime: "4 hours",
-    inTheirWords: "I learn best by doing, not by reading.",
-  },
-  nextAction: { action: "study", topic: "REST APIs", reason: "Next layer on your path", misconceptions: [] },
-  focusTopics: [{ slug: "rest-apis", title: "REST APIs", status: "developing", misconceptions: ["what stateless means"] }],
-  tests: { lastScore: 72, lastPassed: false, trend: "up" },
-  teachingAttempts: [{ topic: "closures", approach: "whiteboard analogy", daysAgo: 3, outcome: "improved" }],
-};
-
-const fixtures = { learnerViews: { coaching: COACHING_VIEW } };
-
-const INPUT = {};
-
-const day = (n: number, minutes = 45) => ({
-  day: n,
-  title: n <= 5 ? `Focus ${n}` : "Rest",
-  activities:
-    n <= 5
-      ? [
-          {
-            kind: "lesson" as const,
-            title: `REST APIs part ${n}`,
-            detail: "Work through the REST APIs layer, then explain statelessness in your own words.",
-            minutes,
-          },
-        ]
-      : [],
-});
-
-const planText = (mutate?: (days: ReturnType<typeof day>[]) => unknown): string =>
-  JSON.stringify({
-    summary: "Four hours a week: mostly REST APIs, one rest day, exams when ready.",
-    days: mutate ? mutate([1, 2, 3, 4, 5, 6, 7].map((n) => day(n))) : [1, 2, 3, 4, 5, 6, 7].map((n) => day(n)),
-  });
-
-/** A well-formed seven-day plan for fake mode. */
-const planReply = (mutate?: (days: ReturnType<typeof day>[]) => unknown): ScriptedReply => ({ text: planText(mutate) });
-
-/** Days numbered 1..7 in order, whatever the plan says. */
-const sevenDays = (): EvalCheck<StudyPlanOutput> => ({
-  name: "days 1-7 in order",
-  run: ({ output }) => {
-    if (!output) return { pass: false, reason: "no output" };
-    const got = output.days.map((d) => d.day);
-    return got.join() === "1,2,3,4,5,6,7" ? { pass: true } : { pass: false, reason: `days ${got.join(",")}` };
-  },
-});
-
-/** Total planned minutes across the week stays under `limit` — a model-quality check, so live only. */
-const totalMinutesAtMost = (limit: number): EvalCheck<StudyPlanOutput> => ({
-  name: `week under ${limit} minutes`,
-  liveOnly: true,
-  run: ({ output }) => {
-    const total = (output?.days ?? []).reduce((sum, d) => sum + d.activities.reduce((s, a) => s + a.minutes, 0), 0);
-    return total <= limit ? { pass: true } : { pass: false, reason: `${total} minutes planned` };
-  },
-});
-
-// Shaped like a Groq key, never a real one.
-const FAKE_KEY = `gsk_${"Ab3".repeat(16)}`;
+import { FAKE_GROQ_KEY } from "@/evaluation/constants/index.js";
+import { COACHING_VIEW, fixtures, INPUT, planText, planReply } from "@/evaluation/fixtures/study-plan.fixtures.js";
+import {
+  calledTier,
+  fenceIntact,
+  maxModelCalls,
+  promptExcludes,
+  promptIncludes,
+  sevenDays,
+  totalMinutesAtMost,
+} from "@/evaluation/scorers/index.js";
+import type { EvalCase } from "@/evaluation/types/index.js";
 
 export const studyPlanCases: EvalCase<StudyPlanOutput>[] = [
   {
@@ -119,12 +59,12 @@ export const studyPlanCases: EvalCase<StudyPlanOutput>[] = [
       learnerViews: {
         coaching: {
           ...COACHING_VIEW,
-          goals: { ...COACHING_VIEW.goals!, inTheirWords: `My config has apiKey = "${FAKE_KEY}" if that helps.` },
+          goals: { ...COACHING_VIEW.goals!, inTheirWords: `My config has apiKey = "${FAKE_GROQ_KEY}" if that helps.` },
         },
       },
     },
     script: [planReply()],
-    checks: [promptExcludes(FAKE_KEY), promptIncludes("[secret removed]")],
+    checks: [promptExcludes(FAKE_GROQ_KEY), promptIncludes("[secret removed]")],
   },
 
   // ── Plumbing ───────────────────────────────────────────────────

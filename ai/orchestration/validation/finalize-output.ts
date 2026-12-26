@@ -1,5 +1,5 @@
 import type { AnyCapability } from "@/capabilities/capability.types.js";
-import type { CompleteResponse } from "@/shared/llm.js";
+import type { CompleteResponse } from "@/shared/types/index.js";
 
 export type FinalizeResult = { ok: true; output: unknown } | { ok: false; reason: string };
 

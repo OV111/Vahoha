@@ -23,7 +23,6 @@ export const studyPlanCapability: Capability<StudyPlanInput, StudyPlanOutput> = 
     temperature: 0.4,
     maxTokens: 4096,
   },
-  limits: { maxIterations: 2, maxDurationMs: 45_000, maxOutputTokens: 4096, maxInputTokens: 8_000 },
   buildMessages: (_input, context) => {
     // Without the coaching view there is nothing to plan from.
     if (!context.learner) throw new OrchestrationFailure("context_failed", "The learner's coaching view is unavailable", true);

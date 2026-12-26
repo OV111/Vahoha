@@ -1,19 +1,16 @@
 import type { Request, RequestHandler, Response } from "express";
+import { HEARTBEAT_MS } from "@/api/constants/index.js";
 import { requestIdOf } from "@/api/middleware/request-id.js";
 import { principalOf } from "@/api/middleware/service-auth.js";
-import { parseCapabilityBody } from "@/api/request-body.js";
+import { parseCapabilityBody } from "@/api/schemas/index.js";
 import type { Orchestrator } from "@/orchestration/core/orchestrator.service.js";
-import type { RequestSurface } from "@/orchestration/core/types/request.types.js";
-import type { StreamEvent } from "@/orchestration/core/types/stream.types.js";
+import type { RequestSurface, StreamEvent } from "@/orchestration/core/types/index.js";
 
 /**
  * Server-sent events: `delta`, `tool_call` and `tool_result` while the run works,
  * then one `result` (the orchestration response) or `error`. The body is
- * `{ input, refs }` (api/request-body.ts). Closing the connection cancels the run.
+ * `{ input, refs }` (api/schemas/request-body.schema.ts). Closing the connection cancels the run.
  */
-
-// A tool round can be silent for a while; proxies drop idle streams, so a comment line keeps it open.
-const HEARTBEAT_MS = 15_000;
 export const createStreamController =
   (orchestrator: Orchestrator, capability: string, surface: RequestSurface): RequestHandler =>
   async (req: Request, res: Response): Promise<void> => {

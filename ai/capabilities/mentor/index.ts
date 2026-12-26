@@ -19,9 +19,6 @@ export const mentorCapability: Capability<MentorInput, MentorOutput> = {
   output: mentorOutputSchema,
   needs: { learner: false, mentorBriefing: true },
   model: { temperature: 0.7, maxTokens: 4096 },
-  // Tool rounds plus the last round without tools.
-  // History is cut at 24k tokens; the system prompt, tools and tool results ride on top.
-  limits: { maxIterations: MAX_TOOL_ROUNDS + 1, maxDurationMs: 120_000, maxOutputTokens: 4096, maxInputTokens: 40_000 },
   agent: {
     tools: MENTOR_TOOLS,
     maxToolRounds: MAX_TOOL_ROUNDS,

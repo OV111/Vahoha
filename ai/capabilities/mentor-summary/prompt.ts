@@ -1,5 +1,5 @@
 import { unfence } from "@/security/index.js";
-import type { LlmMessage } from "@/shared/llm.js";
+import type { LlmMessage } from "@/shared/types/index.js";
 import { SUMMARY_MAX_CHARS, type MentorSummaryInput } from "@/capabilities/mentor-summary/schema.js";
 
 // Ported from backend/modules/mentor/services/summaryService.js; keep the two in step.

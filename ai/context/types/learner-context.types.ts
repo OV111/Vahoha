@@ -4,7 +4,7 @@ import type {
   ProgressRecord,
   RoadmapLayerRecord,
   WeakSpotRecord,
-} from "@/shared/learner.types.js";
+} from "@/shared/types/index.js";
 
 export interface LearnerContextOptions {
   recentExamLimit: number;

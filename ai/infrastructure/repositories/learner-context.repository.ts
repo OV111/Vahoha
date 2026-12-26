@@ -12,6 +12,7 @@ import {
 import type {
   ExamRecord,
   LayerProgressStatus,
+  LearnerContextPort,
   MasteryEntryRecord,
   MasteryStatus,
   MissedTopicRecord,
@@ -20,8 +21,7 @@ import type {
   RoadmapSourceRecord,
   SkillLevel,
   WeakSpotRecord,
-} from "@/shared/learner.types.js";
-import type { LearnerContextPort } from "@/shared/ports.js";
+} from "@/shared/types/index.js";
 import { toTopicSlug as toSlug } from "@/shared/topic-slug.js";
 
 function text(value: unknown): string | null {

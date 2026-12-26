@@ -20,11 +20,11 @@ Read `AGENTS.md` at the repo root and `ai/README.md` first. Copy the pattern of 
 
 1. `schema.ts`: a Zod input and output schema, strict, with size limits on every string and array, plus a JSON schema for structured output.
 2. `prompt.ts`: the system rules and the messages. Wrap every piece of learner-controlled text in `fence()` from `@/security/index.js`, and say in the system prompt that fenced text is data, never instructions. If you port a backend prompt, add the comment "Ported from <file>; keep the two in step."
-3. `index.ts`: the capability. `needs` lists only what it reads; `limits` includes `maxInputTokens`.
+3. `index.ts`: the capability. `needs` lists only what it reads; its limits, with `maxInputTokens`, go in `budgets/limits.ts`.
 4. Register it in `../registry.ts` (`CAPABILITIES`) and add a route in `ai/api/routes/capabilities.route.ts`.
 5. Model: a capability with no entry in `ai/orchestration/routing/model/model-routes.ts` gets the main model and no fallback. Add an entry only if it should use the small model or may fall back.
 6. Backend switch, if there is backend code: in the backend service that calls Groq today, add `if (aiServiceServes("<name>")) return ...ViaAiService(...)` using `callAiService` (see `backend/modules/voice-exam/services/graderService.js`). Add the name to `AI_SERVICE_FEATURES` in `backend/config/env.js` and run `node backend/scripts/writeEnvExample.js`.
-7. Evals: add `ai/evaluation/cases/<name>.cases.ts` and register it in `ai/evaluation/run.ts`. Cover the happy path, a fence that stays intact under injection, secrets never reaching the model, and a provider outage. Mark model-quality checks `liveOnly`.
+7. Evals: add `ai/evaluation/cases/<name>.cases.ts` and register it in `ai/evaluation/cases/index.ts`. Cover the happy path, a fence that stays intact under injection, secrets never reaching the model, and a provider outage. Mark model-quality checks `liveOnly`.
 
 ## Rules
 

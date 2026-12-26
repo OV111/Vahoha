@@ -1,4 +1,4 @@
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
+import type { OrchestrationMiddleware } from "@/orchestration/core/types/index.js";
 import { createSecurityGuard } from "@/security/guard.js";
 
 export { fence, neutralizeBlockMarkers, neutralizeFileMarkers, stripInvisible, unfence } from "@/security/fence.js";

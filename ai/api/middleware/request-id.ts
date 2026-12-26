@@ -1,8 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
-
-// The id is echoed into logs and responses, so only a plain token may pass.
-const SAFE_ID = /^[A-Za-z0-9-]{8,64}$/;
+import { SAFE_ID } from "@/api/constants/index.js";
 
 /** Reuses the caller's x-request-id (the backend's) so one id follows a request across services. */
 export const requestId = (req: Request, res: Response, next: NextFunction): void => {

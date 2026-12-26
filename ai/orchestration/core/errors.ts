@@ -1,4 +1,4 @@
-import type { OrchestrationError } from "@/orchestration/core/types/execution.types.js";
+import type { OrchestrationError } from "@/orchestration/core/types/index.js";
 
 export type OrchestrationErrorCode =
   | "no_capability"

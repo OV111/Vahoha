@@ -1,4 +1,4 @@
-import type { ModelTier } from "@/shared/llm.js";
+import type { ModelTier } from "@/shared/types/index.js";
 
 // USD per 1M tokens, Groq list prices for the models behind each tier (groq.com/pricing).
 // Feeds usage.costUsd and the per-run cost cap; update when the models or prices change.

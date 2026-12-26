@@ -1,6 +1,5 @@
 import { OrchestrationFailure } from "@/orchestration/core/errors.js";
-import type { ModelRequest, OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
-import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
+import type { ModelRequest, OrchestrationContext, OrchestrationMiddleware } from "@/orchestration/core/types/index.js";
 import { stripInvisible } from "@/security/fence.js";
 import { redactSecrets } from "@/security/secrets.js";
 

@@ -1,6 +1,5 @@
 import { fence } from "@/security/index.js";
-import type { CompleteResponse, LlmMessage } from "@/shared/llm.js";
-import type { Rubric } from "@/shared/rubric.types.js";
+import type { CompleteResponse, LlmMessage, Rubric } from "@/shared/types/index.js";
 import type { TeachBackInput } from "@/capabilities/teach-back/schema.js";
 
 // Ported from backend/services/teachBackEvaluatorService.js (grading and follow-up

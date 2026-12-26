@@ -1,5 +1,7 @@
 import type { LlmGate } from "@/infrastructure/llm/gate.js";
-import { LlmError, type CompleteRequest, type LlmClient, type LlmPriority } from "@/shared/llm.js";
+import { CHARS_PER_TOKEN } from "@/shared/constants.js";
+import { LlmError } from "@/shared/errors.js";
+import type { CompleteRequest, LlmClient, LlmPriority } from "@/shared/types/index.js";
 
 /**
  * Every model call goes through here: it waits its turn at the gate, frees its
@@ -9,7 +11,6 @@ import { LlmError, type CompleteRequest, type LlmClient, type LlmPriority } from
 
 // How long each kind of call may wait for its turn. Background work is skipped, not queued.
 const MAX_WAIT_MS: Record<LlmPriority, number> = { continuation: 20_000, interactive: 10_000, background: 0 };
-const CHARS_PER_TOKEN = 3.5;
 const DEFAULT_OUTPUT_TOKENS = 2000;
 const DEFAULT_RETRY_AFTER_SEC = 5;
 const MAX_RETRY_AFTER_SEC = 60;

@@ -1,26 +1,13 @@
+import { fitToolResults } from "@/budgets/index.js";
 import type { AgentTurn, AnyCapability } from "@/capabilities/capability.types.js";
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
 import { abortFailure, OrchestrationFailure } from "@/orchestration/core/errors.js";
-import type { ModelRequest } from "@/orchestration/core/middleware/middleware.types.js";
+import type { ModelRequest, OrchestrationContext, StreamSink } from "@/orchestration/core/types/index.js";
 import { streamModel } from "@/orchestration/execution/call-model.js";
 import { refOf } from "@/orchestration/understanding/gather-context.js";
-import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
-import type { StreamSink } from "@/orchestration/core/types/stream.types.js";
-import type { LlmMessage, LlmToolCall } from "@/shared/llm.js";
-import type { ToolRunResult } from "@/shared/mentor.types.js";
-
-// A tool result stays in the history for every later round of the turn, so one
-// oversized result is paid for several times.
-const MAX_TOOL_RESULT_CHARS = 6000;
+import type { LlmMessage, LlmTool, LlmToolCall, ToolRunResult } from "@/shared/types/index.js";
 
 const TOOL_FAILED: ToolRunResult = { result: { error: "tool_failed" }, display: { error: "tool_failed" } };
-
-export const capToolResult = (result: unknown): string => {
-  const json = JSON.stringify(result) ?? "null";
-  return json.length > MAX_TOOL_RESULT_CHARS
-    ? `${json.slice(0, MAX_TOOL_RESULT_CHARS)} … (result cut: too large. Work from what is here, or ask a narrower question.)`
-    : json;
-};
 
 /** Tool arguments are model output: anything that is not a plain object becomes {}. */
 export function parseToolArgs(call: LlmToolCall): Record<string, unknown> {
@@ -41,21 +28,40 @@ export function parseToolArgs(call: LlmToolCall): Record<string, unknown> {
   return record;
 }
 
+const withSystemPrompt = (turn: AgentTurn, history: LlmMessage[]): LlmMessage[] => [
+  { role: "system", content: turn.systemPrompt() },
+  ...history,
+];
+
+type ToolRunner = (
+  name: string,
+  args: Record<string, unknown>,
+  signal: AbortSignal,
+  callId: string,
+) => Promise<ToolRunResult>;
+
+/** Tools that need the learner's data run in the backend, for this request's turn. */
+function backendTools(deps: OrchestratorDeps, run: OrchestrationContext): ToolRunner {
+  const turnId = refOf(run.request, "turn");
+  const { tools } = deps;
+  if (!tools || !turnId) throw new OrchestrationFailure("internal", "This request cannot run tools");
+  const learnerId = run.request.principal.userId;
+  return (name, args, signal, callId) => tools.run({ learnerId, turnId, callId }, name, args, signal);
+}
+
 async function runTools(
   deps: OrchestratorDeps,
   run: OrchestrationContext,
   turn: AgentTurn,
   calls: LlmToolCall[],
+  tools: LlmTool[],
   history: LlmMessage[],
   sink: StreamSink,
   signal: AbortSignal,
 ): Promise<void> {
   // Some tools write; none should start once the learner has gone.
   if (signal.aborted) throw abortFailure(signal);
-  const turnId = refOf(run.request, "turn");
-  if (!deps.tools || !turnId) throw new OrchestrationFailure("internal", "This request cannot run tools");
-  const tools = deps.tools;
-  const ctx = { learnerId: run.request.principal.userId, turnId };
+  const runTool = turn.runTool ?? backendTools(deps, run);
 
   const parsed = calls.map((call) => ({ call, args: parseToolArgs(call) }));
   // Every call is announced first, so the UI shows them all as running.
@@ -67,7 +73,7 @@ async function runTools(
     parsed.map(async ({ call, args }) => {
       let outcome: ToolRunResult;
       try {
-        outcome = await tools.run({ ...ctx, callId: call.id }, call.function.name, args, signal);
+        outcome = await runTool(call.function.name, args, signal, call.id);
       } catch (error) {
         console.error(`orchestration ${run.request.requestId}: tool ${call.function.name} failed`, error);
         outcome = TOOL_FAILED;
@@ -77,9 +83,16 @@ async function runTools(
     }),
   );
 
-  parsed.forEach(({ call, args }, index) => {
-    history.push({ role: "tool", tool_call_id: call.id, content: capToolResult(results[index].result) });
-    turn.onToolCall(call.function.name, args);
+  // Before the results are measured: a tool call can make the next system prompt longer.
+  for (const { call, args } of parsed) turn.onToolCall(call.function.name, args);
+
+  const contents = fitToolResults(
+    results.map((outcome) => outcome.result),
+    { messages: withSystemPrompt(turn, history), tools },
+    run.budget.maxInputTokens,
+  );
+  parsed.forEach(({ call }, index) => {
+    history.push({ role: "tool", tool_call_id: call.id, content: contents[index] });
   });
 }
 
@@ -122,7 +135,7 @@ export async function runAgent(
         ...modelRequest,
         // Later rounds continue a reply the learner is already reading, so they go first.
         priority: round === 0 ? modelRequest.priority : "continuation",
-        messages: [{ role: "system", content: turn.systemPrompt() }, ...history],
+        messages: withSystemPrompt(turn, history),
         ...(withTools ? { tools: agent.tools, toolChoice: "auto" as const } : {}),
       },
       signal,
@@ -134,7 +147,7 @@ export async function runAgent(
     if (!withTools || calls.length === 0) break;
 
     history.push({ role: "assistant", content: response.text || null, tool_calls: calls });
-    await runTools(deps, run, turn, calls, history, sink, signal);
+    await runTools(deps, run, turn, calls, agent.tools, history, sink, signal);
   }
 
   // An empty reply would be saved and replayed into the next turn.

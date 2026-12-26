@@ -15,7 +15,6 @@ export const mentorTitleCapability: Capability<MentorTitleInput, MentorTitleOutp
   needs: { learner: false },
   // max_tokens covers the reasoning as well as the four-word title.
   model: { priority: "background", reasoningEffort: "low", temperature: 0.3, maxTokens: 80 },
-  limits: { maxIterations: 1, maxDurationMs: 10_000 },
   buildMessages: (input) => buildTitleMessages(input),
   parse: (response) => ({ title: sanitizeTitle(response.text) }),
   check: (output) => ({ ok: true, output }),

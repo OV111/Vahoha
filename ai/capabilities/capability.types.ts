@@ -1,13 +1,23 @@
 import type { z } from "zod";
-import type { CompleteResponse, LlmJsonSchema, LlmMessage, LlmPriority, LlmTool, ModelTier, ReasoningEffort } from "@/shared/llm.js";
-import type { MentorBriefing } from "@/shared/mentor.types.js";
-import type { Rubric } from "@/shared/rubric.types.js";
-import type { LearnerScope } from "@/shared/learner-view.types.js";
+import type {
+  CompleteResponse,
+  LearnerScope,
+  LlmJsonSchema,
+  LlmMessage,
+  LlmPriority,
+  LlmTool,
+  MentorBriefing,
+  ModelTier,
+  ReasoningEffort,
+  RepositorySnapshot,
+  Rubric,
+  ToolRunResult,
+} from "@/shared/types/index.js";
 
 /** What the orchestrator must gather before it builds the prompt. */
 export interface CapabilityNeeds {
   /**
-   * Which view of the learner the job needs, read from the backend (shared/learner-view.types.ts).
+   * Which view of the learner the job needs, read from the backend (shared/types/learner-view.types.ts).
    * false for grading: past scores would bias the grade. A missing view only weakens the answer.
    */
   learner: LearnerScope | false;
@@ -17,6 +27,8 @@ export interface CapabilityNeeds {
   cvText?: boolean;
   /** The rubric named by the request's "rubric" ref; the run fails without it. */
   rubric?: boolean;
+  /** The public repository named by the request's "repository" ref; the run fails without it. */
+  repository?: boolean;
 }
 
 /** What the orchestrator gathered. */
@@ -26,6 +38,7 @@ export interface CapabilityContext {
   mentorBriefing: MentorBriefing | null;
   cvText: string | null;
   rubric: Rubric | null;
+  repository: RepositorySnapshot | null;
 }
 
 export interface CapabilityModelSettings {
@@ -38,17 +51,6 @@ export interface CapabilityModelSettings {
   temperature: number;
   /** Groq counts reasoning tokens here too, so leave room beyond the visible answer. */
   maxTokens: number;
-}
-
-/** Limits that differ from the orchestrator's defaults. */
-export interface CapabilityLimits {
-  /** Model rounds per run. 1 = no repair round. */
-  maxIterations?: number;
-  maxDurationMs?: number;
-  /** Per model round. */
-  maxOutputTokens?: number;
-  /** Per model round, estimated from the prompt's length. */
-  maxInputTokens?: number;
 }
 
 export type CheckResult<Out> = { ok: true; output: Out } | { ok: false; reason: string };
@@ -70,6 +72,8 @@ export interface AgentTurn {
   messages: LlmMessage[];
   /** A fresh filter per round, or null to stream text as is. */
   createTextFilter(): TextFilter | null;
+  /** Runs the agent's own tools inside this service. Without it, tools run in the backend. */
+  runTool?(name: string, args: Record<string, unknown>, signal: AbortSignal): Promise<ToolRunResult>;
   onToolCall(name: string, args: Record<string, unknown>): void;
   /** Sent when the model ends the turn without any text. */
   fallbackText: string;
@@ -96,7 +100,6 @@ export interface Capability<In, Out> {
   output: z.ZodType<Out, unknown>;
   needs: CapabilityNeeds;
   model: CapabilityModelSettings;
-  limits?: CapabilityLimits;
   agent?: AgentSettings<In>;
   buildMessages?(input: In, context: CapabilityContext): LlmMessage[];
   /** Raw model response → candidate output. The orchestrator validates it with `output`. */

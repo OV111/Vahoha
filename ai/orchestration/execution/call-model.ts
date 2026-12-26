@@ -1,21 +1,12 @@
-import {
-  LlmBusyError,
-  LlmError,
-  LlmUnavailableError,
-  type CompleteResponse,
-  type LlmMessage,
-  type LlmToolCall,
-  type LlmUsage,
-  type ModelTier,
-} from "@/shared/llm.js";
-import type { ModelRequest } from "@/orchestration/core/middleware/middleware.types.js";
+import { LlmBusyError, LlmError, LlmUnavailableError } from "@/shared/errors.js";
+import type { CompleteResponse, LlmMessage, LlmToolCall, LlmUsage, ModelTier } from "@/shared/types/index.js";
+import type { ModelRequest, OrchestrationContext } from "@/orchestration/core/types/index.js";
 import { runHooks } from "@/orchestration/core/middleware/run-hooks.js";
 import { abortFailure, OrchestrationFailure } from "@/orchestration/core/errors.js";
 import type { OrchestratorDeps } from "@/orchestration/core/deps.js";
-import type { OrchestrationContext } from "@/orchestration/core/types/execution.types.js";
+import { CHARS_PER_TOKEN } from "@/shared/constants.js";
 import { costOf } from "@/shared/pricing.js";
 
-const CHARS_PER_TOKEN = 3.5;
 const DEFAULT_RETRY_AFTER_SEC = 5;
 
 async function startRound(deps: OrchestratorDeps, run: OrchestrationContext, request: ModelRequest, signal: AbortSignal) {

@@ -28,7 +28,6 @@ export const capstoneReviewCapability: Capability<CapstoneReviewInput, CapstoneR
     // Reasoning counts here too; a full rubric with evidence runs well past 2000 visible tokens.
     maxTokens: 8000,
   },
-  limits: { maxIterations: 2, maxDurationMs: 90_000, maxOutputTokens: 8000, maxInputTokens: 32_000 },
   buildMessages: (input) => buildCapstoneReviewMessages(input),
   parse: parseCapstoneReviewReply,
   check: checkCapstoneReview,

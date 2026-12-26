@@ -1,7 +1,10 @@
 import * as Sentry from "@sentry/node";
 import type { OrchestrationErrorCode } from "@/orchestration/core/errors.js";
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
-import type { OrchestrationContext, OrchestrationError } from "@/orchestration/core/types/execution.types.js";
+import type {
+  OrchestrationContext,
+  OrchestrationError,
+  OrchestrationMiddleware,
+} from "@/orchestration/core/types/index.js";
 
 export interface SentryConfig {
   dsn: string;

@@ -1,4 +1,4 @@
-import type { ModelTier } from "@/shared/llm.js";
+import type { ModelTier } from "@/shared/types/index.js";
 
 export interface ModelRoute {
   tier: ModelTier;

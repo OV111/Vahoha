@@ -1,6 +1,13 @@
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
-import type { LlmClient } from "@/shared/llm.js";
-import type { DocumentPort, LearnerViewPort, MentorBriefingPort, RubricPort, ToolPort } from "@/shared/ports.js";
+import type { OrchestrationMiddleware } from "@/orchestration/core/types/index.js";
+import type {
+  DocumentPort,
+  LearnerViewPort,
+  LlmClient,
+  MentorBriefingPort,
+  RepositoryPort,
+  RubricPort,
+  ToolPort,
+} from "@/shared/types/index.js";
 
 /**
  * Everything the orchestrator needs from outside, passed in rather than
@@ -13,7 +20,8 @@ export interface OrchestratorDeps {
   mentorBriefing?: MentorBriefingPort;
   documents?: DocumentPort;
   rubrics?: RubricPort;
-  /** Runs the tools agent capabilities call. */
+  repositories?: RepositoryPort;
+  /** Runs the tools of agents that don't bring their own (AgentTurn.runTool). */
   tools?: ToolPort;
   /** Run in order on every hook. */
   middleware?: readonly OrchestrationMiddleware[];

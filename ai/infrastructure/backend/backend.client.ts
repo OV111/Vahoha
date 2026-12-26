@@ -1,7 +1,16 @@
-import type { MentorBriefing, ToolRunContext, ToolRunResult } from "@/shared/mentor.types.js";
-import type { LearnerScope, LearnerView } from "@/shared/learner-view.types.js";
-import type { DocumentPort, LearnerViewPort, MentorBriefingPort, RubricPort, ToolPort } from "@/shared/ports.js";
-import type { Rubric } from "@/shared/rubric.types.js";
+import type {
+  DocumentPort,
+  LearnerScope,
+  LearnerView,
+  LearnerViewPort,
+  MentorBriefing,
+  MentorBriefingPort,
+  Rubric,
+  RubricPort,
+  ToolPort,
+  ToolRunContext,
+  ToolRunResult,
+} from "@/shared/types/index.js";
 import { signRequest } from "@/shared/service-signature.js";
 
 export interface BackendConfig {

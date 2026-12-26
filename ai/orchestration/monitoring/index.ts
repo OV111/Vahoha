@@ -1,4 +1,4 @@
-import type { OrchestrationMiddleware } from "@/orchestration/core/middleware/middleware.types.js";
+import type { OrchestrationMiddleware } from "@/orchestration/core/types/index.js";
 import { createRunLogger } from "@/orchestration/monitoring/run-logger.js";
 import { createSentryReporter, initSentry, type SentryConfig } from "@/orchestration/monitoring/sentry.js";
 

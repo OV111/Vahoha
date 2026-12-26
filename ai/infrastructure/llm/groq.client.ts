@@ -1,6 +1,6 @@
 import Groq from "groq-sdk";
 import type { CompleteRequest, CompleteResponse, LlmClient, LlmStreamChunk } from "@/infrastructure/llm/llm.types.js";
-import { LlmError } from "@/shared/llm.js";
+import { LlmError } from "@/shared/errors.js";
 
 export { LlmError };
 

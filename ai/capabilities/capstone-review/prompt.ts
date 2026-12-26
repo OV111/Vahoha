@@ -1,5 +1,5 @@
 import { fence } from "@/security/index.js";
-import type { CompleteResponse, LlmMessage } from "@/shared/llm.js";
+import type { CompleteResponse, LlmMessage } from "@/shared/types/index.js";
 import type { CapstoneReviewInput, CapstoneReviewOutput } from "@/capabilities/capstone-review/schema.js";
 import type { CheckResult } from "@/capabilities/capability.types.js";
 

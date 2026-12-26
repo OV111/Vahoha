@@ -1,5 +1,5 @@
 import { fence } from "@/security/index.js";
-import type { CompleteResponse, LlmMessage } from "@/shared/llm.js";
+import type { CompleteResponse, LlmMessage } from "@/shared/types/index.js";
 import type { VoiceExamInput } from "@/capabilities/voice-exam/schema.js";
 
 // Ported from backend/modules/voice-exam/services/graderService.js; keep the two in step.
