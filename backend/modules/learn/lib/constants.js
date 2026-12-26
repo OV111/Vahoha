@@ -3,6 +3,7 @@ export const COLLECTIONS = Object.freeze({
   PROGRESS: "learn_progress", // one per learner and topic
   ANSWERS: "learn_answers", // one per answer given
   EXPLANATIONS: "learn_explanations", // one per explanation the AI gave feedback on
+  TOPIC_VECTORS: "learn_topic_vectors", // one per topic section, written by scripts/embedLearnTopics.js
 });
 
 export const TOPIC_STATUS = Object.freeze({

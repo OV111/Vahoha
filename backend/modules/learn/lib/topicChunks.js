@@ -44,6 +44,17 @@ const searchable = (topic, section, text) =>
     ...section.blocks.filter((b) => b.type === "question").map((b) => b.prompt),
   ].join(" ");
 
+/** What a section's vector is made from. Each part once: repeating a title only helps word matching. */
+const embeddable = (topic, section, text) =>
+  [
+    `${topic.title}: ${section.title}`,
+    section.simpler,
+    text,
+    topic.misconceptions.length && `Common misconceptions: ${topic.misconceptions.map((m) => m.belief).join(" ")}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
 /**
  * The programming language a topic teaches, or null for a topic every learner may
  * need. General topics (HTTP, SQL, auth) write their examples in JavaScript, so
@@ -54,7 +65,7 @@ export const languageOf = (topic) => {
   return topic.lang;
 };
 
-/** @returns {{ chunk: object, searchText: string }[]} */
+/** @returns {{ chunk: object, searchText: string, embedText: string }[]} */
 export const chunksOf = (topic) =>
   topic.sections.map((section) => {
     const text = readable(section, topic.lang);
@@ -72,5 +83,6 @@ export const chunksOf = (topic) =>
         simpler: section.simpler,
       },
       searchText: searchable(topic, section, text),
+      embedText: embeddable(topic, section, text),
     };
   });

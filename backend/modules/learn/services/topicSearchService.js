@@ -24,7 +24,7 @@ const INDEXED_FIELDS = { _id: 0, explain: 0, reviewQuestions: 0, whenToUse: 0, s
 const indexCache = createTtlCache({ name: "learn-topic-search", ttlMs: 60 * 60 * 1000, maxEntries: 1 });
 
 /** One version per topic, by the same rule as getReaderTopic: published, else the newest that isn't archived. */
-const readerTopics = async (db) => {
+export const readerTopics = async (db) => {
   const chosen = new Map();
   const cursor = topics(db).find({ status: { $ne: TOPIC_STATUS.ARCHIVED } }, { projection: INDEXED_FIELDS, sort: { version: 1 } });
   for await (const topic of cursor) {

@@ -4,6 +4,7 @@ export const topics = (db) => db.collection(COLLECTIONS.TOPICS);
 export const progress = (db) => db.collection(COLLECTIONS.PROGRESS);
 export const answers = (db) => db.collection(COLLECTIONS.ANSWERS);
 export const explanations = (db) => db.collection(COLLECTIONS.EXPLANATIONS);
+export const topicVectors = (db) => db.collection(COLLECTIONS.TOPIC_VECTORS);
 
 let indexesReady = null;
 

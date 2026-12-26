@@ -157,6 +157,15 @@ export const ENV_SPECS = [
     effect: "speech-to-text uses GROQ_API_KEY and shares its quota",
   },
   {
+    name: "VOYAGE_API_KEY",
+    group: "ai",
+    requirement: "optional",
+    kind: "secret",
+    description: "Voyage model API key, created in Atlas (AI Models), for lesson vectors.",
+    example: "your-voyage-key",
+    effect: "npm run embed:learn can't write lesson vectors",
+  },
+  {
     name: "CAPSTONE_REVIEW_MAX_CHARS",
     group: "ai",
     requirement: "optional",

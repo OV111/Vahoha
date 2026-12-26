@@ -60,6 +60,7 @@ describe('render.yaml', () => {
     'REDIS_HOST',
     'REDIS_PASSWORD',
     'REDIS_PORT',
+    'VOYAGE_API_KEY',
     'WS_EXTRA_ORIGINS',
   ]
 
