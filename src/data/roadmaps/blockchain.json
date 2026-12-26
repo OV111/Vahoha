@@ -4983,6 +4983,7 @@
       "techs": [
         "Solana",
         "web3.js",
+        "TypeScript",
         "Anchor"
       ],
       "description": "This layer connects frontends to Solana programs using the JavaScript SDK and Anchor client. Client integration turns programs into real applications.",

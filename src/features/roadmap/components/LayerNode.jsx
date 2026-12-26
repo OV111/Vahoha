@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Link } from "react-router-dom";
-import { Check, Play, ArrowRight, Flag } from "lucide-react";
+import { Check, Play, Flag } from "lucide-react";
 import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore";
 import useAuthStore from "@/stores/useAuthStore";
 import { TREE_SURFACES } from "./tree/treeTokens";
@@ -13,8 +13,9 @@ import { TREE_SURFACES } from "./tree/treeTokens";
 //
 // Never fade the whole card with opacity: that drops the title under WCAG AA.
 const TONES = {
-  "up-next": { card: "border-purple-500/70", badge: "text-purple-300", Icon: ArrowRight },
-  "in-progress": { card: "border-purple-500/70", badge: "text-purple-300", Icon: Play },
+  // No badge: the fill and edge mark the layer to start now. Its aria-label still says so.
+  "up-next": { card: "border-purple-500", surface: TREE_SURFACES.currentLayer },
+  "in-progress": { card: "border-purple-500", surface: TREE_SURFACES.currentLayer, badge: "text-purple-300", Icon: Play },
   ready: { card: "border-emerald-500/60", badge: "text-emerald-300", Icon: Flag },
   done: { card: "border-neutral-700", badge: "text-emerald-300", Icon: Check },
   // No badge: most layers are in this state, so a mark on each would say nothing.
@@ -30,9 +31,10 @@ const SECONDARY = "border border-neutral-700 text-neutral-200 hover:border-neutr
  * @param {{ layer: object, index: number,
  *           view: import("@/features/roadmap/lib/nodeProgress").LayerView,
  *           summary: import("@/features/roadmap/lib/nodeProgress").Summary,
+ *           languages?: { name: string, href: string, Icon: Function, color: string }[],
  *           connectorId?: string, connectorRef?: Function }} props
  */
-const LayerNode = memo(({ layer, index, view, summary, connectorId, connectorRef }) => {
+const LayerNode = memo(({ layer, index, view, summary, languages, connectorId, connectorRef }) => {
   const { activeLayer, setActiveLayer, selectedTrack, selectedCategory } = useRoadmapStore();
   const auth = useAuthStore((s) => s.auth);
   const isActive = activeLayer?.id === layer.id;
@@ -53,7 +55,7 @@ const LayerNode = memo(({ layer, index, view, summary, connectorId, connectorRef
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.05, 0.3) }}
-      className={`relative w-full rounded-2xl border text-left transition-colors duration-200 ${TREE_SURFACES.layer} ${tone.card} ${
+      className={`relative w-full rounded-2xl border text-left transition-colors duration-200 ${tone.surface ?? TREE_SURFACES.layer} ${tone.card} ${
         isActive ? "ring-2 ring-violet-500/60" : ""
       }`}
     >
@@ -98,6 +100,24 @@ const LayerNode = memo(({ layer, index, view, summary, connectorId, connectorRef
           </span>
         )}
       </button>
+
+      {languages && (
+        <div className="-mt-2 flex flex-wrap items-center gap-x-3 px-5 pb-3 text-xs text-neutral-400">
+          <span aria-hidden="true">Learn</span>
+          {languages.map(({ name, href, Icon, color }) => (
+            <Link
+              key={name}
+              to={href}
+              data-tree-node
+              aria-label={`Learn ${name}`}
+              className="flex min-h-8 items-center gap-1.5 rounded font-medium text-neutral-200 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+            >
+              <Icon size={13} color={color} aria-hidden="true" />
+              {name}
+            </Link>
+          ))}
+        </div>
+      )}
 
       {selectedTrack && (
         <div className={`flex gap-2 px-5 pb-5 ${testFirst ? "flex-row-reverse" : ""}`}>

@@ -6,7 +6,7 @@ import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore.js";
 const TrackSelector = () => {
   const { selectedCategory, selectedTrack, setTrack } = useRoadmapStore();
 
-  const tracks = TRACKS[selectedCategory?.id] ?? [];
+  const tracks = (TRACKS[selectedCategory?.id] ?? []).filter((track) => !track.hidden);
 
   return (
     <>

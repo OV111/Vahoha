@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
@@ -8,6 +8,7 @@ import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore";
 import { useTrackLayers } from "@/features/roadmap/hooks/useTrackLayers";
 import { prereqsDone, layerStatus } from "@/features/roadmap/lib/layerPrereqs";
 import { trackEta } from "@/features/roadmap/lib/trackEta";
+import { languageLinksByLayer } from "@/features/roadmap/lib/languageLinks";
 import { useMediaQuery } from "@/features/roadmap/hooks/useMediaQuery";
 import LayerDetail from "./LayerDetail";
 import { ConnectorProvider } from "./tree/ConnectorContext";
@@ -27,6 +28,9 @@ const RoadmapTree = () => {
   const isDesktop = useMediaQuery(DESKTOP_BREAKPOINT);
   // Fetches only the selected track (~50 KB), not its whole category file.
   const { layers, loading, error } = useTrackLayers(selectedCategory?.id, selectedTrack?.id);
+
+  const isLanguageTrack = selectedCategory?.id === "languages";
+  const languageLinks = useMemo(() => (isLanguageTrack ? {} : languageLinksByLayer(layers)), [isLanguageTrack, layers]);
 
   // ?layer=<id> (set by ExamPage's Back) scrolls that layer into view once the
   // tree is drawn, then drops the param so a later reload starts normally.
@@ -118,6 +122,7 @@ const RoadmapTree = () => {
                   isDone={(layerProgress[layer.id] ?? layer.status) === "done"}
                   status={layerStatus(layer, index, layers, layerProgress)}
                   isPrevDone={prereqsDone(layer, index, layers, layerProgress)}
+                  languages={languageLinks[layer.id]}
                 />
               ))}
               <RoadmapMapNudge done={doneCount} total={totalLayers} />
@@ -134,6 +139,7 @@ const RoadmapTree = () => {
                 index={index}
                 isDone={(layerProgress[layer.id] ?? layer.status) === "done"}
                 status={layerStatus(layer, index, layers, layerProgress)}
+                languages={languageLinks[layer.id]}
               />
             ))}
             <RoadmapMapNudge done={doneCount} total={totalLayers} />

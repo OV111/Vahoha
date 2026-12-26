@@ -54,7 +54,7 @@ const SidePanel = ({ side, sections, layerId }) => (
 );
 
 // One layer's full row: left topics | layer card | right topics.
-const DesktopTreeRow = ({ layer, index, isDone, isPrevDone, status }) => {
+const DesktopTreeRow = ({ layer, index, isDone, isPrevDone, status, languages }) => {
   const layerId = `layer-${layer.id}`;
   const layerConnectorRef = useConnectorNode(layerId);
   const { left, right, summary, view } = useLayerTree(layer, status);
@@ -87,6 +87,7 @@ const DesktopTreeRow = ({ layer, index, isDone, isPrevDone, status }) => {
           index={index}
           view={view}
           summary={summary}
+          languages={languages}
           connectorId={layerId}
           connectorRef={layerConnectorRef}
         />

@@ -2,9 +2,10 @@
 // so padding/gap/radius/width can't drift between LayerNode, SectionCard and
 // SubtopicCard the way they had (bug: "card widths/heights inconsistent").
 // One neutral family, darker at each level down. A card's state shows in its border and
-// mark, never in its fill, so the map reads as one set.
+// mark. Only the layer to work on now has its own fill, so it's the one card that stands out.
 export const TREE_SURFACES = {
   layer: "bg-neutral-900",
+  currentLayer: "bg-[#1f1433]",
   topic: "bg-neutral-950",
   lesson: "bg-black",
 };

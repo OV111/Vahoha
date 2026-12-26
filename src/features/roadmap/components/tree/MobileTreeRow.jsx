@@ -85,7 +85,7 @@ const MobileSection = ({ section, defaultOpen }) => {
   );
 };
 
-const MobileTreeRow = ({ layer, index, status }) => {
+const MobileTreeRow = ({ layer, index, status, languages }) => {
   const { left, right, summary, view } = useLayerTree(layer, status);
   const sections = [...left, ...right];
   // Open the topics of the layer the learner is working on; keep the rest short.
@@ -98,7 +98,7 @@ const MobileTreeRow = ({ layer, index, status }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.05, 0.3) }}
     >
-      <LayerNode layer={layer} index={index} view={view} summary={summary} />
+      <LayerNode layer={layer} index={index} view={view} summary={summary} languages={languages} />
 
       {sections.length > 0 && (
         <div className="mt-3 flex flex-col gap-2 border-l border-neutral-700 pl-3">

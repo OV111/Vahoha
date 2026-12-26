@@ -1,3 +1,5 @@
+// `hidden` takes a track out of the roadmap menu only. Its lessons, labs, exams and
+// saved progress still look it up here, so hide a track instead of deleting it.
 export const TRACKS = {
   fullstack: [
     {
@@ -10,12 +12,14 @@ export const TRACKS = {
       id: "mern",
       title: "MERN Developer",
       available: true,
+      hidden: true,
       techs: ["MongoDB", "Express.js", "React", "Node.js"],
     },
     {
       id: "pern",
       title: "PERN Developer",
       available: true,
+      hidden: true,
       techs: ["PostgreSQL", "Express.js", "React", "Node.js"],
     },
     {

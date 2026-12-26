@@ -4,7 +4,7 @@ import { TRACKS } from "@shared/roadmapPaths";
 
 // Counts come from the same constants the page renders, so the meta strip
 // can't drift from what the user will actually see.
-const ALL_TRACKS = Object.values(TRACKS).flat();
+const ALL_TRACKS = Object.values(TRACKS).flat().filter((track) => !track.hidden);
 const META = [
   `${ROADMAP_DOMAINS.length} domains`,
   `${ALL_TRACKS.length} tracks`,
