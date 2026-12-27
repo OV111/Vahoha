@@ -67,7 +67,7 @@ const HiringJoinPage = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative isolate flex min-h-dvh items-start justify-center px-4 py-12 sm:py-16">
-        <PixelBackground sideDensity={3} centerDensity={1} contentWidth={600} />
+        <PixelBackground loose sideDensity={2} centerDensity={1} contentWidth={600} interactive />
         <div className={`w-full max-w-[560px] overflow-hidden px-5 py-8 sm:px-8 sm:py-10 ${SURFACE}`}>
           {result ? (
             <TrustResult level={result.level} reasons={result.reasons} />

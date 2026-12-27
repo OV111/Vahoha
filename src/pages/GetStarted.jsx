@@ -105,7 +105,7 @@ const GetStarted = () => {
   return (
     <div className="relative isolate flex min-h-dvh items-center justify-center px-4 py-8 sm:py-12">
       {/* The home page's pixel clusters, so the login feels like the same product. */}
-      <PixelBackground sideDensity={3} centerDensity={1} contentWidth={560} />
+      <PixelBackground loose sideDensity={2} centerDensity={1} contentWidth={560} interactive />
       <div className={`w-full max-w-[520px] px-5 py-8 sm:px-8 sm:py-10 ${SURFACE}`}>
         <h1 className="mb-1 flex justify-center text-[22px] leading-tight font-semibold text-[#1a1f36] sm:text-[24px] dark:text-white">
           {showJoinAs ? JOIN_AS.title : isSignedUp ? "Create your account" : isHiring ? HIRING_LOGIN.title : "Sign in to your account"}

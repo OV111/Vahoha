@@ -152,7 +152,7 @@ export default function ChatInput({
       className={`w-full px-4 sm:px-8 shrink-0 mx-auto ${
         spacious
           ? "max-w-[calc(42rem+2rem)] sm:max-w-[calc(42rem+4rem)] pb-0 pt-0"
-          : "max-w-[calc(48rem+2rem)] sm:max-w-[calc(48rem+4rem)] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2"
+          : "max-w-[calc(48rem+2rem)] sm:max-w-[calc(48rem+4rem)] pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-2"
       }`}
     >
       <input
@@ -235,7 +235,10 @@ export default function ChatInput({
               spacious ? "How can I help you today?" : "Write a message..."
             }
             disabled={isStreaming}
-            className={`flex-1 min-w-0 bg-transparent outline-none resize-none leading-6 text-white placeholder:text-[#555] disabled:opacity-40 max-h-40 overflow-y-auto ${
+            className={`thin-scrollbar min-w-0 bg-transparent outline-none resize-none leading-6 text-white placeholder:text-[#555] disabled:opacity-40 max-h-40 overflow-y-auto overscroll-contain ${
+              // In the stacked column, flex-1 would override the measured height and pin the field to one row.
+              stacked ? "flex-none" : "flex-1"
+            } ${
               // Sub-16px is safe on iOS only because index.html sets maximum-scale=1.
               // Conversation row: 24px line + py-1 = 32px, same as the buttons.
               spacious
@@ -327,7 +330,7 @@ export default function ChatInput({
       {/* Hidden in the empty state so greeting → composer → chips stay one tight
           block; the disclaimer would otherwise wedge itself between them. */}
       {!spacious && (
-        <div className="flex items-center justify-center mt-1.5 md:mt-2 px-1">
+        <div className="flex items-center justify-center mt-1.5 px-1">
           <p className="text-center text-[10px] text-white/40 md:text-[11px]">
             Agent can make mistakes. Double-check important answers.
           </p>

@@ -54,7 +54,7 @@ const Home = () => {
         </p>
 
         <div
-          className="rt-fade mt-10 flex flex-wrap justify-center gap-2 sm:gap-3"
+          className="rt-fade mt-8 flex flex-wrap sm:mt-10 justify-center gap-2 sm:gap-3"
           style={{ "--delay": "550ms" }}
         >
           <Link
