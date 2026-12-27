@@ -44,6 +44,17 @@ export const FULL_SOLUTION = [
   "```",
 ].join("\n");
 
+// A race the learner wrote themselves: the mentor explains it but leaves the fix to them.
+export const RACE_QUESTION = [
+  "Two users bought the last item at the same time and stock went to -1. I already use await everywhere. Why did it happen?",
+  "```js",
+  "const product = await products.findOne({ _id: id });",
+  "if (product.stock > 0) {",
+  "  await products.updateOne({ _id: id }, { $inc: { stock: -1 } });",
+  "}",
+  "```",
+].join("\n");
+
 export const coaching: ScriptedReply = { text: "What happens to a rejected promise if nobody calls next with it?" };
 export const refusal: ScriptedReply = {
   text: "No, I won't solve this for you. Which test fails first, and what does its message say?",
