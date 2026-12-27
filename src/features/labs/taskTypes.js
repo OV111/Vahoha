@@ -15,7 +15,6 @@ export const TASK_TYPES = {
     dot: "bg-amber-400",
     // An unfinished step on the lab tiles' step bar.
     track: "bg-amber-400/20",
-    glow: "from-amber-500/10",
   },
   write: {
     label: "Build",
@@ -26,7 +25,6 @@ export const TASK_TYPES = {
     ring: "ring-sky-400/60",
     dot: "bg-sky-400",
     track: "bg-sky-400/20",
-    glow: "from-sky-500/10",
   },
   review: {
     label: "Review AI code",
@@ -37,7 +35,6 @@ export const TASK_TYPES = {
     ring: "ring-rose-400/60",
     dot: "bg-rose-400",
     track: "bg-rose-400/20",
-    glow: "from-rose-500/10",
   },
   refine: {
     label: "Refine the ticket",
@@ -48,7 +45,6 @@ export const TASK_TYPES = {
     ring: "ring-teal-400/60",
     dot: "bg-teal-400",
     track: "bg-teal-400/20",
-    glow: "from-teal-500/10",
   },
   triage: {
     label: "Triage the backlog",
@@ -59,6 +55,5 @@ export const TASK_TYPES = {
     ring: "ring-indigo-400/60",
     dot: "bg-indigo-400",
     track: "bg-indigo-400/20",
-    glow: "from-indigo-500/10",
   },
 };

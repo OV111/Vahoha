@@ -168,7 +168,7 @@ const learnRoutes = [
   { path: "learn", element: <LearnHomePage /> },
   { path: "learn/:trackId/:layerId", element: <LayerLearnPage /> },
   { path: "learn/:trackId/:layerId/:topicSlug", element: <LearnTopicPage />, handle: { reading: true } },
-  { path: "learn/:trackId/:layerId/:topicSlug/lab", element: <LabPage /> },
+  { path: "learn/:trackId/:layerId/:topicSlug/lab", element: <LabPage />, handle: { appShell: true } },
 ];
 
 const labRoutes = [

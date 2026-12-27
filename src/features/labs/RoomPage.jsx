@@ -92,7 +92,7 @@ export default function RoomPage() {
             <ArrowLeft size={16} aria-hidden="true" /> All labs
           </Link>
 
-          <div className="flex  gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex items-start justify-between gap-6">
             <div className="flex items-start gap-4">
               <span ref={setIconSlot} className="mt-1 flex size-12 shrink-0 items-center justify-center">
                 <room.Icon size={48} className="opacity-0" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function RoomPage() {
             </div>
 
             {start && (
-              <div className="w-full shrink-0 sm:max-w-sm">
+              <div className="hidden w-full max-w-sm shrink-0 md:block">
                 <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-neutral-400">
                   {next ? "Continue" : "Start here"}
                 </h2>

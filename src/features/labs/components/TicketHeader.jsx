@@ -16,7 +16,7 @@ export default function TicketHeader({ ticket, progress = 0 }) {
   const status = STATUS[Math.min(progress, 3)];
 
   return (
-    <div className="relative mt-4 flex items-center justify-between gap-3 rounded-lg border border-neutral-800 bg-neutral-950/80 px-3 py-2">
+    <div className="relative mb-4 flex items-center justify-between gap-3 rounded-lg border border-neutral-800 px-3 py-2">
       <div className="flex min-w-0 items-center gap-2 text-xs">
         <Icon size={14} className="shrink-0 text-neutral-400" aria-hidden="true" />
         <span className="font-mono font-semibold text-neutral-200">{ticket.key}</span>

@@ -3,30 +3,18 @@ import MarkdownMessage from "@/features/mentor/components/MarkdownMessage";
 import { TASK_TYPES } from "@/features/labs/taskTypes";
 import TicketHeader from "./TicketHeader";
 
-// Left column: what to do. The type chip and a soft glow in the type's color
-// tell the learner which mode they're in before they read a word.
+// Left column: what to do. The stepper in the header already says which task
+// this is, so it isn't repeated here.
 //
 // `progress`: 0 not run yet, 1 tests run and failing, 2 tests passing, 3 named (done).
-export default function TaskBrief({ task, index, total, progress, ticket }) {
+export default function TaskBrief({ task, progress, ticket }) {
   const type = TASK_TYPES[task.type];
 
   return (
     <div className="relative">
-      <div aria-hidden="true" className={`pointer-events-none absolute -inset-x-5 -top-6 h-48 bg-linear-to-b ${type.glow} to-transparent`} />
-
-      <div className="relative flex items-center justify-between gap-3">
-        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${type.chip}`}>
-          <type.Icon size={13} aria-hidden="true" />
-          {type.label}
-        </span>
-        <span className="text-xs text-neutral-400 tabular-nums">
-          Task {index + 1} of {total}
-        </span>
-      </div>
-
       {ticket && <TicketHeader ticket={ticket} progress={progress} />}
 
-      <h1 className="relative mt-4 text-xl font-semibold leading-snug text-white">{task.title}</h1>
+      <h1 className="relative text-xl font-semibold leading-snug text-white">{task.title}</h1>
       <p className="relative mt-1 text-sm text-neutral-400">{type.verb}</p>
 
       {task.type === "review" && <ReviewContext request={task.request} file={task.file} />}

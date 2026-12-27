@@ -43,7 +43,7 @@ export default function WorkdayPage() {
           <Link
             to={backHref}
             aria-label="Back to the labs"
-            className="flex size-11 items-center justify-center rounded-xl border border-neutral-800 text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
+            className="-ml-3 -mr-4 flex size-11 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
           >
             <ArrowLeft size={16} aria-hidden="true" />
           </Link>
@@ -73,8 +73,6 @@ export default function WorkdayPage() {
         <aside className="overflow-y-auto border-b border-neutral-800 px-5 py-6 lg:border-r lg:border-b-0">
           <TaskBrief
             task={task}
-            index={current}
-            total={tasks.length}
             progress={done.has(task.id) ? 3 : 1}
             ticket={ticketFor(trackId, layerId, current, task)}
           />

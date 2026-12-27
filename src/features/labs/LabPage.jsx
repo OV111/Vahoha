@@ -12,7 +12,6 @@ import { LAB_MANIFEST, labKey } from "./content/manifest";
 import { roomById, roomOfTrack } from "./rooms";
 import { checkTask, nameItFor } from "./lib/checkTask";
 import { finishedTasks, markTaskFinished } from "./lib/labProgress";
-import { ticketFor } from "./preview/workdayPreview";
 import useCodeRunner from "@/features/coding-challenges/hooks/useCodeRunner";
 
 // /learn/:trackId/:layerId/:topicSlug/lab — one lesson's lab (docs/product/LAB_SYSTEM.md).
@@ -168,7 +167,7 @@ function LabWorkspace({ lab, trackId, layerId, slug, lessonHref }) {
           <Link
             to={lessonHref}
             aria-label="Back to the lesson"
-            className="flex size-11 items-center justify-center rounded-xl border border-neutral-800 text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
+            className="-ml-3 -mr-4 flex size-11 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400"
           >
             <ArrowLeft size={16} aria-hidden="true" />
           </Link>
@@ -195,8 +194,8 @@ function LabWorkspace({ lab, trackId, layerId, slug, lessonHref }) {
       </header>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(340px,420px)_1fr]">
-        <aside ref={briefRef} className="overflow-y-auto border-b border-neutral-800 px-5 py-6 lg:border-r lg:border-b-0">
-          <TaskBrief task={task} index={current} total={tasks.length} progress={progress} ticket={ticketFor(trackId, layerId, current, task)} />
+        <aside ref={briefRef} className="no-scrollbar overflow-y-auto border-b border-neutral-800 px-5 py-6 lg:border-r lg:border-b-0">
+          <TaskBrief task={task} progress={progress} />
 
           {(passing || s.done) && (
             <div className="mt-6">
