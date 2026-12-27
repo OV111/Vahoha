@@ -22,6 +22,9 @@ export const fetchRoadmapProgress = async () => (await request("/api/roadmaps/pr
 export const saveRoadmapProgress = (layerProgress, activePath) =>
   request("/api/roadmaps/progress", { method: "POST", body: { layerProgress, activePath } });
 
+export const recordStartedPath = (trackId) =>
+  request("/api/roadmaps/started", { method: "POST", body: { trackId } });
+
 export const startRoadmapPath = (activePath, setup = {}) =>
   request("/api/roadmaps/start", {
     method: "POST",

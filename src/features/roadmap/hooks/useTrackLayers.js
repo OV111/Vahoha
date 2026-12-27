@@ -4,7 +4,39 @@ import { useEffect, useState } from "react";
 // track is instant. Tracks are static per deploy, so it never needs clearing.
 const cache = new Map();
 
+const inflight = new Map();
+
 const IDLE = { key: null, layers: null, loading: false, error: null };
+
+const keyOf = (categoryId, trackId) => (categoryId && trackId ? `${categoryId}/${trackId}` : null);
+
+const fetchLayers = async (key) => {
+  const res = await fetch(`/roadmaps/${key}.json`);
+  // No file means the track isn't authored yet: resolve to null so the
+  // page shows "being authored", not an error. The SPA rewrite in
+  // vercel.json answers a missing file with index.html and a 200, so
+  // a non-JSON response counts as missing too.
+  const isJson = res.headers.get("content-type")?.includes("json");
+  if (res.status === 404 || (res.ok && !isJson)) return null;
+  if (!res.ok) throw new Error(`Failed to load track ${key}: ${res.status}`);
+  return res.json();
+};
+
+/** Loads a track into the cache, sharing one request. Call it early to make opening the track instant. */
+export const loadTrackLayers = async (categoryId, trackId) => {
+  const key = keyOf(categoryId, trackId);
+  if (!key || cache.has(key)) return cache.get(key) ?? null;
+  if (!inflight.has(key)) {
+    const request = fetchLayers(key)
+      .then((layers) => {
+        cache.set(key, layers);
+        return layers;
+      })
+      .finally(() => inflight.delete(key));
+    inflight.set(key, request);
+  }
+  return inflight.get(key);
+};
 
 /**
  * Loads the layers of one roadmap track from /roadmaps/<category>/<track>.json
@@ -14,38 +46,25 @@ const IDLE = { key: null, layers: null, loading: false, error: null };
  * after a track switch would still return the previous track's layers.
  */
 export function useTrackLayers(categoryId, trackId) {
-  const key = categoryId && trackId ? `${categoryId}/${trackId}` : null;
+  const key = keyOf(categoryId, trackId);
   const [state, setState] = useState(IDLE);
 
   useEffect(() => {
     if (!key || cache.has(key)) return;
 
-    // Aborting on cleanup means a slow, outdated request can never
-    // overwrite the track the user switched to.
-    const ctrl = new AbortController();
+    // A slow, outdated request must never overwrite the track the user switched to.
+    let current = true;
     setState({ key, layers: null, loading: true, error: null });
 
-    fetch(`/roadmaps/${key}.json`, { signal: ctrl.signal })
-      .then((res) => {
-        // No file means the track isn't authored yet: resolve to null so the
-        // page shows "being authored", not an error. The SPA rewrite in
-        // vercel.json answers a missing file with index.html and a 200, so
-        // a non-JSON response counts as missing too.
-        const isJson = res.headers.get("content-type")?.includes("json");
-        if (res.status === 404 || (res.ok && !isJson)) return null;
-        if (!res.ok) throw new Error(`Failed to load track ${key}: ${res.status}`);
-        return res.json();
-      })
-      .then((layers) => {
-        cache.set(key, layers);
-        setState({ key, layers, loading: false, error: null });
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") setState({ key, layers: null, loading: false, error });
-      });
+    loadTrackLayers(categoryId, trackId).then(
+      (layers) => current && setState({ key, layers, loading: false, error: null }),
+      (error) => current && setState({ key, layers: null, loading: false, error }),
+    );
 
-    return () => ctrl.abort();
-  }, [key]);
+    return () => {
+      current = false;
+    };
+  }, [key, categoryId, trackId]);
 
   if (!key) return IDLE;
   if (cache.has(key)) return { key, layers: cache.get(key), loading: false, error: null };

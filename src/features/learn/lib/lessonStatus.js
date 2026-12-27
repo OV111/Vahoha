@@ -97,6 +97,15 @@ export const markLessonOpened = (trackId, layerId, slug) => {
 export const trackHasProgress = (trackId) =>
   Object.entries(read()).some(([key, entry]) => key.startsWith(`${trackId}/`) && entry?.s && entry.s !== "not_started");
 
+/** Ids of the tracks with an opened, finished or skipped lesson in this browser. */
+export const tracksWithProgress = () => [
+  ...new Set(
+    Object.entries(read())
+      .filter(([, entry]) => entry?.s && entry.s !== "not_started")
+      .map(([key]) => key.split("/")[0]),
+  ),
+];
+
 /** Live version of trackHasProgress. */
 export const useTrackHasProgress = (trackId) => {
   const current = useSyncExternalStore(subscribe, () => version, () => 0);

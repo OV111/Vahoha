@@ -1,75 +1,64 @@
 import { Link } from "react-router-dom";
-import { Check, Play } from "lucide-react";
+import { Check } from "lucide-react";
+import LabLink from "@/features/learn/components/LabLink";
 
-// Every row uses the same columns, so they line up from step to step: status,
-// topic, time, with the mystery under the topic.
-const ROW =
-  "grid grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5";
-
-function Mark({ state }) {
-  if (state === "done") return <Check size={17} strokeWidth={2.5} className="text-emerald-400" aria-label="Done" />;
-  if (state === "next") return <Play size={14} fill="currentColor" className="text-purple-300" aria-hidden="true" />;
-  return <span />;
-}
-
-function TopicRow({ lesson, resuming }) {
-  const { title, short, mystery, href, state, written, minutes } = lesson;
+/** The whole block opens the lesson; the badge opens the lab of this same topic. */
+function TopicBlock({ lesson, about, resuming }) {
+  const { title, short, href, state, written, minutes } = lesson;
+  const name = short ?? title;
   const current = state === "next";
   return (
-    <li>
-      <Link
-        to={href}
-        title={title}
-        aria-label={`${short ?? title}. ${mystery ?? ""} ${written ? `${minutes} minutes` : "Coming soon"}`}
-        className={`${ROW} group -mx-3 min-h-11 rounded-xl px-3 py-2.5 transition-colors ${
-          current ? "bg-purple-500/15 hover:bg-purple-500/25" : "hover:bg-purple-500/10"
-        }`}
-      >
-        <Mark state={state} />
-        <span className={`text-[13px] leading-snug ${written ? "font-medium text-white" : "text-neutral-500"}`}>
-          {short ?? title}
+    <li
+      className={`group relative grid content-start gap-2 rounded-2xl border p-5 transition-colors ${
+        current
+          ? "border-purple-500/40 bg-purple-500/15 hover:bg-purple-500/20"
+          : "border-neutral-800 bg-neutral-950 hover:border-neutral-600"
+      }`}
+    >
+      <div className="grid min-h-8 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
+        <h3 className={`text-base leading-snug font-semibold ${written ? "text-white" : "text-neutral-400"}`}>
+          <Link
+            to={href}
+            title={title}
+            aria-label={`${name}. ${state === "done" ? "Done" : written ? `${minutes} minutes` : "Coming soon"}`}
+            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-purple-400"
+          >
+            {name}
+          </Link>
+        </h3>
+        <span className="flex items-center gap-3 text-xs tabular-nums text-neutral-400">
+          {state === "done" ? (
+            <Check size={16} strokeWidth={2.5} className="text-emerald-400" aria-hidden="true" />
+          ) : (
+            <span>{written ? `${minutes} min` : "Soon"}</span>
+          )}
+          <LabLink lesson={lesson} />
         </span>
-        <span className="col-start-2 row-start-2 text-[13px] leading-snug text-neutral-300 transition-colors group-hover:text-purple-200">
-          {mystery}
-        </span>
-        <span className="col-start-3 row-start-1 justify-self-end text-xs tabular-nums text-neutral-400">
-          {written ? `${minutes} min` : "Soon"}
-        </span>
+      </div>
+      <div className="grid gap-x-4 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <p className="line-clamp-3 max-w-[60ch] text-[13px] leading-relaxed text-pretty text-neutral-400">{about}</p>
         {current && (
-          <span className="col-start-2 mt-2.5 grid min-h-9 w-fit place-items-center rounded-lg bg-purple-600 px-6 text-xs font-semibold text-white transition-colors group-hover:bg-purple-500">
+          <span className="grid min-h-8 place-items-center justify-self-end rounded-lg bg-purple-600 px-4 text-xs font-semibold text-white transition-colors group-hover:bg-purple-500">
             {resuming ? "Continue" : "Start"}
           </span>
         )}
-      </Link>
+      </div>
     </li>
   );
 }
 
-/** The layer's topics like a book's contents: steps in teaching order on a grid of blocks. */
+/** The layer's topics in teaching order, one block each. */
 export default function LayerContents({ lessons, resuming }) {
-  const steps = [];
-  for (const lesson of lessons) {
-    if (steps.at(-1)?.title !== lesson.step)
-      steps.push({ title: lesson.step, about: lesson.stepAbout, lessons: [] });
-    steps.at(-1).lessons.push(lesson);
-  }
   return (
     <ol className="grid gap-4 md:grid-cols-2">
-      {steps.map((step) => (
-        <li key={step.title} className="grid content-start rounded-2xl border border-neutral-800 bg-neutral-950 p-5 pb-3">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-neutral-800 pb-3">
-            <h2 className="text-base font-semibold leading-snug text-white">{step.title}</h2>
-            <span className="text-xs tabular-nums text-neutral-400">
-              {step.lessons.filter((l) => l.state === "done").length} of {step.lessons.length}
-            </span>
-            {step.about && <p className="col-span-full mt-0.5 text-xs text-neutral-400">{step.about}</p>}
-          </div>
-          <ul className="mt-1.5 grid gap-0.5">
-            {step.lessons.map((lesson) => (
-              <TopicRow key={lesson.slug} lesson={lesson} resuming={resuming} />
-            ))}
-          </ul>
-        </li>
+      {lessons.map((lesson, i) => (
+        <TopicBlock
+          key={lesson.slug}
+          lesson={lesson}
+          resuming={resuming}
+          // Topics split from one story share its mystery: tell it once, then say what the topic is about.
+          about={lessons.slice(0, i).some((l) => l.mystery === lesson.mystery) ? lesson.description : lesson.mystery}
+        />
       ))}
     </ol>
   );

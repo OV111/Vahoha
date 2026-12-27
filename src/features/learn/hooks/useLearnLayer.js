@@ -4,7 +4,7 @@ import { buildLessons } from "@/features/learn/lib/curriculum";
 import { findTrack } from "@/features/learn/lib/tracks";
 
 /**
- * Resolves /learn/:trackId/:layerId into { track, layer, lessons }.
+ * Resolves /learn/:trackId/:layerId into { track, layer, lessons, layers }.
  * `status` is "loading" | "ready" | "missing" | "error".
  */
 export default function useLearnLayer(trackId, layerId) {
@@ -20,5 +20,5 @@ export default function useLearnLayer(trackId, layerId) {
   else if (error) status = "error";
   else if (!layer) status = "missing";
 
-  return { status, track, layer, lessons, layerCount: layers?.length ?? 0 };
+  return { status, track, layer, lessons, layers: layers ?? [] };
 }

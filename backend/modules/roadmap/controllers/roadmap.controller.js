@@ -3,10 +3,12 @@ import {
   createUserProgress,
   updateUserProgress,
   syncCurrentLayer,
+  addStartedPath,
 } from "../../../services/progress/userProgressService.js";
 import { trackEvent } from "../../../services/activity/eventService.js";
 import { sanitizeLayerProgress, doneLayerIds } from "../../../services/progress/layerProgress.js";
 import { PATH_SETUP, ABOUT_MAX } from "#shared/pathSetup.js";
+import { dbOf, respond } from "../../../utils/respond.js";
 
 export const getProgress = async (req, res) => {
   try {
@@ -85,6 +87,8 @@ export const startPath = async (req, res) => {
     res.status(500).json({ message: "Failed to start path" });
   }
 };
+
+export const recordStartedPath = respond((req) => addStartedPath(dbOf(req), req.user._id.toString(), req.body.trackId));
 
 export const saveProgress = async (req, res) => {
   try {

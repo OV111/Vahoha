@@ -35,6 +35,19 @@ export const updateUserProgress = async (db, userId, fields) => {
 };
 
 /**
+ * Remember that the learner opened a lesson on this path. Separate from
+ * `activePath`, which is the one path the mentor and challenges follow.
+ */
+export const addStartedPath = async (db, userId, trackId) => {
+  const now = new Date();
+  await db.collection("userProgress").updateOne(
+    { userId: new ObjectId(userId) },
+    { $addToSet: { startedPaths: trackId }, $set: { updatedAt: now }, $setOnInsert: { createdAt: now } },
+    { upsert: true },
+  );
+};
+
+/**
  * Point `currentLayer` at the first layer of the active track not yet passed.
  *
  * The server owns this: the client never sent it, so before this existed every

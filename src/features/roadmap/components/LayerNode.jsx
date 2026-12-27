@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion"; // eslint-disable-line no-unused-vars
 import { Link } from "react-router-dom";
-import { Check, Play, Flag } from "lucide-react";
+import { Check, Flag } from "lucide-react";
 import useRoadmapStore from "@/features/roadmap/hooks/useRoadmapStore";
 import useAuthStore from "@/stores/useAuthStore";
 import { TREE_SURFACES } from "./tree/treeTokens";
@@ -13,9 +13,9 @@ import { TREE_SURFACES } from "./tree/treeTokens";
 //
 // Never fade the whole card with opacity: that drops the title under WCAG AA.
 const TONES = {
-  // No badge: the fill and edge mark the layer to start now. Its aria-label still says so.
+  // No badge on these two: the fill and edge mark the current layer. The aria-label still says the state.
   "up-next": { card: "border-purple-500", surface: TREE_SURFACES.currentLayer },
-  "in-progress": { card: "border-purple-500", surface: TREE_SURFACES.currentLayer, badge: "text-purple-300", Icon: Play },
+  "in-progress": { card: "border-purple-500", surface: TREE_SURFACES.currentLayer },
   ready: { card: "border-emerald-500/60", badge: "text-emerald-300", Icon: Flag },
   done: { card: "border-neutral-700", badge: "text-emerald-300", Icon: Check },
   // No badge: most layers are in this state, so a mark on each would say nothing.

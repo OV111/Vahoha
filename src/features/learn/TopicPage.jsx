@@ -3,6 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { hasLab } from "@/features/labs/content";
 import { hasTopic, topicMeta } from "./content/topics";
 import useLearnLayer from "./hooks/useLearnLayer";
+import useRecordStartedPath from "./hooks/useRecordStartedPath";
 import useTopic from "./hooks/useTopic";
 import { findLesson } from "./lib/curriculum";
 import { layerStatuses, markLessonOpened } from "./lib/lessonStatus";
@@ -36,6 +37,7 @@ export default function TopicPage() {
   useEffect(() => {
     if (exists) markLessonOpened(trackId, layerId, topicSlug);
   }, [exists, trackId, layerId, topicSlug]);
+  useRecordStartedPath(trackId, exists);
 
   if (status !== "ready") return <LearnState status={status} variant="article" />;
   // A map lesson that another lesson covers opens that one.

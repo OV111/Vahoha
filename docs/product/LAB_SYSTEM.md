@@ -43,6 +43,15 @@ explain           (each task graded, hints if stuck)
 
 Layer card (Learn → Lab → done) → lesson finish screen ("Practice it in the lab" or skip) → Debug → Build → Review AI code → lab complete. A lesson counts as done when its lab is passed; in a track with no lab, the lesson alone counts.
 
+### Theory and practice are one pair
+
+**The lab connects a topic's theory with practice.** Each topic has at most one lab, and that lab practices what its lesson just taught.
+
+- **A lab trains its own topic.** Someone who read only that lesson and the ones before it can solve every task. A task that needs a later idea belongs in another lab.
+- **Learn shows only theory.** On the layer page a topic carries a small Lab badge that opens its exact lab. Lab titles, tasks and descriptions stay in the lab.
+- **The link is by key, never by title.** Lesson and lab share `<track>/<layer>/<lessonSlug>`, so renaming a title can't break the pair.
+- **The badge shows the next step.** It lights up once the lesson is done, reads "Lab 1 of 3" while in progress, turns green when finished, and says "Lab soon" when there is none.
+
 ## 3. A lab session: three tasks
 
 | Type | Color | The learner | Checked by |
