@@ -1,9 +1,9 @@
 import process from "node:process";
-import { getGroqClient } from "../config/groq.js";
+import { getGroqClient } from "../../config/groq.js";
 import { createGroqGate, GroqBusyError, PRIORITY } from "./groqGate.js";
 
 // The one way to call Groq chat completions. Every call waits its turn at the gate
-// (services/groqGate.js), so the learners together stay inside the key's limits.
+// (services/ai/groqGate.js), so the learners together stay inside the key's limits.
 
 const CHARS_PER_TOKEN = 3.5;
 // Output to budget for when a call sets no max_tokens (the mentor stream).

@@ -15,7 +15,7 @@ What to do when something breaks. Minimal on purpose: extend it after each real 
 | --- | --- | --- |
 | Whole site errors, API 5xx | Bad deploy, or the process fails its boot config check | Render logs. Fix the env var named at boot, or roll back |
 | API slow after idle, chat sockets drop | Free Render plan sleeps | Wait a minute. Move to a paid instance before the pilot |
-| Mentor errors or 404 | Groq model retired, or key invalid | Check the Groq models list, update `MODEL` in `modules/mentor/services/streamService.js` |
+| Mentor errors or 404 | Groq model retired, or key invalid | Check the Groq models list, update `MODEL` in `modules/mentor/services/turn/streamService.js` |
 | Mentor or grading 413 or 429 | Groq tier per-minute limit | Wait, or raise the tier. See [`BILLING.md`](BILLING.md#ai-cost-and-the-groq-tier) |
 | Voice exam fails | Groq Whisper shares the same key and quota | Same as above |
 | Rate limits behave oddly, queue jobs stall | Redis down (limiter falls back to memory) | Check `REDIS_URL` and the Redis service. Notifications resume when it returns |

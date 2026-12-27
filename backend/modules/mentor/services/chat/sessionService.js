@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { escapeRegex } from "../../../utils/regex.js";
+import { escapeRegex } from "../../../../utils/regex.js";
 
 // Exported so /context can report the real caps instead of hardcoding them in
 // the UI — the old context panel drifted into fiction exactly that way.

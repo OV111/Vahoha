@@ -16,11 +16,11 @@
 
 import { randomBytes } from "crypto";
 import { ObjectId } from "mongodb";
-import { trackEvent } from "../../../services/eventService.js";
-import { aiServiceServes, callAiService } from "../../../services/aiServiceClient.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
+import { aiServiceServes, callAiService } from "../../../services/ai/aiServiceClient.js";
 import { notify } from "../../../queues/notify.js";
-import { addWeakSpot } from "../../../services/weakSpotService.js";
-import { recomputeMastery } from "../../../services/learnerMasteryService.js";
+import { addWeakSpot } from "../../../services/mastery/weakSpotService.js";
+import { recomputeMastery } from "../../../services/mastery/learnerMasteryService.js";
 import {
   COOLDOWN_MS,
   REVIEW_LOCK_STALE_MS,

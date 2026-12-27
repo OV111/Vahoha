@@ -9,9 +9,9 @@
 
 import { ObjectId } from "mongodb";
 import { getHeadCommit, getTree } from "../../../capstone/index.js";
-import { getWeakSpots } from "../../../../services/weakSpotService.js";
-import { groqChat } from "../../../../services/groqChat.js";
-import { GroqBusyError } from "../../../../services/groqGate.js";
+import { getWeakSpots } from "../../../../services/mastery/weakSpotService.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
+import { GroqBusyError } from "../../../../services/ai/groqGate.js";
 import { TASK_LIMITS } from "#shared/teams.js";
 import { PLAN_RULES, PLAN_SCHEMA, applyPlanChoices, buildPlanMessages, canUsePlanner, normalizePlan } from "../../lib/aiPlan.js";
 import { loadBoard } from "../board/boardAccess.js";

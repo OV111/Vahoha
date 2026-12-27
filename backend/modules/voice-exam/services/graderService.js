@@ -1,5 +1,5 @@
-import { MODEL, askGroq, stripFences } from "../../../services/teachBackEvaluatorService.js";
-import { aiServiceServes, callAiService } from "../../../services/aiServiceClient.js";
+import { MODEL, askGroq, stripFences } from "../../../services/ai/graderModel.js";
+import { aiServiceServes, callAiService } from "../../../services/ai/aiServiceClient.js";
 
 const SYSTEM_PROMPT = `You grade a developer's spoken explanation against a fixed checklist of subtopics.
 

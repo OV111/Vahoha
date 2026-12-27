@@ -1,12 +1,12 @@
 import { getGroqClient } from "../../config/groq.js";
-import { toolDefinitions } from "../../modules/mentor/services/agentTools.js";
+import { toolDefinitions } from "../../modules/mentor/services/tools/toolDefinitions.js";
 import {
   MODEL,
   buildBriefing,
   buildTurnMessages,
   capToolResult,
-} from "../../modules/mentor/services/streamService.js";
-import { SolutionGuard, OMITTED_NOTE } from "../../modules/mentor/services/solutionGuard.js";
+} from "../../modules/mentor/services/turn/streamService.js";
+import { SolutionGuard, OMITTED_NOTE } from "../../modules/mentor/services/turn/solutionGuard.js";
 import { withRetry } from "./withRetry.js";
 
 const MAX_ROUNDS = 3;

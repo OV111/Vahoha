@@ -1,6 +1,6 @@
 import { PATH_SETUP, ABOUT_MAX } from "#shared/pathSetup.js";
-import { toTopicSlug } from "../../../utils/topicKey.js";
-import { fail } from "../../../utils/httpErrors.js";
+import { toTopicSlug } from "../../../../utils/topicKey.js";
+import { fail } from "../../../../utils/httpErrors.js";
 import { getLearnerContext } from "./learnerContextService.js";
 
 /**

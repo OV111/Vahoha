@@ -18,9 +18,9 @@
  */
 
 import { ObjectId } from "mongodb";
-import { getExamHistory } from "./examHistoryService.js";
+import { getExamHistory } from "../progress/examHistoryService.js";
 import { getWeakSpots } from "./weakSpotService.js";
-import { toTopicSlug, topicSlugOf } from "../utils/topicKey.js";
+import { toTopicSlug, topicSlugOf } from "../../utils/topicKey.js";
 
 const COLLECTION = "learnerMastery";
 

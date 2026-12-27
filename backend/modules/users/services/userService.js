@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { notify } from "../../../queues/notify.js";
 
-import { withLayerTitles } from "../../../services/examHistoryService.js";
+import { withLayerTitles } from "../../../services/progress/examHistoryService.js";
 import { listPublicCertificatesForUser } from "../../capstone/index.js";
 import { listVerifiedLayers } from "../../voice-exam/index.js";
 

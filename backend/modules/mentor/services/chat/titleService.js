@@ -1,4 +1,4 @@
-import { groqChat } from "../../../services/groqChat.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
 
 /**
  * Conversation titling.

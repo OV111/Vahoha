@@ -1,6 +1,6 @@
 # Metrics: Vahoha
 
-Pilot stage, zero paying users. Measure the few things that say whether people come back and whether anyone pays. Events are recorded server-side (`backend/services/eventService.js`); read them at `GET /api/admin/funnel?days=30` after `npm run admin:grant -- <email>`.
+Pilot stage, zero paying users. Measure the few things that say whether people come back and whether anyone pays. Events are recorded server-side (`backend/services/activity/eventService.js`); read them at `GET /api/admin/funnel?days=30` after `npm run admin:grant -- <email>`.
 
 ## North-star metric
 **Share of new signups who return within 7 days and start a second layer.** Chosen in `docs/PILOT_STATUS.md`. It shows the loop (study, test, come back) works, which comes before payment. TODO: set a target after the first 15 users.

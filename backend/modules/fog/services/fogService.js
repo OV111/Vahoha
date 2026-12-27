@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
-import { getMastery } from "../../../services/learnerMasteryService.js";
-import { getUserProgress } from "../../../services/userProgressService.js";
-import { doneLayerIds } from "../../../services/layerProgress.js";
+import { getMastery } from "../../../services/mastery/learnerMasteryService.js";
+import { getUserProgress } from "../../../services/progress/userProgressService.js";
+import { doneLayerIds } from "../../../services/progress/layerProgress.js";
 import { getTracks } from "../../../services/roadmapCache.js";
 import { buildFogMap } from "../lib/fogMap.js";
 

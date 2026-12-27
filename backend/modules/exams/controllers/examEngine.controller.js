@@ -1,5 +1,5 @@
 import { generateAttempt, answerQuestion, recordTabLeave, submitTeachBack, submitTeachBackFollowUp } from "../services/examEngineService.js";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 import { makeErrorHandler } from "../../../utils/respond.js";
 
 const sendError = makeErrorHandler("exams");

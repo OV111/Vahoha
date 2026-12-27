@@ -45,7 +45,7 @@ One Express 5 process (HTTP + WebSocket + queue worker), MongoDB, Redis. Backend
 | Choice | Why |
 |---|---|
 | MongoDB native driver, no Mongoose | Document-shaped data (layers, attempts, weak spots). Queries stay close to the data |
-| Groq `openai/gpt-oss-120b` for the mentor | Free tier, and a solo pre-revenue project is cost-bound. `MODEL` lives in `modules/mentor/services/streamService.js`. Groq retires models, so a 404 means check `/models` first |
+| Groq `openai/gpt-oss-120b` for the mentor | Free tier, and a solo pre-revenue project is cost-bound. `MODEL` lives in `modules/mentor/services/turn/streamService.js`. Groq retires models, so a 404 means check `/models` first |
 | BullMQ + Redis | Notification jobs survive restarts and retry |
 | Zustand | Small stores (auth, roadmap, agent, notifications, profile, theme). No Redux boilerplate |
 | Zod at the route boundary | Used through a `validate` middleware on newer routes. Old community routes are not backfilled |
@@ -92,7 +92,7 @@ routes/  controllers/  services/  schemas/ (Zod)  lib/ (pure logic)  index.js
 | Recruiter, readiness | `modules/recruiter`, `modules/readiness` | Opt-in public scorecard, closed candidates list, private "job readiness" at `GET /api/readiness/me` |
 | Onboarding | `modules/onboarding` | Onboarding answers and learner setup |
 | Billing | `modules/billing` | Polar checkout, signed webhook, subscription state. **Inert** until `BILLING_ENFORCED=true` |
-| Analytics | `services/eventService.js`, `modules/analytics` | 14 event types and an admin-only funnel at `GET /api/admin/funnel` |
+| Analytics | `services/activity/eventService.js`, `modules/analytics` | 14 event types and an admin-only funnel at `GET /api/admin/funnel` |
 | Real time | `websocket/`, `workers/`, `queues/` | DMs, group chat, message requests, voice notes. Notifications via BullMQ (delivered without Redis too) |
 | Rate limits | `middleware/aiRateLimit.js` plus per-module limiters | Per-user limits on LLM routes, in-memory store |
 
@@ -173,7 +173,7 @@ Category, then track, then ordered layers. Inside a track it is a chain by defau
 
 ### Limits
 
-- **Layer order is enforced when an exam attempt is generated** (`assertLayerUnlocked` in `examEngineService`, rules in `services/layerUnlock.js`). It answers 403 "This layer is locked" unless the previous layer is done. It **fails open** for a layer missing from `roadmap_layers`, and it runs only on generate, so teach-back endpoints are not gated. Reseed after changing a track or the gate uses stale data.
+- **Layer order is enforced when an exam attempt is generated** (`assertLayerUnlocked` in `examEngineService`, rules in `services/progress/layerUnlock.js`). It answers 403 "This layer is locked" unless the previous layer is done. It **fails open** for a layer missing from `roadmap_layers`, and it runs only on generate, so teach-back endpoints are not gated. Reseed after changing a track or the gate uses stale data.
 - **Ids are positional** (`api-dev-1`). Inserting a layer mid-track means renaming ids, which orphans `layerProgress`, `exam_attempts`, challenges, mastery rows and blog `layerIds`. Add new layers at the end, or move to stable slug ids before authoring more.
 - **Seven tracks grew without renaming ids.** New layers took the next free id (`cpp-11` to `cpp-14`, `rust-11`, `rust-12`, `java-11`, `elixir-11`, `smart-contract-11`, `unreal-11`, `quantum-developer-11`) and sit mid-track by `order`. In those tracks, `order` and array position are the truth, not the id number.
 - **`required: false` is read only by the capstone check.** Percent-complete and readiness still count every layer.
@@ -188,7 +188,7 @@ Category, then track, then ordered layers. Inside a track it is a chain by defau
 2. **Exam integrity.** Answer keys never leave the server. Choices are shuffled per attempt, unseen questions are served first, a 30-minute cooldown follows a failed attempt, and tab-switch and paste flags are recorded for review. Honest limit: a multiple-choice exam cannot be made ChatGPT-proof (`docs/product/EXAM_INTEGRITY.md`).
 3. **Server-authoritative progression.** Layer N+1 unlocks only when the exam is passed at the threshold in `shared/exam.js` (`EXAM_RULES`), stored in `userProgress`. Nothing trusts the client.
 4. **One learner model.** `learnerMastery` is the single evidence spine. Exams, teach-back and challenge results feed it, and capstone review and defense are the next sources. New features write evidence through `recomputeMastery`, not into a parallel score. Content completion and demonstrated mastery stay separate signals.
-5. **One XP ledger.** All XP goes through `awardXp` (`services/xpService.js`). Never write XP directly.
+5. **One XP ledger.** All XP goes through `awardXp` (`services/progress/xpService.js`). Never write XP directly.
 6. **Caching.** Reads that are the same for everyone go CDN → Redis → Mongo. Roadmap files and lessons are cached on Vercel's CDN. Behind it, `utils/sharedCache.js` keeps lesson topics and roadmap layer/track titles in Redis, gzipped. Each entry is fresh for a while, then served stale while one background load refreshes it, and Redis drops it after 24 h. A missing id is cached for 60 s. The seeders clear their caches after writing (`seeders/clearCaches.js`). Mongo stays the truth, so every cache failure only costs a slower request: Redis down falls back to a per-process cache, Redis slow (>300 ms) is skipped, a broken value reloads. The same Redis holds the BullMQ queue (`noeviction`), so the cache stops writing above 70% of `maxmemory`. Never cache progress, unlocks, exams, XP or billing. Hits and misses show in `/health` under `cache`.
 
 ---

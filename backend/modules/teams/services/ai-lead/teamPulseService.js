@@ -6,7 +6,7 @@
  * anything the facts don't contain.
  */
 
-import { groqChat } from "../../../../services/groqChat.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
 import { computeHealth, computeWarnings, buildUpdateMessages, buildWeeklyFacts, weekStartOf } from "../../lib/teamPulse.js";
 import { boardIsOpen, derivePrefix, isTeamLead } from "../../lib/taskRules.js";
 import { loadBoard } from "../board/boardAccess.js";

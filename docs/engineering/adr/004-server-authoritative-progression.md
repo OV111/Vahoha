@@ -20,4 +20,4 @@ All grading, unlocking and XP happen on the server. Answer keys never leave it, 
 
 ## Evidence
 
-`modules/exams/services/examEngineService.js`, `services/layerUnlock.js`, `services/xpService.js`, `modules/auth/services/refreshTokenService.js`.
+`modules/exams/services/examEngineService.js`, `services/progress/layerUnlock.js`, `services/progress/xpService.js`, `modules/auth/services/refreshTokenService.js`.

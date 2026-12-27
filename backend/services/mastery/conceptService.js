@@ -19,7 +19,7 @@
  * can never drift apart.
  */
 
-import { toTopicSlug } from "../utils/topicKey.js";
+import { toTopicSlug } from "../../utils/topicKey.js";
 
 const COLLECTION = "concepts";
 

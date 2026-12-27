@@ -21,13 +21,13 @@ Reference: *RubricEval: A Rubric-Level Meta-Evaluation Benchmark for LLM Judges 
 | Rubric storage | Mongo `voice_exam_rubrics` (unique index on `layer`, `backend/config/db.js:95`) | `{ path, layer, groups[{ title, question, subtopics[{ title, description, followUp }] }], reviewed }` |
 | Limits and state names | `backend/modules/voice-exam/lib/constants.js` | `STATES`, `EXAM_TIME_SEC`, `DAILY_ATTEMPTS`, `RETRY_AFTER_FAIL_MS` |
 | Pure grading rules | `backend/modules/voice-exam/lib/grading.js` | `verifyResults`, `decidePass`, `keepBest`, `looksLikeInstruction`, `pickGroup` |
-| LLM grader | `backend/modules/voice-exam/services/graderService.js` | `gradeTurns()`, `SYSTEM_PROMPT`, `buildPrompt()`; model `openai/gpt-oss-120b` via `askGroq` (`backend/services/teachBackEvaluatorService.js`) |
+| LLM grader | `backend/modules/voice-exam/services/graderService.js` | `gradeTurns()`, `SYSTEM_PROMPT`, `buildPrompt()`; model `openai/gpt-oss-120b` via `askGroq` (`backend/modules/exams/services/teachBackEvaluatorService.js`) |
 | Speech-to-text | `backend/modules/voice-exam/services/transcribeService.js` | `transcribe()`: Groq `whisper-large-v3-turbo`, silence filter, duration checks |
 | Exam state machine | `backend/modules/voice-exam/services/voiceExamService.js` | `getEligibility`, `startAttempt`, `submitTurn`, `finish`, `getLiveAttempt`, `abandonAttempt`, `listVerifiedLayers` |
 | HTTP | `routes/voiceExam.routes.js`, `controllers/voiceExam.controller.js`, `schemas/voiceExam.schemas.js` | `/api/voice-exam/...` |
 | Attempt storage | Mongo `voice_exam_attempts` | `turns[]`, `followUps[]`, `explanationConcepts`, `result`, `passed`, `spoken`, `practice`, `flagged`, `gradings[]` |
-| Weak spots | `backend/services/weakSpotService.js` → Mongo `weakSpots` | `addWeakSpot(db, userId, { topic, path, layer, source: "voice_exam" })` |
-| Analytics | `backend/services/eventService.js` | `voice_exam_started`, `voice_exam_submitted` |
+| Weak spots | `backend/services/mastery/weakSpotService.js` → Mongo `weakSpots` | `addWeakSpot(db, userId, { topic, path, layer, source: "voice_exam" })` |
+| Analytics | `backend/services/activity/eventService.js` | `voice_exam_started`, `voice_exam_submitted` |
 | Verified badge | `listVerifiedLayers` → `users/services/userService.js` (public profile), `useVerifiedLayers` (roadmap, learn page) | |
 | Frontend | `src/features/voice-exam/*` | `useVoiceExam` reducer, `RecordingPanel`, `ResultPanel`, `PreExam` |
 | Account deletion | `backend/modules/account/services/accountService.js:154` | deletes `voice_exam_attempts` |

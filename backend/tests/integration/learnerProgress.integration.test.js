@@ -6,8 +6,8 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import { MongoClient, ObjectId } from 'mongodb'
-import { recordLearningActivity, currentStreak } from '../../services/learningActivity.js'
-import { markLayerDone, syncCurrentLayer, getUserProgress } from '../../services/userProgressService.js'
+import { recordLearningActivity, currentStreak } from '../../services/activity/learningActivity.js'
+import { markLayerDone, syncCurrentLayer, getUserProgress } from '../../services/progress/userProgressService.js'
 
 let mongod
 let client

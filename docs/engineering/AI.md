@@ -13,9 +13,9 @@ All LLM calls go to **Groq** through the `groq-sdk` client in `backend/config/gr
 
 | Feature | Model | Output | Code |
 |---|---|---|---|
-| Mentor ("DevBot") | `openai/gpt-oss-120b` | Streamed text (SSE) with tool calls | `modules/mentor/services/streamService.js` |
-| Conversation titles | `openai/gpt-oss-20b` | One short title | `modules/mentor/services/titleService.js` |
-| Teach-back grading and follow-up | `openai/gpt-oss-120b` | JSON score against a rubric / one question | `services/teachBackEvaluatorService.js` |
+| Mentor ("DevBot") | `openai/gpt-oss-120b` | Streamed text (SSE) with tool calls | `modules/mentor/services/turn/streamService.js` |
+| Conversation titles | `openai/gpt-oss-20b` | One short title | `modules/mentor/services/chat/titleService.js` |
+| Teach-back grading and follow-up | `openai/gpt-oss-120b` | JSON score against a rubric / one question | `modules/exams/services/teachBackEvaluatorService.js` |
 | Capstone rubric review | `openai/gpt-oss-120b` (`REVIEW_MODEL`) | Strict JSON schema, temperature 0 | `modules/capstone/services/reviewModel.js` |
 | Capstone defense questions and grading | same | Strict JSON schema | `modules/capstone/services/defenseService.js` |
 | Team defense (per member PRs) | same | Questions from the member's merged PRs, graded with the capstone grader | `modules/teams/lib/teamDefense.js` |
@@ -30,8 +30,8 @@ Prompts are string constants in code. There is no prompt store or admin editor.
 
 | Prompt | File |
 |---|---|
-| Mentor system prompt | `modules/mentor/services/streamService.js` (`SYSTEM_PROMPT`, plus the learner summary and current-activity text added per turn) |
-| Teach-back evaluator and follow-up | `services/teachBackEvaluatorService.js` (`SYSTEM_PROMPT`, `FOLLOW_UP_SYSTEM_PROMPT`) |
+| Mentor system prompt | `modules/mentor/services/turn/streamService.js` (`SYSTEM_PROMPT`, plus the learner summary and current-activity text added per turn) |
+| Teach-back evaluator and follow-up | `modules/exams/services/teachBackEvaluatorService.js` (`SYSTEM_PROMPT`, `FOLLOW_UP_SYSTEM_PROMPT`) |
 | Capstone review | `modules/capstone/lib/reviewPrompt.js` (versioned: `REVIEW_PROMPT_VERSION = "capstone-review-v3"`, bump on any change) |
 | Capstone defense | `modules/capstone/lib/defense.js` |
 | Team defense | `modules/teams/lib/teamDefense.js` |
@@ -123,7 +123,7 @@ The limiters are in memory (reset on restart, not shared across instances). No u
 
 ## Not built or unused
 
-- **Mentor speech to text:** `mentor/services/transcriptionService.js` is a scaffold that throws "Not implemented". The voice exam has its own working transcription (Groq Whisper, `voice-exam/services/transcribeService.js`).
+- **Mentor speech to text:** `mentor/services/chat/transcriptionService.js` is a scaffold that throws "Not implemented". The voice exam has its own working transcription (Groq Whisper, `voice-exam/services/transcribeService.js`).
 - **Gemini:** `config/gemini.js` exists, but nothing imports it (`TODO: confirm` and remove the package and `GEMINI_API_KEY` if unused).
 - Proactive mentor nudges and mentor modes: ideas only. The voice exam (rubric judge, `docs/engineering/voice-exam-rubric-review.md`) and the judgment simulator debrief are built.
 - **Token metering and usage-based billing:** none.

@@ -27,9 +27,9 @@ import process from "process";
 dotenv.config({ path: "./backend/.env.local" });
 dotenv.config({ path: "./backend/.env" });
 
-const { sanitizeLayerProgress, doneLayerIds, firstOpenLayer } = await import("../services/layerProgress.js");
+const { sanitizeLayerProgress, doneLayerIds, firstOpenLayer } = await import("../services/progress/layerProgress.js");
 const { LEARNING_EVENT_TYPES, dayKey, validTimeZone, streakFromDays } = await import(
-  "../services/learningActivity.js"
+  "../services/activity/learningActivity.js"
 );
 
 const APPLY = process.argv.includes("--write");

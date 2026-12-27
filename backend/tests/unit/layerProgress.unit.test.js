@@ -3,7 +3,7 @@ import {
   sanitizeLayerProgress,
   doneLayerIds,
   firstOpenLayer,
-} from '../../services/layerProgress.js'
+} from '../../services/progress/layerProgress.js'
 
 describe('sanitizeLayerProgress', () => {
   it('downgrades a "done" the server never awarded', () => {

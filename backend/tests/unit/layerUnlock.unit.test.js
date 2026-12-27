@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   prerequisiteIds,
   missingPrerequisites,
-} from '../../services/layerUnlock.js'
+} from '../../services/progress/layerUnlock.js'
 
 describe('prerequisiteIds', () => {
   it('uses an explicit requires list', () => {

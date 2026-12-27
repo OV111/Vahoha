@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { parseCloudinaryUrl, deleteCloudinaryAssets } from '../../services/cloudinaryCleanup.js'
+import { parseCloudinaryUrl, deleteCloudinaryAssets } from '../../modules/account/services/cloudinaryCleanup.js'
 
 const base = 'https://res.cloudinary.com/demo'
 

@@ -1,5 +1,5 @@
 import process from "node:process";
-import { signRequest } from "../utils/serviceSignature.js";
+import { signRequest } from "../../utils/serviceSignature.js";
 
 /**
  * Calls to the AI service (ai/). Every body is { input, refs }: input is what the

@@ -1,5 +1,5 @@
-import { LEARNING_EVENT_TYPES, currentStreak, dayKey } from "../../../services/learningActivity.js";
-import { getNextAction } from "../../../services/learnerMasteryService.js";
+import { LEARNING_EVENT_TYPES, currentStreak, dayKey } from "../../../services/activity/learningActivity.js";
+import { getNextAction } from "../../../services/mastery/learnerMasteryService.js";
 import { resolveActiveLayer } from "../../coding-challenges/lib/activeLayer.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;

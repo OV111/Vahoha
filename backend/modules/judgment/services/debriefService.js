@@ -1,4 +1,4 @@
-import { MODEL, askGroq, stripFences } from "../../../services/teachBackEvaluatorService.js";
+import { MODEL, askGroq, stripFences } from "../../../services/ai/graderModel.js";
 import { reviewSchema } from "../schemas/judgment.schemas.js";
 
 // One call per finished run: grades every "why" and writes the closing summary.

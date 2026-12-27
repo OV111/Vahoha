@@ -1,10 +1,10 @@
-import { groqChat } from "../../../services/groqChat.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
 import {
   fitHistoryToTokenBudget,
   estimateTokens,
   stripOldAttachments,
   HISTORY_TOKEN_BUDGET,
-} from "./streamService.js";
+} from "../turn/streamService.js";
 
 /**
  * Running notes for long chats.

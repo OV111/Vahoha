@@ -8,7 +8,7 @@
  * 200+ challenges get it with no new content.
  */
 
-import { askGroq, MODEL, stripFences } from "../../../services/teachBackEvaluatorService.js";
+import { askGroq, MODEL, stripFences } from "../../../services/ai/graderModel.js";
 import { EXPLAIN_MAX_POINT_SCORE, EXPLAIN_POINTS } from "#shared/challengeExplain.js";
 
 const MAX_CODE_CHARS = 6000;

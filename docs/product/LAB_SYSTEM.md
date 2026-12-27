@@ -279,7 +279,7 @@ src/features/labs/
 backend/                    no lab module: grading stays in the browser
   modules/roadmap/          tracks and layers the lab URL is built from
   modules/exams/            the layer test; the pass that unlocks, not the lab
-  services/xpService.js     the only XP ledger; labs never write XP
+  services/progress/xpService.js     the only XP ledger; labs never write XP
 
 shared/roadmapPaths.js      track ids and titles; rooms group these
 ```

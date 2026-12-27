@@ -1,4 +1,4 @@
-import { MODEL, askGroq, stripFences } from "../../../services/teachBackEvaluatorService.js";
+import { MODEL, askGroq, stripFences } from "../../../services/ai/graderModel.js";
 import { judgementSchema } from "../schemas/voiceExam.schemas.js";
 
 // One subtopic per call: judging the whole checklist at once was measurably less

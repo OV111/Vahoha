@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../../middleware/authenticate.js";
 import { requireAdmin } from "../../../middleware/requireAdmin.js";
-import { getFunnel } from "../../../services/eventService.js";
+import { getFunnel } from "../../../services/activity/eventService.js";
 import { createTtlCache } from "../../../utils/ttlCache.js";
 
 const router = Router();

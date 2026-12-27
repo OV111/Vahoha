@@ -15,8 +15,8 @@
  * `buildScorecard` is pure (no database) so it can be unit-tested directly.
  */
 
-import { withLayerTitles } from "../../../services/examHistoryService.js";
-import { getMastery } from "../../../services/learnerMasteryService.js";
+import { withLayerTitles } from "../../../services/progress/examHistoryService.js";
+import { getMastery } from "../../../services/mastery/learnerMasteryService.js";
 import { listPublicCertificatesForUser } from "../../capstone/index.js";
 import { listPublicTeamEvidenceForUser } from "../../teams/index.js";
 import { listSharedCapstoneMaps } from "../../system-map/index.js";

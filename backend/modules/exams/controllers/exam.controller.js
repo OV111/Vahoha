@@ -2,12 +2,12 @@ import {
   getExamHistory,
   getLastExam,
   withLayerTitles,
-} from "../../../services/examHistoryService.js";
+} from "../../../services/progress/examHistoryService.js";
 import {
   getWeakSpots,
   addWeakSpot,
   resolveWeakSpot,
-} from "../../../services/weakSpotService.js";
+} from "../../../services/mastery/weakSpotService.js";
 
 // ── Exam History ──────────────────────────────────────────────
 

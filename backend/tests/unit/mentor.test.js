@@ -6,10 +6,11 @@ import {
   updateSessionSchema,
   streamSchema,
 } from '../../modules/mentor/schemas/mentor.schemas.js'
-import { appendMessages, checkDailyLimit, incrementUsage, updateSession, deleteSession } from '../../modules/mentor/services/sessionService.js'
-import { executeTool, toolDefinitions } from '../../modules/mentor/services/agentTools.js'
-import { composeUserMessage } from '../../modules/mentor/services/streamService.js'
-import { sanitizeTitle } from '../../modules/mentor/services/titleService.js'
+import { appendMessages, checkDailyLimit, incrementUsage, updateSession, deleteSession } from '../../modules/mentor/services/chat/sessionService.js'
+import { executeTool } from '../../modules/mentor/services/tools/agentTools.js'
+import { toolDefinitions } from '../../modules/mentor/services/tools/toolDefinitions.js'
+import { composeUserMessage } from '../../modules/mentor/services/turn/streamService.js'
+import { sanitizeTitle } from '../../modules/mentor/services/chat/titleService.js'
 
 const VALID_OID = '507f1f77bcf86cd799439011'
 const OTHER_OID = '507f1f77bcf86cd799439022'

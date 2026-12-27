@@ -1,7 +1,7 @@
-import { executeTool, summarizeToolResult } from "./agentTools.js";
+import { executeTool, summarizeToolResult } from "../tools/agentTools.js";
 import { getTurn } from "./aiTurns.js";
-import { prefetchTurnContext, resolveProtectedSlug } from "./streamService.js";
-import { fail } from "../../../utils/httpErrors.js";
+import { prefetchTurnContext, resolveProtectedSlug } from "../turn/streamService.js";
+import { fail } from "../../../../utils/httpErrors.js";
 
 /**
  * What the AI service reads for a live mentor turn (via modules/ai-bridge).

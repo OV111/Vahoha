@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { ObjectId } from 'mongodb'
-import { executeTool, toolDefinitions } from '../../modules/mentor/services/agentTools.js'
+import { executeTool } from '../../modules/mentor/services/tools/agentTools.js'
+import { toolDefinitions } from '../../modules/mentor/services/tools/toolDefinitions.js'
 
 // Records the filters the tool builds and returns canned rows.
 const fakeDb = ({ resources = [], concepts = [] } = {}) => {

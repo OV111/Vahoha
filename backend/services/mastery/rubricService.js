@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { toTopicSlug } from "../utils/topicKey.js";
-import { fail } from "../utils/httpErrors.js";
+import { toTopicSlug } from "../../utils/topicKey.js";
+import { fail } from "../../utils/httpErrors.js";
 import { getMisconceptions } from "./conceptService.js";
 
 const COLLECTION = "teach_back_rubrics";

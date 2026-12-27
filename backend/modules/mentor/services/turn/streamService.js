@@ -1,10 +1,11 @@
-import { groqChat } from "../../../services/groqChat.js";
-import { toolDefinitions, executeTool, summarizeToolResult, createWriteBudget } from "./agentTools.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
+import { executeTool, summarizeToolResult, createWriteBudget } from "../tools/agentTools.js";
+import { toolDefinitions } from "../tools/toolDefinitions.js";
 import {
   getLearnerContext,
   summarizeLearnerContext,
-} from "./learnerContextService.js";
-import { toTopicSlug } from "../../../utils/topicKey.js";
+} from "../learner/learnerContextService.js";
+import { toTopicSlug } from "../../../../utils/topicKey.js";
 import { SolutionGuard } from "./solutionGuard.js";
 
 // Groq retires models periodically — `llama-3.3-70b-versatile` was removed and

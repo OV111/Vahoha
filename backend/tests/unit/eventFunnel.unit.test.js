@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeFunnel } from '../../services/eventService.js'
+import { computeFunnel } from '../../services/activity/eventService.js'
 
 const DAY = 24 * 60 * 60 * 1000
 const T0 = new Date('2026-10-01T10:00:00Z')

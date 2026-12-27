@@ -14,7 +14,7 @@ import {
 import { claimVerifiedEmail } from "../services/accountClaimService.js";
 import { OAuth2Client } from "google-auth-library";
 import { sanitizeUsername } from "../../../utils/username.js";
-import { trackEvent, trackActiveDay } from "../../../services/eventService.js";
+import { trackEvent, trackActiveDay } from "../../../services/activity/eventService.js";
 import { makeErrorHandler } from "../../../utils/respond.js";
 
 const sendError = makeErrorHandler("auth");

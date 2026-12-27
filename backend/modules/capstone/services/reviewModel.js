@@ -4,8 +4,8 @@
  */
 
 import process from "process";
-import { groqChat } from "../../../services/groqChat.js";
-import { GroqBusyError } from "../../../services/groqGate.js";
+import { groqChat } from "../../../services/ai/groqChat.js";
+import { GroqBusyError } from "../../../services/ai/groqGate.js";
 import { REVIEW_MODEL } from "../lib/constants.js";
 import {
   FLOOR_OUTPUT_TOKENS,

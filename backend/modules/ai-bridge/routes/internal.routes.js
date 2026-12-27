@@ -3,7 +3,7 @@ import { Buffer } from "node:buffer";
 import process from "node:process";
 import { getLearnerView, getMentorBriefing, runMentorTool } from "../../mentor/index.js";
 import { getCvTextForAi } from "../../teams/index.js";
-import { getRubricForAi } from "../../../services/rubricService.js";
+import { getRubricForAi } from "../../../services/mastery/rubricService.js";
 import { MAX_SKEW_MS, SIGNATURE_HEADERS, verifySignature } from "../../../utils/serviceSignature.js";
 import { dbOf, makeErrorHandler } from "../../../utils/respond.js";
 import { fail } from "../../../utils/httpErrors.js";

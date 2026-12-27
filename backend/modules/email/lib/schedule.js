@@ -1,4 +1,4 @@
-import { validTimeZone } from "../../../services/learningActivity.js";
+import { validTimeZone } from "../../../services/activity/learningActivity.js";
 
 /**
  * When a learner's weekly summary is due: Sunday from 18:00 to midnight in

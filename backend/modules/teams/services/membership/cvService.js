@@ -7,13 +7,13 @@
  */
 
 import { ObjectId } from "mongodb";
-import { groqChat } from "../../../../services/groqChat.js";
-import { GroqBusyError } from "../../../../services/groqGate.js";
+import { groqChat } from "../../../../services/ai/groqChat.js";
+import { GroqBusyError } from "../../../../services/ai/groqGate.js";
 import { CV_SCHEMA, buildCvMessages, normalizeCv } from "../../lib/cvEstimate.js";
 import { readCvText } from "./cvText.js";
 import { TEAM_PROFILES, ensureIndexes } from "../teamsData.js";
 import { fail } from "../../../../utils/httpErrors.js";
-import { aiServiceServes, callAiService } from "../../../../services/aiServiceClient.js";
+import { aiServiceServes, callAiService } from "../../../../services/ai/aiServiceClient.js";
 
 const MODEL = "openai/gpt-oss-120b";
 // A failed read (scan, not a CV, AI busy) is retried at most once an hour for the same file.

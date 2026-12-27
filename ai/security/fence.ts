@@ -23,13 +23,13 @@ export const fence = (tag: string, text: string): string => `<${tag}>\n${unfence
 /**
  * Breaks mentor FILE markers inside an attachment, so a file cannot end its own
  * block and speak as the learner. Must match composeUserMessage in
- * backend/modules/mentor/services/streamService.js, which saves the same text.
+ * backend/modules/mentor/services/turn/streamService.js, which saves the same text.
  */
 export const neutralizeFileMarkers = (text: string): string => text.replace(/<<<(?=\s*(?:END\s+)?FILE)/gi, "<< <");
 
 /**
  * Breaks the `── … ──` lines that fence data blocks in the mentor's system prompt,
  * so text inside a block cannot fake its end and speak as the platform. Must match
- * neutralizeBlockMarkers in backend/modules/mentor/services/streamService.js.
+ * neutralizeBlockMarkers in backend/modules/mentor/services/turn/streamService.js.
  */
 export const neutralizeBlockMarkers = (text: string): string => text.replace(/─+/g, "-");

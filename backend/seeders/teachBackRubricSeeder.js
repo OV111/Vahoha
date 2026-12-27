@@ -210,7 +210,7 @@ const seed = async () => {
   // Writes through the service rather than hand-rolling the update, so the
   // seeder cannot drift from the real write shape — that is how `topicSlug`
   // ended up missing from seeded rubrics in the first place.
-  const { upsertRubric } = await import("../services/rubricService.js");
+  const { upsertRubric } = await import("../services/mastery/rubricService.js");
 
   for (const { path, layer, topic, criteria, misconceptions } of RUBRICS) {
     await upsertRubric(db, path, layer, topic, { criteria, misconceptions });

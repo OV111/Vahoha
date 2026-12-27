@@ -15,18 +15,18 @@
 
 import { ObjectId } from "mongodb";
 import { PATH_SETUP, ABOUT_MAX } from "#shared/pathSetup.js";
-import { getUserProgress } from "../../../services/userProgressService.js";
-import { currentStreak } from "../../../services/learningActivity.js";
-import { getChallengeResults } from "../../../services/challengeResultService.js";
+import { getUserProgress } from "../../../../services/progress/userProgressService.js";
+import { currentStreak } from "../../../../services/activity/learningActivity.js";
+import { getChallengeResults } from "../../../../services/progress/challengeResultService.js";
 import {
   getMastery,
   buildTopicStates,
   loadTopicEvidence,
   deriveNextAction,
-} from "../../../services/learnerMasteryService.js";
-import { toTopicSlug } from "../../../utils/topicKey.js";
+} from "../../../../services/mastery/learnerMasteryService.js";
+import { toTopicSlug } from "../../../../utils/topicKey.js";
 import { getTeachingHistory, summarizeTeachingHistory } from "./teachingLogService.js";
-import { getMemberStats } from "../../teams/index.js";
+import { getMemberStats } from "../../../teams/index.js";
 
 /**
  * Layer-level exam summary, including direction of travel.

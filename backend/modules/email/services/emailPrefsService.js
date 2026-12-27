@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 import { verifyUnsubscribeToken } from "../lib/unsubscribeToken.js";
 
 // Stored on the user as emailPrefs.weeklySummary. Missing means on: the email

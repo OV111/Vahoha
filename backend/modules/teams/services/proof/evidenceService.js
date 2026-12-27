@@ -16,7 +16,7 @@ import { ObjectId } from "mongodb";
 import { CONTRIBUTIONS, TEAM_EVIDENCE, TEAMS, TEAM_DEFENSES, ensureIndexes } from "../teamsData.js";
 import { fail } from "../../../../utils/httpErrors.js";
 import { summarizeRatings } from "./ratingService.js";
-import { trackEvent } from "../../../../services/eventService.js";
+import { trackEvent } from "../../../../services/activity/eventService.js";
 // A read-only, whitelisted view built for this page.
 import { getTeamMapSnapshot } from "../../../system-map/index.js";
 

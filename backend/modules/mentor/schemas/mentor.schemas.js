@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ATTACHMENT_LIMITS as SHARED_LIMITS } from "#shared/mentorAttachments.js";
-import { FEEDBACK_REASONS } from "../services/feedbackService.js";
+import { FEEDBACK_REASONS } from "../services/chat/feedbackService.js";
 
 /**
  * Schemas for the /api/mentor routes.

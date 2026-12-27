@@ -14,7 +14,7 @@
  */
 
 import { ObjectId } from "mongodb";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 import { evaluateSubmission } from "../lib/autoChecks.js";
 import { CHECK_LOCK_STALE_MS, MAX_SUBMISSIONS_PER_DAY, OPEN_STATUSES } from "../lib/constants.js";
 import { toPublicAttempt, toPublicSubmission } from "../lib/publicView.js";

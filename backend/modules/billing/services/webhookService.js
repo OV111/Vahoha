@@ -1,7 +1,7 @@
 import { webhooks } from "@polar-sh/sdk/2026-10";
 import { BillingError } from "../lib/billingError.js";
 import { applyPolarSubscription } from "./subscriptionService.js";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 
 /**
  * Verify and apply one Polar webhook.

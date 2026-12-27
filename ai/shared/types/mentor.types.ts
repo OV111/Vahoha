@@ -1,4 +1,4 @@
-/** Shapes the backend returns from /api/internal/ai/mentor/*. Must match backend/modules/mentor/controllers/aiInternal.controller.js. */
+/** Shapes the backend returns from /api/internal/ai/mentor/*. Must match backend/modules/mentor/services/ai-service/aiBridgeService.js. */
 
 export type ActivitySurface = "chat" | "exam-results" | "roadmap" | "challenge" | "library" | "lesson" | "progress";
 

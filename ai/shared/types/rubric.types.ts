@@ -1,4 +1,4 @@
-/** A teach-back rubric as the backend serves it (backend/services/rubricService.js). Authored content, not learner data. */
+/** A teach-back rubric as the backend serves it (backend/services/mastery/rubricService.js). Authored content, not learner data. */
 export interface RubricLevel {
   score: number;
   description: string;

@@ -18,7 +18,7 @@ vi.mock('../../modules/auth/services/refreshTokenService.js', () => ({
   revokeRefreshToken: vi.fn(),
   revokeAllRefreshTokens: vi.fn(),
 }))
-vi.mock('../../services/eventService.js', () => ({
+vi.mock('../../services/activity/eventService.js', () => ({
   trackEvent: vi.fn(),
   trackActiveDay: vi.fn(),
 }))

@@ -3,7 +3,7 @@ import { resolveActiveLayer, getWeakTopics } from "../lib/activeLayer.js";
 import { escapeRegex } from "../../../utils/regex.js";
 import { createTtlCache } from "../../../utils/ttlCache.js";
 import { getTracks } from "../../../services/roadmapCache.js";
-import { currentStreak } from "../../../services/learningActivity.js";
+import { currentStreak } from "../../../services/activity/learningActivity.js";
 import { isJudgeLanguage } from "#shared/challengeLanguages.js";
 import { describeJudge } from "./judge0Client.js";
 

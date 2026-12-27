@@ -1,6 +1,6 @@
 /**
  * What a capability may know about the learner, served by the backend
- * (backend/modules/mentor/services/learnerViewService.js; keep the two in step).
+ * (backend/modules/mentor/services/learner/learnerViewService.js; keep the two in step).
  * Grading capabilities ask for none: past scores would bias the grade.
  */
 export type LearnerScope = "coaching" | "debrief";

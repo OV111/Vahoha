@@ -108,7 +108,7 @@ The AI's role depends on the team:
 
 **Never:** grades evidence, removes members, merges code. Grading stays with the defense and peer ratings; removing members stays with the admin.
 
-All AI calls go through the Groq gate (`services/groqChat.js`), priority `background`.
+All AI calls go through the Groq gate (`services/ai/groqChat.js`), priority `background`.
 
 ## 5. Admin overview of all teams
 

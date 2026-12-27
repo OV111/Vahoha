@@ -16,9 +16,9 @@ const {
   deleteSession,
   deleteAllSessions,
   appendMessages,
-} = await import('../../modules/mentor/services/sessionService.js')
-const { setMessageFeedback } = await import('../../modules/mentor/services/feedbackService.js')
-const { executeTool, createWriteBudget } = await import('../../modules/mentor/services/agentTools.js')
+} = await import('../../modules/mentor/services/chat/sessionService.js')
+const { setMessageFeedback } = await import('../../modules/mentor/services/chat/feedbackService.js')
+const { executeTool, createWriteBudget } = await import('../../modules/mentor/services/tools/agentTools.js')
 
 let mongod
 let client

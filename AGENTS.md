@@ -57,7 +57,7 @@ shared/                rules used by BOTH frontend and backend (exam rules, limi
 backend/
   app.js, server.js    Express app wiring; HTTP + WebSocket + workers
   modules/<name>/      one feature each: routes/ controllers/ services/ schemas/ lib/ index.js
-  services/            shared learning core (progress, unlock, mastery, XP, events)
+  services/            shared by several modules: ai/ progress/ (unlock, XP) mastery/ activity/ (events)
   middleware/          authenticate, requireAdmin, validate, rate limits, requirePlan
   config/env.js        the only list of backend env vars
   utils/               respond, httpErrors, jwt, uploads, etc.
@@ -94,9 +94,9 @@ In the frontend, a file in the same folder uses `./name`, and everything else us
 
 ### Invariants: do not break these
 
-- **Progression is server-authoritative.** Layer N+1 unlocks only on a passed exam stored in `userProgress` (rules in `services/layerUnlock.js`, thresholds in `shared/exam.js`). Never trust a score, a pass or a progress flag sent by the client.
+- **Progression is server-authoritative.** Layer N+1 unlocks only on a passed exam stored in `userProgress` (rules in `services/progress/layerUnlock.js`, thresholds in `shared/exam.js`). Never trust a score, a pass or a progress flag sent by the client.
 - **Answer keys never leave the server.** Choices are shuffled per attempt. No route accepts a client score.
-- **One XP ledger.** All XP goes through `awardXp` in `services/xpService.js`. Never write XP directly.
+- **One XP ledger.** All XP goes through `awardXp` in `services/progress/xpService.js`. Never write XP directly.
 - **One learner model.** Evidence goes to `learnerMastery` through `recomputeMastery`. Never add a parallel score.
 - **Admin routes** use `requireAdmin`. It re-reads the role from the DB and answers **404**, not 403.
 - **Untrusted text sent to the LLM** (repos, attachments, user input put into prompts) is fenced and validated. See `docs/engineering/AI.md`. The mentor is Socratic, and `solutionGuard` caps how much code it outputs.

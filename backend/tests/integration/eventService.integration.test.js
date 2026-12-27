@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import { MongoClient, ObjectId } from 'mongodb'
-import { trackEvent, trackActiveDay, getFunnel } from '../../services/eventService.js'
+import { trackEvent, trackActiveDay, getFunnel } from '../../services/activity/eventService.js'
 
 let mongod
 let client

@@ -2,7 +2,7 @@ import { unfence } from "@/security/index.js";
 import type { LlmMessage } from "@/shared/types/index.js";
 import { SUMMARY_MAX_CHARS, type MentorSummaryInput } from "@/capabilities/mentor-summary/schema.js";
 
-// Ported from backend/modules/mentor/services/summaryService.js; keep the two in step.
+// Ported from backend/modules/mentor/services/chat/summaryService.js; keep the two in step.
 // The backend still decides WHEN to fold and which turns (planFold) and saves the notes.
 
 // The notes need the gist, not a pasted file.

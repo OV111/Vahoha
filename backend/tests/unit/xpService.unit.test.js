@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { ObjectId } from 'mongodb'
-import { awardXp, examXp, XP_AMOUNTS } from '../../services/xpService.js'
+import { awardXp, examXp, XP_AMOUNTS } from '../../services/progress/xpService.js'
 
 // Minimal in-memory stand-in for the two collections awardXp touches. It models
 // the one behavior that matters here: the unique (userId, kind, sourceId) index.

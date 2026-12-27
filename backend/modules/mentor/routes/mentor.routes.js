@@ -22,9 +22,9 @@ import {
   updateSessionById,
   deleteSessionById,
   deleteAllSessionsForUser,
-  stream,
   rateMessage,
 } from "../controllers/mentor.controller.js";
+import { stream } from "../controllers/stream.controller.js";
 
 const router = Router();
 

@@ -3,9 +3,9 @@ import {
   createUserProgress,
   updateUserProgress,
   syncCurrentLayer,
-} from "../../../services/userProgressService.js";
-import { trackEvent } from "../../../services/eventService.js";
-import { sanitizeLayerProgress, doneLayerIds } from "../../../services/layerProgress.js";
+} from "../../../services/progress/userProgressService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
+import { sanitizeLayerProgress, doneLayerIds } from "../../../services/progress/layerProgress.js";
 import { PATH_SETUP, ABOUT_MAX } from "#shared/pathSetup.js";
 
 export const getProgress = async (req, res) => {

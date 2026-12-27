@@ -22,7 +22,7 @@ const github = vi.hoisted(() => ({
 const groq = vi.hoisted(() => ({ groqChat: vi.fn() }))
 const cvText = vi.hoisted(() => ({ readCvText: vi.fn(async () => 'Backend developer, 3 years Node.js') }))
 vi.mock('../../modules/capstone/services/githubClient.js', () => github)
-vi.mock('../../services/groqChat.js', () => groq)
+vi.mock('../../services/ai/groqChat.js', () => groq)
 vi.mock('../../modules/teams/services/membership/cvText.js', () => cvText)
 
 const { createTaskService, updateTaskService, listTasksService } = await import('../../modules/teams/services/board/taskService.js')

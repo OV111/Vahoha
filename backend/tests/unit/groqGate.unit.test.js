@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createGroqGate, GroqBusyError, PRIORITY } from "../../services/groqGate.js";
+import { createGroqGate, GroqBusyError, PRIORITY } from "../../services/ai/groqGate.js";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());

@@ -1,23 +1,23 @@
 import process from "process";
 import { ObjectId } from "mongodb";
-import { saveExamResult } from "../../../services/examHistoryService.js";
-import { addWeakSpot, resolveWeakSpot } from "../../../services/weakSpotService.js";
-import { getUserProgress, markLayerDone } from "../../../services/userProgressService.js";
-import { doneLayerIds } from "../../../services/layerProgress.js";
-import { prerequisiteIds, missingPrerequisites } from "../../../services/layerUnlock.js";
-import { getRubric, listRubricsForLayer } from "../../../services/rubricService.js";
+import { saveExamResult } from "../../../services/progress/examHistoryService.js";
+import { addWeakSpot, resolveWeakSpot } from "../../../services/mastery/weakSpotService.js";
+import { getUserProgress, markLayerDone } from "../../../services/progress/userProgressService.js";
+import { doneLayerIds } from "../../../services/progress/layerProgress.js";
+import { prerequisiteIds, missingPrerequisites } from "../../../services/progress/layerUnlock.js";
+import { getRubric, listRubricsForLayer } from "../../../services/mastery/rubricService.js";
 import {
   evaluateTeachBack,
   evaluateViaAiService,
   fallbackFollowUp,
   generateFollowUp,
-} from "../../../services/teachBackEvaluatorService.js";
-import { aiServiceServes } from "../../../services/aiServiceClient.js";
+} from "./teachBackEvaluatorService.js";
+import { aiServiceServes } from "../../../services/ai/aiServiceClient.js";
 import { toTopicSlug } from "../../../utils/topicKey.js";
 import { EXAM_RULES } from "#shared/exam.js";
-import { recomputeMastery } from "../../../services/learnerMasteryService.js";
-import { trackEvent } from "../../../services/eventService.js";
-import { awardXp, examXp } from "../../../services/xpService.js";
+import { recomputeMastery } from "../../../services/mastery/learnerMasteryService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
+import { awardXp, examXp } from "../../../services/progress/xpService.js";
 
 /**
  * Refresh the Adaptive Engine's view of this learner after new evidence lands.

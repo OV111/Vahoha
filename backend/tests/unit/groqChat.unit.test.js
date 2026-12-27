@@ -4,8 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const groq = vi.hoisted(() => ({ impl: null, calls: 0 }));
 vi.mock("../../config/groq.js", () => ({ getGroqClient: () => ({ chat: { completions: { create: (...args) => { groq.calls += 1; return groq.impl(...args); } } } }) }));
 
-const { groqChat, estimateCallTokens } = await import("../../services/groqChat.js");
-const { createGroqGate, GroqBusyError } = await import("../../services/groqGate.js");
+const { groqChat, estimateCallTokens } = await import("../../services/ai/groqChat.js");
+const { createGroqGate, GroqBusyError } = await import("../../services/ai/groqGate.js");
 
 const messages = [{ role: "user", content: "hello" }];
 const chunks = async function* (items, failWith) {

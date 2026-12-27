@@ -2,7 +2,7 @@ import type { TextFilter } from "@/capabilities/capability.types.js";
 
 /**
  * Last line of defence against the mentor writing a solution in challenge mode. Ported from
- * backend/modules/mentor/services/solutionGuard.js; keep the two in step.
+ * backend/modules/mentor/services/turn/solutionGuard.js; keep the two in step.
  *
  * The prompt asks the model never to, but a persistent user can talk a model out
  * of it. This guard does not depend on the model complying: it caps every fenced

@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { toTopicSlug } from "../utils/topicKey.js";
+import { toTopicSlug } from "../../utils/topicKey.js";
 
 export const getWeakSpots = async (db, userId) => {
   const collection = db.collection("weakSpots");

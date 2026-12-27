@@ -1,7 +1,7 @@
 import type { LlmMessage } from "@/shared/types/index.js";
 import { TITLE_MAX_CHARS, type MentorTitleInput } from "@/capabilities/mentor-title/schema.js";
 
-// Ported from backend/modules/mentor/services/titleService.js; keep the two in step.
+// Ported from backend/modules/mentor/services/chat/titleService.js; keep the two in step.
 const MAX_INPUT_CHARS = 500;
 
 export const TITLE_RULES = `You write short titles for developer chat conversations.

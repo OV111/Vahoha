@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { revokeCapstoneXp } from "../../../services/xpService.js";
+import { revokeCapstoneXp } from "../../../services/progress/xpService.js";
 import { COOLDOWN_MS } from "../lib/constants.js";
 import { ensureCertificate } from "./certificateService.js";
 import {

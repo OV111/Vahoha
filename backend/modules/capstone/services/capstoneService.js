@@ -9,7 +9,7 @@
  */
 
 import { ObjectId } from "mongodb";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 import { isPathComplete } from "../lib/pathCompletion.js";
 import { evaluateStart } from "../lib/startRules.js";
 import { MAX_ATTEMPTS, MAX_ATTEMPTS_BY_PLAN, OPEN_STATUSES } from "../lib/constants.js";

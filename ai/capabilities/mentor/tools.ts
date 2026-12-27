@@ -2,7 +2,7 @@ import type { LlmTool } from "@/shared/types/index.js";
 
 /**
  * The mentor's tools. The descriptions are prompt text and live here; the backend
- * runs each tool (backend/modules/mentor/services/agentTools.js executeTool), so a
+ * runs each tool (backend/modules/mentor/services/tools/agentTools.js executeTool), so a
  * name here must exist there. Ported from TOOL_SPECS in that file.
  */
 const TOOL_SPECS: LlmTool[] = [

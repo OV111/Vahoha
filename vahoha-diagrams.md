@@ -72,7 +72,7 @@ flowchart TB
 
 ## 2. Every AI feature and the one Groq gate
 
-All chat completions go through services/groqChat.js (token bucket, concurrency cap 8, priority queues, 429 pause). Voice transcription has its own gate.
+All chat completions go through services/ai/groqChat.js (token bucket, concurrency cap 8, priority queues, 429 pause). Voice transcription has its own gate.
 
 ```mermaid
 flowchart LR
@@ -81,7 +81,7 @@ flowchart LR
         mentor["Mentor DevBot<br/>mentor/streamService.js"]
         fold["Conversation folding<br/>mentor/summaryService.js"]
         title["Chat titles<br/>mentor/titleService.js"]
-        teach["Teach-back grading<br/>services/teachBackEvaluatorService.js"]
+        teach["Teach-back grading<br/>modules/exams/services/teachBackEvaluatorService.js"]
         voice["Voice exam grading<br/>voice-exam/graderService + judgeService"]
         judg["Judgment debrief<br/>judgment/debriefService.js"]
         caprev["Capstone review<br/>capstone/reviewModel.js"]
@@ -91,7 +91,7 @@ flowchart LR
         smap["System-map understanding check<br/>system-map/understandingService.js"]
     end
 
-    subgraph GATE["services/groqChat.js → groqGate.js"]
+    subgraph GATE["services/ai/groqChat.js → groqGate.js"]
         direction TB
         p0["priority 0 · continuation<br/>wait ≤ 20s"]
         p1["priority 1 · interactive<br/>wait ≤ 10s"]

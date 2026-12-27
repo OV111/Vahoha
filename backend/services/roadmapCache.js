@@ -1,7 +1,8 @@
 import { createSharedCache } from "../utils/sharedCache.js";
 
 // Cached reads of roadmap_layers and roadmap_tracks, for the places that only
-// DISPLAY them (titles, order, track names). They are the same for every user and
+// DISPLAY them (titles, order, tra
+// ck names). They are the same for every user and
 // change only when the roadmap seeder runs, which clears these caches after it
 // writes. A layer or track that does not exist yet is remembered for only a
 // minute, so a newly seeded one shows up quickly even if the clear failed.

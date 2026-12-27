@@ -28,7 +28,7 @@ Each test proves a different thing, so each has its own rules, data and result. 
 - **Voice exam:** pays no XP. The badge is the reward; paying for grades waits until grading is calibrated.
 - **Capstone:** 300 once per track. **Team defense:** 300 once per member per team.
 - **Teach-back explanation:** the idea is XP for a passing explanation, but LLM grading is not calibrated yet (κ target 0.7), so it stays off.
-- **One ledger:** every award goes through `awardXp` (`backend/services/xpService.js`), once per user + kind + source. XP is never written directly.
+- **One ledger:** every award goes through `awardXp` (`backend/services/progress/xpService.js`), once per user + kind + source. XP is never written directly.
 - **Never:** XP to unlock a layer, to skip the cooldown, or to buy extra attempts. Those undo the integrity work in `EXAM_INTEGRITY.md`. Never XP for "studying" or opening a resource: it rewards clicking and cannot be checked.
 - **Never bought:** XP cannot be bought with money, and cannot be turned into money. See `docs/engineering/BILLING.md`.
 

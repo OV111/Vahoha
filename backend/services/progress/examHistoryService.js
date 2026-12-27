@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { toTopicSlug } from "../utils/topicKey.js";
-import { getLayers } from "./roadmapCache.js";
+import { toTopicSlug } from "../../utils/topicKey.js";
+import { getLayers } from "../roadmapCache.js";
 
 export const getExamHistory = async (db, userId, limit = 10) => {
   const collection = db.collection("examHistory");

@@ -5,7 +5,7 @@ import {
   currentStreak,
   streakFromDays,
   validTimeZone,
-} from '../../services/learningActivity.js'
+} from '../../services/activity/learningActivity.js'
 
 describe('dayKey', () => {
   const lateEveningLA = new Date('2026-11-02T05:30:00Z') // 21:30 on Nov 1 in Los Angeles

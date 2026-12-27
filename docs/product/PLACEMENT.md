@@ -29,7 +29,7 @@ A quiz is not a good way to find a level: answers can be guessed or pasted from 
 
 ## Rules that must not break
 
-- **Placement never unlocks a layer.** Layer N+1 opens only on a passed exam stored server-side (`services/layerUnlock.js`). Placement only recommends. How a learner skips ahead is decided in "Open decisions".
+- **Placement never unlocks a layer.** Layer N+1 opens only on a passed exam stored server-side (`services/progress/layerUnlock.js`). Placement only recommends. How a learner skips ahead is decided in "Open decisions".
 - **No stage is self-claimed**, and no XP levels (XP measures effort, never proof).
 - **Untrusted text** (spoken transcripts, repo content, the learner's reasons) is fenced before it reaches the model, like the voice exam and the judgment simulator.
 - **Answer keys, rubrics and scenario quality scores stay on the server.**

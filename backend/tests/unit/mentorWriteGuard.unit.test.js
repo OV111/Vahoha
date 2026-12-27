@@ -4,19 +4,19 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 // attached file, a post). These guard the limits that stop that text from
 // flooding or poisoning the record.
 
-vi.mock('../../services/weakSpotService.js', async (importOriginal) => ({
+vi.mock('../../services/mastery/weakSpotService.js', async (importOriginal) => ({
   ...(await importOriginal()),
   addWeakSpot: vi.fn(),
 }))
-vi.mock('../../services/learnerMasteryService.js', async (importOriginal) => ({
+vi.mock('../../services/mastery/learnerMasteryService.js', async (importOriginal) => ({
   ...(await importOriginal()),
   recomputeMastery: vi.fn(),
 }))
 
-const { executeTool, createWriteBudget, MAX_WRITES_PER_TURN } = await import('../../modules/mentor/services/agentTools.js')
-const { addWeakSpot } = await import('../../services/weakSpotService.js')
-const { recomputeMastery } = await import('../../services/learnerMasteryService.js')
-const { addWeakSpot: realAddWeakSpot } = await vi.importActual('../../services/weakSpotService.js')
+const { executeTool, createWriteBudget, MAX_WRITES_PER_TURN } = await import('../../modules/mentor/services/tools/agentTools.js')
+const { addWeakSpot } = await import('../../services/mastery/weakSpotService.js')
+const { recomputeMastery } = await import('../../services/mastery/learnerMasteryService.js')
+const { addWeakSpot: realAddWeakSpot } = await vi.importActual('../../services/mastery/weakSpotService.js')
 
 const USER = '507f1f77bcf86cd799439011'
 const SESSION = '507f1f77bcf86cd799439022'

@@ -25,10 +25,10 @@
 
 import { randomBytes } from "crypto";
 import { ObjectId } from "mongodb";
-import { trackEvent } from "../../../services/eventService.js";
-import { addWeakSpot } from "../../../services/weakSpotService.js";
-import { recomputeMastery } from "../../../services/learnerMasteryService.js";
-import { XP_AMOUNTS, awardXp } from "../../../services/xpService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
+import { addWeakSpot } from "../../../services/mastery/weakSpotService.js";
+import { recomputeMastery } from "../../../services/mastery/learnerMasteryService.js";
+import { XP_AMOUNTS, awardXp } from "../../../services/progress/xpService.js";
 import {
   COOLDOWN_MS,
   DEFENSE_LOCK_STALE_MS,

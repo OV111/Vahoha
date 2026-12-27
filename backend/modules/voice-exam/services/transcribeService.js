@@ -2,8 +2,8 @@ import process from "node:process";
 import { toFile } from "groq-sdk";
 import { getGroqVoiceClient } from "../../../config/groq.js";
 import { HttpError, ValidationError } from "../../../utils/httpErrors.js";
-import { noteRateLimit } from "../../../services/groqChat.js";
-import { createGroqGate, GroqBusyError } from "../../../services/groqGate.js";
+import { noteRateLimit } from "../../../services/ai/groqChat.js";
+import { createGroqGate, GroqBusyError } from "../../../services/ai/groqGate.js";
 
 const MODEL = "whisper-large-v3-turbo";
 

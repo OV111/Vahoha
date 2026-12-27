@@ -3,7 +3,7 @@ import { toTopicSlug, topicSlugOf } from '../../utils/topicKey.js'
 import {
   summarizeExams,
   summarizeLearnerContext,
-} from '../../modules/mentor/services/learnerContextService.js'
+} from '../../modules/mentor/services/learner/learnerContextService.js'
 // Status policy lives in the platform service, not the mentor's — the Adaptive
 // Engine owns it so every reader agrees on one answer.
 import {
@@ -11,12 +11,13 @@ import {
   buildTopicStates,
   deriveNextAction,
   recomputeMastery,
-} from '../../services/learnerMasteryService.js'
-import { buildSystemPrompt, challengeFocusPrompt, describeActivity } from '../../modules/mentor/services/streamService.js'
+} from '../../services/mastery/learnerMasteryService.js'
+import { buildSystemPrompt, challengeFocusPrompt, describeActivity } from '../../modules/mentor/services/turn/streamService.js'
 import { streamSchema } from '../../modules/mentor/schemas/mentor.schemas.js'
-import { summarizeTeachingHistory } from '../../modules/mentor/services/teachingLogService.js'
-import { executeTool, toolDefinitions } from '../../modules/mentor/services/agentTools.js'
-import { getRubric } from '../../services/rubricService.js'
+import { summarizeTeachingHistory } from '../../modules/mentor/services/learner/teachingLogService.js'
+import { executeTool } from '../../modules/mentor/services/tools/agentTools.js'
+import { toolDefinitions } from '../../modules/mentor/services/tools/toolDefinitions.js'
+import { getRubric } from '../../services/mastery/rubricService.js'
 
 // ─── canonical topic key ────────────────────────────────────────────────────
 

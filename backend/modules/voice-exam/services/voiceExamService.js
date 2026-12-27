@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { ConflictError, ForbiddenError, NotFoundError } from "../../../utils/httpErrors.js";
-import { addWeakSpot, resolveWeakSpot } from "../../../services/weakSpotService.js";
-import { trackEvent } from "../../../services/eventService.js";
+import { addWeakSpot, resolveWeakSpot } from "../../../services/mastery/weakSpotService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 import {
   ATTEMPT_COLLECTION,
   DAILY_ATTEMPTS,

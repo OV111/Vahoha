@@ -3,7 +3,7 @@ import type { MentorAttachment } from "@/capabilities/mentor/schema.js";
 import { CHARS_PER_TOKEN } from "@/shared/constants.js";
 import type { MentorHistoryTurn } from "@/shared/types/index.js";
 
-// Ported from backend/modules/mentor/services/streamService.js; keep the two in step.
+// Ported from backend/modules/mentor/services/turn/streamService.js; keep the two in step.
 
 // What the chat history may cost per message. Far below the context window on
 // purpose: every message pays for the whole history again.

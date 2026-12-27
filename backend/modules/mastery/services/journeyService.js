@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { getUserProgress } from "../../../services/userProgressService.js";
-import { doneLayerIds } from "../../../services/layerProgress.js";
+import { getUserProgress } from "../../../services/progress/userProgressService.js";
+import { doneLayerIds } from "../../../services/progress/layerProgress.js";
 import { getTracks } from "../../../services/roadmapCache.js";
 import {
   LEARNING_EVENT_TYPES,
@@ -8,7 +8,7 @@ import {
   dayKey,
   previousDay,
   validTimeZone,
-} from "../../../services/learningActivity.js";
+} from "../../../services/activity/learningActivity.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

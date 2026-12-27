@@ -2,7 +2,7 @@ import { ObjectId } from "mongodb";
 import { BillingError } from "../lib/billingError.js";
 import { isEntitled } from "../lib/entitlements.js";
 import { getSubscription } from "./subscriptionService.js";
-import { trackEvent } from "../../../services/eventService.js";
+import { trackEvent } from "../../../services/activity/eventService.js";
 
 /**
  * Start a Polar checkout for the Pro plan.

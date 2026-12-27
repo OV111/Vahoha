@@ -2,7 +2,7 @@ import { fence } from "@/security/index.js";
 import type { CompleteResponse, LlmMessage, Rubric } from "@/shared/types/index.js";
 import type { TeachBackInput } from "@/capabilities/teach-back/schema.js";
 
-// Ported from backend/services/teachBackEvaluatorService.js (grading and follow-up
+// Ported from backend/modules/exams/services/teachBackEvaluatorService.js (grading and follow-up
 // prompts, merged into one call); keep the two in step.
 
 // Must match TEACH_BACK_PASS_RATIO in backend/modules/exams/services/examEngineService.js.

@@ -2,7 +2,7 @@ import type { MentorActivity } from "@/shared/types/index.js";
 import { neutralizeBlockMarkers } from "@/security/index.js";
 import { toTopicSlug } from "@/shared/topic-slug.js";
 
-// Ported from backend/modules/mentor/services/streamService.js; keep the two in step
+// Ported from backend/modules/mentor/services/turn/streamService.js; keep the two in step
 // until the backend path is removed.
 
 export const MENTOR_RULES = `You are DevBot, a personal mentor on Vahoha — a platform where developers earn their roadmap layer by layer through real tests.

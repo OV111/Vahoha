@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { groqChat } from "../../../services/groqChat.js";
-import { GroqBusyError } from "../../../services/groqGate.js";
+import { groqChat } from "../../../services/ai/groqChat.js";
+import { GroqBusyError } from "../../../services/ai/groqGate.js";
 import { GRADE_JSON_SCHEMA, QUESTIONS_JSON_SCHEMA, gradeMessages, questionMessages, resolveLens } from "../lib/understandingPrompt.js";
 import { gradeOutputSchema, questionsOutputSchema } from "../schemas/understanding.schemas.js";
 

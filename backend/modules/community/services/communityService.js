@@ -1,5 +1,5 @@
 import { COMMUNITY_SPACES, findSpace, spaceOfTrack, trackOfLayer, trackTitle } from "#shared/communitySpaces.js";
-import { currentStreak } from "../../../services/learningActivity.js";
+import { currentStreak } from "../../../services/activity/learningActivity.js";
 import { fail } from "../../../utils/httpErrors.js";
 import { createTtlCache } from "../../../utils/ttlCache.js";
 

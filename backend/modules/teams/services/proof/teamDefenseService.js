@@ -41,8 +41,8 @@ import {
 } from "../../lib/teamDefense.js";
 import { CONTRIBUTIONS, TEAMS, TEAM_DEFENSES, ensureIndexes } from "../teamsData.js";
 import { fail } from "../../../../utils/httpErrors.js";
-import { trackEvent } from "../../../../services/eventService.js";
-import { awardXp, XP_AMOUNTS } from "../../../../services/xpService.js";
+import { trackEvent } from "../../../../services/activity/eventService.js";
+import { awardXp, XP_AMOUNTS } from "../../../../services/progress/xpService.js";
 
 const NOT_GRADED = ["generating", "active", "answered", "grading"];
 

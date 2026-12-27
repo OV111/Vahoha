@@ -16,7 +16,7 @@ import {
   EXPLAIN_PASS_SHARE,
   EXPLAIN_XP,
 } from "#shared/challengeExplain.js";
-import { awardXp } from "../../../services/xpService.js";
+import { awardXp } from "../../../services/progress/xpService.js";
 import { pickSubmissionSource } from "../lib/submissionSource.js";
 import { gradeExplanation } from "./explanationGrader.js";
 

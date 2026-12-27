@@ -3,9 +3,9 @@ import {
   deriveNextAction,
   getMastery,
   loadTopicEvidence,
-} from "../../../services/learnerMasteryService.js";
-import { getUserProgress } from "../../../services/userProgressService.js";
-import { getConcepts } from "../../../services/conceptService.js";
+} from "../../../services/mastery/learnerMasteryService.js";
+import { getUserProgress } from "../../../services/progress/userProgressService.js";
+import { getConcepts } from "../../../services/mastery/conceptService.js";
 import { getLayers } from "../../../services/roadmapCache.js";
 import { buildMasteryView } from "../lib/masteryView.js";
 

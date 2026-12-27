@@ -65,7 +65,7 @@ The daily cap applies even while billing is inert: it is abuse protection first,
 - **Spent on hints.** A hint's cost comes out of `xpTotal` with a guarded update, so the balance never goes negative; two racing reveals are refunded.
 - **A small bonus for explaining:** 10 XP once, when the four-point explanation clears 60%.
 - **Nothing else earns XP:** not a run, not a failed submission, not opening the problem.
-- **Paid through the ledger.** `awardXp` (`backend/services/xpService.js`) is the only writer. `userProgress.xpTotal` is the balance; `xpAwards` explains every point.
+- **Paid through the ledger.** `awardXp` (`backend/services/progress/xpService.js`) is the only writer. `userProgress.xpTotal` is the balance; `xpAwards` explains every point.
 - **Later:** bonus XP for the daily challenge (needs fresh content every week, and the Arena is outside pilot scope), a small payout for an approved proposal (admin review already exists), and a weekly opt-in leaderboard on top of today's per-layer board.
 - **Never:** XP that buys a skip, an extra exam attempt or a hint inside an exam, or XP bought with money. XP measures effort, never proof.
 

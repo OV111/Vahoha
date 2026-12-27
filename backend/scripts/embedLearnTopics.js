@@ -21,7 +21,7 @@ import { MONGO_OPTIONS } from "../config/db.js";
 import { chunksOf } from "../modules/learn/lib/topicChunks.js";
 import { topicVectors } from "../modules/learn/services/learnData.js";
 import { readerTopics } from "../modules/learn/services/topicSearchService.js";
-import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, EmbeddingError, embedTexts } from "../services/voyageEmbeddings.js";
+import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, EmbeddingError, embedTexts } from "../services/ai/voyageEmbeddings.js";
 
 dotenv.config({ path: "./backend/.env", quiet: true });
 

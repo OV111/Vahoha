@@ -25,8 +25,8 @@ const {
   buildTopicStates,
   loadTopicEvidence,
   deriveNextAction,
-} = await import("../services/learnerMasteryService.js");
-const { getUserProgress } = await import("../services/userProgressService.js");
+} = await import("../services/mastery/learnerMasteryService.js");
+const { getUserProgress } = await import("../services/progress/userProgressService.js");
 
 const APPLY = process.argv.includes("--write");
 

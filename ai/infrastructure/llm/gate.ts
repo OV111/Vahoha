@@ -1,6 +1,6 @@
 /**
  * Admission control for the one Groq key every capability shares. Ported from
- * backend/services/groqGate.js (same rules); while some features still call Groq
+ * backend/services/ai/groqGate.js (same rules); while some features still call Groq
  * from the backend, give each side its own share of the key's limits.
  *
  *  - token bucket: a call costs its estimated tokens and waits until the bucket

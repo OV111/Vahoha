@@ -2,7 +2,7 @@
  * Mastery module — the learner-facing view of what they know.
  *
  * It owns no policy: statuses and the next action come from
- * services/learnerMasteryService.js (the Adaptive Engine), and the free/Pro
+ * services/mastery/learnerMasteryService.js (the Adaptive Engine), and the free/Pro
  * decision comes from the billing module. This module only shapes and serves.
  */
 
