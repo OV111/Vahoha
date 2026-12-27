@@ -45,6 +45,8 @@ const assertPublicUrl = async (url) => {
   if (!["http:", "https:"].includes(url.protocol)) throw new Error("scheme");
   if (url.port && !["80", "443"].includes(url.port)) throw new Error("port");
   if (url.username || url.password) throw new Error("credentials");
+  // A raw IPv6 address: no company site uses one, and forms like [::ffff:7f00:1] hide a private IPv4.
+  if (url.hostname.startsWith("[")) throw new Error("private");
   const addresses = net.isIP(url.hostname)
     ? [{ address: url.hostname }]
     : await dns.lookup(url.hostname, { all: true, verbatim: true });
