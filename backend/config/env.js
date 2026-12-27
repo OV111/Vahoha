@@ -428,7 +428,7 @@ export const ENV_SPECS = [
     group: "flags",
     requirement: "optional",
     kind: "list",
-    description: "Features whose model work runs in the AI service, comma separated: mentor, cv-review, teach-back, voice-exam, capstone-review. Needs AI_SERVICE_URL and AI_SERVICE_SECRET. Data, limits and saving stay here.",
+    description: "Features whose model work runs in the AI service, comma separated: mentor (with its chat titles and notes), cv-review, teach-back, voice-exam, capstone-review. Needs AI_SERVICE_URL and AI_SERVICE_SECRET. Data, limits and saving stay here.",
     example: "mentor,cv-review,teach-back,voice-exam,capstone-review",
     effect: "every AI feature calls Groq from this server, as before",
     check: (value) => {

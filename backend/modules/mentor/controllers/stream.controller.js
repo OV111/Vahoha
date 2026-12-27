@@ -41,7 +41,7 @@ export const stream = async (req, res) => {
   const chatId = session._id.toString();
   const history = liveMessages(session);
   // Started before the answer so it runs alongside it.
-  const titlePromise = needsTitle(session) ? generateTitle(message) : null;
+  const titlePromise = needsTitle(session) ? generateTitle(userId, message) : null;
   const events = openEventStream(res);
   let answered = false;
 

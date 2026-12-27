@@ -1,4 +1,6 @@
+import { aiServiceServes } from "../../../../services/ai/aiServiceClient.js";
 import { groqChat } from "../../../../services/ai/groqChat.js";
+import { titleViaAiService } from "../ai-service/aiChatNotes.js";
 
 /**
  * Conversation titling.
@@ -63,7 +65,8 @@ export const sanitizeTitle = (raw) => {
  * Never throws — titling is cosmetic, so any failure returns null and the caller
  * keeps whatever placeholder it already showed.
  */
-export const generateTitle = async (userMessage) => {
+export const generateTitle = async (userId, userMessage) => {
+  if (aiServiceServes("mentor")) return sanitizeTitle(await titleViaAiService(userId, userMessage));
   try {
     // Background priority: nobody waits on a title, so when Groq is busy it is skipped.
     const res = await groqChat({

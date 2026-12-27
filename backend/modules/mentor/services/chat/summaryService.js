@@ -1,4 +1,6 @@
+import { aiServiceServes } from "../../../../services/ai/aiServiceClient.js";
 import { groqChat } from "../../../../services/ai/groqChat.js";
+import { summaryViaAiService } from "../ai-service/aiChatNotes.js";
 import {
   fitHistoryToTokenBudget,
   estimateTokens,
@@ -95,7 +97,9 @@ export const sanitizeSummary = (raw) => {
 };
 
 /** Never throws: returns null and the chat keeps its previous notes. */
-export const summarizeTurns = async (previousSummary, messages) => {
+export const summarizeTurns = async (userId, previousSummary, messages) => {
+  if (aiServiceServes("mentor")) return sanitizeSummary(await summaryViaAiService(userId, previousSummary, messages));
+
   const chat = messages
     .map((m) => `${m.role === "user" ? "Learner" : "Mentor"}: ${cap(m.content, MAX_CHARS_PER_MESSAGE)}`)
     .join("\n\n");
@@ -143,7 +147,7 @@ export const foldConversation = async (db, session, live) => {
   folding.add(id);
   try {
     const previous = session.summary ?? null;
-    const text = await summarizeTurns(previous?.text, toFold);
+    const text = await summarizeTurns(session.userId.toString(), previous?.text, toFold);
     if (!text) return;
 
     // Only over the notes this fold started from, so a slower fold can never

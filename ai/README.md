@@ -126,6 +126,7 @@ x-vahoha-signature: hex HMAC-SHA256(AI_SERVICE_SECRET,
 
 The backend uses a feature here only when it is listed in its
 `AI_SERVICE_FEATURES` (e.g. `mentor,cv-review,teach-back`); otherwise it calls Groq itself.
+`mentor` covers `mentor-title` and `mentor-summary` too.
 
 ## Middleware
 
