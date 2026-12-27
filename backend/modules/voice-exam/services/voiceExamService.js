@@ -339,6 +339,19 @@ export const getLiveAttempt = async (db, userId, layer, now = new Date()) => {
   return toView(current, now);
 };
 
+/** Is a voice exam open right now, upload grace included? An exam left open stops counting at its deadline. */
+export const hasLiveVoiceExam = async (db, userId, now = new Date()) =>
+  Boolean(
+    await attempts(db).findOne(
+      {
+        userId: new ObjectId(userId),
+        state: { $in: LIVE_STATES },
+        deadlineAt: { $gt: new Date(now.getTime() - UPLOAD_GRACE_MS) },
+      },
+      { projection: { _id: 1 } },
+    ),
+  );
+
 /** Every layer this user passed a voice exam on, with the first pass: [{ layer, verifiedAt, spoken }]. */
 export const listVerifiedLayers = async (db, userId) => {
   const passes = await attempts(db)

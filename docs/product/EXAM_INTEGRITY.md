@@ -19,7 +19,7 @@ Rules live in one place, `shared/exam.js`, and the server and the intro screen b
 - Pass mark 80%. 3 submitted attempts per layer per day. 30-minute cooldown after a fail.
 - **Tab leaves are enforced.** The browser reports each leave (`POST /api/exams/leave`) and the server counts them: the first is a warning, the second ends the attempt as a fail (`voided`), so the cooldown and the daily limit apply. A voided attempt writes nothing to exam history, weak spots or mastery.
 - Question text cannot be selected, copied or right-clicked (`src/components/integrity/NoCopy.jsx`).
-- The mentor is paused while a test question is on the clock (`hasLiveExam`), the same way it is during a defense question.
+- The mentor is paused while a test question is on the clock (`hasLiveExam`), the same way it is during a defense question. A voice exam pauses it from start to finish (`hasLiveVoiceExam`).
 - Layer order is enforced when an attempt is generated (`assertLayerUnlocked`, 403).
 
 **The other tests**
