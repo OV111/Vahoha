@@ -58,7 +58,7 @@ erDiagram
 |---|---|---|
 | `users` | `firstName`, `lastName`, `email`, `password` (bcrypt hash, `null` for OAuth-only), `username`, `provider`, `googleId`, `githubId`, `githubLogin`, `emailVerified`, `role` | `role: "admin"` is the only privileged value. A missing `role` means user. Email is unique only when it is a string (GitHub users may have none). Full field list: `TODO: confirm` |
 | `usersStats` | default counters created at signup (`buildDefaultUserStats`) | One per user |
-| `refreshTokens` | `userId`, `jtiHash`, `createdAt`, `expiresAt` | Stores a SHA-256 of the token id, never the token. Rotated on use. 30-day TTL |
+| `refreshTokens` | `userId`, `sessionId`, `jtiHash`, `createdAt`, `expiresAt` | Stores a SHA-256 of the token id, never the token. Rotated on use; the old token works for 60 more seconds. 365-day TTL |
 | `passwordResets` | `tokenHash`, `expiresAt` | Unique hash, TTL index |
 | `loginLinks` | `tokenHash`, `email`, `createdAt`, `expiresAt` | Magic-link sign-in. TTL index |
 | `usernameHistory` | `oldUsername` | Redirect target for renamed handles |

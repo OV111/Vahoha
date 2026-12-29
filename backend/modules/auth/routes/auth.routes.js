@@ -7,7 +7,7 @@ import {
   logoutUser,
   setRefreshCookie,
   REFRESH_COOKIE_NAME,
-  REFRESH_COOKIE_OPTIONS,
+  clearRefreshCookie,
   googleAuth,
   githubRedirect,
   githubLinkRedirect,
@@ -20,6 +20,7 @@ import {
   RESET_SENT,
   LOGIN_LINK_SENT,
 } from "../controllers/auth.controller.js";
+import { refreshLimiter } from "../../../middleware/rateLimits.js";
 import { verifyToken } from "../../../utils/jwtToken.js";
 import { attemptLimiter } from "../../../utils/attemptLimiter.js";
 import { loginRules, signupRule, rejectIfLocked, capEmailsPerAddress } from "../../../middleware/authThrottle.js";
@@ -243,7 +244,7 @@ router.post("/login", validate({ body: loginSchema }), async (req, res) => {
 router.delete("/log-out", async (req, res) => {
   try {
     await logoutUser(req.cookies?.[REFRESH_COOKIE_NAME]);
-    res.clearCookie(REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS);
+    clearRefreshCookie(res);
     res.status(200).json({ message: "Logged out succesfully", code: 200 });
   } catch (err) {
     sendError(err, req, res);
@@ -264,7 +265,7 @@ router.delete("/log-out", async (req, res) => {
  *       401:
  *         description: Invalid, expired, or already-used refresh token
  */
-router.post("/refresh", async (req, res) => {
+router.post("/refresh", refreshLimiter, async (req, res) => {
   const refreshTokenValue = req.cookies?.[REFRESH_COOKIE_NAME];
   // No cookie is the normal state for a guest, not an error. The app calls this
   // on every page load, so a 401 here put a red error in every guest's console.
@@ -277,7 +278,7 @@ router.post("/refresh", async (req, res) => {
   if (result.status !== 200) {
     // Refresh token was invalid/expired/reused — clear it so the client
     // doesn't keep retrying with a cookie that will never work again.
-    res.clearCookie(REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS);
+    clearRefreshCookie(res);
     return res.status(result.status).json({ message: result.message, code: result.status });
   }
 

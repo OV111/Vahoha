@@ -1,7 +1,7 @@
 import process from "node:process";
 import { ipKeyGenerator } from "express-rate-limit";
 import { sharedRateLimit } from "./sharedRateLimit.js";
-import { verifyAccessToken } from "../utils/jwtToken.js";
+import { verifyAccessToken, verifyRefreshToken } from "../utils/jwtToken.js";
 
 // Limits for routes that are cheap to call and expensive to abuse (spam, floods,
 // sandbox CPU). The AI routes have their own in aiRateLimit.js.
@@ -79,12 +79,25 @@ export const examSubmitLimiter = limiter("examSubmit", { windowMs: MINUTE, limit
 // generous; the scan and question routes have their own AI limits.
 export const mapWriteLimiter = limiter("mapWrite", { windowMs: MINUTE, limit: 60, perUser: true, offInTests: true, message: "Too many map changes. Wait a minute." });
 
+// Refreshes arrive through the site's proxy, so many users share its IP: count them per
+// user. A cookie that fails verification costs no DB call, so it is not counted.
+const refreshUserId = (req) => verifyRefreshToken(req.cookies?.refreshToken)?.id;
+export const refreshLimiter = sharedRateLimit("auth.refresh", {
+  windowMs: MINUTE,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  skip: (req) => !refreshUserId(req),
+  keyGenerator: (req) => `user:${refreshUserId(req)}`,
+  message: { message: "Too many requests. Please wait a minute.", code: 429 },
+});
+
 // Backstop for the whole API: one client IP, every route. The per-route limits above
 // are tighter; this only stops a single address flooding endpoints that have none
 // (public reads, exam bursts, Project Map writes). The ceiling is high because a
 // school or office shares one IP and the SPA fires several requests per page.
 // Skipped: CORS preflights (the browser retries them, and they carry no data) and
-// Polar's webhook (signed, and its sender IPs are shared). /healthz is answered
+// Polar's webhook (signed, and its sender IPs are shared) and /refresh (refreshLimiter). /healthz is answered
 // before Express. Off under Vitest, where every request comes from one IP.
 export const GLOBAL_IP_LIMIT = 300;
 
@@ -94,7 +107,7 @@ export const createGlobalIpLimiter = ({ limit = GLOBAL_IP_LIMIT, windowMs = MINU
     limit,
     standardHeaders: "draft-7",
     legacyHeaders: false,
-    skip: (req) => req.method === "OPTIONS" || req.path === "/api/billing/webhook",
+    skip: (req) => req.method === "OPTIONS" || req.path === "/api/billing/webhook" || req.path === "/refresh",
     message: { message: "Too many requests from your network. Please wait a minute.", code: 429 },
   });
 

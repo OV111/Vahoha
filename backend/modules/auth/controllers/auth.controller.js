@@ -37,9 +37,29 @@ export const REFRESH_COOKIE_OPTIONS = {
   path: "/",
 };
 
+// Safari (every iOS browser) keeps a cookie set by api.<site> for 7 days at most, so the
+// app refreshes through a rewrite on the site itself (vercel.json). Both hosts must see
+// one cookie, hence the site's domain. Anywhere else (localhost) it stays host-only.
+const cookieDomain = (req) => {
+  if (!process.env.FRONTEND_URL) return {};
+  const site = new URL(process.env.FRONTEND_URL).hostname;
+  const onSite = req.hostname === site || req.hostname?.endsWith(`.${site}`);
+  return onSite && site !== "localhost" ? { domain: site } : {};
+};
+
+const clearRefreshCookie = (res) => {
+  const scope = cookieDomain(res.req);
+  // Host-only cookies from before the domain was set would shadow the new one.
+  res.clearCookie(REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS);
+  if (scope.domain) res.clearCookie(REFRESH_COOKIE_NAME, { ...REFRESH_COOKIE_OPTIONS, ...scope });
+};
+
 const setRefreshCookie = (res, refreshToken) => {
+  const scope = cookieDomain(res.req);
+  if (scope.domain) res.clearCookie(REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS);
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     ...REFRESH_COOKIE_OPTIONS,
+    ...scope,
     // Same lifetime as the token inside it, from the one constant.
     maxAge: REFRESH_TOKEN_TTL_MS,
   });
@@ -690,6 +710,7 @@ export {
   refreshAccessToken,
   logoutUser,
   setRefreshCookie,
+  clearRefreshCookie,
   googleAuth,
   githubRedirect,
   githubLinkRedirect,

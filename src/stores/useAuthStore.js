@@ -4,6 +4,7 @@ import {
   refreshSession,
   setAccessToken,
   setSessionEndHandler,
+  setSessionHintReader,
   setWriteHandler,
   startSessionWatch,
   withSessionLock,
@@ -135,6 +136,9 @@ const useAuthStore = create((set, get) => {
       setAccessToken(token);
       signIn();
       broadcast("login");
+      // Sign-in sets the cookie from the API's host, which Safari keeps for only 7 days.
+      // Refreshing replaces it with the site's own long-lived one.
+      refreshSession();
     },
 
     logout: async () => {
@@ -153,6 +157,7 @@ const useAuthStore = create((set, get) => {
   };
 });
 
+setSessionHintReader(readHint);
 setSessionEndHandler(() => useAuthStore.getState().expire());
 
 useAuthStore.subscribe((state, prev) => {

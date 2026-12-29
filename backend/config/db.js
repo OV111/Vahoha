@@ -50,6 +50,9 @@ const connectDB = async () => {
       // query still checks expiresAt, so a not-yet-swept link never works).
       db.collection("passwordResets").createIndex({ tokenHash: 1 }, { unique: true }),
       db.collection("passwordResets").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+      db.collection("refreshTokens").createIndex({ jtiHash: 1 }, { unique: true }),
+      db.collection("refreshTokens").createIndex({ userId: 1 }),
+      db.collection("refreshTokens").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
       // Magic sign-in links: looked up by token hash, expired by TTL, and by
       // email + createdAt for the resend cooldown.
       db.collection("loginLinks").createIndex({ tokenHash: 1 }, { unique: true }),

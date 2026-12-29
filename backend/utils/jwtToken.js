@@ -7,8 +7,9 @@ import process from "process";
 // refreshTokens collection (see modules/auth/services/refreshTokenService.js).
 export const ACCESS_TOKEN_TTL = "15m";
 // Sliding: every refresh rotates the token and restarts this clock, so a user
-// is only logged out after this long without opening the app.
-export const REFRESH_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+// is only logged out after this long without opening the app. Chrome caps cookies
+// at 400 days, so a longer value has no effect there.
+export const REFRESH_TOKEN_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 
 const getAccessSecret = () => {
   const secret = process.env.JWT_Secret;

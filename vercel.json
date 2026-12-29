@@ -8,6 +8,7 @@
     { "source": "/foundations/:slug", "destination": "/labs/foundations/:slug", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/auth/refresh", "destination": "https://api.vahoha.com/refresh" },
     { "source": "/api/learn/:path*", "destination": "https://api.vahoha.com/api/learn/:path*" },
     { "source": "/((?!assets/|api/)(?!.*\\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|json|xml|txt|woff2?)$).*)", "destination": "/spa" }
   ],

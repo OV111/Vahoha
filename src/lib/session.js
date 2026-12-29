@@ -14,6 +14,7 @@ let accessToken = null;
 let expiresAt = null;
 let refreshTimer = null;
 let inFlight = null;
+let hadSession = () => false;
 let onSessionEnd = () => {};
 let onWrite = () => {};
 let watching = false;
@@ -36,6 +37,10 @@ export const clearAccessToken = () => {
 export const authHeaders = () => ({
   Authorization: `Bearer ${accessToken ?? ""}`,
 });
+
+export const setSessionHintReader = (fn) => {
+  hadSession = fn;
+};
 
 export const setSessionEndHandler = (fn) => {
   onSessionEnd = fn;
@@ -75,14 +80,36 @@ export const netFetch = async (input, init = {}) => {
 
 const isStale = () => Boolean(accessToken && expiresAt) && expiresAt - Date.now() < REFRESH_EARLY_MS;
 
+// Safari caps cookies set by the API's own host at 7 days, so on the live site the refresh
+// goes through the rewrite in vercel.json. Elsewhere that rewrite can't share the cookie.
+export const siteRefreshUrl = (apiUrl, pageHost) => {
+  try {
+    return pageHost && new URL(apiUrl).hostname.endsWith(`.${pageHost}`) ? "/api/auth/refresh" : null;
+  } catch {
+    return null;
+  }
+};
+
+const postRefresh = (url) =>
+  netFetch(url, {
+    method: "POST",
+    credentials: "include",
+    signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS),
+  });
+
+const sendRefresh = async () => {
+  const direct = `${API_BASE_URL}/refresh`;
+  const viaSite = siteRefreshUrl(API_BASE_URL, globalThis.location?.hostname);
+  if (!viaSite) return postRefresh(direct);
+  const res = await postRefresh(viaSite);
+  // Sessions from before the shared cookie exist only on the API's host.
+  return res.status === 204 && (accessToken || hadSession()) ? postRefresh(direct) : res;
+};
+
 const requestRefresh = async () => {
   let res;
   try {
-    res = await netFetch(`${API_BASE_URL}/refresh`, {
-      method: "POST",
-      credentials: "include",
-      signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS),
-    });
+    res = await sendRefresh();
   } catch {
     return "offline";
   }

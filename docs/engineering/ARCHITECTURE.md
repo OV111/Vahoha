@@ -81,7 +81,7 @@ routes/  controllers/  services/  schemas/ (Zod)  lib/ (pure logic)  index.js
 | Area | Where | Notes |
 |---|---|---|
 | App wiring | `app.js`, `server.js` | `app.js` builds the Express app (helmet, CORS, routes). `server.js` adds HTTP, WebSocket and workers |
-| Auth | `modules/auth` | 15-minute access token. Refresh token valid for **30 idle days**, rotating, in an httpOnly cookie, renewed before expiry. Google and GitHub OAuth, password reset, magic-link sign-in. Redis login throttling with an `express-rate-limit` fallback |
+| Auth | `modules/auth` | 15-minute access token. Refresh token valid for **365 idle days**, rotating, in an httpOnly cookie, renewed before expiry. Google and GitHub OAuth, password reset, magic-link sign-in. Redis login throttling with an `express-rate-limit` fallback |
 | Roadmap | `modules/roadmap`, `/api/roadmaps` | Tracks and layers seeded into MongoDB. Progress is server-side and auto-tracked (open, finish, test pass), never manual ticks |
 | Exams | `modules/exams`, `/api/exams` | Generate, submit, teach-back, history, weak spots, per-attempt integrity flags. Layer order is enforced on generate |
 | Mentor | `modules/mentor`, `/api/mentor` | Sessions, SSE streaming, tool loop, 20-turn window, 30 messages a day |
